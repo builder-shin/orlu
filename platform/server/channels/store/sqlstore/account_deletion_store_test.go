@@ -80,8 +80,17 @@ func TestAccountDeletionResourceCustodianAndLegacyRoles(t *testing.T) {
 	exec("INSERT INTO outgoingwebhooks(id,creatorid,deleteat) VALUES ($1,$2,0)", outgoingID, ownerID)
 	check("no_resource_custodian", "outgoing_webhook")
 	exec("UPDATE outgoingwebhooks SET deleteat=1 WHERE id=$1", outgoingID)
-	check("outgoing_webhook")
+	check("no_resource_custodian")
 	exec("DELETE FROM outgoingwebhooks WHERE id=$1", outgoingID)
+	contact := model.NewId() + "@example.org"
+	exec("UPDATE users SET email=$2 WHERE id=$1", ownerID, contact)
+	ambiguous := model.NewId()
+	exec("INSERT INTO teams(id,email,deleteat) VALUES($1,$2,0)", ambiguous, contact)
+	check("shared_team_contact")
+	exec("DELETE FROM teams WHERE id=$1", ambiguous)
+	exec("INSERT INTO pluginkeyvaluestore(pluginid,pkey,pvalue) VALUES('github','uncategorized',$1)", []byte{1})
+	check("unclassified_github")
+	exec("DELETE FROM pluginkeyvaluestore WHERE pluginid='github' AND pkey='uncategorized'")
 	exec("UPDATE users SET authservice='saml' WHERE id=$1", ownerID)
 	check("unsupported_auth")
 	exec("UPDATE users SET authservice='email' WHERE id=$1", ownerID)
@@ -129,4 +138,28 @@ func TestMfaUsedTimestampsReadsPrimary(t *testing.T) {
 	ts, err := ss.User().GetMfaUsedTimestamps(id)
 	require.NoError(t, err)
 	require.Equal(t, []int{11, 12}, ts)
+}
+
+func TestDeletionSQLBoundToRuntime(t *testing.T) {
+	cfg := deletionJobTestDB(t)
+	for _, kind := range []string{"primary", "replica", "search", "trace"} {
+		t.Run(kind, func(t *testing.T) {
+			start := *cfg
+			switch kind {
+			case "replica":
+				start.DataSourceReplicas = []string{*cfg.DataSource}
+			case "search":
+				start.DataSourceSearchReplicas = []string{*cfg.DataSource}
+			case "trace":
+				start.Trace = new(true)
+			}
+			ss, err := New(start, mlog.CreateTestLogger(t), nil, SkipMigrations())
+			require.NoError(t, err)
+			defer ss.Close()
+			require.Equal(t, kind == "primary", ss.SupportsAccountDeletionSQL(cfg))
+			changed := *cfg
+			changed.DataSource = new("fixture-changed-primary")
+			require.False(t, ss.SupportsAccountDeletionSQL(&changed))
+		})
+	}
 }

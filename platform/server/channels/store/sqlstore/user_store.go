@@ -432,7 +432,14 @@ func (us SqlUserStore) updateUserLocked(tx *sqlxTxWrapper, user *model.User, old
 	}
 	user.Sanitize(map[string]bool{})
 	oldUser.Sanitize(map[string]bool{})
-	return &model.UserUpdate{New: user.DeepCopy(), Old: &oldUser}, nil
+	update := &model.UserUpdate{New: user.DeepCopy(), Old: &oldUser}
+	if user.Username != oldUser.Username {
+		update.RenamedGroupIDs, err = renameDefaultGroupTitles(tx, user.Id, oldUser.Username, user.Username)
+		if err != nil {
+			return nil, err
+		}
+	}
+	return update, nil
 }
 
 // Apply the caller's validated patch to the current locked row. An account

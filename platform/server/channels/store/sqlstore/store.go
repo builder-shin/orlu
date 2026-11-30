@@ -142,15 +142,17 @@ type SqlStore struct {
 	logger            mlog.LoggerIFace
 	metrics           einterfaces.MetricsInterface
 
-	isBinaryParam             bool
-	pgDefaultTextSearchConfig string
-	skipMigrations            bool
-	disableMorphLogging       bool
-	featureFlagsFn            func() *model.FeatureFlags
-	serviceSettingsFn         func() *model.ServiceSettings
-	externalFileIndexingFn    func() bool
-	importDirectoryFn         func() string
-	fileNamespaceFn           func() (*model.AccountFileNamespace, error)
+	isBinaryParam               bool
+	pgDefaultTextSearchConfig   string
+	skipMigrations              bool
+	disableMorphLogging         bool
+	featureFlagsFn              func() *model.FeatureFlags
+	tryLockDeletionConfig       func() func()
+	verifiedDeletionNamespaceFn func() (*model.AccountFileNamespace, error)
+	serviceSettingsFn           func() *model.ServiceSettings
+	externalFileIndexingFn      func() bool
+	importDirectoryFn           func() string
+	fileNamespaceFn             func() (*model.AccountFileNamespace, error)
 
 	quitMonitor chan struct{}
 	wgMonitor   *sync.WaitGroup
@@ -189,6 +191,15 @@ func WithExternalFileIndexing(fn func() bool) Option {
 // publications. Recovery continues to require its independent persisted proof.
 func WithFileNamespace(fn func() (*model.AccountFileNamespace, error)) Option {
 	return func(s *SqlStore) error { s.fileNamespaceFn = fn; return nil }
+}
+
+// WithVerifiedDeletionNamespace supplies independently verified deployment evidence.
+func WithVerifiedDeletionNamespace(tryLock func() func(), fn func() (*model.AccountFileNamespace, error)) Option {
+	return func(s *SqlStore) error {
+		s.tryLockDeletionConfig = tryLock
+		s.verifiedDeletionNamespaceFn = fn
+		return nil
+	}
 }
 
 // WithServiceSettings supplies the current policy for locked reauthentication checks.
@@ -452,6 +463,12 @@ func (ss *SqlStore) GetDbVersion(numerical bool) (string, error) {
 	}
 
 	return version, nil
+}
+
+// Config edits alone do not replace the master, tracing wrapper, or replica pools.
+func (ss *SqlStore) SupportsAccountDeletionSQL(cfg *model.SqlSettings) bool {
+	return ss != nil && ss.GetMaster() != nil && !ss.GetMaster().trace && ss.DriverName() == model.DatabaseDriverPostgres &&
+		len(ss.ReplicaXs) == 0 && len(ss.searchReplicaXs) == 0 && cfg.DataSource != nil && *cfg.DataSource == *ss.settings.DataSource
 }
 
 func (ss *SqlStore) GetMaster() *sqlxDBWrapper {

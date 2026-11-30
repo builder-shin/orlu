@@ -370,6 +370,9 @@ func (s SqlWebhookStore) GetOutgoingByTeam(teamId string, offset, limit int) ([]
 }
 
 func (s SqlWebhookStore) DeleteOutgoing(webhookId string, time int64) error {
+	if time <= 0 {
+		return store.NewErrInvalidInput("OutgoingWebhook", "DeleteAt", nil)
+	}
 	_, err := s.GetMaster().Exec("Update OutgoingWebhooks SET DeleteAt = ?, UpdateAt = ? WHERE Id = ?", time, time, webhookId)
 	if err != nil {
 		return errors.Wrapf(err, "failed to update OutgoingWebhook with id=%s", webhookId)
@@ -401,13 +404,18 @@ func (s SqlWebhookStore) PermanentDeleteOutgoingByChannel(channelId string) erro
 func (s SqlWebhookStore) UpdateOutgoing(hook *model.OutgoingWebhook) (*model.OutgoingWebhook, error) {
 	hook.UpdateAt = model.GetMillis()
 
-	_, err := s.execNamedCustodianWrite(hook.CreatorId, `UPDATE OutgoingWebhooks SET
-			CreateAt = :CreateAt, UpdateAt = :UpdateAt, DeleteAt = :DeleteAt, Token = :Token, CreatorId = :CreatorId,
+	result, err := s.execNamedCustodianWrite(hook.CreatorId, `UPDATE OutgoingWebhooks SET
+			CreateAt = :CreateAt, UpdateAt = :UpdateAt, Token = :Token,
 			ChannelId = :ChannelId, TeamId = :TeamId, TriggerWords = :TriggerWords, TriggerWhen = :TriggerWhen,
 			CallbackURLs = :CallbackURLs, DisplayName = :DisplayName, Description = :Description,
-			ContentType = :ContentType, Username = :Username, IconURL = :IconURL WHERE Id = :Id`, hook)
+			ContentType = :ContentType, Username = :Username, IconURL = :IconURL WHERE Id = :Id AND CreatorId = :CreatorId AND DeleteAt = 0`, hook)
 	if err != nil {
 		return nil, errors.Wrapf(err, "failed to update OutgoingWebhook with id=%s", hook.Id)
+	}
+	if n, err := result.RowsAffected(); err != nil {
+		return nil, err
+	} else if n != 1 {
+		return nil, store.NewErrNotFound("OutgoingWebhook", hook.Id)
 	}
 
 	return hook, nil

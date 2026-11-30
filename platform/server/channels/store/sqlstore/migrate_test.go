@@ -150,3 +150,40 @@ func TestMigratorPreMigrate(t *testing.T) {
 		require.NoError(t, migrator.PreMigrate(), "second invocation must be a safe no-op")
 	})
 }
+
+// The public worker starts on deployments upgraded from the last schema that
+// predates the file journal. Exercise that boundary on the embedded migrations.
+func TestAccountDeletionMigrationFrom246(t *testing.T) {
+	settings, err := makeSqlSettings(model.DatabaseDriverPostgres)
+	require.NoError(t, err)
+	t.Cleanup(func() { storetest.CleanupSqlSettings(settings) })
+	db, err := New(*settings, mlog.CreateTestLogger(t), nil, SkipMigrations())
+	require.NoError(t, err)
+	t.Cleanup(db.Close)
+	engine, err := db.initMorph(false, true)
+	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, engine.Close()) })
+	pending, err := engine.Diff(models.Up)
+	require.NoError(t, err)
+	count := 0
+	for _, m := range pending {
+		if m.Version <= 246 {
+			count++
+		}
+	}
+	require.Positive(t, count)
+	applied, err := engine.Apply(count)
+	require.NoError(t, err)
+	require.Equal(t, count, applied)
+	remaining, err := engine.Diff(models.Up)
+	require.NoError(t, err)
+	require.EqualValues(t, 247, remaining[0].Version)
+	require.EqualValues(t, 252, remaining[5].Version)
+	applied, err = engine.Apply(-1)
+	require.NoError(t, err)
+	require.Equal(t, len(remaining), applied)
+	var ready bool
+	require.NoError(t, db.GetInternalMasterDB().QueryRowContext(t.Context(), `SELECT to_regclass('accountfilewrites') IS NOT NULL AND to_regclass('accountdeletionfileitems') IS NOT NULL
+  AND EXISTS(SELECT FROM information_schema.columns WHERE table_name='incomingwebhooks' AND column_name='custodyrestricted')`).Scan(&ready))
+	require.True(t, ready)
+}

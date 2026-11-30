@@ -1156,6 +1156,38 @@ func (s *TimerLayerAccountDeletionStore) PurgeThreadAudience(rctx request.CTX, p
 	return result, err
 }
 
+func (s *TimerLayerAccountDeletionStore) RefreshWorkerLease(rctx request.CTX, lease model.AccountDeletionLease, duration time.Duration, ns model.AccountFileNamespace, freezeNotified bool) (string, error) {
+	start := time.Now()
+
+	result, err := s.AccountDeletionStore.RefreshWorkerLease(rctx, lease, duration, ns, freezeNotified)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountDeletionStore.RefreshWorkerLease", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerAccountDeletionStore) ReleaseWorkerLease(rctx request.CTX, lease model.AccountDeletionLease) error {
+	start := time.Now()
+
+	err := s.AccountDeletionStore.ReleaseWorkerLease(rctx, lease)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountDeletionStore.ReleaseWorkerLease", success, elapsed)
+	}
+	return err
+}
+
 func (s *TimerLayerAccountDeletionStore) RemoveFilePayloads(rctx request.CTX, files []*model.FileInfo, namespace model.AccountFileNamespace, remove model.AccountFileRemove) error {
 	start := time.Now()
 
@@ -2502,6 +2534,22 @@ func (s *TimerLayerChannelStore) CreateDirectChannel(rctx request.CTX, userID *m
 			success = "true"
 		}
 		s.Root.Metrics.ObserveStoreMethodDuration("ChannelStore.CreateDirectChannel", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerChannelStore) CreateGroupChannel(rctx request.CTX, channel *model.Channel, users []*model.User, opts ...model.ChannelOption) (*model.Channel, error) {
+	start := time.Now()
+
+	result, err := s.ChannelStore.CreateGroupChannel(rctx, channel, users, opts...)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("ChannelStore.CreateGroupChannel", success, elapsed)
 	}
 	return result, err
 }

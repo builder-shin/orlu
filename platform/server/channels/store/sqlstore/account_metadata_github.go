@@ -89,16 +89,20 @@ func decodeDeletionWizard(key string, parts []string, data []byte) (*githubDelet
 }
 
 func purgeGitHubMetadata(ctx context.Context, tx *sqlx.Tx, userID, username string) error {
-	var entries []struct {
-		PKey   string
-		PValue []byte
-	}
 	// The v3 runtime is retired in this deployment. The table lock also
 	// covers new keys between validation and the transaction's commit.
 	if _, err := tx.ExecContext(ctx, "LOCK TABLE pluginkeyvaluestore IN SHARE ROW EXCLUSIVE MODE"); err != nil {
 		return err
 	}
-	if err := tx.SelectContext(ctx, &entries, "SELECT pkey,pvalue FROM pluginkeyvaluestore WHERE pluginid='github' ORDER BY pkey"); err != nil {
+	return classifyGitHubMetadata(ctx, tx, tx, userID, username)
+}
+
+func classifyGitHubMetadata(ctx context.Context, q sqlx.QueryerContext, apply *sqlx.Tx, userID, username string) error {
+	var entries []struct {
+		PKey   string
+		PValue []byte
+	}
+	if err := sqlx.SelectContext(ctx, q, &entries, "SELECT pkey,pvalue FROM pluginkeyvaluestore WHERE pluginid='github' ORDER BY pkey"); err != nil {
 		return err
 	}
 	var remove []string
@@ -109,7 +113,7 @@ func purgeGitHubMetadata(ctx context.Context, tx *sqlx.Tx, userID, username stri
 		switch {
 		case githubFixedKey(key, "mmi_botid"):
 			var bot bool
-			if err := tx.GetContext(ctx, &bot, "SELECT EXISTS(SELECT FROM bots WHERE convert_to(userid,'UTF8')=$1)", entry.PValue); err != nil {
+			if err := sqlx.GetContext(ctx, q, &bot, "SELECT EXISTS(SELECT FROM bots WHERE convert_to(userid,'UTF8')=$1)", entry.PValue); err != nil {
 				return err
 			}
 			if !bot {
@@ -169,7 +173,7 @@ func purgeGitHubMetadata(ctx context.Context, tx *sqlx.Tx, userID, username stri
 			delete(w.state, "DelegatedTo")
 			changed = true
 		}
-		if changed {
+		if changed && apply != nil {
 			state, err := json.Marshal(w.state)
 			if err != nil {
 				return errUnknownGitHubMetadata
@@ -179,13 +183,16 @@ func purgeGitHubMetadata(ctx context.Context, tx *sqlx.Tx, userID, username stri
 			if err != nil {
 				return errUnknownGitHubMetadata
 			}
-			if _, err = tx.ExecContext(ctx, "UPDATE pluginkeyvaluestore SET pvalue=$2 WHERE pluginid='github' AND pkey=$1", w.key, data); err != nil {
+			if _, err = apply.ExecContext(ctx, "UPDATE pluginkeyvaluestore SET pvalue=$2 WHERE pluginid='github' AND pkey=$1", w.key, data); err != nil {
 				return err
 			}
 		}
 	}
+	if apply == nil {
+		return nil
+	}
 	for _, key := range remove {
-		if _, err := tx.ExecContext(ctx, "DELETE FROM pluginkeyvaluestore WHERE pluginid='github' AND pkey=$1", key); err != nil {
+		if _, err := apply.ExecContext(ctx, "DELETE FROM pluginkeyvaluestore WHERE pluginid='github' AND pkey=$1", key); err != nil {
 			return err
 		}
 	}

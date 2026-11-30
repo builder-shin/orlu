@@ -5,8 +5,11 @@ package app
 
 import (
 	"archive/zip"
+	"bytes"
 	"context"
 	"encoding/json"
+	"fmt"
+	"github.com/builder-shin/orlu/platform/server/einterfaces"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -19,6 +22,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/builder-shin/orlu/platform/server/channels/store"
+	"github.com/builder-shin/orlu/platform/server/channels/store/retrylayer"
 	"github.com/builder-shin/orlu/platform/server/platform/shared/filestore"
 	"github.com/builder-shin/orlu/platform/server/public/model"
 )
@@ -92,9 +96,7 @@ func TestAccountMetadataFilePostAndConversation(t *testing.T) {
 	require.NoError(t, err)
 	ns := fileFixtureNamespace(t, backend)
 	th.App.UpdateConfig(func(c *model.Config) { *c.ConnectedWorkspacesSettings.EnableSharedChannels = true })
-	_, err = th.App.purgeAccountFiles(r, work.Lease, ns)
-	require.ErrorIs(t, err, store.ErrAccountDeletionConflict)
-	th.App.UpdateConfig(func(c *model.Config) { *c.ConnectedWorkspacesSettings.EnableSharedChannels = false })
+	require.False(t, *th.App.Config().ConnectedWorkspacesSettings.EnableSharedChannels, "a pending deletion fences the configuration writer")
 	remoteChannel := model.NewId()
 	_, err = th.SQLStore.GetMaster().Exec("INSERT INTO sharedchannels(channelid) VALUES(?)", remoteChannel)
 	require.NoError(t, err)
@@ -255,8 +257,15 @@ func TestDeletionPreservesOutgoingResponseAuthority(t *testing.T) {
 	reply = "@channel after"
 	checkResponse()
 	require.NoError(t, th.Server.Store().Webhook().DeleteOutgoing(hook.Id, model.GetMillis()))
+	_, err = th.Server.Store().Webhook().UpdateOutgoing(hook)
+	require.Error(t, err, "stale hook must remain inactive")
 	_, err = th.App.acceptAccountDeletion(r, proof, strings.Repeat("9", 64))
-	require.ErrorIs(t, err, store.ErrAccountDeletionDenied)
+	require.NoError(t, err)
+	reply = "@channel late"
+	th.App.TriggerWebhook(r, &model.OutgoingWebhookPayload{}, hook, th.BasicPost, th.BasicChannel)
+	var published int
+	require.NoError(t, th.SQLStore.GetMaster().Get(&published, "SELECT count(*) FROM posts WHERE message=?", reply))
+	require.Zero(t, published)
 }
 
 func TestUntransferredLockedDMUsesExistingTarget(t *testing.T) {
@@ -434,4 +443,200 @@ func TestDeletionCancelsOpenS3ArchiveBeforeBulkImport(t *testing.T) {
 	require.Empty(t, th.Server.cancelSourceImports(user.Id))
 	_, _, _, ae = th.App.OpenImportFile(source, key)
 	require.NotNil(t, ae)
+}
+
+func TestDeletionGroupRenameAndCreation(t *testing.T) {
+	th := Setup(t).InitBasic(t)
+	th.App.UpdateConfig(func(c *model.Config) { *c.ServiceSettings.EnableSelfServiceAccountDeletion = true })
+	target, _, proof := deletionProof(t, th)
+	users := []*model.User{target, th.BasicUser, th.BasicUser2}
+	ids := []string{target.Id, th.BasicUser.Id, th.BasicUser2.Id}
+	r := th.Context
+	group, ae := th.App.CreateGroupChannel(r, ids, th.BasicUser.Id)
+	require.Nil(t, ae)
+	custom, ae := th.App.CreateGroupChannel(r, []string{target.Id, th.BasicUser.Id, th.SystemAdminUser.Id}, th.BasicUser.Id,
+		func(c *model.Channel) { c.DisplayName = "Release notes" })
+	require.Nil(t, ae)
+	_, err := th.Server.Store().Channel().Get(group.Id, true)
+	require.NoError(t, err)
+	events, closeWS := connectFakeWebSocket(t, th, th.BasicUser.Id, "", []model.WebsocketEventType{model.WebsocketEventChannelUpdated})
+	defer closeWS()
+	updated, ae := th.App.GetUser(r, target.Id)
+	require.Nil(t, ae)
+	updated.Username = "renamed" + model.NewId()
+	updated, ae = th.App.UpdateUser(r, updated, false)
+	require.Nil(t, ae)
+	users[0] = updated
+	current, err := th.Server.Store().Channel().Get(group.Id, true)
+	require.NoError(t, err)
+	require.Equal(t, model.GetGroupDisplayNameFromUsers(users, true), current.DisplayName)
+	select {
+	case e := <-events:
+		var payload model.Channel
+		require.NoError(t, json.Unmarshal([]byte(e.GetData()["channel"].(string)), &payload))
+		require.Equal(t, current.Id, payload.Id)
+		require.Equal(t, current.Name, payload.Name)
+		require.Equal(t, current.CreateAt, payload.CreateAt)
+		require.Equal(t, current.UpdateAt, payload.UpdateAt)
+		require.Equal(t, current.DisplayName, payload.DisplayName)
+	case <-time.After(5 * time.Second):
+		t.Fatal("missing group rename event")
+	}
+	current, err = th.Server.Store().Channel().Get(custom.Id, true)
+	require.NoError(t, err)
+	require.Equal(t, "Release notes", current.DisplayName)
+	_, err = th.App.acceptAccountDeletion(r, proof, strings.Repeat("6", 64))
+	require.NoError(t, err)
+	late := []string{target.Id, th.BasicUser2.Id, th.SystemAdminUser.Id}
+	_, ae = th.App.CreateGroupChannel(r, late, th.BasicUser2.Id)
+	require.NotNil(t, ae)
+	var count int
+	require.NoError(t, th.SQLStore.GetMaster().Get(&count, "SELECT count(*) FROM channels WHERE type='G' AND name=?", model.GetGroupNameFromUserIds(late)))
+	require.Zero(t, count, "a rejected GM must not leave the frozen member's name on an orphan channel")
+}
+
+func TestDeletionGroupCreateWriteOrder(t *testing.T) {
+	th := Setup(t).InitBasic(t)
+	th.App.UpdateConfig(func(c *model.Config) { *c.ServiceSettings.EnableSelfServiceAccountDeletion = true })
+	db := th.SQLStore.GetInternalMasterDB()
+	for _, action := range []string{"rename", "accept"} {
+		for _, createFirst := range []bool{true, false} {
+			t.Run(fmt.Sprintf("%s/create-first=%t", action, createFirst), func(t *testing.T) {
+				user, _, proof := deletionProof(t, th)
+				ids := []string{user.Id, th.BasicUser.Id, th.BasicUser2.Id}
+				groupName := model.GetGroupNameFromUserIds(ids)
+				gate, err := db.BeginTx(t.Context(), nil)
+				require.NoError(t, err)
+				defer gate.Rollback()
+				var holder int
+				require.NoError(t, gate.QueryRow("SELECT pg_backend_pid() FROM users WHERE id=$1 FOR UPDATE", user.Id).Scan(&holder))
+				waiting := func(pid int) int {
+					var waiter int
+					require.Eventually(t, func() bool {
+						return db.QueryRow("SELECT pid FROM pg_stat_activity WHERE datname=current_database() AND $1=ANY(pg_blocking_pids(pid)) LIMIT 1", pid).Scan(&waiter) == nil
+					}, 5*time.Second, 10*time.Millisecond)
+					return waiter
+				}
+				groupDone := make(chan *model.AppError, 1)
+				otherDone := make(chan error, 1)
+				create := func() { _, ae := th.App.CreateGroupChannel(th.Context, ids, th.BasicUser.Id); groupDone <- ae }
+				rename := user.DeepCopy()
+				rename.Username = "renamed" + model.NewId()
+				change := func() {
+					if action == "accept" {
+						_, err := th.Server.Store().AccountDeletion().Accept(th.Context, proof, fmt.Sprintf("%064x", model.GetMillis()))
+						otherDone <- err
+						return
+					}
+					_, err := th.Server.Store().User().Update(th.Context, rename, false)
+					otherDone <- err
+				}
+				first, second := create, change
+				if !createFirst {
+					first, second = change, create
+				}
+				go first()
+				waiter := waiting(holder)
+				go second()
+				waiting(waiter)
+				require.NoError(t, gate.Commit())
+				require.NoError(t, <-otherDone)
+				ae := <-groupDone
+				if action == "accept" && !createFirst {
+					require.NotNil(t, ae)
+					var partial bool
+					require.NoError(t, db.QueryRow("SELECT EXISTS(SELECT FROM channels WHERE name=$1 AND type='G')", groupName).Scan(&partial))
+					require.False(t, partial)
+					return
+				}
+				require.Nil(t, ae)
+				var title string
+				var frozen bool
+				var members int
+				require.NoError(t, db.QueryRow(`SELECT displayname,COALESCE(props @> '{"account_deletion_read_only":true}',false),
+      (SELECT count(*) FROM channelmembers WHERE channelid=c.id) FROM channels c WHERE name=$1 AND type='G'`, groupName).Scan(&title, &frozen, &members))
+				require.Equal(t, 3, members)
+				require.Equal(t, action == "accept", frozen)
+				if action == "rename" {
+					user = rename
+				}
+				require.Equal(t, model.GetGroupDisplayNameFromUsers([]*model.User{user, th.BasicUser, th.BasicUser2}, true), title)
+			})
+		}
+	}
+}
+
+func TestGroupRenameBotAndOAuthNotifyMembers(t *testing.T) {
+	th := Setup(t).InitBasic(t)
+	th.App.UpdateConfig(func(c *model.Config) { *c.GitLabSettings.Enable = true })
+	for _, kind := range []string{"bot", "oauth"} {
+		t.Run(kind, func(t *testing.T) {
+			r := th.Context
+			var u *model.User
+			var rename func(string)
+			if kind == "bot" {
+				bot, ae := th.App.CreateBot(r, &model.Bot{Username: "b" + model.NewId(), OwnerId: th.SystemAdminUser.Id})
+				require.Nil(t, ae)
+				u, ae = th.App.GetUser(r, bot.UserId)
+				require.Nil(t, ae)
+				rename = func(name string) {
+					_, ae := th.App.PatchBot(r, u.Id, &model.BotPatch{Username: &name})
+					require.Nil(t, ae)
+				}
+			} else {
+				user, oauth := createGitlabUser(t, th.App, r, 1, "u"+model.NewId(), model.NewId()+"@example.org")
+				u = user
+				rename = func(name string) {
+					oauth.Username = name
+					require.Nil(t, th.App.UpdateOAuthUserAttrs(r, bytes.NewReader(getGitlabUserPayload(oauth, t)), u, einterfaces.GetOAuthProvider("gitlab"), "gitlab", nil))
+				}
+			}
+			group, ae := th.App.CreateGroupChannel(r, []string{u.Id, th.BasicUser.Id, th.BasicUser2.Id}, th.BasicUser.Id)
+			require.Nil(t, ae)
+			events, closeWS := connectFakeWebSocket(t, th, th.BasicUser.Id, "", []model.WebsocketEventType{model.WebsocketEventChannelUpdated})
+			defer closeWS()
+			name := "renamed" + model.NewId()
+			rename(name)
+			current, err := th.Server.Store().Channel().GetChannelOfType(r.With(RequestContextWithMaster), group.Id, model.ChannelTypeGroup)
+			require.NoError(t, err)
+			require.Contains(t, current.DisplayName, name)
+			select {
+			case event := <-events:
+				var payload model.Channel
+				require.NoError(t, json.Unmarshal([]byte(event.GetData()["channel"].(string)), &payload))
+				require.Equal(t, current.Id, payload.Id)
+				require.Equal(t, current.Name, payload.Name)
+				require.Equal(t, current.CreateAt, payload.CreateAt)
+				require.Equal(t, current.UpdateAt, payload.UpdateAt)
+				require.Equal(t, current.DisplayName, payload.DisplayName)
+			case <-time.After(2 * time.Second):
+				t.Fatal("group participant missed the renamed channel")
+			}
+		})
+	}
+}
+
+func TestGroupCreationRetryPreservesInput(t *testing.T) {
+	th := Setup(t).InitBasic(t)
+	sql := th.SQLStore.GetInternalMasterDB()
+	_, err := sql.Exec(`CREATE SEQUENCE test_retry_group;
+    CREATE FUNCTION test_retry_group_history() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN
+    IF nextval('test_retry_group')=1 THEN RAISE EXCEPTION 'fixture retry' USING ERRCODE='40001'; END IF; RETURN NEW; END $$;
+    CREATE TRIGGER test_retry_group_history BEFORE INSERT ON channelmemberhistory FOR EACH ROW EXECUTE FUNCTION test_retry_group_history()`)
+	require.NoError(t, err)
+	t.Cleanup(func() {
+		_, e := sql.Exec("DROP TRIGGER test_retry_group_history ON channelmemberhistory; DROP FUNCTION test_retry_group_history(); DROP SEQUENCE test_retry_group")
+		require.NoError(t, e)
+	})
+	users := []*model.User{th.BasicUser, th.BasicUser2, th.SystemAdminUser}
+	ch := &model.Channel{Type: model.ChannelTypeGroup, Name: model.GetGroupNameFromUserIds([]string{users[0].Id, users[1].Id, users[2].Id}), DisplayName: model.GetGroupDisplayNameFromUsers(users, true)}
+	original := ch.DeepCopy()
+	saved, err := retrylayer.New(th.SQLStore).Channel().CreateGroupChannel(th.Context, ch, users, model.WithTeamID(th.BasicTeam.Id))
+	require.NoError(t, err)
+	require.Equal(t, original, ch)
+	var channels, members, history int
+	require.NoError(t, sql.QueryRow("SELECT (SELECT count(*) FROM channels WHERE name=$1),(SELECT count(*) FROM channelmembers WHERE channelid=$2),(SELECT count(*) FROM channelmemberhistory WHERE channelid=$2)", saved.Name, saved.Id).Scan(&channels, &members, &history))
+	require.Equal(t, 1, channels)
+	require.Equal(t, 3, members)
+	require.Equal(t, 3, history)
 }

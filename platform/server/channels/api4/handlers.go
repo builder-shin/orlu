@@ -21,7 +21,8 @@ type handlerFunc func(*Context, http.ResponseWriter, *http.Request)
 type APIHandlerOption string
 
 const (
-	handlerParamFileAPI = APIHandlerOption("fileAPI")
+	handlerParamAccountDeletion = APIHandlerOption("accountDeletion")
+	handlerParamFileAPI         = APIHandlerOption("fileAPI")
 )
 
 // APIHandler provides a handler for API endpoints which do not require the user to be logged in order for access to be
@@ -224,9 +225,13 @@ func (api *API) RateLimitedHandler(apiHandler http.Handler, settings model.RateL
 		return apiHandler
 	}
 
+	return api.endpointRateLimitedHandler(apiHandler, settings, nil)
+}
+
+func (api *API) endpointRateLimitedHandler(apiHandler http.Handler, settings model.RateLimitSettings, trustedProxyIPHeader []string) http.Handler {
 	settings.SetDefaults()
 
-	rateLimiter, err := app.NewRateLimiter(&settings, []string{})
+	rateLimiter, err := app.NewRateLimiter(&settings, trustedProxyIPHeader)
 	if err != nil {
 		api.srv.Log().Error("getRateLimitedHandler", mlog.Err(err))
 		return nil
@@ -249,6 +254,8 @@ func setHandlerOpts(handler *web.Handler, opts ...APIHandlerOption) {
 
 	for _, option := range opts {
 		switch option {
+		case handlerParamAccountDeletion:
+			handler.AccountDeletion = true
 		case handlerParamFileAPI:
 			handler.FileAPI = true
 		}

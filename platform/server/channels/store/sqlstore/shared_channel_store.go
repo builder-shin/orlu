@@ -43,15 +43,11 @@ func (s SqlSharedChannelStore) Save(sc *model.SharedChannel) (sh *model.SharedCh
 		return nil, fmt.Errorf("invalid channel: %w", err)
 	}
 
-	transaction, err := s.GetMaster().Begin()
+	transaction, err := s.beginDeletionRemoteWrite(sc.CreatorId)
 	if err != nil {
 		return nil, errors.Wrap(err, "begin_transaction")
 	}
 	defer finalizeTransactionX(transaction, &err)
-
-	if err := transaction.lockWriteOwners(sc.CreatorId); err != nil {
-		return nil, err
-	}
 
 	query, args, err := s.getQueryBuilder().Insert("SharedChannels").
 		Columns("ChannelId", "TeamId", "Home", "ReadOnly", "ShareName", "ShareDisplayName", "SharePurpose", "ShareHeader", "CreatorId", "CreateAt", "UpdateAt", "RemoteId").
@@ -354,8 +350,16 @@ func (s SqlSharedChannelStore) SaveRemote(remote *model.SharedChannelRemote) (*m
 		return nil, errors.Wrapf(err, "savesharedchannelremote_tosql")
 	}
 
-	if _, err := s.execOwnerWrite(nil, remote.CreatorId, query, args...); err != nil {
+	tx, err := s.beginDeletionRemoteWrite(remote.CreatorId)
+	if err != nil {
+		return nil, err
+	}
+	defer tx.Rollback()
+	if _, err := tx.Exec(query, args...); err != nil {
 		return nil, errors.Wrapf(err, "save_shared_channel_remote: channel_id=%s, id=%s", remote.ChannelId, remote.Id)
+	}
+	if err := tx.Commit(); err != nil {
+		return nil, err
 	}
 	return remote, nil
 }

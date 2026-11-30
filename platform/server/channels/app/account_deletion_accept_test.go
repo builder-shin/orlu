@@ -4,6 +4,7 @@
 package app
 
 import (
+	"context"
 	"database/sql"
 	"fmt"
 	"io"
@@ -566,7 +567,7 @@ func TestAccountDeletionAuthUsesPrimarySession(t *testing.T) {
 	require.NoError(t, err)
 	primarySettings := th.App.Config().SqlSettings
 	primarySettings.DataSourceReplicas = []string{*replicaSettings.DataSource}
-	routed, err := sqlstore.New(primarySettings, th.TestLogger, nil, sqlstore.WithServiceSettings(func() *model.ServiceSettings { return &th.App.Config().ServiceSettings }))
+	routed, err := sqlstore.New(primarySettings, th.TestLogger, nil, sqlstore.WithVerifiedDeletionNamespace(th.Server.Platform().GetConfigStore().TryLockAccountDeletion, deletionStoreTestNamespace), sqlstore.WithServiceSettings(func() *model.ServiceSettings { return &th.App.Config().ServiceSettings }))
 	require.NoError(t, err)
 	defer routed.Close()
 	routed.UpdateLicense(&model.License{})
@@ -638,4 +639,106 @@ func TestAccountDeletionAuthUnavailablePrimary(t *testing.T) {
 		require.Equal(t, 401, err.StatusCode)
 	}
 	require.Zero(t, pats.calls, "a primary verification error must not authorize another credential path")
+}
+
+func TestDeletionStoreRequiresDeploymentEvidence(t *testing.T) {
+	th := Setup(t).InitBasic(t)
+	th.App.UpdateConfig(func(c *model.Config) { *c.ServiceSettings.EnableSelfServiceAccountDeletion = true })
+	_, _, proof := deletionProof(t, th)
+	isolated, err := sqlstore.New(th.App.Config().SqlSettings, th.TestLogger, nil, sqlstore.WithServiceSettings(func() *model.ServiceSettings { return &th.App.Config().ServiceSettings }))
+	require.NoError(t, err)
+	defer isolated.Close()
+	_, err = isolated.AccountDeletion().Accept(th.Context, proof, strings.Repeat("d", 64))
+	require.ErrorIs(t, err, store.ErrAccountDeletionDenied)
+}
+
+func TestDeletionAdmissionSerializesConfig(t *testing.T) {
+	th := Setup(t).InitBasic(t)
+	th.App.UpdateConfig(func(c *model.Config) { *c.ServiceSettings.EnableSelfServiceAccountDeletion = true })
+	_, _, proof := deletionProof(t, th)
+	entered, release := make(chan struct{}), make(chan struct{})
+	require.NoError(t, sqlstore.WithVerifiedDeletionNamespace(th.Server.Platform().GetConfigStore().TryLockAccountDeletion, func() (*model.AccountFileNamespace, error) {
+		close(entered)
+		<-release
+		return deletionStoreTestNamespace()
+	})(th.SQLStore))
+	defer func() {
+		_ = sqlstore.WithVerifiedDeletionNamespace(th.Server.Platform().GetConfigStore().TryLockAccountDeletion, deletionStoreTestNamespace)(th.SQLStore)
+	}()
+	accepted := make(chan error, 1)
+	go func() {
+		_, err := th.SQLStore.AccountDeletion().Accept(th.Context, proof, strings.Repeat("d", 64))
+		accepted <- err
+	}()
+	<-entered
+	changed := make(chan struct{})
+	go func() {
+		th.App.UpdateConfig(func(c *model.Config) { *c.ConnectedWorkspacesSettings.EnableSharedChannels = true })
+		close(changed)
+	}()
+	var early bool
+	select {
+	case <-changed:
+		early = true
+	case <-time.After(150 * time.Millisecond):
+	}
+	close(release)
+	require.NoError(t, <-accepted)
+	<-changed
+	require.False(t, early, "configuration became effective before the in-flight admission committed")
+	require.False(t, *th.App.Config().ConnectedWorkspacesSettings.EnableSharedChannels)
+}
+
+func TestDeletionAdmissionYieldsToMetadataAndConfig(t *testing.T) {
+	th := Setup(t).InitBasic(t)
+	th.App.UpdateConfig(func(c *model.Config) { *c.ServiceSettings.EnableSelfServiceAccountDeletion = true })
+	_, session, proof := deletionProof(t, th)
+	ctx, cancel := context.WithTimeout(t.Context(), 4*time.Second)
+	defer cancel()
+	r := th.Context.WithContext(ctx)
+	d := th.Server.Store().AccountDeletion()
+	db := th.SQLStore.GetInternalMasterDB()
+	gate, err := db.BeginTx(ctx, nil)
+	require.NoError(t, err)
+	defer gate.Rollback()
+	var holder int
+	require.NoError(t, gate.QueryRowContext(ctx, "SELECT pg_backend_pid() FROM sessions WHERE id=$1 FOR UPDATE", session.Id).Scan(&holder))
+	waiter := func(pid int) int {
+		t.Helper()
+		var writer int
+		require.Eventually(t, func() bool {
+			return db.QueryRowContext(ctx, "SELECT pid FROM pg_stat_activity WHERE datname=current_database() AND $1=ANY(pg_blocking_pids(pid)) LIMIT 1", pid).Scan(&writer) == nil
+		}, time.Second, 10*time.Millisecond)
+		return writer
+	}
+	result := make(chan error, 1)
+	go func() { _, e := d.Accept(r, proof, strings.Repeat("a", 64)); result <- e }()
+	admission := waiter(holder)
+	metadata := make(chan struct{})
+	go func() {
+		unlock := th.Server.Platform().GetConfigStore().LockAccountDeletion()
+		defer unlock()
+		// Even an obsolete lease must acquire the real metadata/admin lock before it is rejected.
+		_, _ = d.PurgeMetadataBatch(r, model.AccountDeletionLease{JobID: model.NewId(), Owner: model.NewId(), Generation: 1}, model.AccountFileNamespace{}, "")
+		close(metadata)
+	}()
+	waiter(admission)
+	changed := make(chan struct{})
+	go func() {
+		th.App.UpdateConfig(func(c *model.Config) { *c.ServiceSettings.EnableSelfServiceAccountDeletion = false })
+		close(changed)
+	}()
+	require.Eventually(t, func() bool {
+		unlock := th.Server.Platform().GetConfigStore().TryLockAccountDeletion()
+		if unlock == nil {
+			return true
+		}
+		unlock()
+		return false
+	}, time.Second, 10*time.Millisecond)
+	require.NoError(t, gate.Commit())
+	require.ErrorIs(t, <-result, store.ErrAccountDeletionDenied)
+	<-metadata
+	<-changed
+	require.NoError(t, ctx.Err())
 }

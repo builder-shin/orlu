@@ -85,7 +85,8 @@ const (
 
 type Server struct {
 	// RootRouter is the starting point for all HTTP requests to the server.
-	RootRouter *mux.Router
+	RootRouter          *mux.Router
+	deletionReceiptPath string
 
 	// LocalRouter is the starting point for all the local UNIX socket
 	// requests to the server
@@ -113,8 +114,10 @@ type Server struct {
 	importSourceMu sync.Mutex
 	activeImports  map[string]map[*sourceImport]struct{}
 
-	runEssentialJobs bool
-	Jobs             *jobs.JobServer
+	deletionWorkerCancel context.CancelFunc
+	deletionWorkerDone   chan struct{}
+	runEssentialJobs     bool
+	Jobs                 *jobs.JobServer
 
 	timezones *timezones.Timezones
 
@@ -219,6 +222,7 @@ func NewServer(options ...Option) (*Server, error) {
 		return nil, errors.Wrap(err, "failed to parse SiteURL subpath")
 	}
 	s.Router = s.RootRouter.PathPrefix(subpath).Subrouter()
+	s.deletionReceiptPath = path.Join(subpath, model.APIURLSuffixV4, "users/deletion/status")
 
 	s.httpService = httpservice.MakeHTTPService(s.platform)
 
@@ -483,6 +487,7 @@ func NewServer(options ...Option) (*Server, error) {
 	s.platform.SetupFeatureFlags()
 
 	s.initJobs()
+	s.platform.GetConfigStore().SetAccountDeletionChangeGuard(s.validateDeletionConfigChange)
 
 	if ipFilteringInterface != nil {
 		s.IPFiltering = ipFilteringInterface(app)
@@ -1061,6 +1066,7 @@ func (s *Server) Start() error {
 			return err2
 		}
 
+		rateLimiter.anonymousReceiptPath = s.deletionReceiptPath
 		s.RateLimiter = rateLimiter
 		handler = rateLimiter.RateLimitHandler(handler)
 	}
@@ -1571,6 +1577,7 @@ func (ch *Channels) ClientConfigHash() string {
 
 func (s *Server) initJobs() {
 	s.Jobs = jobs.NewJobServer(s.platform, s.Store(), s.GetMetrics(), s.Log(), s.platform.Publish)
+	s.Jobs.RegisterAccountDeletionWorker(s.startDeletionWorker, s.stopDeletionWorker)
 
 	if jobsDataRetentionJobInterface != nil {
 		builder := jobsDataRetentionJobInterface(s)

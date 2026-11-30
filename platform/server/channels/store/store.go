@@ -139,6 +139,8 @@ type AccountDeletionStore interface {
 	BeginThreadMove(rctx request.CTX, sourceID, targetID string) (ThreadMoveGuard, error)
 	ListMarkedChannels(rctx request.CTX, userID, afterID string, limit int) (model.ChannelList, error)
 	Accept(rctx request.CTX, authorization model.AccountDeletionAuthorization, receiptHash string) (*model.AccountDeletionProgress, error)
+	RefreshWorkerLease(rctx request.CTX, lease model.AccountDeletionLease, duration time.Duration, ns model.AccountFileNamespace, freezeNotified bool) (string, error)
+	ReleaseWorkerLease(rctx request.CTX, lease model.AccountDeletionLease) error
 	ListRunnable(rctx request.CTX, limit int) ([]string, error)
 	Claim(rctx request.CTX, jobID string, workerNonce string, leaseDuration time.Duration) (*model.AccountDeletionProgress, error)
 	Checkpoint(rctx request.CTX, lease model.AccountDeletionLease, phase string, cursor string) error
@@ -281,6 +283,7 @@ type TeamStore interface {
 
 type ChannelStore interface {
 	Save(rctx request.CTX, channel *model.Channel, maxChannelsPerTeam int64, channelOptions ...model.ChannelOption) (*model.Channel, error)
+	CreateGroupChannel(rctx request.CTX, channel *model.Channel, users []*model.User, opts ...model.ChannelOption) (*model.Channel, error)
 	CreateDirectChannel(rctx request.CTX, userID *model.User, otherUserID *model.User, channelOptions ...model.ChannelOption) (*model.Channel, error)
 	SaveDirectChannel(rctx request.CTX, channel *model.Channel, member1 *model.ChannelMember, member2 *model.ChannelMember) (*model.Channel, error)
 	SaveBoardChannel(rctx request.CTX, channel *model.Channel, maxChannelsPerTeam int64, view *model.View) (*model.Channel, *model.View, error)

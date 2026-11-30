@@ -75,7 +75,7 @@ func (s *SearchUserStore) Update(rctx request.CTX, user *model.User, trustedUpda
 	userUpdate, err := s.UserStore.Update(rctx, user, trustedUpdateData)
 
 	if err == nil {
-		s.rootStore.indexUser(rctx, userUpdate.New)
+		s.indexUserUpdate(rctx, userUpdate)
 	}
 	return userUpdate, err
 }
@@ -83,7 +83,7 @@ func (s *SearchUserStore) Update(rctx request.CTX, user *model.User, trustedUpda
 func (s *SearchUserStore) ConvertBotToUser(rctx request.CTX, checked *model.User, patch *model.UserPatch, options store.BotToUserOptions) (*model.UserUpdate, []*model.Session, error) {
 	update, revoked, err := s.UserStore.ConvertBotToUser(rctx, checked, patch, options)
 	if err == nil {
-		s.rootStore.indexUser(rctx, update.New)
+		s.indexUserUpdate(rctx, update)
 	}
 	return update, revoked, err
 }
@@ -239,4 +239,14 @@ func (s *SearchUserStore) AutocompleteUsersInChannel(rctx request.CTX, teamId, c
 
 	rctx.Logger().Debug("Using database search because no other search engine is available")
 	return s.UserStore.AutocompleteUsersInChannel(rctx, teamId, channelId, term, options)
+}
+
+func (s *SearchUserStore) indexUserUpdate(rctx request.CTX, update *model.UserUpdate) {
+	s.rootStore.indexUser(rctx, update.New)
+	for _, id := range update.RenamedGroupIDs {
+		ch, err := s.rootStore.channel.GetChannelOfType(store.RequestContextWithMaster(rctx), id, model.ChannelTypeGroup)
+		if err == nil {
+			s.rootStore.channel.indexChannel(rctx, ch)
+		}
+	}
 }

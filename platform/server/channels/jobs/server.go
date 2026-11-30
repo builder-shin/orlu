@@ -22,9 +22,10 @@ type JobServer struct {
 	publish       func(*model.WebSocketEvent)
 
 	// mut is used to protect the following fields from concurrent access.
-	mut        sync.Mutex
-	workers    *Workers
-	schedulers *Schedulers
+	mut                                     sync.Mutex
+	workers                                 *Workers
+	schedulers                              *Schedulers
+	startDeletionWorker, stopDeletionWorker func()
 }
 
 func NewJobServer(configService configservice.ConfigService, store store.Store, metrics einterfaces.MetricsInterface, logger mlog.LoggerIFace, publish func(*model.WebSocketEvent)) *JobServer {
@@ -78,6 +79,14 @@ func (srv *JobServer) RegisterJobType(name string, worker model.Worker, schedule
 	}
 }
 
+// RegisterAccountDeletionWorker binds the private poller to the existing worker lifecycle.
+// Its jobs are never dispatched through the generic watcher or worker channels.
+func (srv *JobServer) RegisterAccountDeletionWorker(start, stop func()) {
+	srv.mut.Lock()
+	defer srv.mut.Unlock()
+	srv.startDeletionWorker, srv.stopDeletionWorker = start, stop
+}
+
 func (srv *JobServer) StartWorkers() error {
 	srv.mut.Lock()
 	defer srv.mut.Unlock()
@@ -87,6 +96,9 @@ func (srv *JobServer) StartWorkers() error {
 		return ErrWorkersRunning
 	}
 	srv.workers.Start()
+	if srv.startDeletionWorker != nil {
+		srv.startDeletionWorker()
+	}
 	return nil
 }
 
@@ -109,6 +121,9 @@ func (srv *JobServer) StopWorkers() error {
 		return ErrWorkersUninitialized
 	} else if !srv.workers.running {
 		return ErrWorkersNotRunning
+	}
+	if srv.stopDeletionWorker != nil {
+		srv.stopDeletionWorker()
 	}
 	srv.workers.Stop()
 	return nil

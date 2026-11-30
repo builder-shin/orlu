@@ -110,6 +110,11 @@
     "description": "Shown when the server cannot accept a self-service account deletion request."
   },
   {
+    "id": "api.account_deletion.unknown",
+    "translation": "No deletion status is available for this receipt.",
+    "description": "Shown when an anonymous deletion receipt cannot be found or has expired."
+  },
+  {
     "id": "api.acknowledgement.delete.archived_channel.app_error",
     "translation": "You cannot remove an acknowledgment in an archived channel.",
     "description": "API error when removing a message acknowledgment (the 'acknowledge' checkmark on priority posts) in an archived channel."
@@ -6648,6 +6653,11 @@
     "id": "app.account_deletion.blocked",
     "translation": "Account deletion is unavailable for this account or session.",
     "description": "Shown when a user or session is ineligible for self-service account deletion."
+  },
+  {
+    "id": "app.account_deletion.status_unavailable",
+    "translation": "The deletion status could not be confirmed. Keep your receipt and try again.",
+    "description": "Shown when an account deletion receipt or request outcome cannot be verified."
   },
   {
     "id": "app.acknowledgement.batch_save.app_error",

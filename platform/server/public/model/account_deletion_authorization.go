@@ -16,6 +16,7 @@ type AccountDeletionAuthorization struct {
 	sessionID   string
 	issuedAt    int64
 	fingerprint [sha256.Size]byte
+	verified    *AccountFileNamespace
 }
 
 func (a AccountDeletionAuthorization) UserID() string    { return a.userID }
@@ -76,3 +77,10 @@ func (a AccountDeletionAuthorization) Matches(user *User, session *Session, now 
 		deletionAuthorizedState(user, session, now, settings) && a.userID == user.Id && a.sessionID == session.Id &&
 		a.fingerprint == deletionCredentialFingerprint(user, session)
 }
+
+// WithVerifiedNamespace binds public admission to the independently verified storage deployment.
+func (a AccountDeletionAuthorization) WithVerifiedNamespace(ns AccountFileNamespace) AccountDeletionAuthorization {
+	a.verified = &ns
+	return a
+}
+func (a AccountDeletionAuthorization) VerifiedNamespace() *AccountFileNamespace { return a.verified }

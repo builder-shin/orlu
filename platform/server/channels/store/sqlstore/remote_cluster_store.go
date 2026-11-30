@@ -84,11 +84,19 @@ func (s sqlRemoteClusterStore) Save(remoteCluster *model.RemoteCluster) (*model.
 				(:RemoteId, :RemoteTeamId, :Name, :DisplayName, :SiteURL, :DefaultTeamId, :CreateAt,
 				:DeleteAt, :LastPingAt, :Token, :RemoteToken, :Topics, :CreatorId, :PluginID, :Options)`
 
-	if _, err := s.execNamedOwnerWrite(remoteCluster.CreatorId, query, remoteCluster); err != nil {
+	tx, err := s.beginDeletionRemoteWrite(remoteCluster.CreatorId)
+	if err != nil {
+		return nil, err
+	}
+	defer tx.Rollback()
+	if _, err := tx.NamedExec(query, remoteCluster); err != nil {
 		if IsUniqueConstraintError(err, []string{"remoteclusters_pkey"}) {
 			return nil, store.NewErrConflict("RemoteCluster", err, "remote_id="+remoteCluster.RemoteId+" name="+remoteCluster.Name)
 		}
 		return nil, errors.Wrap(err, "failed to save RemoteCluster")
+	}
+	if err := tx.Commit(); err != nil {
+		return nil, err
 	}
 	return remoteCluster, nil
 }

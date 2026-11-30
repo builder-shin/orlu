@@ -27,8 +27,9 @@ import (
 )
 
 func (api *API) InitUser() {
-	api.BaseRoutes.Users.Handle("/me/deletion", api.APISessionRequired(getAccountDeletionEligibility)).Methods(http.MethodGet)
-	api.BaseRoutes.Users.Handle("/me/deletion", api.APISessionRequired(requestAccountDeletion)).Methods(http.MethodPost)
+	api.BaseRoutes.Users.Handle("/deletion/status", api.endpointRateLimitedHandler(api.APIHandler(getAccountDeletionStatus, handlerParamAccountDeletion), model.RateLimitSettings{PerSec: new(2), MaxBurst: new(10)}, api.srv.Config().ServiceSettings.TrustedProxyIPHeader)).Methods(http.MethodPost)
+	api.BaseRoutes.Users.Handle("/me/deletion", api.APISessionRequired(getAccountDeletionEligibility, handlerParamAccountDeletion)).Methods(http.MethodGet)
+	api.BaseRoutes.Users.Handle("/me/deletion", api.APISessionRequired(requestAccountDeletion, handlerParamAccountDeletion)).Methods(http.MethodPost)
 	api.BaseRoutes.Users.Handle("", api.APIHandler(createUser)).Methods(http.MethodPost)
 	api.BaseRoutes.Users.Handle("", api.APISessionRequired(getUsers)).Methods(http.MethodGet)
 	api.BaseRoutes.Users.Handle("/ids", api.APISessionRequired(getUsersByIds)).Methods(http.MethodPost)

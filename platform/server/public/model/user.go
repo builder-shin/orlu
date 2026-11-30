@@ -191,8 +191,9 @@ type UserMap map[string]*User
 
 //msgp:ignore UserUpdate
 type UserUpdate struct {
-	Old *User
-	New *User
+	RenamedGroupIDs []string `json:"-"`
+	Old             *User
+	New             *User
 }
 
 //msgp:ignore UserPatch

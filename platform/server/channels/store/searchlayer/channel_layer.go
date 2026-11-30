@@ -93,6 +93,16 @@ func (c *SearchChannelStore) bulkIndexChannels(rctx request.CTX, channels []*mod
 	}
 }
 
+func (c *SearchChannelStore) CreateGroupChannel(rctx request.CTX, channel *model.Channel, users []*model.User, opts ...model.ChannelOption) (*model.Channel, error) {
+	saved, err := c.ChannelStore.CreateGroupChannel(rctx, channel, users, opts...)
+	if err == nil {
+		c.indexChannel(rctx, saved)
+		for _, u := range users {
+			c.rootStore.indexUserFromID(rctx, u.Id)
+		}
+	}
+	return saved, err
+}
 func (c *SearchChannelStore) Save(rctx request.CTX, channel *model.Channel, maxChannels int64, channelOptions ...model.ChannelOption) (*model.Channel, error) {
 	newChannel, err := c.ChannelStore.Save(rctx, channel, maxChannels, channelOptions...)
 	if err == nil {

@@ -298,6 +298,9 @@ func (s SqlTeamStore) Save(team *model.Team) (*model.Team, error) {
 		return nil, err
 	}
 	defer tx.Rollback()
+	if err := guardDeletionTeamContact(tx, team.Email); err != nil {
+		return nil, err
+	}
 	if _, err := tx.NamedExec(`INSERT INTO Teams
 		(Id, CreateAt, UpdateAt, DeleteAt, DisplayName, Name, Description, Email, Type, CompanyName, AllowedDomains,
 		InviteId, AllowOpenInvite, LastTeamIconUpdate, SchemeId, GroupConstrained, CloudLimitsArchived)
@@ -330,6 +333,9 @@ func (s SqlTeamStore) Update(team *model.Team) (*model.Team, error) {
 		return nil, err
 	}
 	defer tx.Rollback()
+	if err := guardDeletionTeamContact(tx, team.Email); err != nil {
+		return nil, err
+	}
 	oldTeam := model.Team{}
 	query := s.teamsQuery.Where(sq.Eq{"Id": team.Id})
 
@@ -1968,4 +1974,20 @@ func (s SqlTeamStore) GroupSyncedTeamCount() (int64, error) {
 	}
 
 	return count, nil
+}
+
+// Team writes and Accept share the existing administrator lock. A new team may
+// not publish a frozen user's email as its contact while that identity exists.
+func guardDeletionTeamContact(tx *sqlxTxWrapper, email string) error {
+	if email == "" {
+		return nil
+	}
+	var frozen bool
+	if err := tx.Get(&frozen, "SELECT EXISTS(SELECT FROM jobs j LEFT JOIN users u ON u.id=j.data->>'user_id' WHERE j.type='account_deletion' AND j.status IN ('pending','in_progress') AND (lower(u.email)=lower($1) OR j.data->>'contact_hash'=encode(sha256(convert_to(lower($1),'UTF8')),'hex')))", email); err != nil {
+		return err
+	}
+	if frozen {
+		return store.ErrAccountDeletionPending
+	}
+	return nil
 }

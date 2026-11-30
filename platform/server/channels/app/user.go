@@ -1672,6 +1672,7 @@ func (a *App) updateUserProfile(rctx request.CTX, prev, user *model.User, sendNo
 	}
 
 	newUser := userUpdate.New
+	a.notifyRenamedGroups(rctx, userUpdate.RenamedGroupIDs)
 
 	if (newUser.Username != userUpdate.Old.Username) && (newUser.LastPictureUpdate <= 0) {
 		// When a username is updated and the profile is still using a default profile picture, generate a new one based on their username
@@ -1679,7 +1680,7 @@ func (a *App) updateUserProfile(rctx request.CTX, prev, user *model.User, sendNo
 			rctx.Logger().Warn("Error with updating default profile image", mlog.Err(err))
 		}
 
-		tempUser, getUserErr := a.GetUser(rctx, user.Id)
+		tempUser, getUserErr := a.GetUser(rctx.With(RequestContextWithMaster), user.Id)
 		if getUserErr != nil {
 			rctx.Logger().Warn("Error when retrieving user after profile picture update, avatar may fail to update automatically on client applications.", mlog.Err(getUserErr))
 		} else {
@@ -2651,6 +2652,23 @@ func (a *App) AutocompleteUsersInTeam(rctx request.CTX, teamID string, term stri
 	return autocomplete, nil
 }
 
+func (a *App) notifyRenamedGroups(rctx request.CTX, channelIDs []string) {
+	for _, channelID := range channelIDs {
+		channel, err := a.Srv().Store().Channel().GetChannelOfType(rctx.With(RequestContextWithMaster), channelID, model.ChannelTypeGroup)
+		if store.IsErrNotFound(err) {
+			continue
+		}
+		if err != nil {
+			rctx.Logger().Warn("Unable to load a renamed group channel for notification")
+			continue
+		}
+		a.Srv().Platform().InvalidateCacheForChannel(channel)
+		if err := a.publishUpdatedChannel(channel); err != nil {
+			rctx.Logger().Warn("Unable to send a renamed group channel notification")
+		}
+	}
+}
+
 func (a *App) UpdateOAuthUserAttrs(rctx request.CTX, userData io.Reader, user *model.User, provider einterfaces.OAuthProvider, service string, tokenUser *model.User) *model.AppError {
 	settings, err := provider.GetSSOSettings(rctx, a.Config(), service)
 	if err != nil {
@@ -2705,6 +2723,7 @@ func (a *App) UpdateOAuthUserAttrs(rctx request.CTX, userData io.Reader, user *m
 		}
 
 		user = users.New
+		a.notifyRenamedGroups(rctx, users.RenamedGroupIDs)
 		a.InvalidateCacheForUser(user.Id)
 	}
 

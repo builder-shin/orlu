@@ -28,10 +28,12 @@ type Store struct {
 	emitter
 	backingStore BackingStore
 
-	configLock           sync.RWMutex
-	config               *model.Config
-	configNoEnv          *model.Config
-	configCustomDefaults *model.Config
+	deletionBoundary       sync.RWMutex
+	validateDeletionChange func(*model.Config, *model.Config) error
+	configLock             sync.RWMutex
+	config                 *model.Config
+	configNoEnv            *model.Config
+	configCustomDefaults   *model.Config
 
 	readOnly   bool
 	readOnlyFF bool
@@ -163,9 +165,32 @@ func (s *Store) SetReadOnlyFF(readOnly bool) {
 	s.readOnlyFF = readOnly
 }
 
+// TryLockAccountDeletion never waits while the caller holds database row locks.
+func (s *Store) TryLockAccountDeletion() func() {
+	if !s.deletionBoundary.TryRLock() {
+		return nil
+	}
+	return s.deletionBoundary.RUnlock
+}
+
+// LockAccountDeletion holds the running configuration stable during one worker step or preflight.
+func (s *Store) LockAccountDeletion() func() {
+	s.deletionBoundary.RLock()
+	return s.deletionBoundary.RUnlock
+}
+
+func (s *Store) SetAccountDeletionChangeGuard(check func(*model.Config, *model.Config) error) {
+	s.deletionBoundary.Lock()
+	defer s.deletionBoundary.Unlock()
+	s.validateDeletionChange = check
+}
+
 // Set replaces the current configuration in its entirety and updates the backing store.
 // It returns both old and new versions of the config.
 func (s *Store) Set(newCfg *model.Config) (*model.Config, *model.Config, error) {
+	s.deletionBoundary.Lock()
+	unlockDeletion := sync.OnceFunc(s.deletionBoundary.Unlock)
+	defer unlockDeletion()
 	s.configLock.Lock()
 	defer s.configLock.Unlock()
 
@@ -193,6 +218,11 @@ func (s *Store) Set(newCfg *model.Config) (*model.Config, *model.Config, error) 
 		return nil, nil, errors.Wrap(err, "new configuration is invalid")
 	}
 
+	if s.validateDeletionChange != nil {
+		if err := s.validateDeletionChange(oldCfg, newCfg); err != nil {
+			return nil, nil, err
+		}
+	}
 	// We attempt to remove any environment override that may be present in the input config.
 	newCfgNoEnv := removeEnvOverrides(newCfg, oldCfgNoEnv, s.GetEnvironmentOverrides())
 
@@ -228,6 +258,7 @@ func (s *Store) Set(newCfg *model.Config) (*model.Config, *model.Config, error) 
 
 	s.configNoEnv = newCfgNoEnv
 	s.config = newCfg
+	unlockDeletion()
 
 	newCfgCopy := newCfg.Clone()
 
@@ -242,6 +273,9 @@ func (s *Store) Set(newCfg *model.Config) (*model.Config, *model.Config, error) 
 
 // Load updates the current configuration from the backing store, possibly initializing.
 func (s *Store) Load() error {
+	s.deletionBoundary.Lock()
+	unlockDeletion := sync.OnceFunc(s.deletionBoundary.Unlock)
+	defer unlockDeletion()
 	s.configLock.Lock()
 	defer s.configLock.Unlock()
 
@@ -315,6 +349,11 @@ func (s *Store) Load() error {
 		return errors.Wrap(err, "failed to compare configs")
 	}
 
+	if s.validateDeletionChange != nil {
+		if err := s.validateDeletionChange(oldCfg, loadedCfg); err != nil {
+			return err
+		}
+	}
 	// We write back to the backing store only if the store is not read-only
 	// and the config has either changed or is missing.
 	if !s.readOnly && (hasChanged || len(configBytes) == 0) {
@@ -332,6 +371,7 @@ func (s *Store) Load() error {
 	}
 
 	s.config = loadedCfg
+	unlockDeletion()
 	s.configNoEnv = loadedCfgNoEnv
 
 	loadedCfgCopy := loadedCfg.Clone()

@@ -88,7 +88,7 @@ func TestAccountDeletionAcceptCommitResponse(t *testing.T) {
 			user, session, proof := deletionProof(t, th)
 			original := th.Server.Store()
 			sqlSettings := th.App.Config().SqlSettings
-			ss, err := sqlstore.New(sqlSettings, th.TestLogger, nil, sqlstore.WithServiceSettings(func() *model.ServiceSettings { return &th.App.Config().ServiceSettings }))
+			ss, err := sqlstore.New(sqlSettings, th.TestLogger, nil, sqlstore.WithVerifiedDeletionNamespace(th.Server.Platform().GetConfigStore().TryLockAccountDeletion, deletionStoreTestNamespace), sqlstore.WithServiceSettings(func() *model.ServiceSettings { return &th.App.Config().ServiceSettings }))
 			require.NoError(t, err)
 			defer ss.Close()
 			pg, err := pq.NewConnector(*sqlSettings.DataSource)

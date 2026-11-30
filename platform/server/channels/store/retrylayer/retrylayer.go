@@ -1305,6 +1305,48 @@ func (s *RetryLayerAccountDeletionStore) PurgeThreadAudience(rctx request.CTX, p
 
 }
 
+func (s *RetryLayerAccountDeletionStore) RefreshWorkerLease(rctx request.CTX, lease model.AccountDeletionLease, duration timepkg.Duration, ns model.AccountFileNamespace, freezeNotified bool) (string, error) {
+
+	tries := 0
+	for {
+		result, err := s.AccountDeletionStore.RefreshWorkerLease(rctx, lease, duration, ns, freezeNotified)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerAccountDeletionStore) ReleaseWorkerLease(rctx request.CTX, lease model.AccountDeletionLease) error {
+
+	tries := 0
+	for {
+		err := s.AccountDeletionStore.ReleaseWorkerLease(rctx, lease)
+		if err == nil {
+			return nil
+		}
+		if !isRepeatableError(err) {
+			return err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
 func (s *RetryLayerAccountDeletionStore) RemoveFilePayloads(rctx request.CTX, files []*model.FileInfo, namespace model.AccountFileNamespace, remove model.AccountFileRemove) error {
 
 	tries := 0
@@ -2924,6 +2966,27 @@ func (s *RetryLayerChannelStore) CreateDirectChannel(rctx request.CTX, userID *m
 	tries := 0
 	for {
 		result, err := s.ChannelStore.CreateDirectChannel(rctx, userID, otherUserID, channelOptions...)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerChannelStore) CreateGroupChannel(rctx request.CTX, channel *model.Channel, users []*model.User, opts ...model.ChannelOption) (*model.Channel, error) {
+
+	tries := 0
+	for {
+		result, err := s.ChannelStore.CreateGroupChannel(rctx, channel, users, opts...)
 		if err == nil {
 			return result, nil
 		}

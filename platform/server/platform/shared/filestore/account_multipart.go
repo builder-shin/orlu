@@ -417,3 +417,13 @@ func (b *S3FileBackend) LegacyTeamIDs(ctx context.Context) ([]string, error) {
 	}
 	return slices.Sorted(maps.Keys(teams)), nil
 }
+
+// ConfiguredAccountFileNamespace identifies the configured non-cloud S3 backend while its
+// configuration listeners may still be replacing the running backend.
+func ConfiguredAccountFileNamespace(f *model.FileSettings) (*model.AccountFileNamespace, error) {
+	if model.SafeDereference(f.DriverName) != model.ImageDriverS3 {
+		return nil, nil
+	}
+	b := &S3FileBackend{secure: model.SafeDereference(f.AmazonS3SSL), endpoint: model.SafeDereference(f.AmazonS3Endpoint), region: model.SafeDereference(f.AmazonS3Region), bucket: model.SafeDereference(f.AmazonS3Bucket), pathPrefix: model.SafeDereference(f.AmazonS3PathPrefix)}
+	return AccountFileNamespaceFor(b)
+}

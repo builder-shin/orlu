@@ -878,7 +878,7 @@ func (a *App) createGroupChannel(rctx request.CTX, userIDs []string, creatorID s
 		Shared:      new(channelIsShared),
 	}
 
-	channel, nErr := a.Srv().Store().Channel().Save(rctx, group, *a.Config().TeamSettings.MaxChannelsPerTeam, channelOptions...)
+	channel, nErr := a.Srv().Store().Channel().CreateGroupChannel(rctx, group, users, channelOptions...)
 	if nErr != nil {
 		var invErr *store.ErrInvalidInput
 		var cErr *store.ErrConflict
@@ -905,34 +905,7 @@ func (a *App) createGroupChannel(rctx request.CTX, userIDs []string, creatorID s
 		}
 	}
 
-	for _, user := range users {
-		cm := &model.ChannelMember{
-			UserId:      user.Id,
-			ChannelId:   channel.Id,
-			NotifyProps: model.GetDefaultChannelNotifyProps(),
-			SchemeGuest: user.IsGuest(),
-			SchemeUser:  !user.IsGuest(),
-		}
-
-		if _, nErr = a.Srv().Store().Channel().SaveMember(rctx, cm); nErr != nil {
-			var appErr *model.AppError
-			var cErr *store.ErrConflict
-			switch {
-			case errors.As(nErr, &cErr):
-				switch cErr.Resource {
-				case "ChannelMembers":
-					return nil, model.NewAppError("createGroupChannel", "app.channel.save_member.exists.app_error", nil, "", http.StatusBadRequest).Wrap(nErr)
-				}
-			case errors.As(nErr, &appErr):
-				return nil, appErr
-			default:
-				return nil, model.NewAppError("createGroupChannel", "app.channel.create_direct_channel.internal_error", nil, "", http.StatusInternalServerError).Wrap(nErr)
-			}
-		}
-		if err := a.Srv().Store().ChannelMemberHistory().LogJoinEvent(user.Id, channel.Id, model.GetMillis()); err != nil {
-			return nil, model.NewAppError("createGroupChannel", "app.channel_member_history.log_join_event.internal_error", nil, "", http.StatusInternalServerError).Wrap(err)
-		}
-	}
+	a.Srv().Platform().InvalidateCacheForChannelMembers(channel.Id)
 
 	// When the newly created channel is shared, the creator is local
 	// and one of the participants is remote create a local shared
@@ -1098,15 +1071,19 @@ func (a *App) UpdateChannel(rctx request.CTX, channel *model.Channel) (*model.Ch
 		return channel, nil
 	}
 
+	return channel, a.publishUpdatedChannel(channel)
+}
+
+func (a *App) publishUpdatedChannel(channel *model.Channel) *model.AppError {
 	messageWs := model.NewWebSocketEvent(model.WebsocketEventChannelUpdated, "", channel.Id, "", nil, "")
 	channelJSON, jsonErr := json.Marshal(channel)
 	if jsonErr != nil {
-		return nil, model.NewAppError("UpdateChannel", "api.marshal_error", nil, "", http.StatusInternalServerError).Wrap(jsonErr)
+		return model.NewAppError("UpdateChannel", "api.marshal_error", nil, "", http.StatusInternalServerError).Wrap(jsonErr)
 	}
 	messageWs.Add("channel", string(channelJSON))
 	a.Publish(messageWs)
 
-	return channel, nil
+	return nil
 }
 
 // CreateChannelScheme creates a new Scheme of scope channel and assigns it to the channel.

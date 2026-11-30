@@ -22,6 +22,9 @@ func TestAccountDeletionOrdinaryWriters(t *testing.T) {
 	_, err := ss.GetInternalMasterDB().Exec("INSERT INTO users(id,email,deleteat) VALUES ($1,$3,1),($2,$4,1)", bound, inactive, bound+"@example.com", inactive+"@example.com")
 	require.NoError(t, err)
 	require.NoError(t, insertDeletionJob(ss, model.NewId(), model.JobTypeAccountDeletion, bound, deletionReceiptHash()))
+	postID := model.NewId()
+	_, err = ss.GetInternalMasterDB().Exec("INSERT INTO posts(id,channelid,userid,deleteat,rootid,originalid) VALUES ($1,$2,$3,0,'','')", postID, model.NewId(), inactive)
+	require.NoError(t, err)
 	for _, tc := range []struct {
 		name  string
 		write func(string) error
@@ -54,7 +57,7 @@ func TestAccountDeletionOrdinaryWriters(t *testing.T) {
 		{"notify", func(id string) error { return ss.User().UpdateNotifyProps(id, map[string]string{"test": "test"}) }},
 		{"mfa", func(id string) error { return ss.User().UpdateMfaActive(id, false) }},
 		{"receipt", func(id string) error {
-			_, err := ss.ReadReceipt().Save(rctx, &model.ReadReceipt{UserID: id, PostID: model.NewId()})
+			_, err := ss.ReadReceipt().Save(rctx, &model.ReadReceipt{UserID: id, PostID: postID})
 			return err
 		}},
 		{"session", func(id string) error { _, err := ss.Session().Save(rctx, &model.Session{UserId: id}); return err }},
@@ -254,13 +257,15 @@ func TestAccountDeletionStructuredUsers(t *testing.T) {
 	require.NoError(t, err)
 	require.NoError(t, insertDeletionJob(ss, model.NewId(), model.JobTypeAccountDeletion, owner, deletionReceiptHash()))
 	group, field, target := model.NewId(), model.NewId(), model.NewId()
+	_, err = ss.GetInternalMasterDB().Exec("INSERT INTO posts(id,channelid,userid,deleteat,rootid,originalid) VALUES ($1,$2,$3,0,'','')", target, model.NewId(), model.NewId())
+	require.NoError(t, err)
 	_, err = ss.GetInternalMasterDB().Exec("INSERT INTO propertyfields(id,groupid,name,type,attrs,createat,updateat,deleteat) VALUES ($1,$2,'assigned','user','{}',1,1,0)", field, group)
 	require.NoError(t, err)
 	_, err = ss.PropertyValue().Create(&model.PropertyValue{TargetType: model.PropertyValueTargetTypePost, TargetID: target, GroupID: group, FieldID: field, Value: []byte(`"` + owner + `"`)})
 	require.Error(t, err)
 	_, err = ss.GetInternalMasterDB().Exec("UPDATE propertyfields SET type='text' WHERE id=$1", field)
 	require.NoError(t, err)
-	_, err = ss.PropertyValue().Create(&model.PropertyValue{TargetType: model.PropertyValueTargetTypePost, TargetID: model.NewId(), GroupID: group, FieldID: field, Value: []byte(`"` + owner + `"`)})
+	_, err = ss.PropertyValue().Create(&model.PropertyValue{TargetType: model.PropertyValueTargetTypePost, TargetID: target, GroupID: group, FieldID: field, Value: []byte(`"` + owner + `"`)})
 	require.NoError(t, err)
 }
 

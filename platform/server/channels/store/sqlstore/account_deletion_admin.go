@@ -94,3 +94,25 @@ func checkAdminChange(tx *sqlxTxWrapper) error {
 	}
 	return nil
 }
+
+// Admission requires a deployment with no remote integrations. Serialize the
+// three insert paths for those tables with admission, including other creators.
+func (s *SqlStore) beginDeletionRemoteWrite(owner string) (*sqlxTxWrapper, error) {
+	tx, err := s.beginAdminChange()
+	if err != nil {
+		return nil, err
+	}
+	var pending bool
+	if err = tx.Get(&pending, "SELECT EXISTS(SELECT FROM jobs WHERE "+deletionJobType+" AND status IN ('pending','in_progress'))"); err == nil {
+		if pending {
+			err = store.ErrAccountDeletionPending
+		} else {
+			err = tx.lockWriteOwners(owner)
+		}
+	}
+	if err != nil {
+		tx.Rollback()
+		return nil, err
+	}
+	return tx, nil
+}

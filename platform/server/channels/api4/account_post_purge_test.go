@@ -71,6 +71,10 @@ func TestAccountPostPurgeReadonlyHTTP(t *testing.T) {
 	})
 	th.InitLogin(t).InitBasic(t)
 	th.LoginBasic(t)
+	require.NoError(t, sqlstore.WithVerifiedDeletionNamespace(th.Server.Platform().GetConfigStore().TryLockAccountDeletion, func() (*model.AccountFileNamespace, error) {
+		return &model.AccountFileNamespace{StorageID: strings.Repeat("f", 64), Prefix: "disposable"}, nil
+	})(sql))
+	t.Cleanup(func() { require.NoError(t, sqlstore.WithVerifiedDeletionNamespace(nil, nil)(sql)) })
 	require.NoError(t, sqlstore.WithServiceSettings(func() *model.ServiceSettings { return &th.App.Config().ServiceSettings })(sql))
 	th.App.UpdateConfig(func(c *model.Config) { *c.ServiceSettings.EnableSelfServiceAccountDeletion = true })
 	ctx := t.Context()

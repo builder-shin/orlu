@@ -39,6 +39,10 @@ func acceptedDeletion(ctx context.Context, tx *sqlx.Tx, owner, hash string) (*mo
 }
 
 func (s *SqlAccountDeletionStore) Accept(rctx request.CTX, authorization model.AccountDeletionAuthorization, receiptHash string) (*model.AccountDeletionProgress, error) {
+	if s.tryLockDeletionConfig == nil {
+		return nil, store.ErrAccountDeletionDenied
+	}
+
 	owner := authorization.UserID()
 	if !deletionReceiptHashPattern.MatchString(receiptHash) {
 		return nil, store.NewErrInvalidInput("AccountDeletion", "receipt_hash", nil)
@@ -52,6 +56,16 @@ func (s *SqlAccountDeletionStore) Accept(rctx request.CTX, authorization model.A
 	defer cancel()
 	for {
 		op, err := s.acceptOnce(rctx.WithContext(ctx), authorization, receiptHash)
+		if errors.Is(err, errDeletionConfigBusy) {
+			// acceptOnce has rolled back. Let the configuration writer and any
+			// metadata transaction in front of it finish before reacquiring rows.
+			select {
+			case <-ctx.Done():
+				return nil, store.ErrAccountDeletionFailed
+			case <-time.After(25 * time.Millisecond):
+				continue
+			}
+		}
 		var busy busyThreadMove
 		if !errors.As(err, &busy) {
 			return op, err
@@ -61,6 +75,8 @@ func (s *SqlAccountDeletionStore) Accept(rctx request.CTX, authorization model.A
 		}
 	}
 }
+
+var errDeletionConfigBusy = errors.New("account deletion configuration is changing")
 
 type busyThreadMove int64
 
@@ -121,6 +137,13 @@ func (s *SqlAccountDeletionStore) acceptOnce(rctx request.CTX, authorization mod
 	if err != nil {
 		return nil, store.ErrAccountDeletionFailed
 	}
+	// Session policy can change while waiting for an existing session writer.
+	// Serialize the authoritative policy and deployment check through commit.
+	unlock := s.tryLockDeletionConfig()
+	if unlock == nil {
+		return nil, errDeletionConfigBusy
+	}
+	defer unlock()
 	settings := s.serviceSettingsFn()
 	if settings == nil || !model.SafeDereference(settings.EnableSelfServiceAccountDeletion) || settings.EnableMultifactorAuthentication == nil ||
 		!authorization.Matches(&user, &session, model.GetMillis(), settings) {
@@ -131,6 +154,20 @@ func (s *SqlAccountDeletionStore) acceptOnce(rctx request.CTX, authorization mod
 		return nil, store.ErrAccountDeletionFailed
 	}
 	if len(blockers) > 0 {
+		return nil, store.ErrAccountDeletionDenied
+	}
+	if s.verifiedDeletionNamespaceFn == nil {
+		return nil, store.ErrAccountDeletionDenied
+	}
+	ns, err := s.verifiedDeletionNamespaceFn()
+	if err != nil || ns == nil || !deletionReceiptHashPattern.MatchString(ns.StorageID) {
+		return nil, store.ErrAccountDeletionDenied
+	}
+	if provided := authorization.VerifiedNamespace(); provided != nil && *provided != *ns {
+		return nil, store.ErrAccountDeletionDenied
+	}
+	var supported bool
+	if err := tx.tx.GetContext(ctx, &supported, "SELECT NOT pg_is_in_recovery() AND "+supportedFileSearchSQL+" AND "+supportedDeletionRemote); err != nil || !supported {
 		return nil, store.ErrAccountDeletionDenied
 	}
 	var busyKey int64
@@ -157,6 +194,14 @@ func (s *SqlAccountDeletionStore) acceptOnce(rctx request.CTX, authorization mod
         WHERE m.userid=$1 AND c.type IN ('D','G') ORDER BY c.id FOR NO KEY UPDATE OF c)`, owner); err != nil {
 		return nil, store.ErrAccountDeletionFailed
 	}
+	// A bot publication or bound upload can win the channel lock after the preview.
+	// The read-only marker and support decision commit or roll back together.
+	if err := checkDeletionBotDMs(ctx, tx.tx, owner); err != nil {
+		if errors.Is(err, store.ErrAccountDeletionConflict) {
+			return nil, store.ErrAccountDeletionDenied
+		}
+		return nil, store.ErrAccountDeletionFailed
+	}
 	// Already queued messages can never be delivered from a marked
 	// conversation. Finalize their existing restricted-DM failure while
 	// holding the same channel locks as schedule creation and rescheduling.
@@ -178,6 +223,10 @@ func (s *SqlAccountDeletionStore) acceptOnce(rctx request.CTX, authorization mod
 		if errors.As(err, &pgErr) && pgErr.Code == "23505" && (pgErr.Constraint == "idx_jobs_account_deletion_owner" || pgErr.Constraint == "idx_jobs_account_deletion_receipt") {
 			return nil, store.ErrAccountDeletionConflict
 		}
+		return nil, store.ErrAccountDeletionFailed
+	}
+
+	if _, err = tx.tx.ExecContext(ctx, "UPDATE jobs SET data=data||jsonb_build_object('accepted_storage',$2::text,'accepted_prefix',$3::text,'contact_hash',encode(sha256(convert_to(lower($4),'UTF8')),'hex')) WHERE id=$1", op.Lease.JobID, ns.StorageID, ns.Prefix, user.Email); err != nil {
 		return nil, store.ErrAccountDeletionFailed
 	}
 	if err = checkAdminChange(tx); err != nil {

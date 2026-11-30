@@ -37,10 +37,11 @@ import (
 // responsible for non-entity related functionalities that are required
 // by a product such as database access, configuration access, licensing etc.
 type PlatformService struct {
-	sqlStore     *sqlstore.SqlStore
-	Store        store.Store
-	newStore     func() (store.Store, error)
-	storeOptions []sqlstore.Option
+	sqlStore              *sqlstore.SqlStore
+	deletionWorkerRunning atomic.Bool
+	Store                 store.Store
+	newStore              func() (store.Store, error)
+	storeOptions          []sqlstore.Option
 
 	WebSocketRouter *WebSocketRouter
 
@@ -302,7 +303,7 @@ func New(sc ServiceConfig, options ...Option) (*PlatformService, error) {
 			// Cache layer
 			opts := append(ps.storeOptions, sqlstore.WithFeatureFlags(func() *model.FeatureFlags {
 				return ps.Config().FeatureFlags
-			}), sqlstore.WithImportDirectory(func() string { return *ps.Config().ImportSettings.Directory }), sqlstore.WithServiceSettings(func() *model.ServiceSettings { return &ps.Config().ServiceSettings }), sqlstore.WithExternalFileIndexing(func() bool { return *ps.Config().ElasticsearchSettings.EnableIndexing }), sqlstore.WithFileNamespace(func() (*model.AccountFileNamespace, error) {
+			}), sqlstore.WithImportDirectory(func() string { return *ps.Config().ImportSettings.Directory }), sqlstore.WithVerifiedDeletionNamespace(ps.GetConfigStore().TryLockAccountDeletion, ps.VerifiedDeletionNamespace), sqlstore.WithServiceSettings(func() *model.ServiceSettings { return &ps.Config().ServiceSettings }), sqlstore.WithExternalFileIndexing(func() bool { return *ps.Config().ElasticsearchSettings.EnableIndexing }), sqlstore.WithFileNamespace(func() (*model.AccountFileNamespace, error) {
 				return filestore.AccountFileNamespaceFor(ps.FileBackend())
 			}))
 			ps.sqlStore, err = sqlstore.New(ps.Config().SqlSettings, ps.Log(), ps.metricsIFace, opts...)

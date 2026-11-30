@@ -89,6 +89,7 @@ type Handler struct {
 	IsLocal                   bool
 	DisableWhenBusy           bool
 	FileAPI                   bool
+	AccountDeletion           bool
 
 	cspShaDirective string
 }
@@ -173,7 +174,7 @@ func (h Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			mlog.String("request_id", requestID),
 		}
 		// if there is a valid session and userID then include the user_id
-		if c.AppContext.Session() != nil && c.AppContext.Session().UserId != "" {
+		if !h.AccountDeletion && c.AppContext.Session() != nil && c.AppContext.Session().UserId != "" {
 			responseLogFields = append(responseLogFields, mlog.String("user_id", c.AppContext.Session().UserId))
 			if c.AppContext.Session().IsUserAccessToken() {
 				responseLogFields = append(responseLogFields, mlog.String("user_access_token_id", c.AppContext.Session().Props[model.SessionPropUserAccessTokenId]))
@@ -271,13 +272,18 @@ func (h Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	token, tokenLocation := app.ParseAuthTokenFromRequest(r)
+	token, tokenLocation := "", app.TokenLocationNotFound
+	if h.RequireSession || !h.AccountDeletion {
+		token, tokenLocation = app.ParseAuthTokenFromRequest(r)
+	}
 
 	if token != "" && tokenLocation != app.TokenLocationCloudHeader && tokenLocation != app.TokenLocationRemoteClusterHeader {
 		session, err := c.App.GetSession(token)
 
 		if err != nil {
-			c.Logger.Info("Invalid session", mlog.String("error", strings.ReplaceAll(err.Error(), token, tokenDigest(token))))
+			if !h.AccountDeletion {
+				c.Logger.Info("Invalid session", mlog.String("error", strings.ReplaceAll(err.Error(), token, tokenDigest(token))))
+			}
 			if err.StatusCode == http.StatusInternalServerError {
 				c.Err = err
 			} else if h.RequireSession {
@@ -334,10 +340,12 @@ func (h Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		mlog.String("path", c.AppContext.Path()),
 		mlog.String("request_id", c.AppContext.RequestId()),
 		mlog.String("ip_addr", c.AppContext.IPAddress()),
-		mlog.String("user_id", c.AppContext.Session().UserId),
 		mlog.String("method", r.Method),
 	}
-	if c.AppContext.Session().IsUserAccessToken() {
+	if !h.AccountDeletion {
+		loggerFields = append(loggerFields, mlog.String("user_id", c.AppContext.Session().UserId))
+	}
+	if !h.AccountDeletion && c.AppContext.Session().IsUserAccessToken() {
 		loggerFields = append(loggerFields, mlog.String("user_access_token_id", c.AppContext.Session().Props[model.SessionPropUserAccessTokenId]))
 	}
 	c.Logger = c.App.Log().With(loggerFields...)
@@ -436,6 +444,9 @@ func (h Handler) handleContextError(c *Context, w http.ResponseWriter, r *http.R
 		c.Err.StatusCode = http.StatusInternalServerError
 	}
 
+	if h.AccountDeletion {
+		c.Err.WipeDetailed()
+	}
 	c.Err.RequestId = c.AppContext.RequestId()
 	c.LogErrorByCode(c.Err)
 	// The locale translation needs to happen after we have logged it.
@@ -536,8 +547,9 @@ func (h *Handler) checkCSRFToken(c *Context, r *http.Request, tokenLocation app.
 			fields := []mlog.Field{
 				mlog.String("path", r.URL.Path),
 				mlog.String("ip", r.RemoteAddr),
-				mlog.String("session_id", session.Id),
-				mlog.String("user_id", session.UserId),
+			}
+			if !h.AccountDeletion {
+				fields = append(fields, mlog.String("session_id", session.Id), mlog.String("user_id", session.UserId))
 			}
 
 			if *c.App.Config().ServiceSettings.ExperimentalStrictCSRFEnforcement {

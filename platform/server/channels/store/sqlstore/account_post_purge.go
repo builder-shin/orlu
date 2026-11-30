@@ -317,8 +317,7 @@ func purgePostRelations(ctx context.Context, tx *sqlx.Tx, owner, job, importDire
 	// SourcePostIds text encoding. A summary in the same channel needs a
 	// proven source before the author's post IDs disappear.
 	var unclassifiedRecap bool
-	if err := tx.GetContext(ctx, &unclassifiedRecap, `SELECT EXISTS(SELECT FROM recapchannels c JOIN recaps r ON r.id=c.recapid
-		WHERE r.userid<>$1 AND EXISTS(SELECT FROM posts p WHERE p.channelid=c.channelid AND p.userid=$1))`, owner); err != nil {
+	if err := tx.GetContext(ctx, &unclassifiedRecap, unclassifiedDeletionRecap, owner); err != nil {
 		return err
 	}
 	if unclassifiedRecap {
@@ -504,3 +503,6 @@ func (s *SqlAccountDeletionStore) PurgeThreadAudience(r request.CTX, postID stri
 	}
 	return allowed, nil
 }
+
+const unclassifiedDeletionRecap = `SELECT EXISTS(SELECT FROM recapchannels c JOIN recaps r ON r.id=c.recapid
+		WHERE r.userid<>$1 AND EXISTS(SELECT FROM posts p WHERE p.channelid=c.channelid AND p.userid=$1))`

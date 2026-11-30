@@ -216,13 +216,23 @@ func (s *SqlAccountDeletionStore) FinalizeDeletion(r request.CTX, l model.Accoun
 		if err := readPurgeOwner(ctx, tx, l, &owner); err != nil {
 			return err
 		}
+		// The hub has acknowledged the final batch. Reopen the independent
+		// proof here, after locking the job, before discarding that replay token.
+		if s.verifiedDeletionNamespaceFn == nil {
+			return store.ErrAccountDeletionDenied
+		}
+		ns, err := s.verifiedDeletionNamespaceFn()
+		if err != nil || ns == nil || !deletionReceiptHashPattern.MatchString(ns.StorageID) {
+			return store.ErrAccountDeletionDenied
+		}
 		return changedOne(tx.ExecContext(ctx, `UPDATE jobs SET status='success',progress=100,lastactivityat=`+deletionNow+`,
           data=jsonb_build_object('receipt_hash',data->>'receipt_hash','requested_at',data->>'requested_at')
           WHERE id=$1 AND type='account_deletion' AND data->>'phase'='frozen' AND status='in_progress'
+          AND NOT pg_is_in_recovery() AND data->>'accepted_storage'=$6 AND data->>'accepted_prefix'=$7
           AND (data->>'metadata_batch')::jsonb @> jsonb_build_object('Final',true,'Token',$2::text,'UserID',$3::text)
           AND data->>'lease_owner'=$4 AND data->>'lease_generation'=$5::bigint::text
           AND (data->>'lease_until')::bigint>`+deletionNow+` AND `+deletionBotDMChecked+` AND `+supportedDeletionRemote+` AND `+supportedFileSearchSQL+`
-          AND $3 NOT IN (`+deletionOutgoingHookOwners+`) AND NOT EXISTS(SELECT FROM users WHERE id=$3) AND NOT EXISTS(SELECT FROM accountdeletionfileitems WHERE jobid=$1)`, l.JobID, ack, owner, l.Owner, l.Generation))
+          AND NOT EXISTS(SELECT FROM outgoingwebhooks WHERE creatorid=$3) AND NOT EXISTS(SELECT FROM users WHERE id=$3) AND NOT EXISTS(SELECT FROM accountdeletionfileitems WHERE jobid=$1)`, l.JobID, ack, owner, l.Owner, l.Generation, ns.StorageID, ns.Prefix))
 	})
 }
 

@@ -49,14 +49,16 @@ func readPurgeOwner(ctx context.Context, tx *sqlx.Tx, l model.AccountDeletionLea
 // that later stages consume. Its proof is issued together with the inventory.
 const deletionBotDMChecked = `data->>'bot_dm_checked'='true'`
 
-func checkDeletionBotDMs(ctx context.Context, tx *sqlx.Tx, owner string) error {
+func checkDeletionBotDMs(ctx context.Context, q sqlx.QueryerContext, owner string) error {
 	var unsupported bool
-	err := tx.GetContext(ctx, &unsupported, `SELECT EXISTS(
+	err := sqlx.GetContext(ctx, q, &unsupported, `SELECT EXISTS(
 		SELECT FROM channelmembers a JOIN channels c ON c.id=a.channelid AND c.type='D'
 		JOIN channelmembers peer ON peer.channelid=c.id AND peer.userid<>a.userid
 		JOIN bots b ON b.userid=peer.userid
 		WHERE a.userid=$1 AND NOT EXISTS(SELECT FROM channelmembers m WHERE m.channelid=c.id AND m.userid NOT IN (a.userid,peer.userid))
 		AND (EXISTS(SELECT FROM posts p WHERE p.channelid=c.id AND p.userid=b.userid)
+          OR EXISTS(SELECT FROM accountfilewrites w WHERE w.channelid=c.id AND w.ownerid=b.userid AND w.state<>'linked')
+          OR EXISTS(SELECT FROM uploadsessions us WHERE us.channelid=c.id AND us.userid=b.userid)
 		  OR EXISTS(SELECT FROM (
 		     SELECT id FROM fileinfo WHERE channelid=c.id
 		     UNION ALL SELECT f.id FROM posts link JOIN fileinfo f ON f.postid=link.id WHERE link.channelid=c.id

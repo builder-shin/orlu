@@ -21,6 +21,17 @@ func purgeSharedMetadata(ctx context.Context, tx *sqlx.Tx, user *model.User, cus
 	if err := checkDeletionOutgoingHooks(ctx, tx, owner); err != nil {
 		return err
 	}
+	if custodian == "" {
+		var owned bool
+		if err := tx.GetContext(ctx, &owned, "SELECT EXISTS(SELECT FROM outgoingwebhooks WHERE creatorid=$1)", owner); err != nil {
+			return err
+		}
+		if owned {
+			return store.ErrAccountDeletionAdminRequired
+		}
+	} else if _, err := tx.ExecContext(ctx, "UPDATE outgoingwebhooks SET creatorid=$2,updateat="+deletionNow+" WHERE creatorid=$1 AND deleteat>0", owner, custodian); err != nil {
+		return err
+	}
 	var unsafe bool
 	if err := tx.GetContext(ctx, &unsafe, `SELECT EXISTS(SELECT FROM incomingwebhooks h LEFT JOIN channels c ON c.id=h.channelid WHERE h.userid=$1 AND h.deleteat=0
         AND (c.id IS NULL OR NOT COALESCE((c.type='O' AND c.teamid=h.teamid)

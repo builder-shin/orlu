@@ -39,13 +39,12 @@ const deletionAdmins = `WITH active_humans AS NOT MATERIALIZED (
 const deletionNeedsCustodian = `NOT EXISTS (SELECT 1 FROM system_admins a WHERE a.id<>u.id)
     AND (EXISTS (SELECT 1 FROM bots WHERE ownerid=u.id)
        OR EXISTS (SELECT 1 FROM incomingwebhooks WHERE userid=u.id AND deleteat=0)
-       OR EXISTS (SELECT 1 FROM outgoingwebhooks WHERE creatorid=u.id AND deleteat=0)
+       OR EXISTS (SELECT 1 FROM outgoingwebhooks WHERE creatorid=u.id)
        OR EXISTS (SELECT 1 FROM commands WHERE creatorid=u.id AND deleteat=0)
        OR EXISTS (SELECT 1 FROM channelbookmarks WHERE ownerid=u.id AND deleteat=0))`
 
-// A callback response would execute as its new creator. A disabled hook can
-// be reactivated, so both states require the owner to resolve the integration.
-const deletionOutgoingHookOwners = "SELECT creatorid FROM outgoingwebhooks WHERE creatorid IS NOT NULL"
+// An active callback would execute as its new creator.
+const deletionOutgoingHookOwners = "SELECT creatorid FROM outgoingwebhooks WHERE creatorid IS NOT NULL AND COALESCE(deleteat,0)=0"
 
 func (s *SqlUserStore) GetAccountDeletionBlockers(rctx request.CTX, userID string, mfaEnabled bool) ([]string, error) {
 	db := s.GetMaster()
@@ -91,7 +90,8 @@ func accountDeletionBlockers(ctx context.Context, q sqlx.QueryerContext, userID 
 	if outgoingHook {
 		blockers = append(blockers, model.AccountDeletionOutgoingWebhook)
 	}
-	return blockers, nil
+	extra, err := deletionResourceBlockers(ctx, q, userID)
+	return append(blockers, extra...), err
 }
 
 type SqlAccountDeletionStore struct{ *SqlStore }
@@ -170,8 +170,9 @@ func (s *SqlAccountDeletionStore) Claim(rctx request.CTX, jobID, workerNonce str
 
 // Call only with the target job locked. The expiry comes from persistent state,
 // so changing Until on the caller's copy cannot extend its authority.
-const deletionOwnsLease = ` WHERE id=$1 AND status='in_progress' AND data->>'lease_owner'=$2
-	AND data->>'lease_generation'=$3::bigint::text AND (data->>'lease_until')::bigint > ` + deletionNow + ` RETURNING 1`
+const deletionLeasePredicate = `id=$1 AND status='in_progress' AND data->>'lease_owner'=$2
+	AND data->>'lease_generation'=$3::bigint::text AND (data->>'lease_until')::bigint > ` + deletionNow
+const deletionOwnsLease = " WHERE " + deletionLeasePredicate + " RETURNING 1"
 
 func (s *SqlAccountDeletionStore) Checkpoint(rctx request.CTX, lease model.AccountDeletionLease, phase, cursor string) error {
 	if phase != model.AccountDeletionPhaseFrozen || (cursor != "" && !model.IsValidId(cursor)) {
@@ -245,4 +246,65 @@ func (s *SqlAccountDeletionStore) LookupReceipt(rctx request.CTX, receiptHash st
 		result.ExpiresAt = result.CompletedAt + int64(retentionMillis)
 	}
 	return &result, nil
+}
+
+// A renewal cannot resurrect an expired worker. Read the next durable step after
+// acquiring the job lock, including when the final notification outlives the User.
+func (s *SqlAccountDeletionStore) RefreshWorkerLease(r request.CTX, l model.AccountDeletionLease, duration time.Duration, ns model.AccountFileNamespace, freezeNotified bool) (string, error) {
+	if duration < time.Millisecond || duration > 24*time.Hour {
+		return "", store.ErrAccountDeletionLeaseLost
+	}
+	var step string
+	err := s.withLockedJob(r, l.JobID, func(ctx context.Context, tx *sqlx.Tx) error {
+		return tx.QueryRowContext(ctx, `UPDATE jobs SET data=data || jsonb_build_object('lease_until',(`+deletionNow+`+$4::bigint)::text)
+			|| CASE WHEN $7 THEN '{"freeze_notified":"true"}'::jsonb ELSE '{}'::jsonb END
+			WHERE data->>'accepted_storage'=$5 AND data->>'accepted_prefix'=$6 AND `+supportedFileSearchSQL+` AND `+supportedDeletionRemote+` AND `+deletionLeasePredicate+`
+			RETURNING CASE WHEN data->>'freeze_notified' IS DISTINCT FROM 'true' THEN 'freeze'
+			WHEN data->>'file_clean' IS DISTINCT FROM 'true' THEN 'files'
+			WHEN data->>'post_clean' IS DISTINCT FROM 'true' THEN 'posts' ELSE 'metadata' END`,
+			l.JobID, l.Owner, l.Generation, duration.Milliseconds(), ns.StorageID, ns.Prefix, freezeNotified).Scan(&step)
+	})
+	return step, err
+}
+
+func (s *SqlAccountDeletionStore) ReleaseWorkerLease(r request.CTX, l model.AccountDeletionLease) error {
+	return s.withLockedJob(r, l.JobID, func(ctx context.Context, tx *sqlx.Tx) error {
+		var changed int
+		return tx.QueryRowContext(ctx, `UPDATE jobs SET status='pending',data=(data-'lease_owner'-'lease_until')||jsonb_build_object('next_attempt_at',(`+deletionNow+`)::text)`+deletionOwnsLease, l.JobID, l.Owner, l.Generation).Scan(&changed)
+	})
+}
+
+func deletionResourceBlockers(ctx context.Context, q sqlx.QueryerContext, owner string) ([]string, error) {
+	var username string
+	var contact, oauth, outgoing, compliance, remote, recap bool
+	err := q.QueryRowxContext(ctx, `SELECT COALESCE(username,''),
+      EXISTS(SELECT FROM teams WHERE email<>'' AND lower(email)=lower(u.email)),
+      EXISTS(SELECT FROM oauthapps WHERE creatorid=$1),EXISTS(SELECT FROM outgoingoauthconnections WHERE creatorid=$1),
+      EXISTS(SELECT FROM compliances WHERE userid=$1), NOT (`+supportedDeletionRemote+`),(`+unclassifiedDeletionRecap+`)
+      FROM users u WHERE id=$1`, owner).Scan(&username, &contact, &oauth, &outgoing, &compliance, &remote, &recap)
+	if err != nil {
+		return nil, err
+	}
+	var blockers []string
+	for _, v := range []struct {
+		blocked bool
+		id      string
+	}{
+		{contact, "shared_team_contact"}, {oauth, "personal_oauth_client"}, {outgoing, "outgoing_oauth"}, {compliance, "compliance_record"}, {remote, "remote_integration"}, {recap, "unclassified_recap"},
+	} {
+		if v.blocked {
+			blockers = append(blockers, v.id)
+		}
+	}
+	if err := checkDeletionBotDMs(ctx, q, owner); errors.Is(err, store.ErrAccountDeletionConflict) {
+		blockers = append(blockers, "unclassified_bot_dm")
+	} else if err != nil {
+		return nil, err
+	}
+	if err := classifyGitHubMetadata(ctx, q, nil, owner, username); errors.Is(err, errUnknownGitHubMetadata) {
+		blockers = append(blockers, "unclassified_github")
+	} else if err != nil {
+		return nil, err
+	}
+	return blockers, nil
 }

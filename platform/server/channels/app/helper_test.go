@@ -94,6 +94,7 @@ func setupTestHelper(dbStore store.Store, sqlStore *sqlstore.SqlStore, sqlSettin
 	require.NoError(tb, err)
 
 	if sqlStore != nil {
+		require.NoError(tb, sqlstore.WithVerifiedDeletionNamespace(configStore.TryLockAccountDeletion, deletionStoreTestNamespace)(sqlStore))
 		require.NoError(tb, sqlstore.WithServiceSettings(func() *model.ServiceSettings { return &configStore.Get().ServiceSettings })(sqlStore))
 	}
 
@@ -841,4 +842,9 @@ const anonymousCallerId = ""
 func (th *TestHelper) emptyContextWithCallerID(callerID string) request.CTX {
 	ctx := model.WithCallerID(request.EmptyContext(th.App.Log()).Context(), callerID)
 	return request.EmptyContext(th.App.Log()).WithContext(ctx)
+}
+
+// Private store tests exercise authorization and crash recovery independently of a deployment.
+func deletionStoreTestNamespace() (*model.AccountFileNamespace, error) {
+	return &model.AccountFileNamespace{StorageID: strings.Repeat("f", 64), Prefix: "disposable"}, nil
 }

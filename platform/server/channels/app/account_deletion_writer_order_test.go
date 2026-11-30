@@ -65,7 +65,7 @@ func TestAccountDeletionOrdinaryWriterOrder(t *testing.T) {
 					}
 				case "fileinfo", "minipreview":
 					table = "fileinfo"
-					file := &model.FileInfo{CreatorId: owner, Path: "files/sample", Name: "sample"}
+					file := &model.FileInfo{CreatorId: owner, Path: "files/" + owner + "/sample", Name: "sample"}
 					if kind == "minipreview" {
 						_, err := st.FileInfo().Save(rctx, file)
 						require.NoError(t, err)

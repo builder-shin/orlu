@@ -21,6 +21,7 @@ import (
 )
 
 type RateLimiter struct {
+	anonymousReceiptPath string
 	throttledRateLimiter *throttled.GCRARateLimiterCtx
 	useAuth              bool
 	useIP                bool
@@ -54,6 +55,9 @@ func NewRateLimiter(settings *model.RateLimitSettings, trustedProxyIPHeader []st
 }
 
 func (rl *RateLimiter) GenerateKey(r *http.Request) string {
+	if rl.anonymousReceiptPath != "" && r.Method == http.MethodPost && r.URL.Path == rl.anonymousReceiptPath {
+		return "deletion-receipt:" + utils.GetIPAddress(r, rl.trustedProxyIPHeader)
+	}
 	key := ""
 
 	if rl.useAuth {

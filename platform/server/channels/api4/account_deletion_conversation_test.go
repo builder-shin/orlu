@@ -32,6 +32,10 @@ func TestDeletionConversationHTTP(t *testing.T) {
 		sqlDB = mainHelper.GetSQLStore()
 	}
 	th.InitBasic(t)
+	require.NoError(t, sqlstore.WithVerifiedDeletionNamespace(th.Server.Platform().GetConfigStore().TryLockAccountDeletion, func() (*model.AccountFileNamespace, error) {
+		return &model.AccountFileNamespace{StorageID: strings.Repeat("f", 64), Prefix: "disposable"}, nil
+	})(sqlDB))
+	t.Cleanup(func() { require.NoError(t, sqlstore.WithVerifiedDeletionNamespace(nil, nil)(sqlDB)) })
 	require.NoError(t, sqlstore.WithServiceSettings(func() *model.ServiceSettings { return &th.App.Config().ServiceSettings })(sqlDB))
 	t.Cleanup(func() { require.NoError(t, sqlstore.WithServiceSettings(nil)(sqlDB)) })
 	th.LoginBasic(t)

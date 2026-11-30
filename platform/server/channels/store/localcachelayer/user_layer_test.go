@@ -14,6 +14,7 @@ import (
 	"github.com/builder-shin/orlu/platform/server/channels/store"
 	"github.com/builder-shin/orlu/platform/server/channels/store/storetest"
 	"github.com/builder-shin/orlu/platform/server/channels/store/storetest/mocks"
+	"github.com/builder-shin/orlu/platform/server/platform/services/cache"
 	cmocks "github.com/builder-shin/orlu/platform/server/platform/services/cache/mocks"
 	"github.com/builder-shin/orlu/platform/server/public/model"
 	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
@@ -461,4 +462,30 @@ func TestSharedProfileFieldsCannotRefillAfterDeletion(t *testing.T) {
 	unavailable.On("Purge").Return(context.DeadlineExceeded)
 	layer.propertyFieldCache = unavailable
 	require.ErrorIs(t, layer.AccountDeletion().FlushMetadataCaches(id), context.DeadlineExceeded)
+}
+
+func TestGroupRenameFencesOldChannelCacheFill(t *testing.T) {
+	st := getMockStore(t)
+	r := request.TestContext(t)
+	layer, err := NewLocalCacheLayer(st, nil, nil, getMockCacheProvider(), mlog.CreateConsoleTestLogger(t))
+	require.NoError(t, err)
+	user := &model.User{Id: model.NewId(), Username: "renamed"}
+	channel := &model.Channel{Id: model.NewId(), Type: model.ChannelTypeGroup, Name: model.NewId(), DisplayName: "new title"}
+	old := *channel
+	old.DisplayName = "old title"
+	st.User().(*mocks.UserStore).On("Update", mock.Anything, user, false).Return(&model.UserUpdate{New: user, RenamedGroupIDs: []string{channel.Id}}, nil)
+	st.Channel().(*mocks.ChannelStore).On("GetChannelOfType", mock.Anything, channel.Id, model.ChannelTypeGroup).Return(channel, nil)
+	before := layer.metadataFills.generation.Load()
+	layer.cacheMetadata(before, layer.channelByIdCache, channel.Id, &old)
+	layer.cacheMetadata(before, layer.channelByNameCache, channel.Name, &old)
+	_, err = layer.User().Update(r, user, false)
+	require.NoError(t, err)
+	for _, c := range []struct {
+		cache cache.Cache
+		key   string
+	}{{layer.channelByIdCache, channel.Id}, {layer.channelByNameCache, channel.Name}} {
+		layer.cacheMetadata(before, c.cache, c.key, &old)
+		var value *model.Channel
+		require.Error(t, c.cache.Get(c.key, &value))
+	}
 }

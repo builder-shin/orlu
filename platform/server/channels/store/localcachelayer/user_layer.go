@@ -404,3 +404,42 @@ func isEmptyOptions(options *model.UserGetOptions) bool {
 	}
 	return false
 }
+
+func (s *LocalCacheUserStore) Update(r request.CTX, user *model.User, trusted bool) (*model.UserUpdate, error) {
+	change, err := s.UserStore.Update(r, user, trusted)
+	if err == nil {
+		s.invalidateRenamedGroups(r, change)
+	}
+	return change, err
+}
+
+func (s *LocalCacheUserStore) ConvertBotToUser(r request.CTX, checked *model.User, patch *model.UserPatch, opts store.BotToUserOptions) (*model.UserUpdate, []*model.Session, error) {
+	change, revoked, err := s.UserStore.ConvertBotToUser(r, checked, patch, opts)
+	if err == nil {
+		s.invalidateRenamedGroups(r, change)
+	}
+	return change, revoked, err
+}
+
+// Advance the generation before evicting so an overlapping reader cannot fill
+// either key again from its old SQL snapshot. This also covers direct store callers.
+func (s *LocalCacheUserStore) invalidateRenamedGroups(r request.CTX, change *model.UserUpdate) {
+	if change == nil || len(change.RenamedGroupIDs) == 0 {
+		return
+	}
+	root := s.rootStore
+	root.metadataFills.mu.Lock()
+	root.metadataFills.generation.Add(1)
+	root.metadataFills.mu.Unlock()
+	for _, id := range change.RenamedGroupIDs {
+		root.Channel().InvalidateChannel(id)
+		ch, err := root.Store.Channel().GetChannelOfType(store.RequestContextWithMaster(r), id, model.ChannelTypeGroup)
+		if err != nil {
+			// The rename committed. Without the immutable team/name lookup key, evict
+			// the name cache so that subsequent reads fetch committed metadata.
+			root.doClearCacheCluster(root.channelByNameCache)
+			continue
+		}
+		root.Channel().InvalidateChannelByName(ch.TeamId, ch.Name)
+	}
+}

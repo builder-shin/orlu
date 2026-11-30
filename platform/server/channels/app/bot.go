@@ -247,6 +247,7 @@ func (a *App) PatchBot(rctx request.CTX, botUserId string, botPatch *model.BotPa
 	}
 	a.InvalidateCacheForUser(user.Id)
 
+	a.notifyRenamedGroups(rctx, userUpdate.RenamedGroupIDs)
 	ruser := userUpdate.New
 	a.sendUpdatedUserEvent(ruser)
 
