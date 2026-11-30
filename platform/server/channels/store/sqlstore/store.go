@@ -827,6 +827,10 @@ func (ss *SqlStore) Status() store.StatusStore {
 	return ss.stores.status
 }
 
+func (ss *SqlStore) AccountDeletion() store.AccountDeletionStore {
+	return &SqlAccountDeletionStore{SqlStore: ss}
+}
+
 func (ss *SqlStore) AccountFileWrite() store.AccountFileWriteStore {
 	return &SqlAccountFileWriteStore{SqlStore: ss}
 }

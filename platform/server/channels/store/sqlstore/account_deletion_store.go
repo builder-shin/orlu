@@ -4,8 +4,13 @@
 package sqlstore
 
 import (
+	"context"
 	"database/sql"
 	"errors"
+	"regexp"
+	"time"
+
+	"github.com/jmoiron/sqlx"
 
 	"github.com/builder-shin/orlu/platform/server/channels/store"
 	"github.com/builder-shin/orlu/platform/server/public/model"
@@ -66,4 +71,141 @@ func (s *SqlUserStore) GetAccountDeletionBlockers(rctx request.CTX, userID strin
 		blockers = append(blockers, model.AccountDeletionNoResourceCustodian)
 	}
 	return blockers, nil
+}
+
+type SqlAccountDeletionStore struct{ *SqlStore }
+
+// Jobs.Data uses the existing string-valued job representation. Always filter
+// by the reserved type before interpreting its private fields as timestamps.
+const deletionJobType = "type='" + model.JobTypeAccountDeletion + "'"
+const deletionNow = "floor(extract(epoch FROM statement_timestamp()) * 1000)::bigint"
+const deletionDue = `data->>'phase'='` + model.AccountDeletionPhaseFrozen + `' AND CASE
+	WHEN ` + deletionJobType + ` AND status='pending' THEN (data->>'next_attempt_at')::bigint <= ` + deletionNow + `
+	WHEN ` + deletionJobType + ` AND status='in_progress' THEN (data->>'lease_until')::bigint <= ` + deletionNow + `
+	ELSE false END`
+
+var deletionReceiptHashPattern = regexp.MustCompile(`^[0-9a-f]{64}$`)
+
+func (s *SqlAccountDeletionStore) ListRunnable(rctx request.CTX, limit int) ([]string, error) {
+	if limit < 1 || limit > 1000 {
+		return nil, store.NewErrInvalidInput("AccountDeletion", "limit", limit)
+	}
+	var ids []string
+	err := s.GetMaster().SelectContext(rctx.Context(), &ids, "SELECT id FROM jobs WHERE "+deletionJobType+" AND "+deletionDue+" ORDER BY createat, id LIMIT $1", limit)
+	return ids, err
+}
+
+// Take the lock before evaluating the clock in the next statement. A writer
+// may wait behind a plain SELECT FOR UPDATE until its lease has expired, even
+// when the blocker never changes the row.
+func (s *SqlAccountDeletionStore) withLockedJob(rctx request.CTX, jobID string, update func(context.Context, *sqlx.Tx) error) error {
+	db := s.GetMaster()
+	ctx, cancel := context.WithTimeout(rctx.Context(), db.queryTimeout)
+	defer cancel()
+	tx, err := db.DB().BeginTxx(ctx, nil)
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	var lock int
+	err = tx.QueryRowContext(ctx, "SELECT 1 FROM jobs WHERE id=$1 AND "+deletionJobType+" FOR UPDATE", jobID).Scan(&lock)
+	if err == nil {
+		err = update(ctx, tx)
+	}
+	if errors.Is(err, sql.ErrNoRows) {
+		return store.ErrAccountDeletionLeaseLost
+	}
+	if err != nil {
+		return err
+	}
+	return tx.Commit()
+}
+
+func (s *SqlAccountDeletionStore) Claim(rctx request.CTX, jobID, workerNonce string, leaseDuration time.Duration) (*model.AccountDeletionProgress, error) {
+	if !model.IsValidId(jobID) || !model.IsValidId(workerNonce) || leaseDuration < time.Millisecond || leaseDuration > 24*time.Hour {
+		return nil, store.NewErrInvalidInput("AccountDeletion", "claim", nil)
+	}
+	var op model.AccountDeletionProgress
+	err := s.withLockedJob(rctx, jobID, func(ctx context.Context, tx *sqlx.Tx) error {
+		const claim = `UPDATE jobs SET status='in_progress',
+			startat=COALESCE(NULLIF(startat,0),` + deletionNow + `), lastactivityat=` + deletionNow + `,
+			data=(data-'fixed_error_code'-'next_attempt_at') || jsonb_build_object(
+				'lease_generation', ((data->>'lease_generation')::bigint+1)::text,
+				'lease_owner', $2::text, 'lease_until', (` + deletionNow + `+$3::bigint)::text)
+			WHERE id=$1 AND ` + deletionDue + ` AND (data->>'lease_owner') IS DISTINCT FROM $2
+			RETURNING id, data->>'lease_owner', (data->>'lease_generation')::bigint, (data->>'lease_until')::bigint,
+				data->>'user_id', data->>'phase', data->>'cursor'`
+		return tx.QueryRowContext(ctx, claim, jobID, workerNonce, leaseDuration.Milliseconds()).Scan(
+			&op.Lease.JobID, &op.Lease.Owner, &op.Lease.Generation, &op.Lease.Until, &op.UserID, &op.Phase, &op.Cursor)
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &op, nil
+}
+
+// Call only with the target job locked. The expiry comes from persistent state,
+// so changing Until on the caller's copy cannot extend its authority.
+const deletionOwnsLease = ` WHERE id=$1 AND status='in_progress' AND data->>'lease_owner'=$2
+	AND data->>'lease_generation'=$3::bigint::text AND (data->>'lease_until')::bigint > ` + deletionNow + ` RETURNING 1`
+
+func (s *SqlAccountDeletionStore) Checkpoint(rctx request.CTX, lease model.AccountDeletionLease, phase, cursor string) error {
+	if phase != model.AccountDeletionPhaseFrozen || (cursor != "" && !model.IsValidId(cursor)) {
+		return store.NewErrInvalidInput("AccountDeletion", "checkpoint", nil)
+	}
+	return s.withLockedJob(rctx, lease.JobID, func(ctx context.Context, tx *sqlx.Tx) error {
+		var changed int
+		return tx.QueryRowContext(ctx, `UPDATE jobs SET lastactivityat=`+deletionNow+`,
+			data=data || jsonb_build_object('phase',$4::text,'cursor',$5::text)`+deletionOwnsLease,
+			lease.JobID, lease.Owner, lease.Generation, phase, cursor).Scan(&changed)
+	})
+}
+
+func (s *SqlAccountDeletionStore) ScheduleRetry(rctx request.CTX, lease model.AccountDeletionLease, errorCode string, retryAfter time.Duration) error {
+	if errorCode != model.AccountDeletionErrorTransient || retryAfter < 0 || retryAfter > 24*time.Hour {
+		return store.NewErrInvalidInput("AccountDeletion", "retry", nil)
+	}
+	return s.withLockedJob(rctx, lease.JobID, func(ctx context.Context, tx *sqlx.Tx) error {
+		var changed int
+		return tx.QueryRowContext(ctx, `UPDATE jobs SET status='pending', lastactivityat=`+deletionNow+`,
+			data=(data-'lease_owner'-'lease_until') || jsonb_build_object(
+				'fixed_error_code',$4::text,'next_attempt_at',(`+deletionNow+`+$5::bigint)::text)`+deletionOwnsLease,
+			lease.JobID, lease.Owner, lease.Generation, errorCode, retryAfter.Milliseconds()).Scan(&changed)
+	})
+}
+
+func (s *SqlAccountDeletionStore) LookupReceipt(rctx request.CTX, receiptHash string) (*model.AccountDeletionStatusResponse, error) {
+	if !deletionReceiptHashPattern.MatchString(receiptHash) {
+		return nil, store.NewErrInvalidInput("AccountDeletion", "receipt_hash", nil)
+	}
+	// Only a scrubbed success row may expose completion. Finalize will set
+	// LastActivityAt to its commit-time completion timestamp and remove the
+	// identity, cursor, and lease fields together.
+	const retentionMillis = (30 * 24 * time.Hour) / time.Millisecond
+	const lookup = `SELECT CASE WHEN status='in_progress' THEN 'processing'
+			WHEN status='success' THEN 'completed'
+			WHEN data->>'fixed_error_code' IS NOT NULL THEN 'retrying' ELSE 'pending' END,
+		(data->>'requested_at')::bigint, CASE WHEN status='success' THEN lastactivityat ELSE 0 END
+		FROM jobs WHERE ` + deletionJobType + ` AND data->>'receipt_hash'=$1 AND (
+			status IN ('pending','in_progress') OR (status='success'
+				AND data-'receipt_hash'-'requested_at'='{}'::jsonb
+				AND lastactivityat >= (data->>'requested_at')::bigint
+				AND lastactivityat <= ` + deletionNow + ` AND lastactivityat > ` + deletionNow + `-$2::bigint))`
+	// The ordinary SQL trace wrapper logs bound arguments. Use the primary
+	// handle directly so the receipt hash never reaches that logger.
+	db := s.GetMaster()
+	ctx, cancel := context.WithTimeout(rctx.Context(), db.queryTimeout)
+	defer cancel()
+	var result model.AccountDeletionStatusResponse
+	err := db.DB().QueryRowContext(ctx, lookup, receiptHash, int64(retentionMillis)).Scan(&result.Status, &result.RequestedAt, &result.CompletedAt)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, store.NewErrNotFound("AccountDeletion", "")
+	}
+	if err != nil {
+		return nil, err
+	}
+	if result.Status == model.AccountDeletionCompleted {
+		result.ExpiresAt = result.CompletedAt + int64(retentionMillis)
+	}
+	return &result, nil
 }

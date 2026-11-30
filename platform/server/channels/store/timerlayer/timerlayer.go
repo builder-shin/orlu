@@ -19,6 +19,7 @@ type TimerLayer struct {
 	store.Store
 	Metrics                         einterfaces.MetricsInterface
 	AccessControlPolicyStore        store.AccessControlPolicyStore
+	AccountDeletionStore            store.AccountDeletionStore
 	AccountFileWriteStore           store.AccountFileWriteStore
 	AttributesStore                 store.AttributesStore
 	AuditStore                      store.AuditStore
@@ -82,6 +83,10 @@ type TimerLayer struct {
 
 func (s *TimerLayer) AccessControlPolicy() store.AccessControlPolicyStore {
 	return s.AccessControlPolicyStore
+}
+
+func (s *TimerLayer) AccountDeletion() store.AccountDeletionStore {
+	return s.AccountDeletionStore
 }
 
 func (s *TimerLayer) AccountFileWrite() store.AccountFileWriteStore {
@@ -322,6 +327,11 @@ func (s *TimerLayer) Webhook() store.WebhookStore {
 
 type TimerLayerAccessControlPolicyStore struct {
 	store.AccessControlPolicyStore
+	Root *TimerLayer
+}
+
+type TimerLayerAccountDeletionStore struct {
+	store.AccountDeletionStore
 	Root *TimerLayer
 }
 
@@ -792,6 +802,86 @@ func (s *TimerLayerAccessControlPolicyStore) SetMembershipAutoAdd(rctx request.C
 		s.Root.Metrics.ObserveStoreMethodDuration("AccessControlPolicyStore.SetMembershipAutoAdd", success, elapsed)
 	}
 	return result, err
+}
+
+func (s *TimerLayerAccountDeletionStore) Checkpoint(rctx request.CTX, lease model.AccountDeletionLease, phase string, cursor string) error {
+	start := time.Now()
+
+	err := s.AccountDeletionStore.Checkpoint(rctx, lease, phase, cursor)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountDeletionStore.Checkpoint", success, elapsed)
+	}
+	return err
+}
+
+func (s *TimerLayerAccountDeletionStore) Claim(rctx request.CTX, jobID string, workerNonce string, leaseDuration time.Duration) (*model.AccountDeletionProgress, error) {
+	start := time.Now()
+
+	result, err := s.AccountDeletionStore.Claim(rctx, jobID, workerNonce, leaseDuration)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountDeletionStore.Claim", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerAccountDeletionStore) ListRunnable(rctx request.CTX, limit int) ([]string, error) {
+	start := time.Now()
+
+	result, err := s.AccountDeletionStore.ListRunnable(rctx, limit)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountDeletionStore.ListRunnable", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerAccountDeletionStore) LookupReceipt(rctx request.CTX, receiptHash string) (*model.AccountDeletionStatusResponse, error) {
+	start := time.Now()
+
+	result, err := s.AccountDeletionStore.LookupReceipt(rctx, receiptHash)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountDeletionStore.LookupReceipt", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerAccountDeletionStore) ScheduleRetry(rctx request.CTX, lease model.AccountDeletionLease, errorCode string, retryAfter time.Duration) error {
+	start := time.Now()
+
+	err := s.AccountDeletionStore.ScheduleRetry(rctx, lease, errorCode, retryAfter)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountDeletionStore.ScheduleRetry", success, elapsed)
+	}
+	return err
 }
 
 func (s *TimerLayerAccountFileWriteStore) Bind(rctx request.CTX, op *model.AccountFileWrite, uploadID string) error {
@@ -15710,6 +15800,7 @@ func New(childStore store.Store, metrics einterfaces.MetricsInterface) *TimerLay
 	}
 
 	newStore.AccessControlPolicyStore = &TimerLayerAccessControlPolicyStore{AccessControlPolicyStore: childStore.AccessControlPolicy(), Root: &newStore}
+	newStore.AccountDeletionStore = &TimerLayerAccountDeletionStore{AccountDeletionStore: childStore.AccountDeletion(), Root: &newStore}
 	newStore.AccountFileWriteStore = &TimerLayerAccountFileWriteStore{AccountFileWriteStore: childStore.AccountFileWrite(), Root: &newStore}
 	newStore.AttributesStore = &TimerLayerAttributesStore{AttributesStore: childStore.Attributes(), Root: &newStore}
 	newStore.AuditStore = &TimerLayerAuditStore{AuditStore: childStore.Audit(), Root: &newStore}

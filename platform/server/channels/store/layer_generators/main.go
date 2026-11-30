@@ -254,6 +254,9 @@ func generateLayer(name, templateFile string) ([]byte, error) {
 		"joinParamsWithTypeOutsideStore": func(params []methodParam) string {
 			paramsWithType := []string{}
 			for _, param := range params {
+				if name == "RetryLayer" && param.Type == "time.Duration" {
+					param.Type = "timepkg.Duration"
+				}
 				switch param.Type {
 				case "ChannelSearchOpts", "UserGetByIdsOpts", "ThreadMembershipOpts", "GetPolicyOptions":
 					paramsWithType = append(paramsWithType, fmt.Sprintf("%s store.%s", param.Name, param.Type))

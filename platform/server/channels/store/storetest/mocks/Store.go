@@ -40,6 +40,26 @@ func (_m *Store) AccessControlPolicy() store.AccessControlPolicyStore {
 	return r0
 }
 
+// AccountDeletion provides a mock function with no fields
+func (_m *Store) AccountDeletion() store.AccountDeletionStore {
+	ret := _m.Called()
+
+	if len(ret) == 0 {
+		panic("no return value specified for AccountDeletion")
+	}
+
+	var r0 store.AccountDeletionStore
+	if rf, ok := ret.Get(0).(func() store.AccountDeletionStore); ok {
+		r0 = rf()
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(store.AccountDeletionStore)
+		}
+	}
+
+	return r0
+}
+
 // AccountFileWrite provides a mock function with no fields
 func (_m *Store) AccountFileWrite() store.AccountFileWriteStore {
 	ret := _m.Called()

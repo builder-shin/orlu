@@ -20,6 +20,7 @@ import (
 type RetryLayer struct {
 	store.Store
 	AccessControlPolicyStore        store.AccessControlPolicyStore
+	AccountDeletionStore            store.AccountDeletionStore
 	AccountFileWriteStore           store.AccountFileWriteStore
 	AttributesStore                 store.AttributesStore
 	AuditStore                      store.AuditStore
@@ -83,6 +84,10 @@ type RetryLayer struct {
 
 func (s *RetryLayer) AccessControlPolicy() store.AccessControlPolicyStore {
 	return s.AccessControlPolicyStore
+}
+
+func (s *RetryLayer) AccountDeletion() store.AccountDeletionStore {
+	return s.AccountDeletionStore
 }
 
 func (s *RetryLayer) AccountFileWrite() store.AccountFileWriteStore {
@@ -323,6 +328,11 @@ func (s *RetryLayer) Webhook() store.WebhookStore {
 
 type RetryLayerAccessControlPolicyStore struct {
 	store.AccessControlPolicyStore
+	Root *RetryLayer
+}
+
+type RetryLayerAccountDeletionStore struct {
+	store.AccountDeletionStore
 	Root *RetryLayer
 }
 
@@ -827,6 +837,111 @@ func (s *RetryLayerAccessControlPolicyStore) SetMembershipAutoAdd(rctx request.C
 		if tries >= 3 {
 			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
 			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerAccountDeletionStore) Checkpoint(rctx request.CTX, lease model.AccountDeletionLease, phase string, cursor string) error {
+
+	tries := 0
+	for {
+		err := s.AccountDeletionStore.Checkpoint(rctx, lease, phase, cursor)
+		if err == nil {
+			return nil
+		}
+		if !isRepeatableError(err) {
+			return err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerAccountDeletionStore) Claim(rctx request.CTX, jobID string, workerNonce string, leaseDuration timepkg.Duration) (*model.AccountDeletionProgress, error) {
+
+	tries := 0
+	for {
+		result, err := s.AccountDeletionStore.Claim(rctx, jobID, workerNonce, leaseDuration)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerAccountDeletionStore) ListRunnable(rctx request.CTX, limit int) ([]string, error) {
+
+	tries := 0
+	for {
+		result, err := s.AccountDeletionStore.ListRunnable(rctx, limit)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerAccountDeletionStore) LookupReceipt(rctx request.CTX, receiptHash string) (*model.AccountDeletionStatusResponse, error) {
+
+	tries := 0
+	for {
+		result, err := s.AccountDeletionStore.LookupReceipt(rctx, receiptHash)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerAccountDeletionStore) ScheduleRetry(rctx request.CTX, lease model.AccountDeletionLease, errorCode string, retryAfter timepkg.Duration) error {
+
+	tries := 0
+	for {
+		err := s.AccountDeletionStore.ScheduleRetry(rctx, lease, errorCode, retryAfter)
+		if err == nil {
+			return nil
+		}
+		if !isRepeatableError(err) {
+			return err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return err
 		}
 		timepkg.Sleep(100 * timepkg.Millisecond)
 	}
@@ -19813,6 +19928,7 @@ func New(childStore store.Store) *RetryLayer {
 	}
 
 	newStore.AccessControlPolicyStore = &RetryLayerAccessControlPolicyStore{AccessControlPolicyStore: childStore.AccessControlPolicy(), Root: &newStore}
+	newStore.AccountDeletionStore = &RetryLayerAccountDeletionStore{AccountDeletionStore: childStore.AccountDeletion(), Root: &newStore}
 	newStore.AccountFileWriteStore = &RetryLayerAccountFileWriteStore{AccountFileWriteStore: childStore.AccountFileWrite(), Root: &newStore}
 	newStore.AttributesStore = &RetryLayerAttributesStore{AttributesStore: childStore.Attributes(), Root: &newStore}
 	newStore.AuditStore = &RetryLayerAuditStore{AuditStore: childStore.Audit(), Root: &newStore}

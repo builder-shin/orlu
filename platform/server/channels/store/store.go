@@ -45,6 +45,7 @@ type Store interface {
 	Token() TokenStore
 	Emoji() EmojiStore
 	Status() StatusStore
+	AccountDeletion() AccountDeletionStore
 	AccountFileWrite() AccountFileWriteStore
 	FileInfo() FileInfoStore
 	UploadSession() UploadSessionStore
@@ -105,6 +106,14 @@ type Store interface {
 	TemporaryPost() TemporaryPostStore
 	ChannelJoinRequest() ChannelJoinRequestStore
 	HealthFinding() HealthFindingStore
+}
+
+type AccountDeletionStore interface {
+	ListRunnable(rctx request.CTX, limit int) ([]string, error)
+	Claim(rctx request.CTX, jobID string, workerNonce string, leaseDuration time.Duration) (*model.AccountDeletionProgress, error)
+	Checkpoint(rctx request.CTX, lease model.AccountDeletionLease, phase string, cursor string) error
+	ScheduleRetry(rctx request.CTX, lease model.AccountDeletionLease, errorCode string, retryAfter time.Duration) error
+	LookupReceipt(rctx request.CTX, receiptHash string) (*model.AccountDeletionStatusResponse, error)
 }
 
 type AccountFileWriteStore interface {
