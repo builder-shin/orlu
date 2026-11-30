@@ -1,0 +1,5 @@
+App icon master (logo.png)
+Edit only the outer background of the selected logo. Remove all white margins and extend the existing vivid red-to-deep-red gradient to all four square edges and corners. Preserve the infinity ribbon's geometry, white/pink/red gradient, lighting, shadow, position, and relative size. Opaque full-bleed square artwork; no border, inset rounded tile, text, or watermark.
+
+Android adaptive artwork (orlu-adaptive-icon-red.png)
+Use the full-bleed red master and reduce the centered infinity ribbon and its shadow to 59.26% of their original dimensions. The ribbon spans about 35.5% of the full 108dp canvas width, preserving the installed icon's visual size after the launcher mask. Continue the red gradient to all edges. No white margin, transparency, rim, inset tile, text, or watermark.
