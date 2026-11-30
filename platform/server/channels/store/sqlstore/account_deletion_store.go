@@ -43,6 +43,10 @@ const deletionNeedsCustodian = `NOT EXISTS (SELECT 1 FROM system_admins a WHERE 
        OR EXISTS (SELECT 1 FROM commands WHERE creatorid=u.id AND deleteat=0)
        OR EXISTS (SELECT 1 FROM channelbookmarks WHERE ownerid=u.id AND deleteat=0))`
 
+// A callback response would execute as its new creator. A disabled hook can
+// be reactivated, so both states require the owner to resolve the integration.
+const deletionOutgoingHookOwners = "SELECT creatorid FROM outgoingwebhooks WHERE creatorid IS NOT NULL"
+
 func (s *SqlUserStore) GetAccountDeletionBlockers(rctx request.CTX, userID string, mfaEnabled bool) ([]string, error) {
 	db := s.GetMaster()
 	ctx, cancel := context.WithTimeout(rctx.Context(), db.queryTimeout)
@@ -60,10 +64,10 @@ func accountDeletionBlockers(ctx context.Context, q sqlx.QueryerContext, userID 
             COALESCE(u.authservice,'') NOT IN ('','email') OR COALESCE(u.password,'')=''
                 OR NOT EXISTS (SELECT FROM active_humans h WHERE h.id=u.id)
                 OR (COALESCE(u.mfaactive,false) AND NOT $3),
-            ` + deletionNeedsCustodian + `
+            ` + deletionNeedsCustodian + ", u.id IN (" + deletionOutgoingHookOwners + `)
         FROM users u WHERE u.id=$2 AND u.deleteat=0`
-	var systemAdmin, lastTeamAdmin, unsupportedAuth, noCustodian bool
-	err := q.QueryRowxContext(ctx, query, deletionRoleSeparators, userID, mfaEnabled).Scan(&systemAdmin, &lastTeamAdmin, &unsupportedAuth, &noCustodian)
+	var systemAdmin, lastTeamAdmin, unsupportedAuth, noCustodian, outgoingHook bool
+	err := q.QueryRowxContext(ctx, query, deletionRoleSeparators, userID, mfaEnabled).Scan(&systemAdmin, &lastTeamAdmin, &unsupportedAuth, &noCustodian, &outgoingHook)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, store.NewErrNotFound("User", userID)
 	}
@@ -83,6 +87,9 @@ func accountDeletionBlockers(ctx context.Context, q sqlx.QueryerContext, userID 
 	}
 	if noCustodian {
 		blockers = append(blockers, model.AccountDeletionNoResourceCustodian)
+	}
+	if outgoingHook {
+		blockers = append(blockers, model.AccountDeletionOutgoingWebhook)
 	}
 	return blockers, nil
 }
@@ -191,6 +198,21 @@ func (s *SqlAccountDeletionStore) ScheduleRetry(rctx request.CTX, lease model.Ac
 	})
 }
 
+const retentionMillis = (30 * 24 * time.Hour) / time.Millisecond
+
+// The private worker removes only anonymous, terminal receipts. Expiry is
+// independent of generic job retention and the original request time.
+func (s *SqlAccountDeletionStore) PruneExpiredReceipts(r request.CTX) (int64, error) {
+	result, err := s.GetMaster().DB().ExecContext(r.Context(), `DELETE FROM jobs WHERE id IN (
+		SELECT id FROM jobs WHERE `+deletionJobType+` AND status='success' AND data ? 'receipt_hash' AND data ? 'requested_at'
+		AND data-'receipt_hash'-'requested_at'='{}'::jsonb AND lastactivityat <= `+deletionNow+`-$1::bigint
+		ORDER BY lastactivityat,id LIMIT 256 FOR UPDATE SKIP LOCKED)`, int64(retentionMillis))
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected()
+}
+
 func (s *SqlAccountDeletionStore) LookupReceipt(rctx request.CTX, receiptHash string) (*model.AccountDeletionStatusResponse, error) {
 	if !deletionReceiptHashPattern.MatchString(receiptHash) {
 		return nil, store.NewErrInvalidInput("AccountDeletion", "receipt_hash", nil)
@@ -198,7 +220,7 @@ func (s *SqlAccountDeletionStore) LookupReceipt(rctx request.CTX, receiptHash st
 	// Only a scrubbed success row may expose completion. Finalize will set
 	// LastActivityAt to its commit-time completion timestamp and remove the
 	// identity, cursor, and lease fields together.
-	const retentionMillis = (30 * 24 * time.Hour) / time.Millisecond
+
 	const lookup = `SELECT ` + deletionStatus + `,
 		(data->>'requested_at')::bigint, CASE WHEN status='success' THEN lastactivityat ELSE 0 END
 		FROM jobs WHERE ` + deletionJobType + ` AND data->>'receipt_hash'=$1 AND (

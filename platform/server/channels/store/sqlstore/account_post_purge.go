@@ -35,7 +35,7 @@ func (s *SqlAccountDeletionStore) PurgePostBatch(r request.CTX, l model.AccountD
 			var c checkpoint
 			err := tx.QueryRowContext(ctx, `SELECT COALESCE(data->>'post_batch',''),COALESCE(data->>'post_clean','false')::boolean,
 				COALESCE(data->>'post_relations_clean','false')::boolean FROM jobs WHERE id=$1 AND data->>'file_clean'='true'
-				AND data->>'file_storage'=$2 AND COALESCE(data->>'file_prefix','')=$3 AND `+supportedFileSearchSQL,
+				AND data->>'file_storage'=$2 AND COALESCE(data->>'file_prefix','')=$3 AND `+supportedDeletionRemote+` AND `+supportedFileSearchSQL,
 				l.JobID, verified.StorageID, verified.Prefix).Scan(&c.pending, &c.clean, &c.related)
 			return c, err
 		}
@@ -75,7 +75,7 @@ func (s *SqlAccountDeletionStore) PurgePostBatch(r request.CTX, l model.AccountD
 			return nil
 		}
 		if !initial.related {
-			if err := purgePostRelations(ctx, tx, owner, l.JobID, batch); err != nil {
+			if err := purgePostRelations(ctx, tx, owner, l.JobID, s.importDirectory(), batch); err != nil {
 				return err
 			}
 			if batch.Token == "" {
@@ -298,7 +298,11 @@ func purgeLegacyPostNames(ctx context.Context, tx *sqlx.Tx, owner, job string, b
 
 // Select only typed FI slots. A detached historical ID may since have been
 // reused by an independent owner. The live primary row wins in that case.
-func purgePostRelations(ctx context.Context, tx *sqlx.Tx, owner, job string, batch *model.AccountPostPurgeBatch) error {
+const addedAccountPost = `(type IN ('system_add_to_channel','system_add_guest_to_chan','system_add_to_team') AND props->>'addedUserId'=$1)`
+const removedAccountPost = `(type IN ('system_remove_from_channel','system_remove_from_team') AND props->>'removedUserId'=$1)`
+const accountPostAttribution = addedAccountPost + " OR " + removedAccountPost + ` OR props->>'deleteBy'=$1 OR props->>'ai_generated_by'=$1`
+
+func purgePostRelations(ctx context.Context, tx *sqlx.Tx, owner, job, importDirectory string, batch *model.AccountPostPurgeBatch) error {
 	_, err := tx.ExecContext(ctx, `CREATE TEMP TABLE account_purge_fi ON COMMIT DROP AS
         SELECT f.id FROM fileinfo f LEFT JOIN posts p ON p.id=f.postid WHERE `+purgeFileOwnerSQL+`=$1
         UNION SELECT i.resourceid FROM accountdeletionfileitems i WHERE i.jobid=$2 AND i.done AND i.slot IN ('original','thumbnail','preview')
@@ -307,6 +311,20 @@ func purgePostRelations(ctx context.Context, tx *sqlx.Tx, owner, job string, bat
 		return err
 	}
 	if _, err = tx.ExecContext(ctx, `CREATE UNIQUE INDEX ON account_purge_fi(id)`); err != nil {
+		return err
+	}
+	// This installation has no reader or producer defining the historical
+	// SourcePostIds text encoding. A summary in the same channel needs a
+	// proven source before the author's post IDs disappear.
+	var unclassifiedRecap bool
+	if err := tx.GetContext(ctx, &unclassifiedRecap, `SELECT EXISTS(SELECT FROM recapchannels c JOIN recaps r ON r.id=c.recapid
+		WHERE r.userid<>$1 AND EXISTS(SELECT FROM posts p WHERE p.channelid=c.channelid AND p.userid=$1))`, owner); err != nil {
+		return err
+	}
+	if unclassifiedRecap {
+		return store.ErrAccountDeletionConflict
+	}
+	if err := purgeImportJobReferences(ctx, tx, importDirectory); err != nil {
 		return err
 	}
 	if err := purgeLegacyPostNames(ctx, tx, owner, job, batch); err != nil {
@@ -319,7 +337,7 @@ func purgePostRelations(ctx context.Context, tx *sqlx.Tx, owner, job string, bat
 
 	var changed []model.AccountPostPurgeEvent
 	if err := tx.SelectContext(ctx, &changed, `SELECT id,channelid,COALESCE(rootid,'') rootid,COALESCE(createat,0) createat,COALESCE(updateat,0) updateat,COALESCE(deleteat,0) deleteat
-        FROM posts p WHERE p.userid IS DISTINCT FROM $1 AND (`+hasFile+` OR EXISTS(SELECT FROM posts preview WHERE preview.id=p.props->>'previewed_post' AND preview.userid=$1)
+        FROM posts p WHERE p.userid IS DISTINCT FROM $1 AND (`+accountPostAttribution+` OR `+hasFile+` OR EXISTS(SELECT FROM posts preview WHERE preview.id=p.props->>'previewed_post' AND preview.userid=$1)
         OR EXISTS(SELECT FROM temporaryposts t WHERE t.postid=p.id AND `+hasFile+`) OR EXISTS(SELECT FROM reactions r WHERE r.postid=p.id AND r.userid=$1)
         OR EXISTS(SELECT FROM postacknowledgements a WHERE a.postid=p.id AND a.userid=$1)
         OR EXISTS(SELECT FROM readreceipts a WHERE a.postid=p.id AND a.userid=$1))
@@ -349,9 +367,16 @@ func purgePostRelations(ctx context.Context, tx *sqlx.Tx, owner, job string, bat
 		if _, err := tx.ExecContext(ctx, `UPDATE temporaryposts SET fileids=`+keptFiles+` WHERE postid=ANY($1) AND `+hasFile, pq.Array(ids)); err != nil {
 			return err
 		}
-		if err := tx.SelectContext(ctx, &batch.Posts, `UPDATE posts SET fileids=`+keptFiles+`,props=CASE WHEN EXISTS(SELECT FROM posts o WHERE o.id=posts.props->>'previewed_post' AND o.userid=$2) THEN props-'previewed_post' ELSE props END,updateat=GREATEST(updateat+1,`+deletionNow+`),
+		if err := tx.SelectContext(ctx, &batch.Posts, `UPDATE posts SET fileids=`+keptFiles+`,
+            message=CASE WHEN `+addedAccountPost+` OR `+removedAccountPost+` THEN '' ELSE message END,
+            props=props - (CASE WHEN `+addedAccountPost+` THEN ARRAY['addedUserId','addedUsername'] ELSE '{}'::text[] END
+                || CASE WHEN `+removedAccountPost+` THEN ARRAY['removedUserId','removedUsername'] ELSE '{}'::text[] END
+                || CASE WHEN props->>'deleteBy'=$1 THEN ARRAY['deleteBy'] ELSE '{}'::text[] END
+                || CASE WHEN props->>'ai_generated_by'=$1 THEN ARRAY['ai_generated_by','ai_generated_by_username'] ELSE '{}'::text[] END
+                || CASE WHEN EXISTS(SELECT FROM posts o WHERE o.id=posts.props->>'previewed_post' AND o.userid=$1) THEN ARRAY['previewed_post'] ELSE '{}'::text[] END),
+            updateat=GREATEST(updateat+1,`+deletionNow+`),
             hasreactions=EXISTS(SELECT FROM reactions r WHERE r.postid=posts.id AND COALESCE(r.deleteat,0)=0)
-            WHERE id=ANY($1) RETURNING id,channelid,COALESCE(rootid,'') rootid,COALESCE(createat,0) createat,updateat,COALESCE(deleteat,0) deleteat,'refresh' AS kind`, pq.Array(ids), owner); err != nil {
+            WHERE id=ANY($2) RETURNING id,channelid,COALESCE(rootid,'') rootid,COALESCE(createat,0) createat,updateat,COALESCE(deleteat,0) deleteat,'refresh' AS kind`, owner, pq.Array(ids)); err != nil {
 			return err
 		}
 		if _, err := tx.ExecContext(ctx, `UPDATE channels SET lastpostat=GREATEST(lastpostat+1,`+deletionNow+`) WHERE id=ANY($1)`, pq.Array(channels)); err != nil {

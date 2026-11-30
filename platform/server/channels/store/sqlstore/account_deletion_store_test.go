@@ -57,7 +57,6 @@ func TestAccountDeletionResourceCustodianAndLegacyRoles(t *testing.T) {
 	for _, tc := range []struct{ table, key, insert string }{
 		{"bots", "userid", "INSERT INTO bots(userid,ownerid,deleteat) VALUES ($1,$2,0)"},
 		{"incomingwebhooks", "id", "INSERT INTO incomingwebhooks(id,userid,deleteat) VALUES ($1,$2,0)"},
-		{"outgoingwebhooks", "id", "INSERT INTO outgoingwebhooks(id,creatorid,deleteat) VALUES ($1,$2,0)"},
 		{"commands", "id", "INSERT INTO commands(id,creatorid,deleteat) VALUES ($1,$2,0)"},
 		{"channelbookmarks", "id", "INSERT INTO channelbookmarks(id,ownerid,channelid,deleteat) VALUES ($1,$2,'channel',0)"},
 	} {
@@ -77,6 +76,12 @@ func TestAccountDeletionResourceCustodianAndLegacyRoles(t *testing.T) {
 		}
 		check()
 	}
+	outgoingID := model.NewId()
+	exec("INSERT INTO outgoingwebhooks(id,creatorid,deleteat) VALUES ($1,$2,0)", outgoingID, ownerID)
+	check("no_resource_custodian", "outgoing_webhook")
+	exec("UPDATE outgoingwebhooks SET deleteat=1 WHERE id=$1", outgoingID)
+	check("outgoing_webhook")
+	exec("DELETE FROM outgoingwebhooks WHERE id=$1", outgoingID)
 	exec("UPDATE users SET authservice='saml' WHERE id=$1", ownerID)
 	check("unsupported_auth")
 	exec("UPDATE users SET authservice='email' WHERE id=$1", ownerID)

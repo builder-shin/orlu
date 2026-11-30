@@ -35,6 +35,7 @@ func (s LocalCacheContentFlaggingStore) ClearCaches() {
 }
 
 func (s LocalCacheContentFlaggingStore) GetReviewerSettings() (*model.ReviewerIDsSettings, error) {
+	generation := s.rootStore.metadataFills.generation.Load()
 	var reviewerSettings *model.ReviewerIDsSettings
 
 	err := s.rootStore.doStandardReadCache(s.rootStore.contentFlaggingCache, CACHE_KEY_REVIEWER_SETTINGS, &reviewerSettings)
@@ -48,7 +49,7 @@ func (s LocalCacheContentFlaggingStore) GetReviewerSettings() (*model.ReviewerID
 	}
 
 	if reviewerSettings != nil {
-		s.rootStore.doStandardAddToCache(s.rootStore.contentFlaggingCache, CACHE_KEY_REVIEWER_SETTINGS, reviewerSettings)
+		s.rootStore.cacheMetadata(generation, s.rootStore.contentFlaggingCache, CACHE_KEY_REVIEWER_SETTINGS, reviewerSettings)
 	}
 	return reviewerSettings, nil
 }

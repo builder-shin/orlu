@@ -39,6 +39,7 @@ func (s LocalCacheWebhookStore) InvalidateWebhookCache(webhookId string) {
 }
 
 func (s LocalCacheWebhookStore) GetIncoming(id string, allowFromCache bool) (*model.IncomingWebhook, error) {
+	generation := s.rootStore.metadataFills.generation.Load()
 	if !allowFromCache {
 		return s.WebhookStore.GetIncoming(id, allowFromCache)
 	}
@@ -53,7 +54,7 @@ func (s LocalCacheWebhookStore) GetIncoming(id string, allowFromCache bool) (*mo
 		return nil, err
 	}
 
-	s.rootStore.doStandardAddToCache(s.rootStore.webhookCache, id, incomingWebhook)
+	s.rootStore.cacheMetadata(generation, s.rootStore.webhookCache, id, incomingWebhook)
 
 	return incomingWebhook, nil
 }

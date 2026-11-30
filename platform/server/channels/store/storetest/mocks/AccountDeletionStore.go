@@ -200,6 +200,24 @@ func (_m *AccountDeletionStore) FilePurgeAlias(rctx request.CTX, lease model.Acc
 	return r0, r1, r2
 }
 
+// FinalizeDeletion provides a mock function with given fields: rctx, lease, ack
+func (_m *AccountDeletionStore) FinalizeDeletion(rctx request.CTX, lease model.AccountDeletionLease, ack string) error {
+	ret := _m.Called(rctx, lease, ack)
+
+	if len(ret) == 0 {
+		panic("no return value specified for FinalizeDeletion")
+	}
+
+	var r0 error
+	if rf, ok := ret.Get(0).(func(request.CTX, model.AccountDeletionLease, string) error); ok {
+		r0 = rf(rctx, lease, ack)
+	} else {
+		r0 = ret.Error(0)
+	}
+
+	return r0
+}
+
 // FinishFilePurge provides a mock function with given fields: rctx, lease, storageID, notify
 func (_m *AccountDeletionStore) FinishFilePurge(rctx request.CTX, lease model.AccountDeletionLease, storageID string, notify ...model.AccountFileRetirementHook) error {
 	_va := make([]interface{}, len(notify))
@@ -236,6 +254,24 @@ func (_m *AccountDeletionStore) FinishFilePurgeItem(rctx request.CTX, lease mode
 	var r0 error
 	if rf, ok := ret.Get(0).(func(request.CTX, model.AccountDeletionLease, model.AccountFilePurgeItem, bool) error); ok {
 		r0 = rf(rctx, lease, item, retained)
+	} else {
+		r0 = ret.Error(0)
+	}
+
+	return r0
+}
+
+// FlushMetadataCaches provides a mock function with given fields: userID
+func (_m *AccountDeletionStore) FlushMetadataCaches(userID string) error {
+	ret := _m.Called(userID)
+
+	if len(ret) == 0 {
+		panic("no return value specified for FlushMetadataCaches")
+	}
+
+	var r0 error
+	if rf, ok := ret.Get(0).(func(string) error); ok {
+		r0 = rf(userID)
 	} else {
 		r0 = ret.Error(0)
 	}
@@ -333,6 +369,34 @@ func (_m *AccountDeletionStore) LookupReceipt(rctx request.CTX, receiptHash stri
 	return r0, r1
 }
 
+// MetadataOwner provides a mock function with given fields: rctx, lease
+func (_m *AccountDeletionStore) MetadataOwner(rctx request.CTX, lease model.AccountDeletionLease) (string, error) {
+	ret := _m.Called(rctx, lease)
+
+	if len(ret) == 0 {
+		panic("no return value specified for MetadataOwner")
+	}
+
+	var r0 string
+	var r1 error
+	if rf, ok := ret.Get(0).(func(request.CTX, model.AccountDeletionLease) (string, error)); ok {
+		return rf(rctx, lease)
+	}
+	if rf, ok := ret.Get(0).(func(request.CTX, model.AccountDeletionLease) string); ok {
+		r0 = rf(rctx, lease)
+	} else {
+		r0 = ret.Get(0).(string)
+	}
+
+	if rf, ok := ret.Get(1).(func(request.CTX, model.AccountDeletionLease) error); ok {
+		r1 = rf(rctx, lease)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
 // NextFileCleanup provides a mock function with given fields: rctx, lease, storageID
 func (_m *AccountDeletionStore) NextFileCleanup(rctx request.CTX, lease model.AccountDeletionLease, storageID string) (*model.AccountFileWrite, error) {
 	ret := _m.Called(rctx, lease, storageID)
@@ -414,6 +478,64 @@ func (_m *AccountDeletionStore) PrepareFilePurge(rctx request.CTX, lease model.A
 
 	if rf, ok := ret.Get(1).(func(request.CTX, model.AccountDeletionLease, model.AccountFileNamespace, model.AccountFileNamespace) error); ok {
 		r1 = rf(rctx, lease, actual, verified)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
+// PruneExpiredReceipts provides a mock function with given fields: rctx
+func (_m *AccountDeletionStore) PruneExpiredReceipts(rctx request.CTX) (int64, error) {
+	ret := _m.Called(rctx)
+
+	if len(ret) == 0 {
+		panic("no return value specified for PruneExpiredReceipts")
+	}
+
+	var r0 int64
+	var r1 error
+	if rf, ok := ret.Get(0).(func(request.CTX) (int64, error)); ok {
+		return rf(rctx)
+	}
+	if rf, ok := ret.Get(0).(func(request.CTX) int64); ok {
+		r0 = rf(rctx)
+	} else {
+		r0 = ret.Get(0).(int64)
+	}
+
+	if rf, ok := ret.Get(1).(func(request.CTX) error); ok {
+		r1 = rf(rctx)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
+// PurgeMetadataBatch provides a mock function with given fields: rctx, lease, verified, ack
+func (_m *AccountDeletionStore) PurgeMetadataBatch(rctx request.CTX, lease model.AccountDeletionLease, verified model.AccountFileNamespace, ack string) (*model.AccountMetadataPurgeBatch, error) {
+	ret := _m.Called(rctx, lease, verified, ack)
+
+	if len(ret) == 0 {
+		panic("no return value specified for PurgeMetadataBatch")
+	}
+
+	var r0 *model.AccountMetadataPurgeBatch
+	var r1 error
+	if rf, ok := ret.Get(0).(func(request.CTX, model.AccountDeletionLease, model.AccountFileNamespace, string) (*model.AccountMetadataPurgeBatch, error)); ok {
+		return rf(rctx, lease, verified, ack)
+	}
+	if rf, ok := ret.Get(0).(func(request.CTX, model.AccountDeletionLease, model.AccountFileNamespace, string) *model.AccountMetadataPurgeBatch); ok {
+		r0 = rf(rctx, lease, verified, ack)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*model.AccountMetadataPurgeBatch)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(request.CTX, model.AccountDeletionLease, model.AccountFileNamespace, string) error); ok {
+		r1 = rf(rctx, lease, verified, ack)
 	} else {
 		r1 = ret.Error(1)
 	}

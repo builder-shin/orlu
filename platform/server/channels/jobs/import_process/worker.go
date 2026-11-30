@@ -29,7 +29,7 @@ type AppIface interface {
 	DeleteImport(name string) *model.AppError
 	FileExists(path string) (bool, *model.AppError)
 	FileSize(path string) (int64, *model.AppError)
-	FileReader(path string) (filestore.ReadCloseSeeker, *model.AppError)
+	OpenImportFile(rctx request.CTX, path string) (request.CTX, filestore.ReadCloseSeeker, func(), *model.AppError)
 	BulkImportWithPath(rctx request.CTX, jsonlReader io.Reader, attachmentsReader *zip.Reader, dryRun, extractContent bool, workers int, importPath string) (int, *model.AppError)
 	BulkImportWithPathAndOpts(rctx request.CTX, jsonlReader io.Reader, attachmentsReader *zip.Reader, dryRun, extractContent bool, workers int, importPath string, opts model.BulkImportOpts) (int, *model.AppError)
 	Log() *mlog.Logger
@@ -85,11 +85,12 @@ func MakeWorker(jobServer *jobs.JobServer, app AppIface) *jobs.SimpleWorker {
 				return appErr
 			}
 
-			importFile, appErr = app.FileReader(importFilePath)
+			var release func()
+			appContext, importFile, release, appErr = app.OpenImportFile(appContext, importFilePath)
 			if appErr != nil {
 				return appErr
 			}
-			defer importFile.Close()
+			defer release()
 
 			// The import is a long running operation, try to cancel any timeouts attached to the reader.
 			type TimeoutCanceler interface{ CancelTimeout() bool }

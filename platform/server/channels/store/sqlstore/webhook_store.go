@@ -46,6 +46,7 @@ func newSqlWebhookStore(sqlStore *SqlStore, metrics einterfaces.MetricsInterface
 			"Username",
 			"IconURL",
 			"ChannelLocked",
+			"CustodyRestricted",
 			"LastUsed",
 		).
 		From("IncomingWebhooks")
@@ -83,6 +84,7 @@ func (s SqlWebhookStore) SaveIncoming(webhook *model.IncomingWebhook) (*model.In
 		return nil, store.NewErrInvalidInput("IncomingWebhook", "id", webhook.Id)
 	}
 
+	webhook.CustodyRestricted = false
 	webhook.PreSave()
 	if err := webhook.IsValid(); err != nil {
 		return nil, err
@@ -101,14 +103,19 @@ func (s SqlWebhookStore) SaveIncoming(webhook *model.IncomingWebhook) (*model.In
 func (s SqlWebhookStore) UpdateIncoming(hook *model.IncomingWebhook) (*model.IncomingWebhook, error) {
 	hook.UpdateAt = model.GetMillis()
 
-	_, err := s.execNamedCustodianWrite(hook.UserId, `UPDATE IncomingWebhooks SET
+	result, err := s.execNamedCustodianWrite(hook.UserId, `UPDATE IncomingWebhooks SET
 			CreateAt=:CreateAt, UpdateAt=:UpdateAt, DeleteAt=:DeleteAt, ChannelId=:ChannelId, TeamId=:TeamId, DisplayName=:DisplayName,
 			Description=:Description, Username=:Username, IconURL=:IconURL, ChannelLocked=:ChannelLocked
-			WHERE Id=:Id AND UserId=:UserId`, hook)
+			WHERE Id=:Id AND UserId=:UserId AND (NOT CustodyRestricted OR (ChannelId=:ChannelId AND TeamId=:TeamId AND DeleteAt=:DeleteAt AND :ChannelLocked))`, hook)
 	if err != nil {
 		return nil, errors.Wrapf(err, "failed to update IncomingWebhook with id=%s", hook.Id)
 	}
 
+	if n, err := result.RowsAffected(); err != nil {
+		return nil, err
+	} else if n != 1 {
+		return nil, store.NewErrInvalidInput("IncomingWebhook", "channel_id", nil)
+	}
 	return hook, nil
 }
 

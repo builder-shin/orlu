@@ -293,11 +293,15 @@ func (sc *s3WithCancel) CancelTimeout() bool {
 
 // Caller must close the first return value
 func (b *S3FileBackend) Reader(path string) (ReadCloseSeeker, error) {
+	return b.ReaderContext(context.Background(), path)
+}
+
+func (b *S3FileBackend) ReaderContext(parent context.Context, path string) (ReadCloseSeeker, error) {
 	path, err := b.prefixedPath(path)
 	if err != nil {
 		return nil, errors.Wrapf(err, "unable to prefix path %s", path)
 	}
-	ctx, cancel := context.WithCancel(context.Background())
+	ctx, cancel := context.WithCancel(parent)
 	minioObject, err := b.clientForKeys(path).GetObject(ctx, b.bucket, path, s3.GetObjectOptions{})
 	if err != nil {
 		cancel()

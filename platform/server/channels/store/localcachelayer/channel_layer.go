@@ -226,12 +226,13 @@ func (s LocalCacheChannelStore) GetPinnedPostCount(channelId string, allowFromCa
 }
 
 func (s LocalCacheChannelStore) Save(rctx request.CTX, channel *model.Channel, maxChannelsPerTeam int64, channelOptions ...model.ChannelOption) (*model.Channel, error) {
+	generation := s.rootStore.metadataFills.generation.Load()
 	newChannel, err := s.ChannelStore.Save(rctx, channel, maxChannelsPerTeam, channelOptions...)
 	// Space backing channels are excluded from the generic by-id Get/GetMany (SQL) and resolve
 	// only through GetChannelOfType; caching them here would let the generic cached lookups
 	// return them and defeat that exclusion.
 	if err == nil && !newChannel.IsSpace() {
-		s.rootStore.doStandardAddToCache(s.rootStore.channelByIdCache, newChannel.Id, newChannel)
+		s.rootStore.cacheMetadata(generation, s.rootStore.channelByIdCache, newChannel.Id, newChannel)
 	}
 	return newChannel, err
 }
@@ -245,6 +246,7 @@ func (s LocalCacheChannelStore) Update(rctx request.CTX, channel *model.Channel)
 }
 
 func (s LocalCacheChannelStore) Get(id string, allowFromCache bool) (*model.Channel, error) {
+	generation := s.rootStore.metadataFills.generation.Load()
 	if allowFromCache {
 		var cacheItem *model.Channel
 		if err := s.rootStore.doStandardReadCache(s.rootStore.channelByIdCache, id, &cacheItem); err == nil {
@@ -255,13 +257,14 @@ func (s LocalCacheChannelStore) Get(id string, allowFromCache bool) (*model.Chan
 	ch, err := s.ChannelStore.Get(id, allowFromCache)
 
 	if allowFromCache && err == nil {
-		s.rootStore.doStandardAddToCache(s.rootStore.channelByIdCache, id, ch)
+		s.rootStore.cacheMetadata(generation, s.rootStore.channelByIdCache, id, ch)
 	}
 
 	return ch, err
 }
 
 func (s LocalCacheChannelStore) GetMany(ids []string, allowFromCache bool) (model.ChannelList, error) {
+	generation := s.rootStore.metadataFills.generation.Load()
 	var foundChannels []*model.Channel
 	var channelsToQuery []string
 
@@ -297,13 +300,14 @@ func (s LocalCacheChannelStore) GetMany(ids []string, allowFromCache bool) (mode
 	}
 
 	for _, ch := range channels {
-		s.rootStore.doStandardAddToCache(s.rootStore.channelByIdCache, ch.Id, ch)
+		s.rootStore.cacheMetadata(generation, s.rootStore.channelByIdCache, ch.Id, ch)
 	}
 
 	return append(foundChannels, channels...), nil
 }
 
 func (s LocalCacheChannelStore) GetAllChannelMembersForUser(rctx request.CTX, userId string, allowFromCache bool, includeDeleted bool) (map[string]string, error) {
+	generation := s.rootStore.metadataFills.generation.Load()
 	cache_key := userId
 	if includeDeleted {
 		cache_key += "_deleted"
@@ -321,13 +325,14 @@ func (s LocalCacheChannelStore) GetAllChannelMembersForUser(rctx request.CTX, us
 	}
 
 	if allowFromCache {
-		s.rootStore.doStandardAddToCache(s.rootStore.channelMembersForUserCache, cache_key, ids)
+		s.rootStore.cacheMetadata(generation, s.rootStore.channelMembersForUserCache, cache_key, ids)
 	}
 
 	return ids, nil
 }
 
 func (s LocalCacheChannelStore) GetAllChannelMembersNotifyPropsForChannel(channelId string, allowFromCache bool) (map[string]model.StringMap, error) {
+	generation := s.rootStore.metadataFills.generation.Load()
 	if allowFromCache {
 		var cacheItem map[string]model.StringMap
 		if err := s.rootStore.doStandardReadCache(s.rootStore.channelMembersNotifyPropsCache, channelId, &cacheItem); err == nil {
@@ -341,7 +346,7 @@ func (s LocalCacheChannelStore) GetAllChannelMembersNotifyPropsForChannel(channe
 	}
 
 	if allowFromCache {
-		s.rootStore.doStandardAddToCache(s.rootStore.channelMembersNotifyPropsCache, channelId, props)
+		s.rootStore.cacheMetadata(generation, s.rootStore.channelMembersNotifyPropsCache, channelId, props)
 	}
 
 	return props, nil
@@ -356,6 +361,7 @@ func (s LocalCacheChannelStore) GetByNames(teamId string, names []string, allowF
 }
 
 func (s LocalCacheChannelStore) getByNames(teamId string, names []string, allowFromCache, includeArchivedChannels bool) ([]*model.Channel, error) {
+	generation := s.rootStore.metadataFills.generation.Load()
 	var channels []*model.Channel
 
 	if allowFromCache {
@@ -404,7 +410,7 @@ func (s LocalCacheChannelStore) getByNames(teamId string, names []string, allowF
 
 		for _, channel := range dbChannels {
 			if allowFromCache {
-				s.rootStore.doStandardAddToCache(s.rootStore.channelByNameCache, teamId+channel.Name, channel)
+				s.rootStore.cacheMetadata(generation, s.rootStore.channelByNameCache, teamId+channel.Name, channel)
 			}
 			channels = append(channels, channel)
 		}
@@ -422,6 +428,7 @@ func (s LocalCacheChannelStore) GetByName(teamId string, name string, allowFromC
 }
 
 func (s LocalCacheChannelStore) getByName(teamId string, name string, allowFromCache, includeArchivedChannels bool) (*model.Channel, error) {
+	generation := s.rootStore.metadataFills.generation.Load()
 	var channel *model.Channel
 
 	if allowFromCache {
@@ -443,7 +450,7 @@ func (s LocalCacheChannelStore) getByName(teamId string, name string, allowFromC
 	}
 
 	if allowFromCache {
-		s.rootStore.doStandardAddToCache(s.rootStore.channelByNameCache, teamId+name, channel)
+		s.rootStore.cacheMetadata(generation, s.rootStore.channelByNameCache, teamId+name, channel)
 	}
 
 	return channel, nil

@@ -4,6 +4,7 @@
 package localcachelayer
 
 import (
+	"context"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -412,4 +413,52 @@ func TestUserStoreGetManyCache(t *testing.T) {
 		mockStore.User().(*mocks.UserStore).AssertCalled(t, "GetMany", mock.Anything, []string{"123"})
 		mockStore.User().(*mocks.UserStore).AssertNumberOfCalls(t, "GetMany", 2)
 	})
+}
+
+func TestProfileCacheDoesNotRefillAfterDeletion(t *testing.T) {
+	s := getMockStore(t)
+	layer, err := NewLocalCacheLayer(s, nil, nil, getMockCacheProvider(), mlog.CreateTestLogger(t))
+	require.NoError(t, err)
+	r := request.TestContext(t)
+	id := model.NewId()
+	read, resume := make(chan struct{}), make(chan struct{})
+	users := s.User().(*mocks.UserStore)
+	users.On("Get", mock.Anything, id).Run(func(mock.Arguments) { close(read); <-resume }).Return(&model.User{Id: id, Email: "old@example.com"}, nil).Once()
+	users.On("Get", mock.Anything, id).Return((*model.User)(nil), store.NewErrNotFound("User", "")).Once()
+	done := make(chan error, 1)
+	go func() { _, err := layer.User().Get(r, id); done <- err }()
+	<-read
+	layer.User().InvalidateProfileCacheForUser(id)
+	close(resume)
+	require.NoError(t, <-done)
+	_, err = layer.User().Get(r, id)
+	require.True(t, store.IsErrNotFound(err), "a read started before deletion reinserted the old profile")
+}
+
+func TestSharedProfileFieldsCannotRefillAfterDeletion(t *testing.T) {
+	st := getMockStore(t)
+	d := &mocks.AccountDeletionStore{}
+	d.On("FlushMetadataCaches", mock.Anything).Return(nil)
+	st.On("AccountDeletion").Return(d)
+	layer, err := NewLocalCacheLayer(st, nil, nil, getMockCacheProvider(), mlog.CreateTestLogger(t))
+	require.NoError(t, err)
+	id := model.NewId()
+	f := st.PropertyField().(*mocks.PropertyFieldStore)
+	read, resume := make(chan struct{}), make(chan struct{})
+	f.On("GetForGroup", mock.Anything, id).Run(func(mock.Arguments) { close(read); <-resume }).Return([]*model.PropertyField{{CreatedBy: model.NewId()}}, nil).Once()
+	f.On("GetForGroup", mock.Anything, id).Return([]*model.PropertyField{{}}, nil).Once()
+	ctx := request.TestContext(t)
+	done := make(chan error, 1)
+	go func() { _, err := layer.PropertyField().GetForGroup(ctx, id); done <- err }()
+	<-read
+	require.NoError(t, layer.AccountDeletion().FlushMetadataCaches(id))
+	close(resume)
+	require.NoError(t, <-done)
+	fields, err := layer.PropertyField().GetForGroup(ctx, id)
+	require.NoError(t, err)
+	require.Empty(t, fields[0].CreatedBy)
+	unavailable := &cmocks.Cache{}
+	unavailable.On("Purge").Return(context.DeadlineExceeded)
+	layer.propertyFieldCache = unavailable
+	require.ErrorIs(t, layer.AccountDeletion().FlushMetadataCaches(id), context.DeadlineExceeded)
 }

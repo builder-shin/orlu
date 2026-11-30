@@ -85,6 +85,7 @@ func (a *App) acceptAccountDeletion(rctx request.CTX, proof model.AccountDeletio
 
 // A frozen-phase worker can replay these effects using just the bound user ID.
 func (a *App) finishAccountDeletionFreeze(rctx request.CTX, userID string) error {
+	a.Srv().cancelSourceImports(userID)
 	sessionErr := a.Srv().Platform().ClearUserSessionCacheWithError(userID)
 	a.InvalidateCacheForUser(userID)
 	const pageSize = 100
@@ -107,7 +108,7 @@ func (a *App) finishAccountDeletionFreeze(rctx request.CTX, userID string) error
 	if err != nil || user.DeleteAt == 0 {
 		return store.ErrAccountDeletionPostCommit
 	}
-	a.sendUpdatedUserEvent(user)
+	a.sendUpdatedUserEvent(&model.User{Id: user.Id, UpdateAt: user.UpdateAt, DeleteAt: user.DeleteAt})
 	if sessionErr != nil {
 		return store.ErrAccountDeletionPostCommit
 	}

@@ -4,6 +4,8 @@
 package platform
 
 import (
+	"context"
+
 	"github.com/builder-shin/orlu/platform/server/einterfaces"
 	"github.com/builder-shin/orlu/platform/server/public/model"
 	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
@@ -84,6 +86,10 @@ func (ps *PlatformService) Publish(message *model.WebSocketEvent) {
 	}
 
 	ps.PublishSkipClusterSend(message)
+	ps.publishToCluster(message)
+}
+
+func (ps *PlatformService) publishToCluster(message *model.WebSocketEvent) {
 
 	if ps.clusterIFace != nil {
 		data, err := message.ToJSON()
@@ -123,4 +129,29 @@ func (ps *PlatformService) PublishSkipClusterSend(event *model.WebSocketEvent) {
 
 	// Notify shared channel sync service
 	ps.SharedChannelSyncHandler(event)
+}
+
+// PublishAccountDeletionEvent confirms acceptance by each addressed local hub.
+// Remote cluster delivery keeps its normal best-effort behavior.
+func (ps *PlatformService) PublishAccountDeletionEvent(ctx context.Context, event *model.WebSocketEvent) error {
+	if len(ps.hubs) == 0 {
+		return errHubUnavailable
+	}
+	if user := event.GetBroadcast().UserId; user != "" {
+		if err := ps.GetHubForUserId(user).acceptDeletionEvent(ctx, event); err != nil {
+			return err
+		}
+	} else {
+		for _, hub := range ps.hubs {
+			if err := hub.acceptDeletionEvent(ctx, event); err != nil {
+				return err
+			}
+		}
+	}
+	if ps.metricsIFace != nil {
+		ps.metricsIFace.IncrementWebsocketEvent(event.EventType())
+	}
+	ps.SharedChannelSyncHandler(event)
+	ps.publishToCluster(event)
+	return nil
 }

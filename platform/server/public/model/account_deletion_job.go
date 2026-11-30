@@ -48,3 +48,13 @@ type AccountPostPurgeEvent struct {
 }
 
 const PostTypeAccountDeletedRoot = "account_deleted_root"
+
+// AccountMetadataPurgeBatch carries only private routing information required
+// to replay committed invalidations until their matching token is acknowledged.
+type AccountMetadataPurgeBatch struct {
+	Token     string
+	UserID    string
+	Channels  []string
+	Final     bool
+	ChangedAt int64
+}

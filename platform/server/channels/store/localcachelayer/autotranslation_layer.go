@@ -60,6 +60,7 @@ func (s LocalCacheAutoTranslationStore) ClearCaches() {
 
 // IsUserEnabled checks if auto-translation is enabled for a user in a channel (with caching)
 func (s LocalCacheAutoTranslationStore) IsUserEnabled(userID, channelID string) (bool, error) {
+	generation := s.rootStore.metadataFills.generation.Load()
 	key := userAutoTranslationKey(userID, channelID)
 
 	var enabled bool
@@ -72,12 +73,13 @@ func (s LocalCacheAutoTranslationStore) IsUserEnabled(userID, channelID string) 
 		return false, err
 	}
 
-	s.rootStore.doStandardAddToCache(s.rootStore.userAutoTranslationCache, key, enabled)
+	s.rootStore.cacheMetadata(generation, s.rootStore.userAutoTranslationCache, key, enabled)
 	return enabled, nil
 }
 
 // GetUserLanguage gets the user's language preference for a channel (with caching)
 func (s LocalCacheAutoTranslationStore) GetUserLanguage(userID, channelID string) (string, error) {
+	generation := s.rootStore.metadataFills.generation.Load()
 	key := userLanguageKey(userID, channelID)
 
 	var language string
@@ -92,7 +94,7 @@ func (s LocalCacheAutoTranslationStore) GetUserLanguage(userID, channelID string
 
 	// Only cache non-empty results
 	if language != "" {
-		s.rootStore.doStandardAddToCache(s.rootStore.userAutoTranslationCache, key, language)
+		s.rootStore.cacheMetadata(generation, s.rootStore.userAutoTranslationCache, key, language)
 	}
 
 	return language, nil

@@ -9,6 +9,7 @@ const (
 	AccountDeletionSystemAdmin         = "system_admin"
 	AccountDeletionLastTeamAdmin       = "last_team_admin"
 	AccountDeletionUnsupportedAuth     = "unsupported_auth"
+	AccountDeletionOutgoingWebhook     = "outgoing_webhook"
 	AccountDeletionNoResourceCustodian = "no_resource_custodian"
 )
 

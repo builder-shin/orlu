@@ -56,6 +56,7 @@ type PlatformService struct {
 
 	cacheProvider    cache.Provider
 	statusCache      cache.Cache
+	statusCacheFill  sync.RWMutex
 	sessionCache     cache.Cache
 	sessionCacheFill sync.RWMutex // orders validated cache inserts against local invalidation
 
@@ -301,7 +302,7 @@ func New(sc ServiceConfig, options ...Option) (*PlatformService, error) {
 			// Cache layer
 			opts := append(ps.storeOptions, sqlstore.WithFeatureFlags(func() *model.FeatureFlags {
 				return ps.Config().FeatureFlags
-			}), sqlstore.WithServiceSettings(func() *model.ServiceSettings { return &ps.Config().ServiceSettings }), sqlstore.WithExternalFileIndexing(func() bool { return *ps.Config().ElasticsearchSettings.EnableIndexing }), sqlstore.WithFileNamespace(func() (*model.AccountFileNamespace, error) {
+			}), sqlstore.WithImportDirectory(func() string { return *ps.Config().ImportSettings.Directory }), sqlstore.WithServiceSettings(func() *model.ServiceSettings { return &ps.Config().ServiceSettings }), sqlstore.WithExternalFileIndexing(func() bool { return *ps.Config().ElasticsearchSettings.EnableIndexing }), sqlstore.WithFileNamespace(func() (*model.AccountFileNamespace, error) {
 				return filestore.AccountFileNamespaceFor(ps.FileBackend())
 			}))
 			ps.sqlStore, err = sqlstore.New(ps.Config().SqlSettings, ps.Log(), ps.metricsIFace, opts...)

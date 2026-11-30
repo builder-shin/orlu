@@ -13,6 +13,9 @@ import (
 )
 
 func (a *App) purgeAccountPosts(r request.CTX, lease model.AccountDeletionLease, verified model.AccountFileNamespace) (bool, error) {
+	if a.deletionRemoteEnabled() {
+		return false, store.ErrAccountDeletionConflict
+	}
 	_, actual, err := a.rawFileNamespace()
 	if err != nil {
 		return false, err

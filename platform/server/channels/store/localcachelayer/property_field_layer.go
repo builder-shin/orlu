@@ -121,6 +121,7 @@ func (s *LocalCachePropertyFieldStore) getFieldsForGroupFromCache(groupID string
 }
 
 func (s LocalCachePropertyFieldStore) GetForGroup(rctx request.CTX, groupID string) ([]*model.PropertyField, error) {
+	generation := s.rootStore.metadataFills.generation.Load()
 	if fields, ok := s.getFieldsForGroupFromCache(groupID); ok {
 		return fields, nil
 	}
@@ -130,6 +131,6 @@ func (s LocalCachePropertyFieldStore) GetForGroup(rctx request.CTX, groupID stri
 		return nil, err
 	}
 
-	s.rootStore.doStandardAddToCache(s.rootStore.propertyFieldCache, groupID, fields)
+	s.rootStore.cacheMetadata(generation, s.rootStore.propertyFieldCache, groupID, fields)
 	return fields, nil
 }

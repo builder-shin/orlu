@@ -21,11 +21,35 @@ type LocalCacheUserStore struct {
 	rootStore                     *LocalCacheStore
 	userProfileByIdsMut           sync.Mutex
 	userProfileByIdsInvalidations map[string]bool
+	profileGeneration             uint64
 }
 
 const allUserKey = "ALL"
 
+// One generation covers the individual, all-users, and channel-list caches.
+// A lookup can finish after an invalidation but cannot repopulate its old data.
+func (s *LocalCacheUserStore) advanceProfileGeneration() {
+	s.userProfileByIdsMut.Lock()
+	s.profileGeneration++
+	s.userProfileByIdsMut.Unlock()
+}
+
+func (s *LocalCacheUserStore) currentProfileGeneration() uint64 {
+	s.userProfileByIdsMut.Lock()
+	defer s.userProfileByIdsMut.Unlock()
+	return s.profileGeneration
+}
+
+func (s *LocalCacheUserStore) cacheProfile(generation uint64, c cache.Cache, key string, value any) {
+	s.userProfileByIdsMut.Lock()
+	defer s.userProfileByIdsMut.Unlock()
+	if generation == s.profileGeneration {
+		s.rootStore.doStandardAddToCache(c, key, value)
+	}
+}
+
 func (s *LocalCacheUserStore) handleClusterInvalidateScheme(msg *model.ClusterMessage) {
+	s.advanceProfileGeneration()
 	if bytes.Equal(msg.Data, clearCacheMessageData) {
 		s.rootStore.userProfileByIdsCache.Purge()
 	} else {
@@ -37,6 +61,7 @@ func (s *LocalCacheUserStore) handleClusterInvalidateScheme(msg *model.ClusterMe
 }
 
 func (s *LocalCacheUserStore) handleClusterInvalidateProfilesInChannel(msg *model.ClusterMessage) {
+	s.advanceProfileGeneration()
 	if bytes.Equal(msg.Data, clearCacheMessageData) {
 		s.rootStore.profilesInChannelCache.Purge()
 	} else {
@@ -45,6 +70,7 @@ func (s *LocalCacheUserStore) handleClusterInvalidateProfilesInChannel(msg *mode
 }
 
 func (s *LocalCacheUserStore) handleClusterInvalidateAllProfiles(msg *model.ClusterMessage) {
+	s.advanceProfileGeneration()
 	if bytes.Equal(msg.Data, clearCacheMessageData) {
 		s.rootStore.allUserCache.Purge()
 	} else {
@@ -53,6 +79,7 @@ func (s *LocalCacheUserStore) handleClusterInvalidateAllProfiles(msg *model.Clus
 }
 
 func (s *LocalCacheUserStore) ClearCaches() {
+	s.advanceProfileGeneration()
 	s.rootStore.userProfileByIdsCache.Purge()
 	s.rootStore.allUserCache.Purge()
 	s.rootStore.profilesInChannelCache.Purge()
@@ -65,6 +92,7 @@ func (s *LocalCacheUserStore) ClearCaches() {
 
 func (s *LocalCacheUserStore) InvalidateProfileCacheForUser(userId string) {
 	s.userProfileByIdsMut.Lock()
+	s.profileGeneration++
 	s.userProfileByIdsInvalidations[userId] = true
 	s.userProfileByIdsMut.Unlock()
 	s.rootStore.doInvalidateCacheCluster(s.rootStore.userProfileByIdsCache, userId, nil)
@@ -76,6 +104,7 @@ func (s *LocalCacheUserStore) InvalidateProfileCacheForUser(userId string) {
 }
 
 func (s *LocalCacheUserStore) InvalidateProfilesInChannelCacheByUser(userId string) {
+	s.advanceProfileGeneration()
 	var toDelete []string
 	err := s.rootStore.profilesInChannelCache.Scan(func(keys []string) error {
 		if len(keys) == 0 {
@@ -110,6 +139,7 @@ func (s *LocalCacheUserStore) InvalidateProfilesInChannelCacheByUser(userId stri
 }
 
 func (s *LocalCacheUserStore) InvalidateProfilesInChannelCache(channelID string) {
+	s.advanceProfileGeneration()
 	s.rootStore.doInvalidateCacheCluster(s.rootStore.profilesInChannelCache, channelID, nil)
 	if s.rootStore.metrics != nil {
 		s.rootStore.metrics.IncrementMemCacheInvalidationCounter(s.rootStore.profilesInChannelCache.Name())
@@ -125,13 +155,14 @@ func (s *LocalCacheUserStore) GetAllProfiles(options *model.UserGetOptions) ([]*
 			return users, nil
 		}
 
+		generation := s.currentProfileGeneration()
 		users, err := s.UserStore.GetAllProfiles(options)
 		if err != nil {
 			return nil, err
 		}
 
 		// populate the cache only for those options.
-		s.rootStore.doStandardAddToCache(s.rootStore.allUserCache, allUserKey, users)
+		s.cacheProfile(generation, s.rootStore.allUserCache, allUserKey, users)
 
 		return users, nil
 	}
@@ -148,13 +179,14 @@ func (s *LocalCacheUserStore) GetAllProfilesInChannel(rctx request.CTX, channelI
 		}
 	}
 
+	generation := s.currentProfileGeneration()
 	userMap, err := s.UserStore.GetAllProfilesInChannel(rctx, channelId, allowFromCache)
 	if err != nil {
 		return nil, err
 	}
 
 	if allowFromCache {
-		s.rootStore.doStandardAddToCache(s.rootStore.profilesInChannelCache, channelId, model.UserMap(userMap))
+		s.cacheProfile(generation, s.rootStore.profilesInChannelCache, channelId, model.UserMap(userMap))
 	}
 
 	return userMap, nil
@@ -203,12 +235,13 @@ func (s *LocalCacheUserStore) GetProfileByIds(rctx request.CTX, userIds []string
 		if fromMaster {
 			rctx = sqlstore.RequestContextWithMaster(rctx)
 		}
+		generation := s.currentProfileGeneration()
 		remainingUsers, err := s.UserStore.GetProfileByIds(rctx, remainingUserIds, options, false)
 		if err != nil {
 			return nil, err
 		}
 		for _, user := range remainingUsers {
-			s.rootStore.doStandardAddToCache(s.rootStore.userProfileByIdsCache, user.Id, user)
+			s.cacheProfile(generation, s.rootStore.userProfileByIdsCache, user.Id, user)
 			users = append(users, user)
 		}
 	}
@@ -262,11 +295,12 @@ func (s *LocalCacheUserStore) Get(rctx request.CTX, id string) (*model.User, err
 	}
 	s.userProfileByIdsMut.Unlock()
 
+	generation := s.currentProfileGeneration()
 	user, err := s.UserStore.Get(rctx, id)
 	if err != nil {
 		return nil, err
 	}
-	s.rootStore.doStandardAddToCache(s.rootStore.userProfileByIdsCache, id, user)
+	s.cacheProfile(generation, s.rootStore.userProfileByIdsCache, id, user)
 	return user, nil
 }
 
@@ -312,12 +346,13 @@ func (s *LocalCacheUserStore) GetMany(rctx request.CTX, ids []string) ([]*model.
 		if fromMaster {
 			rctx = sqlstore.RequestContextWithMaster(rctx)
 		}
+		generation := s.currentProfileGeneration()
 		dbUsers, err := s.UserStore.GetMany(rctx, notCachedUserIds)
 		if err != nil {
 			return nil, err
 		}
 		for _, user := range dbUsers {
-			s.rootStore.doStandardAddToCache(s.rootStore.userProfileByIdsCache, user.Id, user)
+			s.cacheProfile(generation, s.rootStore.userProfileByIdsCache, user.Id, user)
 			cachedUsers = append(cachedUsers, user)
 		}
 	}

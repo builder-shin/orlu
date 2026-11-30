@@ -45,7 +45,48 @@ func readPurgeOwner(ctx context.Context, tx *sqlx.Tx, l model.AccountDeletionLea
         AND data->>'lease_owner'=$2 AND data->>'lease_generation'=$3::bigint::text AND (data->>'lease_until')::bigint>`+deletionNow, l.JobID, l.Owner, l.Generation))
 }
 
+// The pre-purge bot DM classification depends on memberships and post authors
+// that later stages consume. Its proof is issued together with the inventory.
+const deletionBotDMChecked = `data->>'bot_dm_checked'='true'`
+
+func checkDeletionBotDMs(ctx context.Context, tx *sqlx.Tx, owner string) error {
+	var unsupported bool
+	err := tx.GetContext(ctx, &unsupported, `SELECT EXISTS(
+		SELECT FROM channelmembers a JOIN channels c ON c.id=a.channelid AND c.type='D'
+		JOIN channelmembers peer ON peer.channelid=c.id AND peer.userid<>a.userid
+		JOIN bots b ON b.userid=peer.userid
+		WHERE a.userid=$1 AND NOT EXISTS(SELECT FROM channelmembers m WHERE m.channelid=c.id AND m.userid NOT IN (a.userid,peer.userid))
+		AND (EXISTS(SELECT FROM posts p WHERE p.channelid=c.id AND p.userid=b.userid)
+		  OR EXISTS(SELECT FROM (
+		     SELECT id FROM fileinfo WHERE channelid=c.id
+		     UNION ALL SELECT f.id FROM posts link JOIN fileinfo f ON f.postid=link.id WHERE link.channelid=c.id
+		     UNION ALL SELECT jsonb_array_elements_text(CASE WHEN left(trim(link.fileids),1)='[' THEN link.fileids::jsonb ELSE '[]'::jsonb END)
+		       FROM posts link WHERE link.channelid=c.id
+		   ) linked JOIN fileinfo f ON f.id=linked.id LEFT JOIN posts p ON p.id=f.postid
+		   WHERE `+purgeFileOwnerSQL+`=b.userid)))`, owner)
+	if err != nil {
+		return err
+	}
+	if unsupported {
+		return store.ErrAccountDeletionConflict
+	}
+	return nil
+}
+
 func (s *SqlAccountDeletionStore) withPurge(rctx request.CTX, l model.AccountDeletionLease, others []string, work func(context.Context, *sqlx.Tx, string) error) error {
+	return s.withPurgeOwner(rctx, l, others, func(ctx context.Context, tx *sqlx.Tx, owner string) error {
+		var checked bool
+		if err := tx.GetContext(ctx, &checked, "SELECT EXISTS(SELECT FROM jobs WHERE id=$1 AND "+deletionBotDMChecked+")", l.JobID); err != nil {
+			return err
+		}
+		if !checked {
+			return store.ErrAccountDeletionConflict
+		}
+		return work(ctx, tx, owner)
+	})
+}
+
+func (s *SqlAccountDeletionStore) withPurgeOwner(rctx request.CTX, l model.AccountDeletionLease, others []string, work func(context.Context, *sqlx.Tx, string) error) error {
 	db := s.GetMaster()
 	ctx, cancel := context.WithTimeout(rctx.Context(), db.queryTimeout)
 	defer cancel()
@@ -88,17 +129,34 @@ func (s *SqlAccountDeletionStore) PrepareFilePurge(rctx request.CTX, l model.Acc
 		return "", store.ErrFileWriteFenced
 	}
 	var user string
-	err := s.withPurge(rctx, l, nil, func(ctx context.Context, tx *sqlx.Tx, owner string) error {
+	err := s.withPurgeOwner(rctx, l, nil, func(ctx context.Context, tx *sqlx.Tx, owner string) error {
+		if err := checkDeletionOutgoingHooks(ctx, tx, owner); err != nil {
+			return err
+		}
+		var supported bool
+		if err := tx.GetContext(ctx, &supported, "SELECT "+supportedDeletionRemote); err != nil {
+			return err
+		}
+		if !supported {
+			return store.ErrAccountDeletionConflict
+		}
 		user = owner
+		var checked bool
 		var bound, priorPrefix string
-		if err := tx.QueryRowContext(ctx, "SELECT COALESCE(data->>'file_storage',''),COALESCE(data->>'file_prefix','') FROM jobs WHERE id=$1", l.JobID).Scan(&bound, &priorPrefix); err != nil {
+		if err := tx.QueryRowContext(ctx, "SELECT COALESCE(data->>'file_storage',''),COALESCE(data->>'file_prefix',''), COALESCE("+deletionBotDMChecked+",false) FROM jobs WHERE id=$1", l.JobID).Scan(&bound, &priorPrefix, &checked); err != nil {
 			return err
 		}
 		if bound != "" {
+			if !checked {
+				return store.ErrAccountDeletionConflict
+			}
 			if bound != storageID || priorPrefix != prefix {
 				return store.ErrFileWriteFenced
 			}
 			return nil
+		}
+		if err := checkDeletionBotDMs(ctx, tx, owner); err != nil {
+			return err
 		}
 		if _, err := tx.ExecContext(ctx, "SELECT set_config('orlu.file_prefix',$1,true)", prefix); err != nil {
 			return err
@@ -180,7 +238,7 @@ func (s *SqlAccountDeletionStore) PrepareFilePurge(rctx request.CTX, l model.Acc
 		if _, err = lockPurgeJob(ctx, tx, l); err != nil {
 			return err
 		}
-		_, err = tx.ExecContext(ctx, `UPDATE jobs SET data=data||jsonb_build_object('file_storage',$2::text,'file_prefix',$3::text) WHERE id=$1`, l.JobID, storageID, prefix)
+		_, err = tx.ExecContext(ctx, `UPDATE jobs SET data=data||jsonb_build_object('file_storage',$2::text,'file_prefix',$3::text,'bot_dm_checked','true') WHERE id=$1`, l.JobID, storageID, prefix)
 		return err
 	})
 	return user, err

@@ -8,9 +8,10 @@ import (
 	"database/sql"
 	"encoding/json"
 	"fmt"
+	"strings"
+
 	"github.com/builder-shin/orlu/platform/server/public/shared/request"
 	"github.com/jmoiron/sqlx"
-	"strings"
 
 	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
 	"github.com/pkg/errors"
@@ -61,6 +62,36 @@ func deletionTokenRecipient(kind, extra string) (id, email string) {
 		}
 	}
 	return id, email
+}
+
+// Invitations can bind two separate accounts. An unknown email is a valid
+// first-time invite. A known sender must still exist when the write commits.
+func invitationOwners(extra string) (sender, recipient string) {
+	data := model.MapFromJSON(strings.NewReader(extra))
+	return data["senderId"], model.NormalizeEmail(data["email"])
+}
+
+func (s SqlTokenStore) saveInvitation(rctx request.CTX, token *model.Token, knownOwner, query string, args []any) error {
+	sender, email := invitationOwners(token.Extra)
+	return s.withWriteOwners(rctx, nil, func(ctx context.Context, tx *sqlx.Tx) error {
+		var ids []string
+		if email != "" {
+			if err := tx.SelectContext(ctx, &ids, "SELECT id FROM users WHERE email=$1", email); err != nil {
+				return err
+			}
+		}
+		if knownOwner != "" && (len(ids) != 1 || ids[0] != knownOwner) {
+			return store.NewErrInvalidInput("Token", "recipient", nil)
+		}
+		if sender != "" {
+			ids = append(ids, sender)
+		}
+		if err := lockWriteOwners(ctx, tx, ids); err != nil {
+			return err
+		}
+		_, err := tx.ExecContext(ctx, query, args...)
+		return err
+	})
 }
 
 func (s SqlTokenStore) Save(token *model.Token) error {
@@ -140,6 +171,9 @@ func (s SqlTokenStore) saveToken(rctx request.CTX, token *model.Token, knownOwne
 	if err != nil {
 		return errors.Wrap(err, "token_tosql")
 	}
+	if token.IsInvitationToken() {
+		return s.saveInvitation(rctx, token, knownOwner, query, args)
+	}
 	id, email := deletionTokenRecipient(token.Type, token.Extra)
 	if knownOwner != "" && (id != "" && id != knownOwner || email == "" && id == "") {
 		return store.NewErrInvalidInput("Token", "recipient", nil)
@@ -155,9 +189,7 @@ func (s SqlTokenStore) saveToken(rctx request.CTX, token *model.Token, knownOwne
 	return s.withWriteOwners(rctx, nil, func(ctx context.Context, tx *sqlx.Tx) error {
 		var owner string
 		err := tx.GetContext(ctx, &owner, "SELECT id FROM users WHERE email=$1 FOR SHARE", email)
-		if err == sql.ErrNoRows && knownOwner == "" && token.Type == model.TokenTypeGuestMagicLinkInvitation {
-			// A first invitation is issued before its recipient registers.
-		} else if err != nil {
+		if err != nil {
 			return err
 		} else if knownOwner != "" && owner != knownOwner {
 			return store.NewErrInvalidInput("Token", "recipient", nil)

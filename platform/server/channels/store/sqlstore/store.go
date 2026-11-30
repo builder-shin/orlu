@@ -149,6 +149,7 @@ type SqlStore struct {
 	featureFlagsFn            func() *model.FeatureFlags
 	serviceSettingsFn         func() *model.ServiceSettings
 	externalFileIndexingFn    func() bool
+	importDirectoryFn         func() string
 	fileNamespaceFn           func() (*model.AccountFileNamespace, error)
 
 	quitMonitor chan struct{}

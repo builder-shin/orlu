@@ -474,6 +474,7 @@ func (es *Service) SendInviteEmails(rctx request.CTX, inviteData InviteEmailData
 			data.Props["InviteFooterLearnMore"] = i18n.T("api.templates.invite_body_footer.learn_more")
 
 			tokenExtra, tokenProps := buildInviteTokenData(inviteData.Team, invite, inviteData.Profiles[invite])
+			tokenExtra["senderId"] = inviteData.SenderUserID
 
 			token := model.NewToken(
 				TokenTypeTeamInvitation,

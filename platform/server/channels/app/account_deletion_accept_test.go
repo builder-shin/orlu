@@ -262,6 +262,8 @@ func TestAccountDeletionAcceptRollbackAndReadOnly(t *testing.T) {
 		data, err := event.ToJSON()
 		require.NoError(t, err)
 		require.Contains(t, string(data), user.Id)
+		require.NotContains(t, string(data), user.Username)
+		require.NotContains(t, string(data), user.Email)
 		require.NotContains(t, string(data), op.Lease.JobID)
 		require.NotContains(t, string(data), strings.Repeat("d", 64))
 	case <-time.After(5 * time.Second):

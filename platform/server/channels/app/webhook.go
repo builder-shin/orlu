@@ -647,6 +647,10 @@ func (a *App) UpdateIncomingWebhook(oldHook, updatedHook *model.IncomingWebhook)
 		return nil, model.NewAppError("UpdateIncomingWebhook", "api.incoming_webhook.invalid_username.app_error", nil, "", http.StatusBadRequest)
 	}
 
+	if oldHook.CustodyRestricted && (!updatedHook.ChannelLocked || updatedHook.ChannelId != oldHook.ChannelId) {
+		return nil, model.NewAppError("UpdateIncomingWebhook", "web.incoming_webhook.channel_locked.app_error", map[string]any{"channel_id": oldHook.ChannelId}, "", http.StatusForbidden)
+	}
+	updatedHook.CustodyRestricted = oldHook.CustodyRestricted
 	updatedHook.Id = oldHook.Id
 	updatedHook.UserId = oldHook.UserId
 	updatedHook.CreateAt = oldHook.CreateAt
@@ -974,6 +978,18 @@ func (a *App) checkIncomingWebhookDirectChannelTeamScope(rctx request.CTX, hook 
 	return nil
 }
 
+// A transferred integration can publish simple notices in its original
+// channel. References interpreted by CreatePost use the custodian's
+// privileges, so they cannot cross this boundary. Keep punctuation that
+// cannot start a mention, link, markdown construct, or Slack substitution.
+var custodialNoticeText = regexp.MustCompile(`^(?:[\p{L}\p{M}\p{N} ,!?\r\n]|\.[ \r\n]+)+\.?$`)
+
+func plainCustodialNotice(req *model.IncomingWebhookRequest) bool {
+	return req.ChannelName == "" && req.RootId == "" && req.Username == "" && req.IconURL == "" && req.IconEmoji == "" &&
+		req.Type == "" && req.Priority == nil && len(req.Props) == 0 && len(req.Attachments) == 0 &&
+		strings.TrimSpace(req.Text) != "" && custodialNoticeText.MatchString(req.Text)
+}
+
 func (a *App) HandleIncomingWebhook(rctx request.CTX, hookID string, req *model.IncomingWebhookRequest) *model.AppError {
 	if !*a.Config().ServiceSettings.EnableIncomingWebhooks {
 		return model.NewAppError("HandleIncomingWebhook", "web.incoming_webhook.disabled.app_error", nil, "", http.StatusNotImplemented)
@@ -1005,6 +1021,9 @@ func (a *App) HandleIncomingWebhook(rctx request.CTX, hookID string, req *model.
 		return model.NewAppError("HandleIncomingWebhook", "web.incoming_webhook.invalid.app_error", nil, "", http.StatusBadRequest).Wrap(result.NErr)
 	}
 	hook = result.Data
+	if hook.CustodyRestricted && !plainCustodialNotice(req) {
+		return model.NewAppError("HandleIncomingWebhook", "web.incoming_webhook.channel_locked.app_error", map[string]any{"channel_id": hook.ChannelId}, "", http.StatusForbidden)
+	}
 
 	uchan := make(chan store.StoreResult[*model.User], 1)
 	go func() {
@@ -1032,6 +1051,16 @@ func (a *App) HandleIncomingWebhook(rctx request.CTX, hookID string, req *model.
 
 	if channelName != "" {
 		if channelName[0] == '@' {
+			// A locked webhook cannot discover or create another DM. Resolve
+			// the configured channel first, including its persisted readonly state.
+			var locked *model.Channel
+			if hook.ChannelLocked {
+				var err error
+				locked, err = a.Srv().Store().Channel().GetChannelOfType(rctx.With(RequestContextWithMaster), hook.ChannelId, model.ChannelTypeDirect)
+				if err != nil || locked.Props[model.ChannelPropAccountDeletionReadOnly] == true {
+					return model.NewAppError("HandleIncomingWebhook", "web.incoming_webhook.channel_locked.app_error", map[string]any{"channel_id": hook.ChannelId}, "", http.StatusForbidden)
+				}
+			}
 			result, nErr := a.Srv().Store().User().GetByUsername(channelName[1:])
 			if nErr != nil {
 				return model.NewAppError("HandleIncomingWebhook", "web.incoming_webhook.user.app_error", map[string]any{"user": channelName[1:]}, "", http.StatusBadRequest).Wrap(nErr)
@@ -1062,7 +1091,12 @@ func (a *App) HandleIncomingWebhook(rctx request.CTX, hookID string, req *model.
 			var err *model.AppError
 			// Use the webhook's team when both users belong to it; otherwise let the
 			// legacy lookup pick a team the two share.
-			if hook.TeamId != "" && (slices.Contains(commonTeamIDs, hook.TeamId) || hook.UserId == result.Id) {
+			if locked != nil {
+				if locked.Name != model.GetDMNameFromIds(hook.UserId, result.Id) || (locked.TeamId != "" && locked.TeamId != hook.TeamId) {
+					return model.NewAppError("HandleIncomingWebhook", "web.incoming_webhook.channel_locked.app_error", map[string]any{"channel_id": hook.ChannelId}, "", http.StatusForbidden)
+				}
+				ch = locked
+			} else if hook.TeamId != "" && (slices.Contains(commonTeamIDs, hook.TeamId) || hook.UserId == result.Id) {
 				ch, err = a.GetOrCreateDirectChannelInTeam(rctx, hook.TeamId, hook.UserId, result.Id)
 			} else {
 				ch, err = a.GetOrCreateDirectChannel(rctx, hook.UserId, result.Id)

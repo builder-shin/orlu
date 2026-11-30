@@ -65,6 +65,7 @@ func (es *LocalCacheEmojiStore) handleClusterInvalidateEmojiIdByName(msg *model.
 }
 
 func (es *LocalCacheEmojiStore) Get(rctx request.CTX, id string, allowFromCache bool) (*model.Emoji, error) {
+	generation := es.rootStore.metadataFills.generation.Load()
 	if allowFromCache {
 		if emoji, ok := es.getFromCacheById(id); ok {
 			return emoji, nil
@@ -83,13 +84,14 @@ func (es *LocalCacheEmojiStore) Get(rctx request.CTX, id string, allowFromCache 
 	emoji, err := es.EmojiStore.Get(rctx, id, allowFromCache)
 
 	if allowFromCache && err == nil {
-		es.addToCache(emoji)
+		es.addToCache(generation, emoji)
 	}
 
 	return emoji, err
 }
 
 func (es *LocalCacheEmojiStore) GetByName(rctx request.CTX, name string, allowFromCache bool) (*model.Emoji, error) {
+	generation := es.rootStore.metadataFills.generation.Load()
 	if id, ok := model.GetSystemEmojiId(name); ok {
 		return es.Get(rctx, id, allowFromCache)
 	}
@@ -115,13 +117,14 @@ func (es *LocalCacheEmojiStore) GetByName(rctx request.CTX, name string, allowFr
 	}
 
 	if allowFromCache {
-		es.addToCache(emoji)
+		es.addToCache(generation, emoji)
 	}
 
 	return emoji, nil
 }
 
 func (es *LocalCacheEmojiStore) GetMultipleByName(rctx request.CTX, names []string) ([]*model.Emoji, error) {
+	generation := es.rootStore.metadataFills.generation.Load()
 	emojis := []*model.Emoji{}
 	remainingEmojiNames := make([]string, 0)
 
@@ -156,7 +159,7 @@ func (es *LocalCacheEmojiStore) GetMultipleByName(rctx request.CTX, names []stri
 		}
 		foundNames := make(map[string]bool, len(remainingEmojis))
 		for _, emoji := range remainingEmojis {
-			es.addToCache(emoji)
+			es.addToCache(generation, emoji)
 			emojis = append(emojis, emoji)
 			foundNames[emoji.Name] = true
 		}
@@ -185,8 +188,8 @@ func (es *LocalCacheEmojiStore) Delete(emoji *model.Emoji, time int64) error {
 	return err
 }
 
-func (es *LocalCacheEmojiStore) addToCache(emoji *model.Emoji) {
-	es.rootStore.doStandardAddToCache(es.rootStore.emojiCacheById, emoji.Id, emoji)
+func (es *LocalCacheEmojiStore) addToCache(generation uint64, emoji *model.Emoji) {
+	es.rootStore.cacheMetadata(generation, es.rootStore.emojiCacheById, emoji.Id, emoji)
 	es.rootStore.doStandardAddToCache(es.rootStore.emojiIdCacheByName, emoji.Name, emoji.Id)
 }
 

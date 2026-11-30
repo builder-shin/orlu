@@ -32,6 +32,7 @@ func (s *LocalCacheAttributesStore) handleClusterInvalidateUserPropertyValuesEpo
 // Keyed by user ID, so the ABAC-aware post-list ETag doesn't hit PropertyValues on every post GET.
 // The App layer invalidates the key on property-value writes.
 func (s LocalCacheAttributesStore) GetUserPropertyValuesEpoch(rctx request.CTX, userID string) (string, error) {
+	generation := s.rootStore.metadataFills.generation.Load()
 	var epoch string
 	if err := s.rootStore.doStandardReadCache(s.rootStore.userPropertyValuesEpochCache, userID, &epoch); err == nil {
 		return epoch, nil
@@ -42,7 +43,7 @@ func (s LocalCacheAttributesStore) GetUserPropertyValuesEpoch(rctx request.CTX, 
 		return "", err
 	}
 
-	s.rootStore.doStandardAddToCache(s.rootStore.userPropertyValuesEpochCache, userID, epoch)
+	s.rootStore.cacheMetadata(generation, s.rootStore.userPropertyValuesEpochCache, userID, epoch)
 	return epoch, nil
 }
 
@@ -76,6 +77,7 @@ func (s *LocalCacheAttributesStore) handleClusterInvalidateUserAttributes(msg *m
 // cached; a channel-type lookup passes straight through. A user with no attributes is cached as an
 // empty subject rather than returning not-found.
 func (s LocalCacheAttributesStore) GetSubject(rctx request.CTX, ID, groupID, objectType string) (*model.Subject, error) {
+	generation := s.rootStore.metadataFills.generation.Load()
 	if objectType != model.PropertyFieldObjectTypeUser {
 		return s.AttributesStore.GetSubject(rctx, ID, groupID, objectType)
 	}
@@ -96,7 +98,7 @@ func (s LocalCacheAttributesStore) GetSubject(rctx request.CTX, ID, groupID, obj
 		subject = &model.Subject{ID: ID, Type: objectType, Attributes: map[string]any{}}
 	}
 
-	s.rootStore.doStandardAddToCache(s.rootStore.userAttributesCache, ID, subject)
+	s.rootStore.cacheMetadata(generation, s.rootStore.userAttributesCache, ID, subject)
 	return subject, nil
 }
 

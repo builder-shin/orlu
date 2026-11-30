@@ -77,6 +77,20 @@ func (jss SqlJobStore) Save(job *model.Job) (*model.Job, error) {
 		return nil, errors.Wrap(err, "failed to generate sqlquery")
 	}
 
+	if job.Type == model.JobTypeImportProcess {
+		tx, err := jss.GetMaster().Begin()
+		if err != nil {
+			return nil, err
+		}
+		defer tx.Rollback()
+		if err := jss.lockImportJobSource(tx, job.Data); err != nil {
+			return nil, err
+		}
+		if _, err := tx.Exec(queryString, args...); err != nil {
+			return nil, err
+		}
+		return job, tx.Commit()
+	}
 	if job.Type == model.JobTypeExportUsersToCSV {
 		_, err = jss.execOwnerWrite(nil, job.Data["requesting_user_id"], queryString, args...)
 	} else {
@@ -108,6 +122,11 @@ func (jss SqlJobStore) SaveOnce(job *model.Job) (*model.Job, error) {
 		return nil, errors.Wrap(err, "begin_transaction")
 	}
 	defer finalizeTransactionX(tx, &err)
+	if job.Type == model.JobTypeImportProcess {
+		if err := jss.lockImportJobSource(tx, job.Data); err != nil {
+			return nil, err
+		}
+	}
 	if job.Type == model.JobTypeExportUsersToCSV {
 		if err := tx.lockWriteOwners(job.Data["requesting_user_id"]); err != nil {
 			return nil, err
@@ -188,6 +207,11 @@ func (jss SqlJobStore) SaveOnceByTypeAndData(job *model.Job, data map[string]str
 		return nil, errors.Wrap(err, "begin_transaction")
 	}
 	defer finalizeTransactionX(tx, &err)
+	if job.Type == model.JobTypeImportProcess {
+		if err := jss.lockImportJobSource(tx, job.Data); err != nil {
+			return nil, err
+		}
+	}
 	if job.Type == model.JobTypeExportUsersToCSV {
 		if err := tx.lockWriteOwners(job.Data["requesting_user_id"]); err != nil {
 			return nil, err
@@ -274,6 +298,16 @@ func (jss SqlJobStore) UpdateOptimistically(job *model.Job, currentStatus string
 			return nil, nil
 		}
 		return nil, err
+	}
+	if actualType.String == model.JobTypeImportProcess {
+		if err := jss.lockImportJobSource(tx, job.Data); err != nil {
+			return nil, err
+		}
+		// A checkpoint is meaningful only for this immutable job source.
+		builder = builder.Where("data->>'import_file' IS NOT DISTINCT FROM ?", job.Data["import_file"]).Where("(COALESCE(data->>'local_mode','')='true') = ?", job.Data["local_mode"] == "true")
+		if checkpoint := job.Data["checkpoint_file"]; checkpoint != "" && checkpoint != job.Data["import_file"] {
+			return nil, store.ErrFileWriteFenced
+		}
 	}
 	if actualType.String == model.JobTypeExportUsersToCSV {
 		requester := job.Data["requesting_user_id"]

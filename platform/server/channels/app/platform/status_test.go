@@ -59,9 +59,9 @@ func TestQueueSetStatusOffline(t *testing.T) {
 	// Create multiple user IDs
 	userIDs := []string{
 		th.BasicUser.Id,
-		model.NewId(),
-		model.NewId(),
-		model.NewId(),
+		th.CreateUserOrGuest(t, false).Id,
+		th.CreateUserOrGuest(t, false).Id,
+		th.CreateUserOrGuest(t, false).Id,
 	}
 
 	// Add duplicate user IDs to test duplicate handling

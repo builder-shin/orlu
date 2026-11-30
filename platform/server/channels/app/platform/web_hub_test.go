@@ -1040,3 +1040,18 @@ func TestHubRegistrationRejectsRevokedUpgrade(t *testing.T) {
 		})
 	}
 }
+
+func TestDeletionEventNeedsRunningHub(t *testing.T) {
+	h := &Hub{broadcast: make(chan hubBroadcast, 1), stop: make(chan struct{})}
+	done := make(chan error, 1)
+	msg := model.NewWebSocketEvent(model.WebsocketEventUserUpdated, "", "", "", nil, "")
+	go func() { done <- h.acceptDeletionEvent(t.Context(), msg) }()
+	require.Eventually(t, func() bool { return len(h.broadcast) == 1 }, time.Second, time.Millisecond)
+	select {
+	case <-done:
+		t.Fatal("buffered event acknowledged before hub reception")
+	default:
+	}
+	close(h.stop)
+	require.ErrorIs(t, <-done, errHubUnavailable)
+}

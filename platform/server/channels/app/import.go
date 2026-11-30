@@ -188,6 +188,9 @@ func (a *App) bulkImportWorker(rctx request.CTX, dryRun, extractContent, deactiv
 	postLines := []imports.LineImportWorkerData{}
 	directPostLines := []imports.LineImportWorkerData{}
 	for line := range lines {
+		if rctx.Context().Err() != nil {
+			continue
+		}
 		switch {
 		case line.LineImportData.Type == "post":
 			if line.Post == nil {
@@ -225,6 +228,9 @@ func (a *App) bulkImportWorker(rctx request.CTX, dryRun, extractContent, deactiv
 		}
 	}
 
+	if rctx.Context().Err() != nil {
+		return
+	}
 	if len(postLines) > 0 {
 		if errLine, err := a.importMultiplePostLines(rctx, postLines, dryRun, extractContent, deactivateMissingUsers, report); err != nil {
 			errors <- imports.LineImportWorkerError{Error: err, LineNumber: errLine}
@@ -258,6 +264,13 @@ func (a *App) BulkImportWithPathAndOpts(rctx request.CTX, jsonlReader io.Reader,
 // filesystem in the locations specified by the JSONL file according
 // to the older behavior
 func (a *App) bulkImport(rctx request.CTX, jsonlReader io.Reader, attachmentsReader *zip.Reader, dryRun, extractContent bool, workers int, importPath string, destinationTeam string, destinationChannel string, skipPreflight bool, importedUsers model.ImportedUsersPosture, resumeFromLine int, onCheckpoint func(int), report *imports.ImportReport) (int, *model.AppError) {
+	var finish func()
+	var err error
+	rctx, finish, err = a.beginBulkSource(rctx, jsonlReader)
+	if err != nil {
+		return 0, managedFileError(err)
+	}
+	defer finish()
 	scanner := bufio.NewScanner(jsonlReader)
 	buf := make([]byte, 0, 64*1024)
 	scanner.Buffer(buf, maxScanTokenSize)
@@ -298,6 +311,10 @@ func (a *App) bulkImport(rctx request.CTX, jsonlReader io.Reader, attachmentsRea
 	}
 
 	for scanner.Scan() {
+		if err := rctx.Context().Err(); err != nil {
+			drainWorkers()
+			return lineNumber, managedFileError(err)
+		}
 		lineNumber++
 		if lineNumber%statusUpdateAfterLines == 0 {
 			rctx.Logger().Info("Reader progress", mlog.Int("processed_lines", lineNumber))
@@ -373,6 +390,9 @@ func (a *App) bulkImport(rctx request.CTX, jsonlReader io.Reader, attachmentsRea
 					return lineNumber, appErr
 				}
 				totalLines := a.preCreateSSOUsers(rctx, attachmentsReader, dryRun, deactivateMissingUsers, importedUsers)
+				if err := rctx.Context().Err(); err != nil {
+					return lineNumber, managedFileError(err)
+				}
 				if onCheckpoint != nil && totalLines > 0 {
 					// Store total line count early so a later failure
 					// can show percentage progress on resume.
@@ -497,6 +517,9 @@ func (a *App) bulkImport(rctx request.CTX, jsonlReader io.Reader, attachmentsRea
 		}
 	}
 
+	if err := rctx.Context().Err(); err != nil {
+		return lineNumber, managedFileError(err)
+	}
 	if err := scanner.Err(); err != nil {
 		return 0, model.NewAppError("BulkImport", "app.import.bulk_import.file_scan.error", nil, "", http.StatusInternalServerError).Wrap(err)
 	}
@@ -777,6 +800,9 @@ func (a *App) preCreateSSOUsers(rctx request.CTX, zipReader *zip.Reader, dryRun 
 
 	lineNumber := 0
 	for scanner.Scan() {
+		if rctx.Context().Err() != nil {
+			return lineNumber
+		}
 		lineNumber++
 		if lineNumber == 1 {
 			continue // skip version line

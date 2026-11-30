@@ -31,7 +31,7 @@ func bookmarkWithFileInfoSliceColumns() []string {
 		"cb.Id",
 		"cb.OwnerId",
 		"cb.ChannelId",
-		"cb.FileInfoId",
+		"COALESCE(cb.FileInfoId, '') AS FileInfoId",
 		"cb.CreateAt",
 		"cb.UpdateAt",
 		"cb.DeleteAt",
@@ -257,6 +257,28 @@ func (s *SqlChannelBookmarkStore) Update(bookmark *model.ChannelBookmark) error 
 		if err := lockConversationWrites(ctx, tx, []string{bookmark.ChannelId}); err != nil {
 			return err
 		}
+		// A detached file bookmark may be reactivated only with a live,
+		// unused bookmark upload in this channel. Lock the FI against another
+		// reactivation or a concurrent retirement before changing the pointer.
+		if bookmark.Type == model.ChannelBookmarkFile {
+			var previous string
+			if err := tx.GetContext(ctx, &previous, "SELECT COALESCE(fileinfoid,'') FROM channelbookmarks WHERE id=$1 AND ownerid=$2 AND channelid=$3 AND deleteat=0 FOR UPDATE", bookmark.Id, bookmark.OwnerId, bookmark.ChannelId); err != nil {
+				return err
+			}
+			if previous != bookmark.FileId {
+				var fileID string
+				if err := tx.GetContext(ctx, &fileID, "SELECT id FROM fileinfo WHERE id=$1 AND channelid=$2 AND creatorid=$3 AND COALESCE(postid,'')='' AND deleteat=0 FOR UPDATE", bookmark.FileId, bookmark.ChannelId, model.BookmarkFileOwner); err != nil {
+					return err
+				}
+				var attached bool
+				if err := tx.GetContext(ctx, &attached, "SELECT EXISTS(SELECT FROM channelbookmarks WHERE fileinfoid=$1 AND id<>$2 AND deleteat=0)", fileID, bookmark.Id); err != nil {
+					return err
+				}
+				if attached {
+					return store.NewErrInvalidInput("ChannelBookmark", "FileId", nil)
+				}
+			}
+		}
 		var e error
 		res, e = tx.ExecContext(ctx, query, args...)
 		return e
@@ -284,6 +306,16 @@ func (s *SqlChannelBookmarkStore) UpdateSortOrder(bookmarkId, channelId string, 
 
 	if err := transaction.lockConversationWrites(channelId); err != nil {
 		return nil, err
+	}
+	var unavailable bool
+	if err := transaction.Get(&unavailable, "SELECT type='file' AND COALESCE(fileinfoid,'')='' FROM channelbookmarks WHERE id=$1 AND channelid=$2 AND deleteat=0 FOR UPDATE", bookmarkId, channelId); err != nil {
+		if err == sql.ErrNoRows {
+			return nil, store.NewErrNotFound("ChannelBookmark", bookmarkId)
+		}
+		return nil, err
+	}
+	if unavailable {
+		return nil, store.NewErrInvalidInput("ChannelBookmark", "FileId", nil)
 	}
 	bookmarks, err := s.GetBookmarksForChannelSince(channelId, 0)
 	if err != nil {

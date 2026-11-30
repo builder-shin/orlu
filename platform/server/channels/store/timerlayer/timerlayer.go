@@ -916,6 +916,22 @@ func (s *TimerLayerAccountDeletionStore) FilePurgeAlias(rctx request.CTX, lease 
 	return result, resultVar1, err
 }
 
+func (s *TimerLayerAccountDeletionStore) FinalizeDeletion(rctx request.CTX, lease model.AccountDeletionLease, ack string) error {
+	start := time.Now()
+
+	err := s.AccountDeletionStore.FinalizeDeletion(rctx, lease, ack)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountDeletionStore.FinalizeDeletion", success, elapsed)
+	}
+	return err
+}
+
 func (s *TimerLayerAccountDeletionStore) FinishFilePurge(rctx request.CTX, lease model.AccountDeletionLease, storageID string, notify ...model.AccountFileRetirementHook) error {
 	start := time.Now()
 
@@ -944,6 +960,22 @@ func (s *TimerLayerAccountDeletionStore) FinishFilePurgeItem(rctx request.CTX, l
 			success = "true"
 		}
 		s.Root.Metrics.ObserveStoreMethodDuration("AccountDeletionStore.FinishFilePurgeItem", success, elapsed)
+	}
+	return err
+}
+
+func (s *TimerLayerAccountDeletionStore) FlushMetadataCaches(userID string) error {
+	start := time.Now()
+
+	err := s.AccountDeletionStore.FlushMetadataCaches(userID)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountDeletionStore.FlushMetadataCaches", success, elapsed)
 	}
 	return err
 }
@@ -996,6 +1028,22 @@ func (s *TimerLayerAccountDeletionStore) LookupReceipt(rctx request.CTX, receipt
 	return result, err
 }
 
+func (s *TimerLayerAccountDeletionStore) MetadataOwner(rctx request.CTX, lease model.AccountDeletionLease) (string, error) {
+	start := time.Now()
+
+	result, err := s.AccountDeletionStore.MetadataOwner(rctx, lease)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountDeletionStore.MetadataOwner", success, elapsed)
+	}
+	return result, err
+}
+
 func (s *TimerLayerAccountDeletionStore) NextFileCleanup(rctx request.CTX, lease model.AccountDeletionLease, storageID string) (*model.AccountFileWrite, error) {
 	start := time.Now()
 
@@ -1040,6 +1088,38 @@ func (s *TimerLayerAccountDeletionStore) PrepareFilePurge(rctx request.CTX, leas
 			success = "true"
 		}
 		s.Root.Metrics.ObserveStoreMethodDuration("AccountDeletionStore.PrepareFilePurge", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerAccountDeletionStore) PruneExpiredReceipts(rctx request.CTX) (int64, error) {
+	start := time.Now()
+
+	result, err := s.AccountDeletionStore.PruneExpiredReceipts(rctx)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountDeletionStore.PruneExpiredReceipts", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerAccountDeletionStore) PurgeMetadataBatch(rctx request.CTX, lease model.AccountDeletionLease, verified model.AccountFileNamespace, ack string) (*model.AccountMetadataPurgeBatch, error) {
+	start := time.Now()
+
+	result, err := s.AccountDeletionStore.PurgeMetadataBatch(rctx, lease, verified, ack)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountDeletionStore.PurgeMetadataBatch", success, elapsed)
 	}
 	return result, err
 }

@@ -990,6 +990,27 @@ func (s *RetryLayerAccountDeletionStore) FilePurgeAlias(rctx request.CTX, lease 
 
 }
 
+func (s *RetryLayerAccountDeletionStore) FinalizeDeletion(rctx request.CTX, lease model.AccountDeletionLease, ack string) error {
+
+	tries := 0
+	for {
+		err := s.AccountDeletionStore.FinalizeDeletion(rctx, lease, ack)
+		if err == nil {
+			return nil
+		}
+		if !isRepeatableError(err) {
+			return err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
 func (s *RetryLayerAccountDeletionStore) FinishFilePurge(rctx request.CTX, lease model.AccountDeletionLease, storageID string, notify ...model.AccountFileRetirementHook) error {
 
 	tries := 0
@@ -1016,6 +1037,27 @@ func (s *RetryLayerAccountDeletionStore) FinishFilePurgeItem(rctx request.CTX, l
 	tries := 0
 	for {
 		err := s.AccountDeletionStore.FinishFilePurgeItem(rctx, lease, item, retained)
+		if err == nil {
+			return nil
+		}
+		if !isRepeatableError(err) {
+			return err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerAccountDeletionStore) FlushMetadataCaches(userID string) error {
+
+	tries := 0
+	for {
+		err := s.AccountDeletionStore.FlushMetadataCaches(userID)
 		if err == nil {
 			return nil
 		}
@@ -1095,6 +1137,27 @@ func (s *RetryLayerAccountDeletionStore) LookupReceipt(rctx request.CTX, receipt
 
 }
 
+func (s *RetryLayerAccountDeletionStore) MetadataOwner(rctx request.CTX, lease model.AccountDeletionLease) (string, error) {
+
+	tries := 0
+	for {
+		result, err := s.AccountDeletionStore.MetadataOwner(rctx, lease)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
 func (s *RetryLayerAccountDeletionStore) NextFileCleanup(rctx request.CTX, lease model.AccountDeletionLease, storageID string) (*model.AccountFileWrite, error) {
 
 	tries := 0
@@ -1142,6 +1205,48 @@ func (s *RetryLayerAccountDeletionStore) PrepareFilePurge(rctx request.CTX, leas
 	tries := 0
 	for {
 		result, err := s.AccountDeletionStore.PrepareFilePurge(rctx, lease, actual, verified)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerAccountDeletionStore) PruneExpiredReceipts(rctx request.CTX) (int64, error) {
+
+	tries := 0
+	for {
+		result, err := s.AccountDeletionStore.PruneExpiredReceipts(rctx)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerAccountDeletionStore) PurgeMetadataBatch(rctx request.CTX, lease model.AccountDeletionLease, verified model.AccountFileNamespace, ack string) (*model.AccountMetadataPurgeBatch, error) {
+
+	tries := 0
+	for {
+		result, err := s.AccountDeletionStore.PurgeMetadataBatch(rctx, lease, verified, ack)
 		if err == nil {
 			return result, nil
 		}

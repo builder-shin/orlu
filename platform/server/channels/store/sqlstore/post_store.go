@@ -218,14 +218,27 @@ func attachmentOwners(tx *sqlxTxWrapper, ids []string) ([]string, error) {
 }
 
 func postReferenceOwners(tx *sqlxTxWrapper, posts []*model.Post) ([]string, error) {
-	var ids, previews []string
+	var ids, previews, references []string
 	for _, p := range posts {
 		ids = append(ids, p.FileIds...)
+		keys := []string{model.PostPropsDeleteBy, model.PostPropsAIGeneratedByUserID}
+		switch p.Type {
+		case model.PostTypeAddToChannel, model.PostTypeAddGuestToChannel, model.PostTypeAddToTeam:
+			keys = append(keys, model.PostPropsAddedUserId)
+		case model.PostTypeRemoveFromChannel, model.PostTypeRemoveFromTeam:
+			keys = append(keys, "removedUserId")
+		}
+		for _, key := range keys {
+			if id, ok := p.GetProp(key).(string); ok && model.IsValidId(id) {
+				references = append(references, id)
+			}
+		}
 		if ref := p.GetPreviewedPostProp(); ref != "" {
 			previews = append(previews, ref)
 		}
 	}
 	owners, err := attachmentOwners(tx, ids)
+	owners = append(owners, references...)
 	if err != nil || len(previews) == 0 {
 		return owners, err
 	}

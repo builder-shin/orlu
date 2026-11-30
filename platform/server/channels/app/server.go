@@ -110,6 +110,9 @@ type Server struct {
 	pushNotificationClient *http.Client // TODO: move this to it's own package
 	outgoingWebhookClient  *http.Client
 
+	importSourceMu sync.Mutex
+	activeImports  map[string]map[*sourceImport]struct{}
+
 	runEssentialJobs bool
 	Jobs             *jobs.JobServer
 

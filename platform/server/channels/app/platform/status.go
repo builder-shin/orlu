@@ -13,16 +13,41 @@ import (
 	"github.com/builder-shin/orlu/platform/server/platform/services/cache"
 	"github.com/builder-shin/orlu/platform/server/public/model"
 	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
+	"github.com/builder-shin/orlu/platform/server/public/shared/request"
 )
 
 func (ps *PlatformService) AddStatusCacheSkipClusterSend(status *model.Status) {
+	ps.cacheStatusForExistingUser(status)
+}
+
+// Profile invalidation fences stale fills. Taking this lock before reading
+// that profile orders older status producers against the final removal.
+func (ps *PlatformService) cacheStatusForExistingUser(status *model.Status) bool {
+	ps.statusCacheFill.RLock()
+	defer ps.statusCacheFill.RUnlock()
+	if _, err := ps.Store.User().Get(request.EmptyContext(ps.logger), status.UserId); err != nil {
+		return false
+	}
 	if err := ps.statusCache.SetWithDefaultExpiry(status.UserId, status); err != nil {
 		ps.logger.Warn("Failed to set cache entry for status", mlog.String("user_id", status.UserId), mlog.Err(err))
 	}
+	return true
+}
+
+func (ps *PlatformService) RemoveDeletedUserStatus(userID string) error {
+	ps.statusCacheFill.Lock()
+	defer ps.statusCacheFill.Unlock()
+	err := ps.statusCache.Remove(userID)
+	if errors.Is(err, cache.ErrKeyNotFound) {
+		return nil
+	}
+	return err
 }
 
 func (ps *PlatformService) AddStatusCache(status *model.Status) {
-	ps.AddStatusCacheSkipClusterSend(status)
+	if !ps.cacheStatusForExistingUser(status) {
+		return
+	}
 
 	if ps.Cluster() != nil {
 		statusJSON, err := json.Marshal(status)

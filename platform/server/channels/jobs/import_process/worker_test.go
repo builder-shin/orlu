@@ -6,6 +6,7 @@ package import_process
 import (
 	"archive/zip"
 	"bytes"
+	"context"
 	"io"
 	"os"
 	"path/filepath"
@@ -36,6 +37,9 @@ type fakeImportApp struct {
 	bulkImportErr    *model.AppError
 	bulkImportLines  int
 	removeFileCalled bool
+	opened, closed   bool
+	sourceCTX        request.CTX
+	receivedCTX      request.CTX
 }
 
 func (a *fakeImportApp) DeleteImport(_ string) *model.AppError {
@@ -44,16 +48,30 @@ func (a *fakeImportApp) DeleteImport(_ string) *model.AppError {
 }
 
 func (a *fakeImportApp) FileExists(_ string) (bool, *model.AppError) { return true, nil }
-func (a *fakeImportApp) FileSize(_ string) (int64, *model.AppError)  { return 0, nil }
-func (a *fakeImportApp) FileReader(_ string) (filestore.ReadCloseSeeker, *model.AppError) {
-	return nil, nil
+func (a *fakeImportApp) FileSize(path string) (int64, *model.AppError) {
+	st, err := os.Stat(path)
+	if err != nil {
+		panic(err)
+	}
+	return st.Size(), nil
+}
+func (a *fakeImportApp) OpenImportFile(ctx request.CTX, path string) (request.CTX, filestore.ReadCloseSeeker, func(), *model.AppError) {
+	f, err := os.Open(path)
+	if err != nil {
+		panic(err)
+	}
+	current, cancel := context.WithCancel(ctx.Context())
+	a.sourceCTX = ctx.WithContext(current)
+	a.opened = true
+	return a.sourceCTX, f, func() { _ = f.Close(); cancel(); a.closed = true }, nil
 }
 
 func (a *fakeImportApp) BulkImportWithPath(_ request.CTX, _ io.Reader, _ *zip.Reader, _, _ bool, _ int, _ string) (int, *model.AppError) {
 	return 0, nil
 }
 
-func (a *fakeImportApp) BulkImportWithPathAndOpts(_ request.CTX, _ io.Reader, _ *zip.Reader, _, _ bool, _ int, _ string, opts model.BulkImportOpts) (int, *model.AppError) {
+func (a *fakeImportApp) BulkImportWithPathAndOpts(ctx request.CTX, _ io.Reader, _ *zip.Reader, _, _ bool, _ int, _ string, opts model.BulkImportOpts) (int, *model.AppError) {
+	a.receivedCTX = ctx
 	a.receivedOpts = opts
 	return a.bulkImportLines, a.bulkImportErr
 }
@@ -393,4 +411,17 @@ func TestMakeWorkerMissingImportFile(t *testing.T) {
 
 func (a *fakeImportApp) ResolveImportFile(ctx request.CTX, name string) (request.CTX, string, *model.AppError) {
 	return ctx, name, nil
+}
+
+func TestMakeWorkerKeepsArchiveOpenThroughImport(t *testing.T) {
+	jobServer, m := makeTestJobServer(t)
+	expectJobDataUpdate(m)
+	app := newFakeImportApp(t)
+	job := &model.Job{Id: model.NewId(), Data: map[string]string{"import_file": makeImportZip(t, 0)}}
+	expectWorkerJobCompletion(m, job)
+	MakeWorker(jobServer, app).DoJob(job)
+	require.True(t, app.opened)
+	require.True(t, app.closed)
+	require.True(t, app.removeFileCalled)
+	require.Same(t, app.sourceCTX, app.receivedCTX)
 }

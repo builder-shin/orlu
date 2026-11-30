@@ -41,6 +41,7 @@ func (s *LocalCacheSessionAttributeStore) handleClusterInvalidateSessionAttribut
 }
 
 func (s *LocalCacheSessionAttributeStore) Refresh(sessionID string, attrs map[string]any, updatedAt int64) error {
+	generation := s.rootStore.metadataFills.generation.Load()
 	if len(attrs) == 0 {
 		return nil
 	}
@@ -70,7 +71,7 @@ func (s *LocalCacheSessionAttributeStore) Refresh(sessionID string, attrs map[st
 		entry.Timestamps[key] = updatedAt
 	}
 
-	s.rootStore.doStandardAddToCache(s.rootStore.sessionAttributeCache, sessionID, entry)
+	s.rootStore.cacheMetadata(generation, s.rootStore.sessionAttributeCache, sessionID, entry)
 
 	return nil
 }

@@ -1528,6 +1528,12 @@ func (a *App) UpdateUserAuth(rctx request.CTX, userID string, userAuth *model.Us
 }
 
 func (a *App) sendUpdatedUserEvent(user *model.User) {
+	for _, e := range a.updatedUserEvents(user) {
+		a.Publish(e)
+	}
+}
+
+func (a *App) updatedUserEvents(user *model.User) [3]*model.WebSocketEvent {
 	// exclude event creator user from admin, member user broadcast
 	omitUsers := make(map[string]bool, 1)
 	omitUsers[user.Id] = true
@@ -1545,18 +1551,16 @@ func (a *App) sendUpdatedUserEvent(user *model.User) {
 	adminMessage := model.NewWebSocketEvent(model.WebsocketEventUserUpdated, "", "", "", omitUsers, "")
 	adminMessage.Add("user", adminCopyOfUser)
 	adminMessage.GetBroadcast().ContainsSensitiveData = true
-	a.Publish(adminMessage)
 
 	a.SanitizeProfile(user, false)
 	message := model.NewWebSocketEvent(model.WebsocketEventUserUpdated, "", "", "", omitUsers, "")
 	message.Add("user", user)
 	message.GetBroadcast().ContainsSanitizedData = true
-	a.Publish(message)
 
 	sourceUserCopyOfUser.Sanitize(nil)
 	sourceUserMessage := model.NewWebSocketEvent(model.WebsocketEventUserUpdated, "", "", sourceUserCopyOfUser.Id, nil, "")
 	sourceUserMessage.Add("user", sourceUserCopyOfUser)
-	a.Publish(sourceUserMessage)
+	return [3]*model.WebSocketEvent{adminMessage, message, sourceUserMessage}
 }
 
 func (a *App) isUniqueToGroupNames(val string) *model.AppError {

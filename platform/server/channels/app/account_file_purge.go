@@ -103,6 +103,9 @@ func (a *App) repairFileAlias(r request.CTX, j aliasRepairJournal, backend purge
 // resumable file operation. Completion only permits
 // the later metadata phase to consume its durable file inventory.
 func (a *App) purgeAccountFiles(r request.CTX, lease model.AccountDeletionLease, verified model.AccountFileNamespace) (bool, error) {
+	if a.deletionRemoteEnabled() {
+		return false, store.ErrAccountDeletionConflict
+	}
 	backend, ok := a.Srv().FileBackend().(purgeFileBackend)
 	if !ok {
 		return false, store.ErrFileWriteFenced

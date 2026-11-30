@@ -38,6 +38,7 @@ func (s LocalCacheTeamStore) InvalidateAllTeamIdsForUser(userId string) {
 }
 
 func (s LocalCacheTeamStore) GetUserTeamIds(userID string, allowFromCache bool) ([]string, error) {
+	generation := s.rootStore.metadataFills.generation.Load()
 	if !allowFromCache {
 		return s.TeamStore.GetUserTeamIds(userID, allowFromCache)
 	}
@@ -53,7 +54,7 @@ func (s LocalCacheTeamStore) GetUserTeamIds(userID string, allowFromCache bool) 
 	}
 
 	if len(userTeamIds) > 0 {
-		s.rootStore.doStandardAddToCache(s.rootStore.teamAllTeamIdsForUserCache, userID, userTeamIds)
+		s.rootStore.cacheMetadata(generation, s.rootStore.teamAllTeamIdsForUserCache, userID, userTeamIds)
 	}
 
 	return userTeamIds, nil

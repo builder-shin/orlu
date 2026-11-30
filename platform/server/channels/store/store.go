@@ -117,6 +117,11 @@ type ThreadMoveGuard interface {
 }
 
 type AccountDeletionStore interface {
+	FlushMetadataCaches(userID string) error
+	PruneExpiredReceipts(rctx request.CTX) (int64, error)
+	MetadataOwner(rctx request.CTX, lease model.AccountDeletionLease) (string, error)
+	PurgeMetadataBatch(rctx request.CTX, lease model.AccountDeletionLease, verified model.AccountFileNamespace, ack string) (*model.AccountMetadataPurgeBatch, error)
+	FinalizeDeletion(rctx request.CTX, lease model.AccountDeletionLease, ack string) error
 	PurgeThreadAudience(rctx request.CTX, postID string, channel *model.Channel, allowPublic bool) ([]*model.ThreadMembership, error)
 	PurgePostBatch(rctx request.CTX, lease model.AccountDeletionLease, verified model.AccountFileNamespace, ack string) (*model.AccountPostPurgeBatch, error)
 	RemoveLegacyProfile(rctx request.CTX, userID string, namespace model.AccountFileNamespace, remove model.AccountFileRemove) error

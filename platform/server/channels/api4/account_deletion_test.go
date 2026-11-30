@@ -62,6 +62,21 @@ func TestAccountDeletionEligibilityAndReauthentication(t *testing.T) {
 	require.NoError(t, err)
 	require.Zero(t, jobCount)
 
+	t.Run("outgoing callback ownership requires resolution before acceptance", func(t *testing.T) {
+		db := th.Server.Store().GetInternalMasterDB()
+		id := model.NewId()
+		_, err := db.ExecContext(ctx, "INSERT INTO outgoingwebhooks(id,creatorid,deleteat) VALUES ($1,$2,0)", id, th.BasicUser.Id)
+		require.NoError(t, err)
+		t.Cleanup(func() {
+			_, err := db.ExecContext(ctx, "DELETE FROM outgoingwebhooks WHERE id=$1", id)
+			require.NoError(t, err)
+		})
+		get(th.Client, `{"enabled":true,"can_delete":false,"blockers":["outgoing_webhook"]}`)
+		post(th.Client, valid, http.StatusForbidden)
+		require.NoError(t, th.Server.Store().Webhook().DeleteOutgoing(id, model.GetMillis()))
+		get(th.Client, `{"enabled":true,"can_delete":false,"blockers":["outgoing_webhook"]}`)
+	})
+
 	t.Run("last team administrator must hand over to an active member", func(t *testing.T) {
 		team := th.CreateTeamWithClient(t, th.Client)
 		th.UpdateUserToTeamAdmin(t, th.BasicUser, team)

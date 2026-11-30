@@ -111,10 +111,11 @@ var clearCacheMessageData = []byte("")
 
 type LocalCacheStore struct {
 	store.Store
-	cacheType string
-	metrics   einterfaces.MetricsInterface
-	cluster   einterfaces.ClusterInterface
-	logger    mlog.LoggerIFace
+	metadataFills *metadataCacheFills
+	cacheType     string
+	metrics       einterfaces.MetricsInterface
+	cluster       einterfaces.ClusterInterface
+	logger        mlog.LoggerIFace
 
 	reaction      *LocalCacheReactionStore
 	reactionCache cache.Cache
@@ -195,11 +196,12 @@ type LocalCacheStore struct {
 
 func NewLocalCacheLayer(baseStore store.Store, metrics einterfaces.MetricsInterface, cluster einterfaces.ClusterInterface, cacheProvider cache.Provider, logger mlog.LoggerIFace) (localCacheStore LocalCacheStore, err error) {
 	localCacheStore = LocalCacheStore{
-		Store:     baseStore,
-		cluster:   cluster,
-		metrics:   metrics,
-		cacheType: cacheProvider.Type(),
-		logger:    logger,
+		Store:         baseStore,
+		metadataFills: &metadataCacheFills{},
+		cluster:       cluster,
+		metrics:       metrics,
+		cacheType:     cacheProvider.Type(),
+		logger:        logger,
 	}
 	// Reactions
 	if localCacheStore.reactionCache, err = cacheProvider.NewCache(&cache.CacheOptions{

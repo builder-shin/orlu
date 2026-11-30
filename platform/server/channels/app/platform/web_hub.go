@@ -4,6 +4,7 @@
 package platform
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"hash/maphash"
@@ -80,6 +81,11 @@ type webConnCountMessage struct {
 
 var hubSemaphoreCount = runtime.NumCPU() * 4
 
+type hubBroadcast struct {
+	event    *model.WebSocketEvent
+	accepted chan struct{}
+}
+
 // Hub is the central place to manage all websocket connections in the server.
 // It handles different websocket events and sending messages to individual
 // user connections.
@@ -90,7 +96,7 @@ type Hub struct {
 	connectionIndex    int
 	register           chan *webConnRegisterMessage
 	unregister         chan *WebConn
-	broadcast          chan *model.WebSocketEvent
+	broadcast          chan hubBroadcast
 	stop               chan struct{}
 	didStop            chan struct{}
 	invalidateUser     chan string
@@ -117,7 +123,7 @@ func newWebHub(ps *PlatformService) *Hub {
 		platform:           ps,
 		register:           make(chan *webConnRegisterMessage),
 		unregister:         make(chan *WebConn),
-		broadcast:          make(chan *model.WebSocketEvent, broadcastQueueSize),
+		broadcast:          make(chan hubBroadcast, broadcastQueueSize),
 		stop:               make(chan struct{}),
 		didStop:            make(chan struct{}),
 		invalidateUser:     make(chan string),
@@ -493,9 +499,33 @@ func (h *Hub) Broadcast(message *model.WebSocketEvent) {
 			metrics.IncrementWebSocketBroadcastBufferSize(strconv.Itoa(h.connectionIndex), 1)
 		}
 		select {
-		case h.broadcast <- message:
+		case h.broadcast <- hubBroadcast{event: message}:
 		case <-h.stop:
 		}
+	}
+}
+
+// Durable account deletion waits for the running loop to take the event.
+// Sending to the buffered broadcast queue alone can race hub shutdown.
+func (h *Hub) acceptDeletionEvent(ctx context.Context, event *model.WebSocketEvent) error {
+	if h == nil {
+		return errHubUnavailable
+	}
+	accepted := make(chan struct{})
+	select {
+	case <-ctx.Done():
+		return ctx.Err()
+	case <-h.stop:
+		return errHubUnavailable
+	case h.broadcast <- hubBroadcast{event: event, accepted: accepted}:
+	}
+	select {
+	case <-accepted:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	case <-h.stop:
+		return errHubUnavailable
 	}
 }
 
@@ -807,8 +837,16 @@ func (h *Hub) Start() {
 					}
 					closeAndRemoveConn(connIndex, directMsg.conn)
 				}
-			case msg := <-h.broadcast:
-				if metrics := h.platform.metricsIFace; metrics != nil {
+			case delivery := <-h.broadcast:
+				msg := delivery.event
+				if delivery.accepted != nil {
+					select {
+					case <-h.stop:
+						continue
+					default:
+						close(delivery.accepted)
+					}
+				} else if metrics := h.platform.metricsIFace; metrics != nil {
 					metrics.DecrementWebSocketBroadcastBufferSize(strconv.Itoa(h.connectionIndex), 1)
 				}
 

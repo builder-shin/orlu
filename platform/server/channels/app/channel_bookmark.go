@@ -52,7 +52,11 @@ func (a *App) CreateChannelBookmark(rctx request.CTX, newBookmark *model.Channel
 
 func (a *App) UpdateChannelBookmark(rctx request.CTX, updateBookmark *model.ChannelBookmarkWithFileInfo, connectionId string) (*model.UpdateChannelBookmarkResponse, *model.AppError) {
 	response := &model.UpdateChannelBookmarkResponse{}
-	if updateBookmark.OwnerId == rctx.Session().UserId {
+	detached := updateBookmark.Type == model.ChannelBookmarkFile && updateBookmark.FileInfo == nil
+	if detached && !model.IsValidId(updateBookmark.FileId) {
+		return nil, model.NewAppError("UpdateChannelBookmark", "model.channel_bookmark.is_valid.file_id.missing_or_invalid.app_error", nil, "", http.StatusBadRequest)
+	}
+	if detached || updateBookmark.OwnerId == rctx.Session().UserId {
 		isAnotherFile := updateBookmark.FileInfo != nil && updateBookmark.FileId != "" && updateBookmark.FileId != updateBookmark.FileInfo.Id
 
 		if isAnotherFile {
@@ -65,7 +69,7 @@ func (a *App) UpdateChannelBookmark(rctx request.CTX, updateBookmark *model.Chan
 			return nil, model.NewAppError("UpdateChannelBookmark", "app.channel.bookmark.update.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
 		}
 
-		if isAnotherFile {
+		if isAnotherFile || detached {
 			fileInfo, fileErr := a.Srv().Store().FileInfo().Get(updateBookmark.FileId)
 			if fileErr != nil {
 				return nil, model.NewAppError("UpdateChannelBookmark", "app.channel.bookmark.get_existing.app_err", nil, "", http.StatusNotFound).Wrap(fileErr)
