@@ -3227,14 +3227,6 @@ func (a *App) removeUserFromChannel(rctx request.CTX, userIDToRemove string, rem
 			return model.NewAppError("removeUserFromChannel", "app.user.get.app_error", nil, "", http.StatusInternalServerError).Wrap(nErr)
 		}
 	}
-	isGuest := user.IsGuest()
-
-	if channel.Name == model.DefaultChannelName {
-		if !isGuest {
-			return model.NewAppError("RemoveUserFromChannel", "api.channel.remove.default.app_error", map[string]any{"Channel": model.DefaultChannelName}, "", http.StatusBadRequest)
-		}
-	}
-
 	if channel.IsGroupConstrained() && userIDToRemove != removerUserId && !user.IsBot {
 		nonMembers, err := a.FilterNonGroupChannelMembers(rctx, []string{userIDToRemove}, channel)
 		if err != nil {
@@ -3249,42 +3241,41 @@ func (a *App) removeUserFromChannel(rctx request.CTX, userIDToRemove string, rem
 		return err
 	}
 
-	if appErr := a.removeChannelMembership(rctx, userIDToRemove, channel.Id, "removeUserFromChannel"); appErr != nil {
-		return appErr
-	}
-	if err := a.Srv().Store().ChannelMemberHistory().LogLeaveEvent(rctx, userIDToRemove, channel.Id, model.GetMillis()); err != nil {
-		return model.NewAppError("removeUserFromChannel", "app.channel_member_history.log_leave_event.internal_error", nil, "", http.StatusInternalServerError).Wrap(err)
-	}
-
-	if isGuest {
-		currentMembers, err := a.GetChannelMembersForUser(rctx, channel.TeamId, userIDToRemove)
-		if err != nil {
-			return err
-		}
-		// GetChannelMembersForUser excludes space backing channels. A guest still in a space
-		// belongs to the team, so count space memberships before evicting them from the team.
-		if len(currentMembers) == 0 {
-			spaceChannels, sErr := a.Srv().Store().Channel().GetTeamSpaceChannelsForUser(channel.TeamId, userIDToRemove)
-			if sErr != nil {
-				return model.NewAppError("removeUserFromChannel", "app.channel.get_channels.get.app_error", nil, "", http.StatusInternalServerError).Wrap(sErr)
-			}
-			if len(spaceChannels) == 0 {
-				teamMember, err := a.GetTeamMember(rctx, channel.TeamId, userIDToRemove)
-				if err != nil {
-					return model.NewAppError("removeUserFromChannel", "api.team.remove_user_from_team.missing.app_error", nil, "", http.StatusBadRequest).Wrap(err)
-				}
-
-				if err := a.ch.srv.teamService.RemoveTeamMember(rctx, teamMember); err != nil {
-					return model.NewAppError("removeUserFromChannel", "api.team.remove_user_from_team.missing.app_error", nil, "", http.StatusBadRequest).Wrap(err)
-				}
-
-				if err = a.postProcessTeamMemberLeave(rctx, teamMember, removerUserId); err != nil {
-					return err
-				}
+	var leftTeam bool
+	teamMember := &model.TeamMember{TeamId: channel.TeamId, UserId: userIDToRemove}
+	if channel.TeamId != "" {
+		var removeErr error
+		_, leftTeam, removeErr = a.ch.srv.teamService.RemoveTeamMember(rctx, teamMember, channel.Id)
+		if removeErr != nil {
+			var missing *store.ErrNotFound
+			switch {
+			case errors.Is(removeErr, store.ErrCannotLeaveDefaultChannel):
+				return model.NewAppError("RemoveUserFromChannel", "api.channel.remove.default.app_error", map[string]any{"Channel": model.DefaultChannelName}, "", http.StatusBadRequest)
+			case errors.As(removeErr, &missing) && missing.Resource() == "ChannelMember":
+				return model.NewAppError("removeUserFromChannel", MissingChannelMemberError, nil, "", http.StatusNotFound).Wrap(removeErr)
+			case errors.As(removeErr, &missing) && missing.Resource() == "TeamMember":
+				return model.NewAppError("removeUserFromChannel", "api.team.remove_user_from_team.missing.app_error", nil, "", http.StatusBadRequest).Wrap(removeErr)
+			case errors.Is(removeErr, store.ErrChannelLeaveHistory):
+				return model.NewAppError("removeUserFromChannel", "app.channel_member_history.log_leave_event.internal_error", nil, "", http.StatusInternalServerError).Wrap(removeErr)
+			case errors.Is(removeErr, store.ErrChannelLeaveThreads):
+				return model.NewAppError("removeUserFromChannel", model.NoTranslation, nil, "failed to delete threadmemberships upon leaving channel", http.StatusInternalServerError).Wrap(removeErr)
+			case errors.Is(removeErr, store.ErrAccountDeletionPending), errors.Is(removeErr, store.ErrAccountDeletionAdminRequired):
+				return model.NewAppError("removeUserFromChannel", "app.channel.remove_member.app_error", nil, "", http.StatusBadRequest).Wrap(removeErr)
+			default:
+				return model.NewAppError("removeUserFromChannel", "app.channel.remove_member.app_error", nil, "", http.StatusInternalServerError).Wrap(removeErr)
 			}
 		}
+	} else {
+		if appErr := a.removeChannelMembership(rctx, userIDToRemove, channel.Id, "removeUserFromChannel"); appErr != nil {
+			return appErr
+		}
+		if err := a.Srv().Store().ChannelMemberHistory().LogLeaveEvent(rctx, userIDToRemove, channel.Id, model.GetMillis()); err != nil {
+			return model.NewAppError("removeUserFromChannel", "app.channel_member_history.log_leave_event.internal_error", nil, "", http.StatusInternalServerError).Wrap(err)
+		}
 	}
-
+	if leftTeam {
+		a.invalidateTeamLeaveCaches(userIDToRemove)
+	}
 	a.Srv().Platform().InvalidateChannelCacheForUser(userIDToRemove)
 	a.invalidateCacheForChannelMembers(channel.Id)
 	a.Srv().Store().AutoTranslation().InvalidateUserAutoTranslation(userIDToRemove, channel.Id)

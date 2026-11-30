@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
+	"github.com/lib/pq"
 	"github.com/pkg/errors"
 
 	"github.com/builder-shin/orlu/platform/server/channels/store"
@@ -292,7 +293,12 @@ func (s SqlTeamStore) Save(team *model.Team) (*model.Team, error) {
 		return nil, err
 	}
 
-	if _, err := s.GetMaster().NamedExec(`INSERT INTO Teams
+	tx, err := s.beginAdminChange()
+	if err != nil {
+		return nil, err
+	}
+	defer tx.Rollback()
+	if _, err := tx.NamedExec(`INSERT INTO Teams
 		(Id, CreateAt, UpdateAt, DeleteAt, DisplayName, Name, Description, Email, Type, CompanyName, AllowedDomains,
 		InviteId, AllowOpenInvite, LastTeamIconUpdate, SchemeId, GroupConstrained, CloudLimitsArchived)
 		VALUES
@@ -302,6 +308,9 @@ func (s SqlTeamStore) Save(team *model.Team) (*model.Team, error) {
 			return nil, store.NewErrInvalidInput("Team", "id", team.Id)
 		}
 		return nil, errors.Wrapf(err, "failed to save Team with id=%s", team.Id)
+	}
+	if err := commitAdminChange(tx); err != nil {
+		return nil, err
 	}
 	return team, nil
 }
@@ -316,10 +325,15 @@ func (s SqlTeamStore) Update(team *model.Team) (*model.Team, error) {
 		return nil, err
 	}
 
+	tx, err := s.beginAdminChange()
+	if err != nil {
+		return nil, err
+	}
+	defer tx.Rollback()
 	oldTeam := model.Team{}
 	query := s.teamsQuery.Where(sq.Eq{"Id": team.Id})
 
-	err := s.GetMaster().GetBuilder(&oldTeam, query)
+	err = tx.GetBuilder(&oldTeam, query)
 	if err != nil {
 		return nil, errors.Wrapf(err, "failed to get Team with id=%s", team.Id)
 	}
@@ -331,7 +345,7 @@ func (s SqlTeamStore) Update(team *model.Team) (*model.Team, error) {
 	team.CreateAt = oldTeam.CreateAt
 	team.UpdateAt = model.GetMillis()
 
-	res, err := s.GetMaster().NamedExec(`UPDATE Teams
+	res, err := tx.NamedExec(`UPDATE Teams
 			SET CreateAt=:CreateAt, UpdateAt=:UpdateAt, DeleteAt=:DeleteAt, DisplayName=:DisplayName, Name=:Name,
 				Description=:Description, Email=:Email, Type=:Type, CompanyName=:CompanyName, AllowedDomains=:AllowedDomains,
 				InviteId=:InviteId, AllowOpenInvite=:AllowOpenInvite, LastTeamIconUpdate=:LastTeamIconUpdate,
@@ -349,6 +363,9 @@ func (s SqlTeamStore) Update(team *model.Team) (*model.Team, error) {
 		return nil, errors.Wrapf(err, "multiple Teams updated with id=%s", team.Id)
 	}
 
+	if err := commitAdminChange(tx); err != nil {
+		return nil, err
+	}
 	return team, nil
 }
 
@@ -753,10 +770,15 @@ func (s SqlTeamStore) PermanentDelete(teamId string) error {
 	if err != nil {
 		return errors.Wrap(err, "team_tosql")
 	}
-	if _, err = s.GetMaster().Exec(sql, args...); err != nil {
+	tx, err := s.beginAdminChange()
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	if _, err = tx.Exec(sql, args...); err != nil {
 		return errors.Wrapf(err, "failed to delete Team with id=%s", teamId)
 	}
-	return nil
+	return commitAdminChange(tx)
 }
 
 // AnalyticsTeamCount returns the total number of teams.
@@ -804,19 +826,25 @@ func (s SqlTeamStore) getTeamMembersWithSchemeSelectQuery() sq.SelectBuilder {
 
 func (s SqlTeamStore) SaveMultipleMembers(members []*model.TeamMember, maxUsersPerTeam int) (_ []*model.TeamMember, err error) {
 	newTeamMembers := map[string]int{}
-	users := map[string]bool{}
+	ids := make([]string, 0, len(members))
 	for _, member := range members {
 		newTeamMembers[member.TeamId] = 0
 	}
 
 	for _, member := range members {
 		newTeamMembers[member.TeamId]++
-		users[member.UserId] = true
+		ids = append(ids, member.UserId)
 
 		if err := member.IsValid(); err != nil {
 			return nil, err
 		}
 	}
+
+	transaction, err := s.beginAdminChange(ids...)
+	if err != nil {
+		return nil, errors.Wrap(err, "begin_transaction")
+	}
+	defer finalizeTransactionX(transaction, &err)
 
 	teams := []string{}
 	for team := range newTeamMembers {
@@ -851,7 +879,7 @@ func (s SqlTeamStore) SaveMultipleMembers(members []*model.TeamMember, maxUsersP
 		User  sql.NullString
 		Admin sql.NullString
 	}{}
-	err = s.GetMaster().Select(&defaultTeamsRoles, sqlRolesQuery, argsRoles...)
+	err = transaction.Select(&defaultTeamsRoles, sqlRolesQuery, argsRoles...)
 	if err != nil {
 		return nil, errors.Wrap(err, "default_team_roles_select")
 	}
@@ -882,7 +910,7 @@ func (s SqlTeamStore) SaveMultipleMembers(members []*model.TeamMember, maxUsersP
 			TeamId string
 		}{}
 
-		err = s.GetMaster().Select(&counters, sqlCountQuery, argsCount...)
+		err = transaction.Select(&counters, sqlCountQuery, argsCount...)
 		if err != nil {
 			return nil, errors.Wrap(err, "failed to count users in the teams of the memberships")
 		}
@@ -900,12 +928,6 @@ func (s SqlTeamStore) SaveMultipleMembers(members []*model.TeamMember, maxUsersP
 		}
 	}
 
-	transaction, err := s.GetMaster().Begin()
-	if err != nil {
-		return nil, errors.Wrap(err, "begin_transaction")
-	}
-	defer finalizeTransactionX(transaction, &err)
-
 	chunks := chunkSlice(members, len(teamMemberSliceColumns()), s.SqlStore.getMaxInsertParams())
 	for _, chunk := range chunks {
 		query := s.getQueryBuilder().Insert("TeamMembers").Columns(teamMemberSliceColumns()...)
@@ -920,7 +942,7 @@ func (s SqlTeamStore) SaveMultipleMembers(members []*model.TeamMember, maxUsersP
 		}
 	}
 
-	if err = transaction.Commit(); err != nil {
+	if err = commitAdminChange(transaction); err != nil {
 		return nil, errors.Wrap(err, "commit_transaction")
 	}
 
@@ -952,6 +974,15 @@ func (s SqlTeamStore) SaveMember(rctx request.CTX, member *model.TeamMember, max
 }
 
 func (s SqlTeamStore) UpdateMultipleMembers(members []*model.TeamMember) ([]*model.TeamMember, error) {
+	ids := make([]string, 0, len(members))
+	for _, member := range members {
+		ids = append(ids, member.UserId)
+	}
+	tx, err := s.beginAdminChange(ids...)
+	if err != nil {
+		return nil, err
+	}
+	defer tx.Rollback()
 	teams := []string{}
 	for _, member := range members {
 		member.PreUpdate()
@@ -962,7 +993,7 @@ func (s SqlTeamStore) UpdateMultipleMembers(members []*model.TeamMember) ([]*mod
 			return nil, err
 		}
 
-		if _, err := s.GetMaster().NamedExec(`UPDATE TeamMembers
+		if _, err := tx.NamedExec(`UPDATE TeamMembers
 				SET Roles=:Roles, DeleteAt=:DeleteAt, CreateAt=:CreateAt, SchemeGuest=:SchemeGuest,
 					SchemeUser=:SchemeUser, SchemeAdmin=:SchemeAdmin
 				WHERE TeamId=:TeamId AND UserId=:UserId`, newTeamMember); err != nil {
@@ -992,7 +1023,7 @@ func (s SqlTeamStore) UpdateMultipleMembers(members []*model.TeamMember) ([]*mod
 		User  sql.NullString
 		Admin sql.NullString
 	}{}
-	err = s.GetMaster().Select(&defaultTeamsRoles, sqlQuery, args...)
+	err = tx.Select(&defaultTeamsRoles, sqlQuery, args...)
 	if err != nil {
 		return nil, errors.Wrap(err, "failed to find Teams")
 	}
@@ -1007,6 +1038,9 @@ func (s SqlTeamStore) UpdateMultipleMembers(members []*model.TeamMember) ([]*mod
 		defaultTeamRolesByTeam[defaultRoles.Id] = defaultRoles
 	}
 
+	if err := commitAdminChange(tx); err != nil {
+		return nil, err
+	}
 	updatedMembers := []*model.TeamMember{}
 	for _, member := range members {
 		s.InvalidateAllTeamIdsForUser(member.UserId)
@@ -1032,6 +1066,99 @@ func (s SqlTeamStore) UpdateMember(rctx request.CTX, member *model.TeamMember) (
 		return nil, err
 	}
 	return members[0], nil
+}
+
+// LeaveTeam removes one team channel (and the team when it was the last),
+// or all non-DM channels for an explicit leave. Publish only committed IDs.
+func (s SqlTeamStore) LeaveTeam(rctx request.CTX, teamID, userID, channelID string) ([]string, bool, error) {
+	tx, err := s.beginAdminChange(userID)
+	if err != nil {
+		return nil, false, err
+	}
+	defer tx.Rollback()
+	if _, err := tx.Exec("SELECT userid FROM teammembers WHERE teamid=$1 AND userid=$2 FOR UPDATE", teamID, userID); err != nil {
+		return nil, false, err
+	}
+	now := model.GetMillis()
+	var guest bool
+	if channelID != "" {
+		var name string
+		err := tx.QueryRow(`SELECT COALESCE('system_guest'=ANY(string_to_array(u.roles,' ')),false),c.name
+         FROM users u JOIN channels c ON c.id=$3 AND c.teamid=$1 WHERE u.id=$2 FOR SHARE OF c`, teamID, userID, channelID).Scan(&guest, &name)
+		if errors.Is(err, sql.ErrNoRows) {
+			return nil, false, store.NewErrNotFound("ChannelMember", userID)
+		}
+		if err != nil {
+			return nil, false, err
+		}
+		if name == model.DefaultChannelName && !guest {
+			return nil, false, store.ErrCannotLeaveDefaultChannel
+		}
+	}
+	var removed []string
+	if channelID == "" {
+		err = tx.Select(&removed, `DELETE FROM channelmembers cm USING channels c
+       WHERE c.id=cm.channelid AND c.teamid=$1 AND c.type NOT IN ('D','G') AND cm.userid=$2
+       RETURNING cm.channelid`, teamID, userID)
+	} else {
+		err = tx.Select(&removed, `DELETE FROM channelmembers cm USING channels c
+       WHERE c.id=cm.channelid AND COALESCE(c.teamid,'')=$1 AND cm.userid=$2 AND cm.channelid=$3
+       RETURNING cm.channelid`, teamID, userID, channelID)
+	}
+	if err != nil {
+		return nil, false, err
+	}
+	if channelID != "" && len(removed) == 0 {
+		return nil, false, store.NewErrNotFound("ChannelMember", userID)
+	}
+	if len(removed) > 0 {
+		if _, err := tx.Exec("DELETE FROM sidebarchannels WHERE userid=$1 AND channelid=ANY($2)", userID, pq.Array(removed)); err != nil {
+			return nil, false, err
+		}
+		if _, err := tx.Exec(`DELETE FROM threadmemberships m USING threads t
+      WHERE t.postid=m.postid AND m.userid=$1 AND t.channelid=ANY($2)`, userID, pq.Array(removed)); err != nil {
+			return nil, false, fmt.Errorf("%w: %w", store.ErrChannelLeaveThreads, err)
+		}
+	}
+	leaveTeam := channelID == ""
+	if channelID != "" {
+		if err := logChannelLeave(rctx, tx, userID, channelID, now); err != nil {
+			return nil, false, fmt.Errorf("%w: %w", store.ErrChannelLeaveHistory, err)
+		}
+		if guest {
+			if err := tx.Get(&leaveTeam, `SELECT NOT EXISTS (SELECT FROM channelmembers cm JOIN channels c ON c.id=cm.channelid
+        LEFT JOIN teams t ON t.id=c.teamid WHERE cm.userid=$1 AND
+        (t.id=$2 OR (COALESCE(t.id,'')='' AND c.type<>'S')))`, userID, teamID); err != nil {
+				return nil, false, err
+			}
+		}
+	}
+	if leaveTeam {
+		result, err := tx.Exec("UPDATE teammembers SET deleteat=$3 WHERE teamid=$1 AND userid=$2", teamID, userID, now)
+		if err != nil {
+			return nil, false, err
+		}
+		count, err := result.RowsAffected()
+		if err != nil {
+			return nil, false, err
+		}
+		if count == 0 {
+			return nil, false, store.NewErrNotFound("TeamMember", userID)
+		}
+		if _, err := tx.Exec("UPDATE users SET updateat=$2 WHERE id=$1", userID, now); err != nil {
+			return nil, false, err
+		}
+		if err := clearSidebarOnTeamLeave(tx, userID, teamID); err != nil {
+			return nil, false, err
+		}
+		if _, err := tx.Exec("DELETE FROM preferences WHERE userid=$1 AND category=$2", userID, teamID); err != nil {
+			return nil, false, err
+		}
+	}
+	if err := commitAdminChange(tx); err != nil {
+		return nil, false, err
+	}
+	return removed, leaveTeam, nil
 }
 
 // GetMember returns a single member of the team that matches the teamId and userId provided as parameters.
@@ -1284,11 +1411,16 @@ func (s SqlTeamStore) RemoveMembers(rctx request.CTX, teamId string, userIds []s
 	if err != nil {
 		return errors.Wrap(err, "team_tosql")
 	}
-	_, err = s.GetMaster().Exec(query, args...)
+	tx, err := s.beginAdminChange(userIds...)
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	_, err = tx.Exec(query, args...)
 	if err != nil {
 		return errors.Wrapf(err, "failed to delete TeamMembers with teamId=%s and userId in %v", teamId, userIds)
 	}
-	return nil
+	return commitAdminChange(tx)
 }
 
 // RemoveMember remove from the database the team members that match the userId and teamId passed as parameter.
@@ -1305,11 +1437,19 @@ func (s SqlTeamStore) RemoveAllMembersByTeam(teamId string) error {
 		return errors.Wrap(err, "team_tosql")
 	}
 
-	_, err = s.GetMaster().Exec(query, args...)
+	tx, err := s.beginAdminChange()
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	if err := lockAdminChangeTargets(tx, s.getQueryBuilder().Select("UserId").From("TeamMembers").Where(sq.Eq{"TeamId": teamId})); err != nil {
+		return err
+	}
+	_, err = tx.Exec(query, args...)
 	if err != nil {
 		return errors.Wrapf(err, "failed to delete TeamMembers with teamId=%s", teamId)
 	}
-	return nil
+	return commitAdminChange(tx)
 }
 
 // RemoveAllMembersByUser removes from the database the team members that match the userId passed as parameter.
@@ -1320,11 +1460,16 @@ func (s SqlTeamStore) RemoveAllMembersByUser(rctx request.CTX, userId string) er
 	if err != nil {
 		return errors.Wrap(err, "team_tosql")
 	}
-	_, err = s.GetMaster().Exec(query, args...)
+	tx, err := s.beginAdminChange(userId)
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	_, err = tx.Exec(query, args...)
 	if err != nil {
 		return errors.Wrapf(err, "failed to delete TeamMembers with userId=%s", userId)
 	}
-	return nil
+	return commitAdminChange(tx)
 }
 
 // UpdateLastTeamIconUpdate sets the last updated time for the icon based on the parameter passed in teamId. The
@@ -1371,12 +1516,12 @@ func (s SqlTeamStore) GetTeamsByScheme(schemeId string, offset int, limit int) (
 func (s SqlTeamStore) MigrateTeamMembers(fromTeamId string, fromUserId string) (_ map[string]string, err error) {
 	var transaction *sqlxTxWrapper
 
-	if transaction, err = s.GetMaster().Begin(); err != nil {
+	if transaction, err = s.beginAdminChange(); err != nil {
 		return nil, errors.Wrap(err, "begin_transaction")
 	}
 	defer finalizeTransactionX(transaction, &err)
 
-	query := s.teamMembersQuery.
+	query := s.teamMembersQuery.Where(deletionUnboundMember).
 		Where(sq.Expr("(TeamMembers.TeamId, TeamMembers.UserId) > (?, ?)", fromTeamId, fromUserId)).
 		OrderBy("TeamMembers.TeamId, TeamMembers.UserId").
 		Limit(100)
@@ -1391,6 +1536,13 @@ func (s SqlTeamStore) MigrateTeamMembers(fromTeamId string, fromUserId string) (
 		return nil, nil
 	}
 
+	ids := make([]string, 0, len(teamMembers))
+	for _, member := range teamMembers {
+		ids = append(ids, member.UserId)
+	}
+	if err := lockAdminChangeUsers(transaction, ids); err != nil {
+		return nil, err
+	}
 	for i := range teamMembers {
 		member := teamMembers[i]
 		roles := strings.Fields(member.Roles)
@@ -1430,7 +1582,7 @@ func (s SqlTeamStore) MigrateTeamMembers(fromTeamId string, fromUserId string) (
 		}
 	}
 
-	if err := transaction.Commit(); err != nil {
+	if err := commitAdminChange(transaction); err != nil {
 		return nil, errors.Wrap(err, "commit_transaction")
 	}
 
@@ -1467,12 +1619,12 @@ func (s SqlTeamStore) ClearAllCustomRoleAssignments() (err error) {
 		var transaction *sqlxTxWrapper
 		var err error
 
-		if transaction, err = s.GetMaster().Begin(); err != nil {
+		if transaction, err = s.beginAdminChange(); err != nil {
 			return errors.Wrap(err, "begin_transaction")
 		}
 		defer finalizeTransactionX(transaction, &err)
 
-		query := s.teamMembersQuery.
+		query := s.teamMembersQuery.Where(deletionUnboundMember).
 			Where(sq.Expr("(TeamMembers.TeamId, TeamMembers.UserId) > (?, ?)", lastTeamId, lastUserId)).
 			OrderBy("TeamMembers.TeamId, TeamMembers.UserId").
 			Limit(1000)
@@ -1486,6 +1638,13 @@ func (s SqlTeamStore) ClearAllCustomRoleAssignments() (err error) {
 			break
 		}
 
+		ids := make([]string, 0, len(teamMembers))
+		for _, member := range teamMembers {
+			ids = append(ids, member.UserId)
+		}
+		if err := lockAdminChangeUsers(transaction, ids); err != nil {
+			return err
+		}
 		for _, member := range teamMembers {
 			lastUserId = member.UserId
 			lastTeamId = member.TeamId
@@ -1509,7 +1668,7 @@ func (s SqlTeamStore) ClearAllCustomRoleAssignments() (err error) {
 			}
 		}
 
-		if err := transaction.Commit(); err != nil {
+		if err := commitAdminChange(transaction); err != nil {
 			return errors.Wrap(err, "commit_transaction")
 		}
 	}
@@ -1693,32 +1852,36 @@ func (s SqlTeamStore) UserBelongsToTeams(userId string, teamIds []string) (bool,
 // users as not being admin.
 // It returns the list of members whose roles got updated.
 func (s SqlTeamStore) UpdateMembersRole(teamID string, adminIDs []string) ([]*model.TeamMember, error) {
+	tx, err := s.beginAdminChange()
+	if err != nil {
+		return nil, err
+	}
+	defer tx.Rollback()
+	filter := sq.And{
+		sq.Eq{"TeamId": teamID, "DeleteAt": 0},
+		sq.Or{sq.Eq{"SchemeGuest": false}, sq.Expr("SchemeGuest IS NULL")},
+		sq.Or{
+			sq.And{sq.Eq{"SchemeAdmin": false}, sq.Eq{"UserId": adminIDs}},
+			sq.And{sq.Eq{"SchemeAdmin": true}, sq.NotEq{"UserId": adminIDs}},
+		},
+	}
+	if err := lockAdminChangeTargets(tx, s.getQueryBuilder().Select("UserId").From("TeamMembers").Where(filter)); err != nil {
+		return nil, err
+	}
 	query := s.getQueryBuilder().
 		Update("TeamMembers").
 		Set("SchemeAdmin", sq.Case().When(sq.Eq{"UserId": adminIDs}, "true").Else("false")).
-		Where(sq.Eq{"TeamId": teamID, "DeleteAt": 0}).
-		Where(sq.Or{sq.Eq{"SchemeGuest": false}, sq.Expr("SchemeGuest IS NULL")}).
-		Where(
-			sq.Or{
-				// New admins
-				sq.And{
-					sq.Eq{"SchemeAdmin": false},
-					sq.Eq{"UserId": adminIDs},
-				},
-				// Demoted admins
-				sq.And{
-					sq.Eq{"SchemeAdmin": true},
-					sq.NotEq{"UserId": adminIDs},
-				},
-			},
-		).
+		Where(filter).
 		Suffix("RETURNING " + strings.Join(teamMemberSliceColumns(), ", "))
 
 	var updatedMembers []*model.TeamMember
-	if err := s.GetMaster().SelectBuilder(&updatedMembers, query); err != nil {
+	if err := tx.SelectBuilder(&updatedMembers, query); err != nil {
 		return nil, errors.Wrap(err, "failed to update TeamMembers")
 	}
 
+	if err := commitAdminChange(tx); err != nil {
+		return nil, err
+	}
 	return updatedMembers, nil
 }
 

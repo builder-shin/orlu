@@ -988,6 +988,10 @@ func (s SqlChannelStore) UpdateSidebarChannelCategoryOnMove(channel *model.Chann
 }
 
 func (s SqlChannelStore) ClearSidebarOnTeamLeave(userId, teamId string) error {
+	return clearSidebarOnTeamLeave(s.GetMaster(), userId, teamId)
+}
+
+func clearSidebarOnTeamLeave(ex sqlxExecutor, userId, teamId string) error {
 	// if user leaves the team, clean their team related entries in sidebar channels and categories
 	deleteQuery := `
 		DELETE FROM
@@ -1003,10 +1007,10 @@ func (s SqlChannelStore) ClearSidebarOnTeamLeave(userId, teamId string) error {
 					SidebarChannels.CategoryId = SidebarCategories.Id
 					AND SidebarCategories.TeamId = ?
 					AND SidebarChannels.UserId = ?)`
-	if _, err := s.GetMaster().Exec(deleteQuery, teamId, userId); err != nil {
+	if _, err := ex.Exec(deleteQuery, teamId, userId); err != nil {
 		return errors.Wrap(err, "failed to delete from SidebarChannels")
 	}
-	if _, err := s.GetMaster().Exec("DELETE FROM SidebarCategories WHERE SidebarCategories.TeamId = ? AND SidebarCategories.UserId = ?", teamId, userId); err != nil {
+	if _, err := ex.Exec("DELETE FROM SidebarCategories WHERE SidebarCategories.TeamId = ? AND SidebarCategories.UserId = ?", teamId, userId); err != nil {
 		return errors.Wrap(err, "failed to delete from SidebarCategories")
 	}
 	return nil

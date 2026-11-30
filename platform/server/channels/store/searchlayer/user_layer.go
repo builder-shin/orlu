@@ -80,6 +80,14 @@ func (s *SearchUserStore) Update(rctx request.CTX, user *model.User, trustedUpda
 	return userUpdate, err
 }
 
+func (s *SearchUserStore) ConvertBotToUser(rctx request.CTX, checked *model.User, patch *model.UserPatch, options store.BotToUserOptions) (*model.UserUpdate, []*model.Session, error) {
+	update, revoked, err := s.UserStore.ConvertBotToUser(rctx, checked, patch, options)
+	if err == nil {
+		s.rootStore.indexUser(rctx, update.New)
+	}
+	return update, revoked, err
+}
+
 func (s *SearchUserStore) Save(rctx request.CTX, user *model.User) (*model.User, error) {
 	nuser, err := s.UserStore.Save(rctx, user)
 

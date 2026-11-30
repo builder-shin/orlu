@@ -1547,6 +1547,12 @@ func (a *App) UpdateUser(rctx request.CTX, user *model.User, sendNotifications b
 		}
 	}
 
+	return a.updateUserProfile(rctx, prev, user, sendNotifications, func() (*model.UserUpdate, error) {
+		return a.ch.srv.userService.UpdateUser(rctx, user, false)
+	})
+}
+
+func (a *App) updateUserProfile(rctx request.CTX, prev, user *model.User, sendNotifications bool, persist func() (*model.UserUpdate, error)) (*model.User, *model.AppError) {
 	if prev.CreateAt != user.CreateAt {
 		user.CreateAt = prev.CreateAt
 	}
@@ -1595,7 +1601,7 @@ func (a *App) UpdateUser(rctx request.CTX, user *model.User, sendNotifications b
 		}
 	}
 
-	userUpdate, err := a.ch.srv.userService.UpdateUser(rctx, user, false)
+	userUpdate, err := persist()
 	if err != nil {
 		var appErr *model.AppError
 		var invErr *store.ErrInvalidInput
@@ -1744,25 +1750,10 @@ func (a *App) UpdatePasswordByUserIdSendEmail(rctx request.CTX, userID, newPassw
 }
 
 func (a *App) UpdatePassword(rctx request.CTX, user *model.User, newPassword string) *model.AppError {
-	if err := a.IsPasswordValid(rctx, newPassword); err != nil {
-		return err
+	hashedPassword, appErr := a.prepareUserPassword(rctx, user, newPassword)
+	if appErr != nil {
+		return appErr
 	}
-
-	// remote/synthetic users cannot update password via any mechanism
-	if user.IsRemote() {
-		return model.NewAppError("UpdatePassword", "api.user.update_password.failed.app_error", nil, "", http.StatusInternalServerError)
-	}
-
-	if user.IsMagicLinkEnabled() {
-		return model.NewAppError("UpdatePassword", "api.user.update_password.magic_link.app_error", nil, "", http.StatusBadRequest)
-	}
-
-	hashedPassword, err := hashers.Hash(newPassword)
-	if err != nil {
-		// can't be password length (checked in IsPasswordValid)
-		return model.NewAppError("UpdatePassword", "api.user.update_password.password_hash.app_error", nil, "user_id="+user.Id, http.StatusInternalServerError).Wrap(err)
-	}
-
 	if err := a.Srv().Store().User().UpdatePassword(user.Id, hashedPassword); err != nil {
 		return model.NewAppError("UpdatePassword", "api.user.update_password.failed.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
 	}
@@ -1770,6 +1761,29 @@ func (a *App) UpdatePassword(rctx request.CTX, user *model.User, newPassword str
 	a.InvalidateCacheForUser(user.Id)
 
 	return a.revokeSessionsForPasswordUpdate(rctx, user)
+}
+
+func (a *App) prepareUserPassword(rctx request.CTX, user *model.User, newPassword string) (string, *model.AppError) {
+	if err := a.IsPasswordValid(rctx, newPassword); err != nil {
+		return "", err
+	}
+
+	// remote/synthetic users cannot update password via any mechanism
+	if user.IsRemote() {
+		return "", model.NewAppError("UpdatePassword", "api.user.update_password.failed.app_error", nil, "", http.StatusInternalServerError)
+	}
+
+	if user.IsMagicLinkEnabled() {
+		return "", model.NewAppError("UpdatePassword", "api.user.update_password.magic_link.app_error", nil, "", http.StatusBadRequest)
+	}
+
+	hashedPassword, err := hashers.Hash(newPassword)
+	if err != nil {
+		// can't be password length (checked in IsPasswordValid)
+		return "", model.NewAppError("UpdatePassword", "api.user.update_password.password_hash.app_error", nil, "user_id="+user.Id, http.StatusInternalServerError).Wrap(err)
+	}
+
+	return hashedPassword, nil
 }
 
 func (a *App) revokeSessionsForPasswordUpdate(rctx request.CTX, user *model.User) *model.AppError {
@@ -2091,41 +2105,24 @@ func (a *App) UpdateUserRolesWithUser(rctx request.CTX, user *model.User, newRol
 		}
 	}
 
+	user = user.DeepCopy()
 	user.Roles = newRoles
-	uchan := make(chan store.StoreResult[*model.UserUpdate], 1)
-	go func() {
-		userUpdate, err := a.Srv().Store().User().Update(rctx, user, true)
-		uchan <- store.StoreResult[*model.UserUpdate]{Data: userUpdate, NErr: err}
-		close(uchan)
-	}()
-
-	schan := make(chan store.StoreResult[string], 1)
-	go func() {
-		id, err := a.Srv().Store().Session().UpdateRoles(user.Id, newRoles)
-		schan <- store.StoreResult[string]{Data: id, NErr: err}
-		close(schan)
-	}()
-
-	result := <-uchan
-	if result.NErr != nil {
+	updated, updateErr := a.Srv().Store().User().Update(rctx, user, true)
+	if updateErr != nil {
 		var appErr *model.AppError
 		var invErr *store.ErrInvalidInput
 		switch {
-		case errors.As(result.NErr, &appErr):
+		case errors.Is(updateErr, store.ErrLastSystemAdmin):
+			return nil, model.NewAppError("UpdateUserRoles", "app.user.update.lastAdmin.app_error", nil, "", http.StatusBadRequest)
+		case errors.As(updateErr, &appErr):
 			return nil, appErr
-		case errors.As(result.NErr, &invErr):
-			return nil, model.NewAppError("UpdateUserRoles", "app.user.update.find.app_error", nil, "", http.StatusBadRequest).Wrap(result.NErr)
+		case errors.As(updateErr, &invErr):
+			return nil, model.NewAppError("UpdateUserRoles", "app.user.update.find.app_error", nil, "", http.StatusBadRequest).Wrap(updateErr)
 		default:
-			return nil, model.NewAppError("UpdateUserRoles", "app.user.update.finding.app_error", nil, "", http.StatusInternalServerError).Wrap(result.NErr)
+			return nil, model.NewAppError("UpdateUserRoles", "app.user.update.finding.app_error", nil, "", http.StatusInternalServerError).Wrap(updateErr)
 		}
 	}
-	ruser := result.Data.New
-
-	if result := <-schan; result.NErr != nil {
-		// soft error since the user roles were still updated
-		rctx.Logger().Warn("Failed during updating user roles", mlog.Err(result.NErr))
-	}
-
+	ruser := updated.New
 	a.InvalidateCacheForUser(user.Id)
 	a.ClearSessionCacheForUser(user.Id)
 
@@ -2795,10 +2792,11 @@ func (a *App) GetViewUsersRestrictions(rctx request.CTX, userID string) (*model.
 // guest roles to regular user roles.
 func (a *App) PromoteGuestToUser(rctx request.CTX, user *model.User, requestorId string) *model.AppError {
 	nErr := a.ch.srv.userService.PromoteGuestToUser(rctx, user)
-	a.InvalidateCacheForUser(user.Id)
 	if nErr != nil {
 		return model.NewAppError("PromoteGuestToUser", "app.user.promote_guest.user_update.app_error", nil, "", http.StatusInternalServerError).Wrap(nErr)
 	}
+	a.ClearSessionCacheForUser(user.Id)
+	a.InvalidateCacheForUser(user.Id)
 	userTeams, nErr := a.Srv().Store().Team().GetTeamsByUserId(user.Id)
 	if nErr != nil {
 		return model.NewAppError("PromoteGuestToUser", "app.team.get_all.app_error", nil, "", http.StatusInternalServerError).Wrap(nErr)
@@ -2816,9 +2814,6 @@ func (a *App) PromoteGuestToUser(rctx request.CTX, user *model.User, requestorId
 		rctx.Logger().Warn("Failed to get user on promote guest to user", mlog.Err(err))
 	} else {
 		a.sendUpdatedUserEvent(promotedUser)
-		if uErr := a.ch.srv.platform.UpdateSessionsIsGuest(rctx, promotedUser, promotedUser.IsGuest()); uErr != nil {
-			rctx.Logger().Warn("Unable to update user sessions", mlog.String("user_id", promotedUser.Id), mlog.Err(uErr))
-		}
 	}
 
 	teamMembers, err := a.GetTeamMembersForUser(rctx, user.Id, "", true)
@@ -2849,7 +2844,6 @@ func (a *App) PromoteGuestToUser(rctx request.CTX, user *model.User, requestorId
 		}
 	}
 
-	a.ClearSessionCacheForUser(user.Id)
 	return nil
 }
 
@@ -2861,15 +2855,13 @@ func (a *App) DemoteUserToGuest(rctx request.CTX, user *model.User) *model.AppEr
 	}
 
 	demotedUser, nErr := a.ch.srv.userService.DemoteUserToGuest(rctx, user)
-	a.InvalidateCacheForUser(user.Id)
 	if nErr != nil {
 		return model.NewAppError("DemoteUserToGuest", "app.user.demote_user_to_guest.user_update.app_error", nil, "", http.StatusInternalServerError).Wrap(nErr)
 	}
+	a.ClearSessionCacheForUser(user.Id)
+	a.InvalidateCacheForUser(user.Id)
 
 	a.sendUpdatedUserEvent(demotedUser)
-	if uErr := a.ch.srv.platform.UpdateSessionsIsGuest(rctx, demotedUser, demotedUser.IsGuest()); uErr != nil {
-		rctx.Logger().Warn("Unable to update user sessions", mlog.String("user_id", demotedUser.Id), mlog.Err(uErr))
-	}
 
 	teamMembers, err := a.GetTeamMembersForUser(rctx, user.Id, "", true)
 	if err != nil {
@@ -2900,7 +2892,6 @@ func (a *App) DemoteUserToGuest(rctx request.CTX, user *model.User) *model.AppEr
 		}
 	}
 
-	a.ClearSessionCacheForUser(user.Id)
 	return nil
 }
 
@@ -2948,7 +2939,7 @@ func (a *App) GetKnownUsers(userID string) ([]string, *model.AppError) {
 
 // ConvertBotToUser converts a bot to user.
 func (a *App) ConvertBotToUser(rctx request.CTX, bot *model.Bot, userPatch *model.UserPatch, sysadmin bool) (*model.User, *model.AppError) {
-	user, nErr := a.Srv().Store().User().Get(rctx, bot.UserId)
+	user, nErr := a.Srv().Store().User().Get(store.RequestContextWithMaster(rctx), bot.UserId)
 	if nErr != nil {
 		var nfErr *store.ErrNotFound
 		switch {
@@ -2959,34 +2950,31 @@ func (a *App) ConvertBotToUser(rctx request.CTX, bot *model.Bot, userPatch *mode
 		}
 	}
 
-	if sysadmin && !user.IsInRole(model.SystemAdminRoleId) {
-		_, appErr := a.UpdateUserRoles(rctx,
-			user.Id,
-			fmt.Sprintf("%s %s", user.Roles, model.SystemAdminRoleId),
-			false)
-		if appErr != nil {
-			return nil, appErr
-		}
+	if userPatch == nil || userPatch.Password == nil || *userPatch.Password == "" {
+		return nil, model.NewAppError("ConvertBotToUser", "api.user.update_password.failed.app_error", nil, "", http.StatusBadRequest)
 	}
-
-	user.Patch(userPatch)
-
-	user, err := a.UpdateUser(rctx, user, false)
-	if err != nil {
-		return nil, err
-	}
-
-	err = a.UpdatePassword(rctx, user, *userPatch.Password)
-	if err != nil {
-		return nil, err
-	}
-
-	appErr := a.Srv().Store().Bot().PermanentDelete(bot.UserId)
+	hash, appErr := a.prepareUserPassword(rctx, user, *userPatch.Password)
 	if appErr != nil {
-		return nil, model.NewAppError("ConvertBotToUser", "app.user.convert_bot_to_user.app_error", nil, "", http.StatusInternalServerError).Wrap(appErr)
+		return nil, appErr
 	}
-
-	return user, nil
+	options := store.BotToUserOptions{PasswordHash: hash, SetSystemAdmin: sysadmin, TerminateSessions: *a.Config().ServiceSettings.TerminateSessionsOnPasswordChange}
+	if current := rctx.Session(); current != nil && current.UserId == user.Id {
+		options.KeepSessionID = current.Id
+	}
+	patch := *userPatch
+	patch.Password = nil
+	candidate := user.DeepCopy()
+	candidate.Patch(&patch)
+	return a.updateUserProfile(rctx, user, candidate, false, func() (*model.UserUpdate, error) {
+		if patch.Email != nil {
+			patch.Email = &candidate.Email
+		}
+		update, revoked, err := a.Srv().Store().User().ConvertBotToUser(rctx, user, &patch, options)
+		if err == nil {
+			a.finishBotSessionChange(rctx, user.Id, revoked)
+		}
+		return update, err
+	})
 }
 
 func (a *App) GetThreadsForUser(rctx request.CTX, userID, teamID string, options model.GetUserThreadsOpts) (*model.Threads, *model.AppError) {

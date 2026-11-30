@@ -56,18 +56,11 @@ func (s SqlChannelMemberHistoryStore) LogJoinEvent(userId string, channelId stri
 }
 
 func (s SqlChannelMemberHistoryStore) LogLeaveEvent(rctx request.CTX, userId string, channelId string, leaveTime int64) error {
-	query, params, err := s.getQueryBuilder().
-		Update("ChannelMemberHistory").
-		Set("LeaveTime", leaveTime).
-		Where(sq.And{
-			sq.Eq{"UserId": userId},
-			sq.Eq{"ChannelId": channelId},
-			sq.Eq{"LeaveTime": nil},
-		}).ToSql()
-	if err != nil {
-		return errors.Wrap(err, "channel_member_history_to_sql")
-	}
-	sqlResult, err := s.GetMaster().Exec(query, params...)
+	return logChannelLeave(rctx, s.GetMaster(), userId, channelId, leaveTime)
+}
+
+func logChannelLeave(rctx request.CTX, ex sqlxExecutor, userId, channelId string, leaveTime int64) error {
+	sqlResult, err := ex.Exec("UPDATE channelmemberhistory SET leavetime=$3 WHERE userid=$1 AND channelid=$2 AND leavetime IS NULL", userId, channelId, leaveTime)
 	if err != nil {
 		return errors.Wrapf(err, "LogLeaveEvent userId=%s channelId=%s leaveTime=%d", userId, channelId, leaveTime)
 	}

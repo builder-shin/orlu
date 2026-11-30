@@ -1261,36 +1261,10 @@ func (a *App) removeUserFromTeam(rctx request.CTX, teamID string, userID string,
 	return nil
 }
 
-func (a *App) postProcessTeamMemberLeave(rctx request.CTX, teamMember *model.TeamMember, requestorId string) *model.AppError {
-	user, nErr := a.Srv().Store().User().Get(rctx, teamMember.UserId)
-	if nErr != nil {
-		var nfErr *store.ErrNotFound
-		switch {
-		case errors.As(nErr, &nfErr):
-			return model.NewAppError("postProcessTeamMemberLeave", MissingAccountError, nil, "", http.StatusNotFound).Wrap(nErr)
-		default:
-			return model.NewAppError("postProcessTeamMemberLeave", "app.user.get.app_error", nil, "", http.StatusInternalServerError).Wrap(nErr)
-		}
-	}
-
-	if _, err := a.Srv().Store().User().UpdateUpdateAt(user.Id); err != nil {
-		return model.NewAppError("postProcessTeamMemberLeave", "app.user.update_update.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
-	}
-
-	if err := a.Srv().Store().Channel().ClearSidebarOnTeamLeave(user.Id, teamMember.TeamId); err != nil {
-		return model.NewAppError("postProcessTeamMemberLeave", "app.channel.sidebar_categories.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
-	}
-
-	// delete the preferences that set the last channel used in the team and other team specific preferences
-	if err := a.Srv().Store().Preference().DeleteCategory(user.Id, teamMember.TeamId); err != nil {
-		return model.NewAppError("postProcessTeamMemberLeave", "app.preference.delete.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
-	}
-
-	a.ClearSessionCacheForUser(user.Id)
-	a.InvalidateCacheForUser(user.Id)
-	a.invalidateCacheForUserTeams(user.Id)
-
-	return nil
+func (a *App) invalidateTeamLeaveCaches(userID string) {
+	a.ClearSessionCacheForUser(userID)
+	a.InvalidateCacheForUser(userID)
+	a.invalidateCacheForUserTeams(userID)
 }
 
 func (a *App) LeaveTeam(rctx request.CTX, team *model.Team, user *model.User, requestorId string) *model.AppError {
@@ -1303,20 +1277,6 @@ func (a *App) leaveTeam(rctx request.CTX, team *model.Team, user *model.User, re
 	teamMember, err := a.GetTeamMember(rctx, team.Id, user.Id)
 	if err != nil {
 		return model.NewAppError("LeaveTeam", "api.team.remove_user_from_team.missing.app_error", nil, "", http.StatusBadRequest).Wrap(err)
-	}
-
-	var channelList model.ChannelList
-	var nErr error
-	if channelList, nErr = a.Srv().Store().Channel().GetChannels(team.Id, user.Id, &model.ChannelSearchOpts{
-		IncludeDeleted: true,
-		LastDeleteAt:   0,
-	}); nErr != nil {
-		var nfErr *store.ErrNotFound
-		if errors.As(nErr, &nfErr) {
-			channelList = model.ChannelList{}
-		} else {
-			return model.NewAppError("LeaveTeam", "app.channel.get_channels.get.app_error", nil, "", http.StatusInternalServerError).Wrap(nErr)
-		}
 	}
 
 	// A policy-driven removal (the membership sync calls in with an empty
@@ -1354,35 +1314,7 @@ func (a *App) leaveTeam(rctx request.CTX, team *model.Team, user *model.User, re
 		}()
 	}
 
-	for _, channel := range channelList {
-		if !channel.IsGroupOrDirect() {
-			a.invalidateCacheForChannelMembers(channel.Id)
-			if appErr := a.removeChannelMembership(rctx, user.Id, channel.Id, "LeaveTeam"); appErr != nil {
-				return appErr
-			}
-			if policyDriven {
-				a.logAccessControlTeamCascadedChannelRemoval(rctx, removalAudit, channel.Id)
-			}
-		}
-	}
-
-	// Space backing channels are excluded from GetChannels, so their membership rows survive a
-	// plain team leave and keep authorizing space-scoped WebSocket delivery to a former member.
-	// Remove them explicitly.
-	spaceChannels, sErr := a.Srv().Store().Channel().GetTeamSpaceChannelsForUser(team.Id, user.Id)
-	if sErr != nil {
-		return model.NewAppError("LeaveTeam", "app.channel.get_channels.get.app_error", nil, "", http.StatusInternalServerError).Wrap(sErr)
-	}
-	for _, channel := range spaceChannels {
-		a.invalidateCacheForChannelMembers(channel.Id)
-		if appErr := a.removeChannelMembership(rctx, user.Id, channel.Id, "LeaveTeam"); appErr != nil {
-			return appErr
-		}
-		if policyDriven {
-			a.logAccessControlTeamCascadedChannelRemoval(rctx, removalAudit, channel.Id)
-		}
-	}
-
+	var leaveChannel *model.Channel
 	if *a.Config().ServiceSettings.ExperimentalEnableDefaultChannelLeaveJoinMessages {
 		channel, cErr := a.Srv().Store().Channel().GetByName(team.Id, model.DefaultChannelName, false)
 		if cErr != nil {
@@ -1395,26 +1327,33 @@ func (a *App) leaveTeam(rctx request.CTX, team *model.Team, user *model.User, re
 			}
 		}
 
+		leaveChannel = channel
+	}
+
+	removed, _, removeErr := a.ch.srv.teamService.RemoveTeamMember(rctx, teamMember, "")
+	if removeErr != nil {
+		return model.NewAppError("RemoveTeamMemberFromTeam", "app.team.save_member.save.app_error", nil, "", http.StatusInternalServerError).Wrap(removeErr)
+	}
+	removalStatus = model.AuditStatusSuccess
+	for _, id := range removed {
+		a.invalidateCacheForChannelMembers(id)
+		if policyDriven {
+			a.logAccessControlTeamCascadedChannelRemoval(rctx, removalAudit, id)
+		}
+	}
+	if leaveChannel != nil {
 		if requestorId == user.Id {
-			if err = a.postLeaveTeamMessage(rctx, user, channel); err != nil {
+			if err = a.postLeaveTeamMessage(rctx, user, leaveChannel); err != nil {
 				rctx.Logger().Warn("Failed to post join/leave message", mlog.Err(err))
 			}
 		} else {
-			if err = a.postRemoveFromTeamMessage(rctx, user, channel); err != nil {
+			if err = a.postRemoveFromTeamMessage(rctx, user, leaveChannel); err != nil {
 				rctx.Logger().Warn("Failed to post join/leave message", mlog.Err(err))
 			}
 		}
 	}
 
-	removeErr := a.ch.srv.teamService.RemoveTeamMember(rctx, teamMember)
-	if removeErr != nil {
-		return model.NewAppError("RemoveTeamMemberFromTeam", "app.team.save_member.save.app_error", nil, "", http.StatusInternalServerError).Wrap(removeErr)
-	}
-	removalStatus = model.AuditStatusSuccess
-
-	if err := a.postProcessTeamMemberLeave(rctx, teamMember, requestorId); err != nil {
-		return err
-	}
+	a.invalidateTeamLeaveCaches(teamMember.UserId)
 
 	return nil
 }

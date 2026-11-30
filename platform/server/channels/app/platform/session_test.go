@@ -149,7 +149,7 @@ func TestOAuthRevokeAccessToken(t *testing.T) {
 	require.NoError(t, err)
 }
 
-func TestUpdateSessionsIsGuest(t *testing.T) {
+func TestGuestConversionSessionRoles(t *testing.T) {
 	mainHelper.Parallel(t)
 	th := Setup(t)
 
@@ -169,8 +169,7 @@ func TestUpdateSessionsIsGuest(t *testing.T) {
 		require.NoError(t, err)
 		require.Equal(t, model.SystemGuestRoleId, demotedUser.Roles)
 
-		err = th.Service.UpdateSessionsIsGuest(th.Context, demotedUser, true)
-		require.NoError(t, err)
+		th.Service.ClearUserSessionCache(demotedUser.Id)
 
 		session, err = th.Service.GetSession(th.Context, session.Id)
 		require.NoError(t, err)
@@ -195,8 +194,7 @@ func TestUpdateSessionsIsGuest(t *testing.T) {
 
 		promotedUser, err := th.Service.Store.User().Get(th.Context, user.Id)
 		require.NoError(t, err)
-		err = th.Service.UpdateSessionsIsGuest(th.Context, promotedUser, false)
-		require.NoError(t, err)
+		th.Service.ClearUserSessionCache(promotedUser.Id)
 
 		session, err = th.Service.GetSession(th.Context, session.Id)
 		require.NoError(t, err)

@@ -6,7 +6,6 @@ package platform
 import (
 	"errors"
 	"fmt"
-	"strconv"
 	"time"
 
 	"github.com/builder-shin/orlu/platform/server/platform/services/cache"
@@ -132,7 +131,7 @@ func (ps *PlatformService) ClearAllUsersSessionCache() error {
 	return err
 }
 
-func (ps *PlatformService) invalidateSessionAttributes(sessionID string) {
+func (ps *PlatformService) InvalidateSessionAttributes(sessionID string) {
 	if !ps.Config().FeatureFlags.SessionAttributes || !model.MinimumEnterpriseAdvancedLicense(ps.License()) {
 		return
 	}
@@ -236,7 +235,7 @@ func (ps *PlatformService) RevokeSession(rctx request.CTX, session *model.Sessio
 	}
 
 	ps.ClearUserSessionCache(session.UserId)
-	ps.invalidateSessionAttributes(session.Id)
+	ps.InvalidateSessionAttributes(session.Id)
 
 	return nil
 }
@@ -296,31 +295,6 @@ func (ps *PlatformService) ExtendSessionExpiry(session *model.Session, newExpiry
 	return nil
 }
 
-func (ps *PlatformService) UpdateSessionsIsGuest(rctx request.CTX, user *model.User, isGuest bool) error {
-	sessions, err := ps.GetSessions(rctx, user.Id)
-	if err != nil {
-		return err
-	}
-
-	_, err = ps.Store.Session().UpdateRoles(user.Id, user.GetRawRoles())
-	if err != nil {
-		return err
-	}
-
-	for _, session := range sessions {
-		session.AddProp(model.SessionPropIsGuest, strconv.FormatBool(isGuest))
-		err := ps.Store.Session().UpdateProps(session)
-		if err != nil {
-			rctx.Logger().Warn("Unable to update isGuest session", mlog.Err(err))
-			continue
-		}
-		if err := ps.AddSessionToCache(session); err != nil {
-			ps.Logger().Error("Failed to update session cache", mlog.Err(err))
-		}
-	}
-	return nil
-}
-
 func (ps *PlatformService) RevokeAllSessions(rctx request.CTX, userID string) ([]*model.Session, error) {
 	sessions, err := ps.Store.Session().GetSessions(rctx, userID)
 	if err != nil {
@@ -335,7 +309,7 @@ func (ps *PlatformService) RevokeAllSessions(rctx request.CTX, userID string) ([
 			if err := ps.Store.Session().Remove(session.Id); err != nil {
 				return nil, fmt.Errorf("%s: %w", err.Error(), DeleteSessionError)
 			}
-			ps.invalidateSessionAttributes(session.Id)
+			ps.InvalidateSessionAttributes(session.Id)
 		}
 	}
 

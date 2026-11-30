@@ -236,9 +236,12 @@ func (ts *TeamService) JoinUserToTeam(rctx request.CTX, team *model.Team, user *
 	return member, false, nil
 }
 
-// RemoveTeamMember removes the team member from the team. This method sends
-// the websocket message before actually removing so the user being removed gets it.
-func (ts *TeamService) RemoveTeamMember(rctx request.CTX, teamMember *model.TeamMember) error {
+// RemoveTeamMember sends leave events after the membership transaction commits.
+func (ts *TeamService) RemoveTeamMember(rctx request.CTX, teamMember *model.TeamMember, channelID string) ([]string, bool, error) {
+	removed, left, err := ts.store.LeaveTeam(rctx, teamMember.TeamId, teamMember.UserId, channelID)
+	if err != nil || !left {
+		return removed, left, err
+	}
 	/*
 		MM-43850: send leave_team event to user using `ReliableClusterSend` to improve safety
 	*/
@@ -257,15 +260,7 @@ func (ts *TeamService) RemoveTeamMember(rctx request.CTX, teamMember *model.Team
 
 	ts.wh.Publish(messageUser)
 
-	// delete team member
-	teamMember.Roles = ""
-	teamMember.DeleteAt = model.GetMillis()
-
-	if _, nErr := ts.store.UpdateMember(rctx, teamMember); nErr != nil {
-		return nErr
-	}
-
-	return nil
+	return removed, true, nil
 }
 
 // GetMember return the team member from the team.

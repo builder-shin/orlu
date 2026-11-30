@@ -14,6 +14,45 @@ type BotStore struct {
 	mock.Mock
 }
 
+// ConvertFromUser provides a mock function with given fields: bot
+func (_m *BotStore) ConvertFromUser(bot *model.Bot) (*model.Bot, []*model.Session, error) {
+	ret := _m.Called(bot)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ConvertFromUser")
+	}
+
+	var r0 *model.Bot
+	var r1 []*model.Session
+	var r2 error
+	if rf, ok := ret.Get(0).(func(*model.Bot) (*model.Bot, []*model.Session, error)); ok {
+		return rf(bot)
+	}
+	if rf, ok := ret.Get(0).(func(*model.Bot) *model.Bot); ok {
+		r0 = rf(bot)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*model.Bot)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(*model.Bot) []*model.Session); ok {
+		r1 = rf(bot)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).([]*model.Session)
+		}
+	}
+
+	if rf, ok := ret.Get(2).(func(*model.Bot) error); ok {
+		r2 = rf(bot)
+	} else {
+		r2 = ret.Error(2)
+	}
+
+	return r0, r1, r2
+}
+
 // Get provides a mock function with given fields: userID, includeDeleted
 func (_m *BotStore) Get(userID string, includeDeleted bool) (*model.Bot, error) {
 	ret := _m.Called(userID, includeDeleted)

@@ -34,6 +34,22 @@ func (s SearchTeamStore) UpdateMember(rctx request.CTX, teamMember *model.TeamMe
 	return member, err
 }
 
+func (s SearchTeamStore) LeaveTeam(rctx request.CTX, teamID, userID, channelID string) ([]string, bool, error) {
+	ids, left, err := s.TeamStore.LeaveTeam(rctx, teamID, userID, channelID)
+	if err != nil {
+		return nil, false, err
+	}
+	if engine := s.rootStore.searchEngine.ActiveEngine(); engine != "database" && engine != "none" {
+		s.rootStore.indexUserFromID(rctx, userID)
+		for _, id := range ids {
+			if channel, err := s.rootStore.channel.ChannelStore.Get(id, true); err == nil {
+				s.rootStore.channel.indexChannel(rctx, channel)
+			}
+		}
+	}
+	return ids, left, nil
+}
+
 func (s SearchTeamStore) RemoveMember(rctx request.CTX, teamId string, userId string) error {
 	err := s.TeamStore.RemoveMember(rctx, teamId, userId)
 	if err == nil {

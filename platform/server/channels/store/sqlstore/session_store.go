@@ -303,6 +303,23 @@ func (me SqlSessionStore) RemoveAllSessions() error {
 	return nil
 }
 
+// The token stays inside SQL. Only return the fields needed for post-commit
+// attribute/cache invalidation and the existing mobile wipe notification.
+func revokeConversionSessions(tx *sqlxTxWrapper, userID, keepID string) ([]*model.Session, error) {
+	const query = `WITH revoked AS (
+     DELETE FROM sessions WHERE userid=$1 AND id<>$2
+     RETURNING id,userid,deviceid,props,token,isoauth
+ ), revoked_oauth AS (
+     DELETE FROM oauthaccessdata o USING revoked r WHERE r.isoauth AND o.token=r.token
+ )
+ SELECT id,userid,COALESCE(deviceid,'') AS deviceid,COALESCE(props,'{}'::jsonb) AS props FROM revoked`
+	var sessions []*model.Session
+	if err := tx.Select(&sessions, query, userID, keepID); err != nil {
+		return nil, err
+	}
+	return sessions, nil
+}
+
 func (me SqlSessionStore) PermanentDeleteSessionsByUser(userId string) error {
 	_, err := me.GetMaster().Exec("DELETE FROM Sessions WHERE UserId = ?", userId)
 	if err != nil {

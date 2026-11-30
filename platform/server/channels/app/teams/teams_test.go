@@ -122,7 +122,7 @@ func TestJoinUserToTeam(t *testing.T) {
 
 		member, _, err := th.service.JoinUserToTeam(th.Context, team, ruser)
 		require.NoError(t, err)
-		err = th.service.RemoveTeamMember(th.Context, member)
+		_, _, err = th.service.RemoveTeamMember(th.Context, member, "")
 		require.NoError(t, err)
 
 		_, alreadyAdded, err := th.service.JoinUserToTeam(th.Context, team, ruser)
@@ -141,7 +141,7 @@ func TestJoinUserToTeam(t *testing.T) {
 		require.False(t, member.SchemeUser)
 		require.False(t, member.SchemeAdmin)
 
-		err = th.service.RemoveTeamMember(th.Context, member)
+		_, _, err = th.service.RemoveTeamMember(th.Context, member, "")
 		require.NoError(t, err)
 
 		member, _, err = th.service.JoinUserToTeam(th.Context, team, ruser)
@@ -191,7 +191,7 @@ func TestJoinUserToTeam(t *testing.T) {
 
 		member, _, err := th.service.JoinUserToTeam(th.Context, team, ruser1)
 		require.NoError(t, err)
-		err = th.service.RemoveTeamMember(th.Context, member)
+		_, _, err = th.service.RemoveTeamMember(th.Context, member, "")
 		require.NoError(t, err)
 		_, _, err = th.service.JoinUserToTeam(th.Context, team, ruser2)
 		require.NoError(t, err)
@@ -199,4 +199,48 @@ func TestJoinUserToTeam(t *testing.T) {
 		_, _, err = th.service.JoinUserToTeam(th.Context, team, ruser1)
 		require.Error(t, err, "Should fail")
 	})
+}
+
+type leaveEventObserver func(*model.WebSocketEvent)
+
+func (observe leaveEventObserver) Publish(event *model.WebSocketEvent) { observe(event) }
+
+func TestAccountDeletionLeaveEventsFollowPreferenceCleanup(t *testing.T) {
+	th := Setup(t)
+	db := th.dbStore.GetInternalMasterDB()
+	userID, teamID := model.NewId(), model.NewId()
+	member := &model.TeamMember{TeamId: teamID, UserId: userID}
+	exec := func(query string, args ...any) {
+		t.Helper()
+		_, err := db.Exec(query, args...)
+		require.NoError(t, err)
+	}
+	exec("INSERT INTO users(id,updateat) VALUES($1,1)", userID)
+	exec("INSERT INTO teammembers(teamid,userid,deleteat) VALUES($1,$2,0)", teamID, userID)
+	exec("INSERT INTO preferences(userid,category,name) VALUES($1,$2,'test')", userID, teamID)
+	exec(`CREATE TABLE test_leave_preference(userid varchar(26),category varchar(32),name varchar(32),
+ FOREIGN KEY(userid,category,name) REFERENCES preferences(userid,category,name))`)
+	exec("INSERT INTO test_leave_preference VALUES($1,$2,'test')", userID, teamID)
+	count := 0
+	th.service.wh = leaveEventObserver(func(ev *model.WebSocketEvent) {
+		require.Equal(t, model.WebsocketEventLeaveTeam, ev.EventType())
+		var committed bool
+		require.NoError(t, db.QueryRow(`SELECT tm.deleteat>0 AND u.updateat>1 AND NOT EXISTS
+ (SELECT FROM preferences WHERE userid=u.id AND category=tm.teamid)
+ FROM teammembers tm JOIN users u ON u.id=tm.userid WHERE u.id=$1 AND tm.teamid=$2`, userID, teamID).Scan(&committed))
+		require.True(t, committed)
+		count++
+	})
+	_, left, err := th.service.RemoveTeamMember(th.Context, member, "")
+	require.ErrorContains(t, err, "test_leave_preference")
+	require.False(t, left)
+	require.Zero(t, count)
+	var original bool
+	require.NoError(t, db.QueryRow("SELECT u.updateat=1 AND tm.deleteat=0 FROM users u JOIN teammembers tm ON tm.userid=u.id WHERE u.id=$1 AND tm.teamid=$2", userID, teamID).Scan(&original))
+	require.True(t, original)
+	exec("DROP TABLE test_leave_preference")
+	_, left, err = th.service.RemoveTeamMember(th.Context, member, "")
+	require.NoError(t, err)
+	require.True(t, left)
+	require.Equal(t, 2, count)
 }

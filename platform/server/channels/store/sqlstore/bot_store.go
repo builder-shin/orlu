@@ -165,21 +165,55 @@ func (us SqlBotStore) GetAll(options *model.BotGetOptions) ([]*model.Bot, error)
 // Save persists a new bot to the database.
 // It assumes the corresponding user was saved via the user store.
 func (us SqlBotStore) Save(bot *model.Bot) (*model.Bot, error) {
+	saved, _, err := us.save(bot, false)
+	return saved, err
+}
+
+func (us SqlBotStore) ConvertFromUser(bot *model.Bot) (*model.Bot, []*model.Session, error) {
+	return us.save(bot, true)
+}
+
+func (us SqlBotStore) save(bot *model.Bot, clearUserAuth bool) (*model.Bot, []*model.Session, error) {
 	bot = bot.Clone()
 	bot.PreSave()
 
 	if err := bot.IsValid(); err != nil { // TODO: change to return error in v6.
-		return nil, err
+		return nil, nil, err
 	}
 
-	if _, err := us.GetMaster().NamedExec(`INSERT INTO Bots
+	tx, err := us.beginAdminChange(bot.UserId, bot.OwnerId)
+	if err != nil {
+		return nil, nil, err
+	}
+	defer tx.Rollback()
+	if clearUserAuth {
+		// Converting a user severs the external login in the same transaction as
+		// the bot marker. A denied conversion must preserve both the old credentials
+		// and the active human administrator counted by the pending job.
+		if _, err := tx.Exec(`UPDATE users SET authservice='', authdata='', password='',
+      failedattempts=0, lastpasswordupdate=$2, updateat=$2
+      WHERE id=$1 AND COALESCE(authservice,'')<>''`, bot.UserId, bot.UpdateAt); err != nil {
+			return nil, nil, err
+		}
+	}
+	if _, err := tx.NamedExec(`INSERT INTO Bots
 		(UserId, Description, OwnerId, LastIconUpdate, CreateAt, UpdateAt, DeleteAt)
 		VALUES
 		(:UserId, :Description, :OwnerId, :LastIconUpdate, :CreateAt, :UpdateAt, :DeleteAt)`, botFromModel(bot)); err != nil {
-		return nil, errors.Wrapf(err, "insert: user_id=%s", bot.UserId)
+		return nil, nil, errors.Wrapf(err, "insert: user_id=%s", bot.UserId)
 	}
 
-	return bot, nil
+	var revoked []*model.Session
+	if clearUserAuth {
+		revoked, err = revokeConversionSessions(tx, bot.UserId, "")
+		if err != nil {
+			return nil, nil, err
+		}
+	}
+	if err := commitAdminChange(tx); err != nil {
+		return nil, nil, err
+	}
+	return bot, revoked, nil
 }
 
 // Update persists an updated bot to the database.
@@ -192,7 +226,16 @@ func (us SqlBotStore) Update(bot *model.Bot) (*model.Bot, error) {
 		return nil, err
 	}
 
-	oldBot, err := us.Get(bot.UserId, true)
+	tx, err := us.beginAdminChange(bot.UserId, bot.OwnerId)
+	if err != nil {
+		return nil, err
+	}
+	defer tx.Rollback()
+	oldBot := &model.Bot{}
+	err = tx.GetBuilder(oldBot, us.botsQuery.Where("b.UserId=?", bot.UserId))
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, store.NewErrNotFound("Bot", bot.UserId)
+	}
 	if err != nil {
 		return nil, err
 	}
@@ -204,7 +247,7 @@ func (us SqlBotStore) Update(bot *model.Bot) (*model.Bot, error) {
 	oldBot.DeleteAt = bot.DeleteAt
 	bot = oldBot
 
-	res, err := us.GetMaster().NamedExec(`UPDATE Bots
+	res, err := tx.NamedExec(`UPDATE Bots
 		SET Description=:Description, OwnerId=:OwnerId, LastIconUpdate=:LastIconUpdate,
 			UpdateAt=:UpdateAt, DeleteAt=:DeleteAt
 		WHERE UserId=:UserId`, botFromModel(bot))
@@ -219,17 +262,25 @@ func (us SqlBotStore) Update(bot *model.Bot) (*model.Bot, error) {
 		return nil, fmt.Errorf("unexpected count while updating bot: count=%d, userId=%s", count, bot.UserId)
 	}
 
+	if err := commitAdminChange(tx); err != nil {
+		return nil, err
+	}
 	return bot, nil
 }
 
 // PermanentDelete removes the bot from the database altogether.
 // If the corresponding user is to be deleted, it must be done via the user store.
 func (us SqlBotStore) PermanentDelete(botUserId string) error {
+	tx, err := us.beginAdminChange(botUserId)
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
 	query := "DELETE FROM Bots WHERE UserId = ?"
-	if _, err := us.GetMaster().Exec(query, botUserId); err != nil {
+	if _, err := tx.Exec(query, botUserId); err != nil {
 		return store.NewErrInvalidInput("Bot", "UserId", botUserId).Wrap(err)
 	}
-	return nil
+	return commitAdminChange(tx)
 }
 
 func (us SqlBotStore) GetAllAfter(limit int, afterId string) ([]*model.Bot, error) {

@@ -903,6 +903,43 @@ func (_m *TeamStore) InvalidateAllTeamIdsForUser(userID string) {
 	_m.Called(userID)
 }
 
+// LeaveTeam provides a mock function with given fields: rctx, teamID, userID, channelID
+func (_m *TeamStore) LeaveTeam(rctx request.CTX, teamID string, userID string, channelID string) ([]string, bool, error) {
+	ret := _m.Called(rctx, teamID, userID, channelID)
+
+	if len(ret) == 0 {
+		panic("no return value specified for LeaveTeam")
+	}
+
+	var r0 []string
+	var r1 bool
+	var r2 error
+	if rf, ok := ret.Get(0).(func(request.CTX, string, string, string) ([]string, bool, error)); ok {
+		return rf(rctx, teamID, userID, channelID)
+	}
+	if rf, ok := ret.Get(0).(func(request.CTX, string, string, string) []string); ok {
+		r0 = rf(rctx, teamID, userID, channelID)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]string)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(request.CTX, string, string, string) bool); ok {
+		r1 = rf(rctx, teamID, userID, channelID)
+	} else {
+		r1 = ret.Get(1).(bool)
+	}
+
+	if rf, ok := ret.Get(2).(func(request.CTX, string, string, string) error); ok {
+		r2 = rf(rctx, teamID, userID, channelID)
+	} else {
+		r2 = ret.Error(2)
+	}
+
+	return r0, r1, r2
+}
+
 // MigrateTeamMembers provides a mock function with given fields: fromTeamID, fromUserID
 func (_m *TeamStore) MigrateTeamMembers(fromTeamID string, fromUserID string) (map[string]string, error) {
 	ret := _m.Called(fromTeamID, fromUserID)

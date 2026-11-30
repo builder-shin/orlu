@@ -162,6 +162,7 @@ type RetentionPolicyStore interface {
 }
 
 type TeamStore interface {
+	LeaveTeam(rctx request.CTX, teamID string, userID string, channelID string) ([]string, bool, error)
 	Save(team *model.Team) (*model.Team, error)
 	Update(team *model.Team) (*model.Team, error)
 	Get(id string) (*model.Team, error)
@@ -485,7 +486,16 @@ type PostStore interface {
 	PermanentDeleteAssociatedData(postIds []string) error
 }
 
+// BotToUserOptions carries server-validated password and session policy.
+type BotToUserOptions struct {
+	PasswordHash      string
+	SetSystemAdmin    bool
+	TerminateSessions bool
+	KeepSessionID     string
+}
+
 type UserStore interface {
+	ConvertBotToUser(rctx request.CTX, checked *model.User, patch *model.UserPatch, options BotToUserOptions) (*model.UserUpdate, []*model.Session, error)
 	GetAccountDeletionBlockers(rctx request.CTX, userID string, mfaEnabled bool) ([]string, error)
 	Save(rctx request.CTX, user *model.User) (*model.User, error)
 	Update(rctx request.CTX, user *model.User, allowRoleUpdate bool) (*model.UserUpdate, error)
@@ -582,6 +592,7 @@ type UserStore interface {
 }
 
 type BotStore interface {
+	ConvertFromUser(bot *model.Bot) (*model.Bot, []*model.Session, error)
 	Get(userID string, includeDeleted bool) (*model.Bot, error)
 	GetByUsername(username string) (*model.Bot, error)
 	GetAll(options *model.BotGetOptions) ([]*model.Bot, error)

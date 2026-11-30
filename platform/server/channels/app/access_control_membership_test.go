@@ -484,7 +484,7 @@ func TestLeaveTeamPolicyDrivenAudit(t *testing.T) {
 		require.False(t, hasJobID)
 	})
 
-	t.Run("deferred parent stays failed when default-channel lookup errors after a cascade", func(t *testing.T) {
+	t.Run("missing default channel preserves memberships and records a failed leave", func(t *testing.T) {
 		th.App.UpdateConfig(func(cfg *model.Config) {
 			*cfg.ServiceSettings.ExperimentalEnableDefaultChannelLeaveJoinMessages = true
 		})
@@ -535,9 +535,13 @@ func TestLeaveTeamPolicyDrivenAudit(t *testing.T) {
 		require.NotEmpty(t, parentEventID)
 
 		cascades := auditsNamed(all, model.AuditEventTeamCascadedChannelRemoval)
-		require.Len(t, cascades, 1)
-		requireAuditParam(t, cascades[0], "resource_id", channel.Id)
-		requireAuditParam(t, cascades[0], "parent_event_id", parentEventID)
+		require.Empty(t, cascades)
+		member, err := th.App.Srv().Store().Channel().GetMember(th.Context, channel.Id, user.Id)
+		require.NoError(t, err)
+		require.Equal(t, user.Id, member.UserId)
+		teamMember, err := th.App.Srv().Store().Team().GetMember(th.Context, team.Id, user.Id)
+		require.NoError(t, err)
+		require.Zero(t, teamMember.DeleteAt)
 	})
 
 	t.Run("non-policy leave emits nothing", func(t *testing.T) {

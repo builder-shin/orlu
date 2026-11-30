@@ -294,6 +294,45 @@ func (_m *UserStore) ConsumeMFATimestep(userID string, expectedSecret string, st
 	return r0, r1
 }
 
+// ConvertBotToUser provides a mock function with given fields: rctx, checked, patch, options
+func (_m *UserStore) ConvertBotToUser(rctx request.CTX, checked *model.User, patch *model.UserPatch, options store.BotToUserOptions) (*model.UserUpdate, []*model.Session, error) {
+	ret := _m.Called(rctx, checked, patch, options)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ConvertBotToUser")
+	}
+
+	var r0 *model.UserUpdate
+	var r1 []*model.Session
+	var r2 error
+	if rf, ok := ret.Get(0).(func(request.CTX, *model.User, *model.UserPatch, store.BotToUserOptions) (*model.UserUpdate, []*model.Session, error)); ok {
+		return rf(rctx, checked, patch, options)
+	}
+	if rf, ok := ret.Get(0).(func(request.CTX, *model.User, *model.UserPatch, store.BotToUserOptions) *model.UserUpdate); ok {
+		r0 = rf(rctx, checked, patch, options)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*model.UserUpdate)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(request.CTX, *model.User, *model.UserPatch, store.BotToUserOptions) []*model.Session); ok {
+		r1 = rf(rctx, checked, patch, options)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).([]*model.Session)
+		}
+	}
+
+	if rf, ok := ret.Get(2).(func(request.CTX, *model.User, *model.UserPatch, store.BotToUserOptions) error); ok {
+		r2 = rf(rctx, checked, patch, options)
+	} else {
+		r2 = ret.Error(2)
+	}
+
+	return r0, r1, r2
+}
+
 // Count provides a mock function with given fields: options
 func (_m *UserStore) Count(options model.UserCountOptions) (int64, error) {
 	ret := _m.Called(options)

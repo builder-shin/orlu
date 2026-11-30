@@ -143,11 +143,7 @@ func (us SqlUserStore) validateAutoResponderMessageSize(notifyProps model.String
 	return nil
 }
 
-func (us SqlUserStore) insert(user *model.User) (sql.Result, error) {
-	if err := us.validateAutoResponderMessageSize(user.NotifyProps); err != nil {
-		return nil, err
-	}
-
+func (us SqlUserStore) insert(tx *sqlxTxWrapper, user *model.User) (sql.Result, error) {
 	query := `INSERT INTO Users
 		(Id, CreateAt, UpdateAt, DeleteAt, Username, Password, AuthData, AuthService,
 			Email, EmailVerified, Nickname, FirstName, LastName, Position, Roles, AllowMarketing,
@@ -160,18 +156,31 @@ func (us SqlUserStore) insert(user *model.User) (sql.Result, error) {
 			:Locale, :Timezone, :MfaActive, :MfaSecret, :RemoteId, :MfaUsedTimestamps)`
 
 	user.Props = wrapBinaryParamStringMap(us.IsBinaryParamEnabled(), user.Props)
-	return us.GetMaster().NamedExec(query, user)
+	return tx.NamedExec(query, user)
 }
 
 func (us SqlUserStore) InsertUsers(users []*model.User) error {
+	ids := make([]string, 0, len(users))
+	for _, u := range users {
+		if err := us.validateAutoResponderMessageSize(u.NotifyProps); err != nil {
+			return err
+		}
+
+		ids = append(ids, u.Id)
+	}
+	tx, err := us.beginAdminChange(ids...)
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
 	for _, user := range users {
-		_, err := us.insert(user)
+		_, err := us.insert(tx, user)
 		if err != nil {
 			return err
 		}
 	}
 
-	return nil
+	return commitAdminChange(tx)
 }
 
 func (us SqlUserStore) Save(rctx request.CTX, user *model.User) (*model.User, error) {
@@ -186,7 +195,16 @@ func (us SqlUserStore) Save(rctx request.CTX, user *model.User) (*model.User, er
 		return nil, err
 	}
 
-	if _, err := us.insert(user); err != nil {
+	if err := us.validateAutoResponderMessageSize(user.NotifyProps); err != nil {
+		return nil, err
+	}
+
+	tx, err := us.beginAdminChange(user.Id)
+	if err != nil {
+		return nil, err
+	}
+	defer tx.Rollback()
+	if _, err := us.insert(tx, user); err != nil {
 		if IsUniqueConstraintError(err, []string{"Email", "users_email_key", "idx_users_email_unique"}) {
 			return nil, store.NewErrInvalidInput("User", "email", user.Email)
 		}
@@ -196,10 +214,21 @@ func (us SqlUserStore) Save(rctx request.CTX, user *model.User) (*model.User, er
 		return nil, errors.Wrapf(err, "failed to save User with userId=%s", user.Id)
 	}
 
+	if err := commitAdminChange(tx); err != nil {
+		return nil, err
+	}
 	return user, nil
 }
 
 func (us SqlUserStore) DeactivateGuests() ([]string, error) {
+	tx, err := us.beginAdminChange()
+	if err != nil {
+		return nil, err
+	}
+	defer tx.Rollback()
+	if err := lockAdminChangeTargets(tx, us.getQueryBuilder().Select("id").From("users").Where(sq.Eq{"Roles": "system_guest", "DeleteAt": 0})); err != nil {
+		return nil, err
+	}
 	curTime := model.GetMillis()
 	updateQuery := us.getQueryBuilder().Update("Users").
 		Set("UpdateAt", curTime).
@@ -207,7 +236,7 @@ func (us SqlUserStore) DeactivateGuests() ([]string, error) {
 		Where(sq.Eq{"Roles": "system_guest"}).
 		Where(sq.Eq{"DeleteAt": 0})
 
-	_, err := us.GetMaster().ExecBuilder(updateQuery)
+	_, err = tx.ExecBuilder(updateQuery)
 	if err != nil {
 		return nil, errors.Wrap(err, "failed to update Users with roles=system_guest")
 	}
@@ -218,15 +247,26 @@ func (us SqlUserStore) DeactivateGuests() ([]string, error) {
 		Where(sq.Eq{"DeleteAt": curTime})
 
 	userIds := []string{}
-	err = us.GetMaster().SelectBuilder(&userIds, selectQuery)
+	err = tx.SelectBuilder(&userIds, selectQuery)
 	if err != nil {
 		return nil, errors.Wrap(err, "failed to find Users")
 	}
 
+	if err := commitAdminChange(tx); err != nil {
+		return nil, err
+	}
 	return userIds, nil
 }
 
 func (us SqlUserStore) DeactivateMagicLinkGuests() ([]string, error) {
+	tx, err := us.beginAdminChange()
+	if err != nil {
+		return nil, err
+	}
+	defer tx.Rollback()
+	if err := lockAdminChangeTargets(tx, us.getQueryBuilder().Select("id").From("users").Where(sq.Eq{"AuthService": model.UserAuthServiceMagicLink, "DeleteAt": 0})); err != nil {
+		return nil, err
+	}
 	curTime := model.GetMillis()
 	updateQuery := us.getQueryBuilder().Update("Users").
 		Set("UpdateAt", curTime).
@@ -235,7 +275,7 @@ func (us SqlUserStore) DeactivateMagicLinkGuests() ([]string, error) {
 		Where(sq.Eq{"DeleteAt": 0}).
 		Where(sq.Eq{"AuthService": model.UserAuthServiceMagicLink})
 
-	_, err := us.GetMaster().ExecBuilder(updateQuery)
+	_, err = tx.ExecBuilder(updateQuery)
 	if err != nil {
 		return nil, errors.Wrap(err, "failed to update Users with auth_service=magic_link")
 	}
@@ -246,11 +286,14 @@ func (us SqlUserStore) DeactivateMagicLinkGuests() ([]string, error) {
 		Where(sq.Eq{"DeleteAt": curTime})
 
 	userIds := []string{}
-	err = us.GetMaster().SelectBuilder(&userIds, selectQuery)
+	err = tx.SelectBuilder(&userIds, selectQuery)
 	if err != nil {
 		return nil, errors.Wrap(err, "failed to find Users")
 	}
 
+	if err := commitAdminChange(tx); err != nil {
+		return nil, err
+	}
 	return userIds, nil
 }
 
@@ -265,13 +308,29 @@ func (us SqlUserStore) Update(rctx request.CTX, user *model.User, trustedUpdateD
 		return nil, err
 	}
 
+	tx, err := us.beginAdminChange(user.Id)
+	if err != nil {
+		return nil, err
+	}
+	defer tx.Rollback()
 	oldUser := model.User{}
 	query := us.usersQuery.Where(sq.Eq{"Users.Id": user.Id})
-	err := us.GetMaster().GetBuilder(&oldUser, query)
+	err = tx.GetBuilder(&oldUser, query)
 	if err != nil {
 		return nil, errors.Wrapf(err, "failed to get User with userId=%s", user.Id)
 	}
 
+	update, err := us.updateUserLocked(tx, user, oldUser, trustedUpdateData)
+	if err != nil {
+		return nil, err
+	}
+	if err := commitAdminChange(tx); err != nil {
+		return nil, err
+	}
+	return update, nil
+}
+
+func (us SqlUserStore) updateUserLocked(tx *sqlxTxWrapper, user *model.User, oldUser model.User, trustedUpdateData bool) (*model.UserUpdate, error) {
 	if oldUser.Id == "" {
 		return nil, store.NewErrInvalidInput("User", "id", user.Id)
 	}
@@ -335,7 +394,18 @@ func (us SqlUserStore) Update(rctx request.CTX, user *model.User, trustedUpdateD
 			WHERE Id=:Id`
 
 	user.Props = wrapBinaryParamStringMap(us.IsBinaryParamEnabled(), user.Props)
-	res, err := us.GetMaster().NamedExec(updateQuery, user)
+	if oldUser.Roles != user.Roles && !slices.Contains(strings.Fields(user.Roles), model.SystemAdminRoleId) {
+		var removingLast bool
+		if err := tx.Get(&removingLast, deletionAdmins+`
+   SELECT EXISTS (SELECT FROM system_admins WHERE id=$2)
+     AND NOT EXISTS (SELECT FROM system_admins WHERE id<>$2)`, deletionRoleSeparators, user.Id); err != nil {
+			return nil, err
+		}
+		if removingLast {
+			return nil, store.ErrLastSystemAdmin
+		}
+	}
+	res, err := tx.NamedExec(updateQuery, user)
 	if err != nil {
 		if IsUniqueConstraintError(err, []string{"Email", "users_email_key", "idx_users_email_unique"}) {
 			return nil, store.NewErrConflict("Email", err, user.Email)
@@ -354,9 +424,88 @@ func (us SqlUserStore) Update(rctx request.CTX, user *model.User, trustedUpdateD
 		return nil, fmt.Errorf("multiple users were update: userId=%s, count=%d", user.Id, count)
 	}
 
+	// A repeated administrator role assignment also repairs stale sessions.
+	if trustedUpdateData {
+		if _, err := tx.Exec("UPDATE Sessions SET roles=$1 WHERE userid=$2 AND roles IS DISTINCT FROM $1", user.Roles, user.Id); err != nil {
+			return nil, errors.Wrap(err, "failed to update session roles")
+		}
+	}
 	user.Sanitize(map[string]bool{})
 	oldUser.Sanitize(map[string]bool{})
 	return &model.UserUpdate{New: user.DeepCopy(), Old: &oldUser}, nil
+}
+
+// Apply the caller's validated patch to the current locked row. An account
+// whose identity or domain-policy inputs changed must be validated again.
+func (us SqlUserStore) ConvertBotToUser(rctx request.CTX, checked *model.User, patch *model.UserPatch, options store.BotToUserOptions) (*model.UserUpdate, []*model.Session, error) {
+	if options.PasswordHash == "" {
+		return nil, nil, store.NewErrInvalidInput("User", "password", "")
+	}
+	tx, err := us.beginAdminChange(checked.Id)
+	if err != nil {
+		return nil, nil, err
+	}
+	defer tx.Rollback()
+	var old model.User
+	if err := tx.GetBuilder(&old, us.usersQuery.Where(sq.Eq{"users.id": checked.Id})); err != nil {
+		return nil, nil, err
+	}
+	if !old.IsBot || old.Username != checked.Username || old.Email != checked.Email || old.AuthService != checked.AuthService || old.Roles != checked.Roles || old.IsRemote() || old.IsMagicLinkEnabled() {
+		return nil, nil, store.NewErrInvalidInput("Bot", "id", checked.Id)
+	}
+	updated := old.DeepCopy()
+	updated.Patch(patch)
+	updated.PreUpdate()
+	if err := updated.IsValid(); err != nil {
+		return nil, nil, err
+	}
+	if err := us.validateAutoResponderMessageSize(updated.NotifyProps); err != nil {
+		return nil, nil, err
+	}
+	update, err := us.updateUserLocked(tx, updated, old, false)
+	if err != nil {
+		return nil, nil, err
+	}
+	roles := old.Roles
+	if options.SetSystemAdmin && !old.IsSystemAdmin() {
+		roles = strings.TrimSpace(roles + " " + model.SystemAdminRoleId)
+	}
+	now := model.GetMillis()
+	// Do not send the password hash to the SQL argument logger.
+	ctx, cancel := context.WithTimeout(rctx.Context(), tx.queryTimeout)
+	defer cancel()
+	if _, err := tx.tx.ExecContext(ctx, `UPDATE users SET password=$2,lastpasswordupdate=$3,updateat=$3,
+ authdata=NULL,authservice='',failedattempts=0,roles=$4 WHERE id=$1`, old.Id, options.PasswordHash, now, roles); err != nil {
+		return nil, nil, err
+	}
+	var revoked []*model.Session
+	if options.TerminateSessions {
+		revoked, err = revokeConversionSessions(tx, old.Id, options.KeepSessionID)
+		if err != nil {
+			return nil, nil, err
+		}
+	}
+	if options.SetSystemAdmin {
+		if _, err := tx.Exec("UPDATE sessions SET roles=$2 WHERE userid=$1 AND roles IS DISTINCT FROM $2", old.Id, roles); err != nil {
+			return nil, nil, err
+		}
+	}
+	if _, err := tx.Exec("DELETE FROM bots WHERE userid=$1", old.Id); err != nil {
+		return nil, nil, err
+	}
+	if err := commitAdminChange(tx); err != nil {
+		return nil, nil, err
+	}
+	update.New.IsBot = false
+	update.New.BotDescription = ""
+	update.New.BotLastIconUpdate = 0
+	update.New.AuthData = nil
+	update.New.AuthService = ""
+	update.New.FailedAttempts = 0
+	update.New.LastPasswordUpdate = now
+	update.New.UpdateAt = now
+	update.New.Roles = roles
+	return update, revoked, nil
 }
 
 func (us SqlUserStore) UpdateNotifyProps(userID string, props map[string]string) error {
@@ -412,13 +561,20 @@ func (us SqlUserStore) UpdateUpdateAt(userId string) (int64, error) {
 }
 
 func (us SqlUserStore) UpdatePassword(userId, hashedPassword string) error {
+	tx, err := us.beginAdminChange(userId)
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
 	updateAt := model.GetMillis()
 
-	if _, err := us.GetMaster().Exec("UPDATE Users SET Password = ?, LastPasswordUpdate = ?, UpdateAt = ?, AuthData = NULL, AuthService = '', FailedAttempts = 0 WHERE Id = ?", hashedPassword, updateAt, updateAt, userId); err != nil {
+	ctx, cancel := context.WithTimeout(context.Background(), tx.queryTimeout)
+	defer cancel()
+	if _, err := tx.tx.ExecContext(ctx, "UPDATE Users SET Password = $1, LastPasswordUpdate = $2, UpdateAt = $2, AuthData = NULL, AuthService = '', FailedAttempts = 0 WHERE Id = $3", hashedPassword, updateAt, userId); err != nil {
 		return errors.Wrapf(err, "failed to update User with userId=%s", userId)
 	}
 
-	return nil
+	return tx.Commit()
 }
 
 // A rehash changes only the encoding of the checked password. In particular it
@@ -490,6 +646,11 @@ func (us SqlUserStore) DecrementFailedPasswordAttempts(userId string) error {
 }
 
 func (us SqlUserStore) UpdateAuthData(userId string, service string, authData *string, email string, resetMfa bool) (string, error) {
+	tx, err := us.beginAdminChange(userId)
+	if err != nil {
+		return "", err
+	}
+	defer tx.Rollback()
 	updateAt := model.GetMillis()
 
 	updateQuery := us.getQueryBuilder().Update("Users").
@@ -511,13 +672,13 @@ func (us SqlUserStore) UpdateAuthData(userId string, service string, authData *s
 			Set("MfaUsedTimestamps", model.StringArray{})
 	}
 
-	if _, err := us.GetMaster().ExecBuilder(updateQuery); err != nil {
+	if _, err := tx.ExecBuilder(updateQuery); err != nil {
 		if IsUniqueConstraintError(err, []string{"Email", "users_email_key", "idx_users_email_unique", "AuthData", "users_authdata_key"}) {
 			return "", store.NewErrInvalidInput("User", "id", userId)
 		}
 		return "", errors.Wrapf(err, "failed to update User with userId=%s", userId)
 	}
-	return userId, nil
+	return userId, tx.Commit()
 }
 
 func (us SqlUserStore) UpdateLastLogin(userId string, lastLogin int64) error {
@@ -557,16 +718,27 @@ func (us SqlUserStore) ResetAuthDataToEmailForUsers(service string, userIDs []st
 		err := us.GetReplica().GetBuilder(&numAffected, builder)
 		return numAffected, err
 	}
+	tx, err := us.beginAdminChange()
+	if err != nil {
+		return 0, err
+	}
+	defer tx.Rollback()
+	if err := lockAdminChangeTargets(tx, us.getQueryBuilder().Select("Id").From("Users").Where(whereEquals)); err != nil {
+		return 0, err
+	}
 	builder := us.getQueryBuilder().
 		Update("Users").
 		Set("AuthData", sq.Expr("Email")).
 		Where(whereEquals)
-	result, err := us.GetMaster().ExecBuilder(builder)
+	result, err := tx.ExecBuilder(builder)
 	if err != nil {
 		return 0, errors.Wrap(err, "failed to update users' AuthData")
 	}
 	numAffected, err := result.RowsAffected()
-	return int(numAffected), err
+	if err != nil {
+		return 0, err
+	}
+	return int(numAffected), tx.Commit()
 }
 
 func (us SqlUserStore) UpdateMfaSecret(userId, secret string) error {
@@ -1505,10 +1677,15 @@ func (us SqlUserStore) VerifyEmail(userId, email string) (string, error) {
 }
 
 func (us SqlUserStore) PermanentDelete(rctx request.CTX, userId string) error {
-	if _, err := us.GetMaster().Exec("DELETE FROM Users WHERE Id = ?", userId); err != nil {
+	tx, err := us.beginAdminChange(userId)
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	if _, err := tx.Exec("DELETE FROM Users WHERE Id = ?", userId); err != nil {
 		return errors.Wrapf(err, "failed to delete User with userId=%s", userId)
 	}
-	return nil
+	return commitAdminChange(tx)
 }
 
 func (us SqlUserStore) Count(options model.UserCountOptions) (int64, error) {
@@ -1989,13 +2166,13 @@ func (us SqlUserStore) ClearAllCustomRoleAssignments() (err error) {
 		var transaction *sqlxTxWrapper
 		var err error
 
-		if transaction, err = us.GetMaster().Begin(); err != nil {
+		if transaction, err = us.beginAdminChange(); err != nil {
 			return errors.Wrap(err, "begin_transaction")
 		}
 		defer finalizeTransactionX(transaction, &err)
 
 		users := []*model.User{}
-		query := us.usersQuery.Where(sq.Gt{"Users.Id": lastUserId}).OrderBy("Users.Id").Limit(1000)
+		query := us.usersQuery.Where(sq.Gt{"Users.Id": lastUserId}).Where(deletionUnboundUser).OrderBy("Users.Id").Limit(1000)
 		if err := transaction.SelectBuilder(&users, query); err != nil {
 			return errors.Wrapf(err, "failed to find Users with id > %s", lastUserId)
 		}
@@ -2004,6 +2181,13 @@ func (us SqlUserStore) ClearAllCustomRoleAssignments() (err error) {
 			break
 		}
 
+		ids := make([]string, 0, len(users))
+		for _, user := range users {
+			ids = append(ids, user.Id)
+		}
+		if err := lockAdminChangeUsers(transaction, ids); err != nil {
+			return err
+		}
 		for _, user := range users {
 			lastUserId = user.Id
 
@@ -2026,7 +2210,7 @@ func (us SqlUserStore) ClearAllCustomRoleAssignments() (err error) {
 			}
 		}
 
-		if err := transaction.Commit(); err != nil {
+		if err := commitAdminChange(transaction); err != nil {
 			return errors.Wrap(err, "commit_transaction")
 		}
 	}
@@ -2235,14 +2419,26 @@ func applyViewRestrictionsFilter(query sq.SelectBuilder, restrictions *model.Vie
 	return resultQuery
 }
 
+// Only replace the guest flag. Other session metadata may have been updated
+// independently since the caller originally loaded the account.
+func setGuestSessionRoles(tx *sqlxTxWrapper, userID, roles string, guest bool) error {
+	_, err := tx.Exec(`UPDATE sessions SET roles=$2,props=COALESCE(NULLIF(props,'null'::jsonb),'{}'::jsonb)
+     || jsonb_build_object($3::text,$4::text) WHERE userid=$1`, userID, roles, model.SessionPropIsGuest, strconv.FormatBool(guest))
+	return err
+}
+
 func (us SqlUserStore) PromoteGuestToUser(rctx request.CTX, userId string) (err error) {
-	transaction, err := us.GetMaster().Begin()
+	transaction, err := us.beginAdminChange(userId)
 	if err != nil {
 		return errors.Wrap(err, "begin_transaction")
 	}
 	defer finalizeTransactionX(transaction, &err)
 
-	user, err := us.Get(rctx, userId)
+	user := &model.User{}
+	err = transaction.GetBuilder(user, us.usersQuery.Where(sq.Eq{"Users.Id": userId}))
+	if errors.Is(err, sql.ErrNoRows) {
+		return store.NewErrNotFound("User", userId)
+	}
 	if err != nil {
 		return err
 	}
@@ -2270,20 +2466,6 @@ func (us SqlUserStore) PromoteGuestToUser(rctx request.CTX, userId string) (err 
 		return errors.Wrapf(err, "failed to update User with userId=%s", userId)
 	}
 
-	query = us.getQueryBuilder().Update("ChannelMembers").
-		Set("SchemeUser", true).
-		Set("SchemeGuest", false).
-		Where(sq.Eq{"UserId": userId})
-
-	queryString, args, err = query.ToSql()
-	if err != nil {
-		return errors.Wrap(err, "promote_guest_to_user_tosql")
-	}
-
-	if _, err = transaction.Exec(queryString, args...); err != nil {
-		return errors.Wrapf(err, "failed to update ChannelMembers with userId=%s", userId)
-	}
-
 	query = us.getQueryBuilder().Update("TeamMembers").
 		Set("SchemeUser", true).
 		Set("SchemeGuest", false).
@@ -2298,20 +2480,41 @@ func (us SqlUserStore) PromoteGuestToUser(rctx request.CTX, userId string) (err 
 		return errors.Wrapf(err, "failed to update TeamMembers with userId=%s", userId)
 	}
 
-	if err := transaction.Commit(); err != nil {
+	query = us.getQueryBuilder().Update("ChannelMembers").
+		Set("SchemeUser", true).
+		Set("SchemeGuest", false).
+		Where(sq.Eq{"UserId": userId})
+
+	queryString, args, err = query.ToSql()
+	if err != nil {
+		return errors.Wrap(err, "promote_guest_to_user_tosql")
+	}
+
+	if _, err = transaction.Exec(queryString, args...); err != nil {
+		return errors.Wrapf(err, "failed to update ChannelMembers with userId=%s", userId)
+	}
+
+	if err := setGuestSessionRoles(transaction, userId, strings.Join(roles, " "), false); err != nil {
+		return err
+	}
+	if err := commitAdminChange(transaction); err != nil {
 		return errors.Wrap(err, "commit_transaction")
 	}
 	return nil
 }
 
 func (us SqlUserStore) DemoteUserToGuest(rctx request.CTX, userID string) (_ *model.User, err error) {
-	transaction, err := us.GetMaster().Begin()
+	transaction, err := us.beginAdminChange(userID)
 	if err != nil {
 		return nil, errors.Wrap(err, "begin_transaction")
 	}
 	defer finalizeTransactionX(transaction, &err)
 
-	user, err := us.Get(rctx, userID)
+	user := &model.User{}
+	err = transaction.GetBuilder(user, us.usersQuery.Where(sq.Eq{"Users.Id": userID}))
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, store.NewErrNotFound("User", userID)
+	}
 	if err != nil {
 		return nil, err
 	}
@@ -2336,21 +2539,6 @@ func (us SqlUserStore) DemoteUserToGuest(rctx request.CTX, userID string) (_ *mo
 	user.Roles = newRolesDBStr
 	user.UpdateAt = curTime
 
-	query = us.getQueryBuilder().Update("ChannelMembers").
-		Set("SchemeUser", false).
-		Set("SchemeAdmin", false).
-		Set("SchemeGuest", true).
-		Where(sq.Eq{"UserId": userID})
-
-	queryString, args, err = query.ToSql()
-	if err != nil {
-		return nil, errors.Wrap(err, "demote_user_to_guest_tosql")
-	}
-
-	if _, err = transaction.Exec(queryString, args...); err != nil {
-		return nil, errors.Wrapf(err, "failed to update ChannelMembers with userId=%s", userID)
-	}
-
 	query = us.getQueryBuilder().Update("TeamMembers").
 		Set("SchemeUser", false).
 		Set("SchemeAdmin", false).
@@ -2366,7 +2554,25 @@ func (us SqlUserStore) DemoteUserToGuest(rctx request.CTX, userID string) (_ *mo
 		return nil, errors.Wrapf(err, "failed to update TeamMembers with userId=%s", userID)
 	}
 
-	if err := transaction.Commit(); err != nil {
+	query = us.getQueryBuilder().Update("ChannelMembers").
+		Set("SchemeUser", false).
+		Set("SchemeAdmin", false).
+		Set("SchemeGuest", true).
+		Where(sq.Eq{"UserId": userID})
+
+	queryString, args, err = query.ToSql()
+	if err != nil {
+		return nil, errors.Wrap(err, "demote_user_to_guest_tosql")
+	}
+
+	if _, err = transaction.Exec(queryString, args...); err != nil {
+		return nil, errors.Wrapf(err, "failed to update ChannelMembers with userId=%s", userID)
+	}
+
+	if err := setGuestSessionRoles(transaction, userID, newRolesDBStr, true); err != nil {
+		return nil, err
+	}
+	if err := commitAdminChange(transaction); err != nil {
 		return nil, errors.Wrap(err, "commit_transaction")
 	}
 	return user, nil

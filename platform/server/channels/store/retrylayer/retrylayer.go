@@ -1605,6 +1605,27 @@ func (s *RetryLayerAutoTranslationStore) Save(translation *model.Translation) er
 
 }
 
+func (s *RetryLayerBotStore) ConvertFromUser(bot *model.Bot) (*model.Bot, []*model.Session, error) {
+
+	tries := 0
+	for {
+		result, resultVar1, err := s.BotStore.ConvertFromUser(bot)
+		if err == nil {
+			return result, resultVar1, nil
+		}
+		if !isRepeatableError(err) {
+			return result, resultVar1, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, resultVar1, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
 func (s *RetryLayerBotStore) Get(userID string, includeDeleted bool) (*model.Bot, error) {
 
 	tries := 0
@@ -15540,6 +15561,27 @@ func (s *RetryLayerTeamStore) InvalidateAllTeamIdsForUser(userID string) {
 
 }
 
+func (s *RetryLayerTeamStore) LeaveTeam(rctx request.CTX, teamID string, userID string, channelID string) ([]string, bool, error) {
+
+	tries := 0
+	for {
+		result, resultVar1, err := s.TeamStore.LeaveTeam(rctx, teamID, userID, channelID)
+		if err == nil {
+			return result, resultVar1, nil
+		}
+		if !isRepeatableError(err) {
+			return result, resultVar1, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, resultVar1, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
 func (s *RetryLayerTeamStore) MigrateTeamMembers(fromTeamID string, fromUserID string) (map[string]string, error) {
 
 	tries := 0
@@ -17169,6 +17211,27 @@ func (s *RetryLayerUserStore) ConsumeMFATimestep(userID string, expectedSecret s
 		if tries >= 3 {
 			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
 			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerUserStore) ConvertBotToUser(rctx request.CTX, checked *model.User, patch *model.UserPatch, options store.BotToUserOptions) (*model.UserUpdate, []*model.Session, error) {
+
+	tries := 0
+	for {
+		result, resultVar1, err := s.UserStore.ConvertBotToUser(rctx, checked, patch, options)
+		if err == nil {
+			return result, resultVar1, nil
+		}
+		if !isRepeatableError(err) {
+			return result, resultVar1, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, resultVar1, err
 		}
 		timepkg.Sleep(100 * timepkg.Millisecond)
 	}

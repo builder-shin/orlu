@@ -1468,6 +1468,22 @@ func (s *TimerLayerAutoTranslationStore) Save(translation *model.Translation) er
 	return err
 }
 
+func (s *TimerLayerBotStore) ConvertFromUser(bot *model.Bot) (*model.Bot, []*model.Session, error) {
+	start := time.Now()
+
+	result, resultVar1, err := s.BotStore.ConvertFromUser(bot)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("BotStore.ConvertFromUser", success, elapsed)
+	}
+	return result, resultVar1, err
+}
+
 func (s *TimerLayerBotStore) Get(userID string, includeDeleted bool) (*model.Bot, error) {
 	start := time.Now()
 
@@ -12329,6 +12345,22 @@ func (s *TimerLayerTeamStore) InvalidateAllTeamIdsForUser(userID string) {
 	}
 }
 
+func (s *TimerLayerTeamStore) LeaveTeam(rctx request.CTX, teamID string, userID string, channelID string) ([]string, bool, error) {
+	start := time.Now()
+
+	result, resultVar1, err := s.TeamStore.LeaveTeam(rctx, teamID, userID, channelID)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("TeamStore.LeaveTeam", success, elapsed)
+	}
+	return result, resultVar1, err
+}
+
 func (s *TimerLayerTeamStore) MigrateTeamMembers(fromTeamID string, fromUserID string) (map[string]string, error) {
 	start := time.Now()
 
@@ -13604,6 +13636,22 @@ func (s *TimerLayerUserStore) ConsumeMFATimestep(userID string, expectedSecret s
 		s.Root.Metrics.ObserveStoreMethodDuration("UserStore.ConsumeMFATimestep", success, elapsed)
 	}
 	return result, err
+}
+
+func (s *TimerLayerUserStore) ConvertBotToUser(rctx request.CTX, checked *model.User, patch *model.UserPatch, options store.BotToUserOptions) (*model.UserUpdate, []*model.Session, error) {
+	start := time.Now()
+
+	result, resultVar1, err := s.UserStore.ConvertBotToUser(rctx, checked, patch, options)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("UserStore.ConvertBotToUser", success, elapsed)
+	}
+	return result, resultVar1, err
 }
 
 func (s *TimerLayerUserStore) Count(options model.UserCountOptions) (int64, error) {

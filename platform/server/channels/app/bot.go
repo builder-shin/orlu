@@ -158,7 +158,7 @@ func (a *App) GetOrCreateSystemOwnedBot(rctx request.CTX, botUsername, botDispla
 		//save the bot
 		savedBot, nErr := a.Srv().Store().Bot().Save(botDef)
 		if nErr != nil {
-			if err := a.Srv().Store().User().PermanentDelete(rctx, savedBot.UserId); err != nil {
+			if err := a.Srv().Store().User().PermanentDelete(rctx, botDef.UserId); err != nil {
 				rctx.Logger().Error("Failed to permanently delete the user after bot save failure", mlog.Err(err))
 			}
 			var nAppErr *model.AppError
@@ -608,28 +608,7 @@ func (a *App) getDisableBotSysadminMessage(user *model.User, userBots model.BotL
 
 // ConvertUserToBot converts a user to bot.
 func (a *App) ConvertUserToBot(rctx request.CTX, user *model.User) (*model.Bot, *model.AppError) {
-	// Clear OAuth credentials before converting to bot
-	if user.AuthService != "" {
-		emptyString := ""
-		userAuth := &model.UserAuth{
-			AuthService: "",
-			AuthData:    &emptyString,
-		}
-
-		_, err := a.UpdateUserAuth(rctx, user.Id, userAuth)
-		if err != nil {
-			return nil, err
-		}
-
-		// Refresh user data
-		updatedUser, err := a.GetUser(rctx, user.Id)
-		if err != nil {
-			return nil, err
-		}
-		user = updatedUser
-	}
-
-	bot, err := a.Srv().Store().Bot().Save(model.BotFromUser(user))
+	bot, revoked, err := a.Srv().Store().Bot().ConvertFromUser(model.BotFromUser(user))
 	if err != nil {
 		var appErr *model.AppError
 		switch {
@@ -639,10 +618,18 @@ func (a *App) ConvertUserToBot(rctx request.CTX, user *model.User) (*model.Bot, 
 			return nil, model.NewAppError("CreateBot", "app.bot.createbot.internal_error", nil, "", http.StatusInternalServerError).Wrap(err)
 		}
 	}
-	if err := a.RevokeAllSessions(rctx, user.Id); err != nil {
-		return nil, err
-	}
+	a.finishBotSessionChange(rctx, user.Id, revoked)
 	a.InvalidateCacheForUser(user.Id)
 
 	return bot, nil
+}
+
+func (a *App) finishBotSessionChange(rctx request.CTX, userID string, revoked []*model.Session) {
+	a.ClearSessionCacheForUser(userID)
+	for _, session := range revoked {
+		a.ch.srv.platform.InvalidateSessionAttributes(session.Id)
+	}
+	if len(revoked) > 0 {
+		a.Srv().Go(func() { a.sendMobileWipeSignal(rctx, revoked...) })
+	}
 }

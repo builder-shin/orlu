@@ -4,8 +4,15 @@
 package store
 
 import (
+	"errors"
 	"fmt"
 	"strings"
+)
+
+var (
+	ErrCannotLeaveDefaultChannel = errors.New("regular user cannot leave the default channel")
+	ErrChannelLeaveHistory       = errors.New("failed to record channel leave")
+	ErrChannelLeaveThreads       = errors.New("failed to remove channel thread memberships")
 )
 
 // ErrInvalidInput indicates an error that has occurred due to an invalid input.
@@ -112,6 +119,8 @@ func NewErrNotFound(resource, id string) *ErrNotFound {
 		ID:       id,
 	}
 }
+
+func (e *ErrNotFound) Resource() string { return e.resource }
 
 func (e *ErrNotFound) Wrap(err error) *ErrNotFound {
 	e.wrapped = err
