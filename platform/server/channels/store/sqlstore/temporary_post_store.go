@@ -8,13 +8,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
-
-	"github.com/builder-shin/orlu/platform/server/public/model"
-	"github.com/builder-shin/orlu/platform/server/public/shared/request"
-
 	"github.com/builder-shin/orlu/platform/server/channels/store"
 	"github.com/builder-shin/orlu/platform/server/einterfaces"
+	"github.com/builder-shin/orlu/platform/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/shared/request"
+	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
 )
 
 type SqlTemporaryPostStore struct {
@@ -60,7 +58,7 @@ func (s *SqlTemporaryPostStore) Save(rctx request.CTX, post *model.TemporaryPost
 	}
 	defer finalizeTransactionX(tx, &err)
 
-	if err = lockDerivedPost(tx, post.ID, ""); err != nil {
+	if err = lockDerivedPost(tx, post.ID, "", post.FileIDs...); err != nil {
 		return nil, err
 	}
 	_, err = s.saveT(tx, post)

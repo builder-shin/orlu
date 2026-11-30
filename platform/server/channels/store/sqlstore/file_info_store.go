@@ -7,10 +7,15 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"path"
 	"regexp"
 	"slices"
 	"strconv"
 	"strings"
+
+	"github.com/jmoiron/sqlx"
+	"github.com/lib/pq"
+	"github.com/pkg/errors"
 
 	"github.com/builder-shin/orlu/platform/server/channels/store"
 	"github.com/builder-shin/orlu/platform/server/einterfaces"
@@ -18,9 +23,6 @@ import (
 	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
 	"github.com/builder-shin/orlu/platform/server/public/shared/request"
 	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
-	"github.com/jmoiron/sqlx"
-	"github.com/lib/pq"
-	"github.com/pkg/errors"
 )
 
 type fileInfoWithChannelID struct {
@@ -195,7 +197,7 @@ func (fs SqlFileInfoStore) saveFileInfo(rctx request.CTX, info *model.FileInfo, 
 			return err
 		}
 		if info.PostId != "" {
-			if _, err := tx.ExecContext(ctx, "SELECT id FROM posts WHERE id=$1 FOR KEY SHARE", info.PostId); err != nil {
+			if err := lockLivePostTargetsTx(ctx, tx, []string{info.PostId}, info.ChannelId); err != nil {
 				return err
 			}
 		}
@@ -498,7 +500,7 @@ func (fs SqlFileInfoStore) AttachToPost(rctx request.CTX, fileId, postId, channe
 		if err := lockFileConversations(ctx, tx, fileId, postId, channelId); err != nil {
 			return err
 		}
-		if _, err := tx.ExecContext(ctx, "SELECT id FROM posts WHERE id=$1 FOR KEY SHARE", postId); err != nil {
+		if err := lockLivePostTargetsTx(ctx, tx, []string{postId}, channelId); err != nil {
 			return err
 		}
 		var err error
@@ -1006,6 +1008,70 @@ func (fs SqlFileInfoStore) RefreshFileStats() error {
 
 func (fs SqlFileInfoStore) InvalidateFilePaths(fileID, postID string) {}
 
+// The original, author-bound Filenames relation is already a reference to
+// these exact bytes. A finished purge can retain B's key when A had a second
+// FI at the same path. Converting B's pre-existing reference is safe only
+// after every matching removal has finished in this verified namespace.
+func guardLegacyFileConversion(ctx context.Context, tx *sqlx.Tx, ns model.AccountFileNamespace, keys []string) error {
+	err := guardFilePublications(ctx, tx, keys)
+	if !errors.Is(err, store.ErrFileWriteFenced) {
+		return err
+	}
+	var allowed bool
+	err = tx.GetContext(ctx, &allowed, `SELECT NOT EXISTS(SELECT FROM accountlegacyuploadpaths l WHERE l.deletedecided
+        AND account_file_key(l.objectkey,l.storageprefix)=ANY($1))
+        AND NOT EXISTS(SELECT FROM accountdeletionfileitems i JOIN jobs j ON j.id=i.jobid
+        WHERE account_file_key(i.objectkey,j.data->>'file_prefix')=ANY($1) AND
+        (NOT i.done OR i.storageid<>$2 OR COALESCE(j.data->>'file_prefix','')<>$3 OR COALESCE(j.data->>'file_clean','')<>'true'))`,
+		pq.Array(keys), ns.StorageID, ns.Prefix)
+	if err != nil {
+		return err
+	}
+	if !allowed {
+		return store.ErrFileWriteFenced
+	}
+	return nil
+}
+
+func verifyLegacyFileSlots(ctx context.Context, tx *sqlx.Tx, post *model.Post, files []*model.FileInfo) error {
+	parts := strings.Split(files[0].Path, "/")
+	if len(parts) != 8 || !model.IsValidId(parts[1]) {
+		return store.ErrFileWriteFenced
+	}
+	team := parts[1]
+	var allowed bool
+	if err := tx.GetContext(ctx, &allowed, `SELECT EXISTS(SELECT FROM channels c WHERE c.id=$1 AND
+        (c.teamid=$2 OR (c.teamid='' AND c.type IN ('D','G') AND EXISTS(SELECT FROM teammembers m JOIN teams t ON t.id=m.teamid
+        WHERE m.teamid=$2 AND m.userid=$3 AND m.deleteat=0 AND t.deleteat=0))))`, post.ChannelId, team, post.UserId); err != nil {
+		return err
+	}
+	if !allowed {
+		return store.ErrFileWriteFenced
+	}
+	expected := make(map[string][]string)
+	for _, name := range post.Filenames {
+		slots, err := legacyPostedKeys(post.ChannelId, post.UserId, team, model.ArrayToJSON([]string{name}))
+		if err != nil {
+			return err
+		}
+		expected[slots[0]] = slots
+	}
+	for _, f := range files {
+		slots := expected[f.Path]
+		if len(slots) == 0 || f.CreateAt != post.CreateAt || f.Name != path.Base(f.Path) {
+			return store.ErrFileWriteFenced
+		}
+		if len(slots) == 1 && (f.PreviewPath != "" || f.ThumbnailPath != "") || len(slots) == 3 && (f.PreviewPath != slots[1] || f.ThumbnailPath != slots[2]) {
+			return store.ErrFileWriteFenced
+		}
+		delete(expected, f.Path)
+	}
+	if len(expected) != 0 {
+		return store.ErrFileWriteFenced
+	}
+	return nil
+}
+
 // CommitLegacyPostFiles changes only the attachment relation of the locked post.
 // A failed remote confirmation rolls back every FI inserted in this conversion.
 func (fs SqlFileInfoStore) CommitLegacyPostFiles(r request.CTX, post *model.Post, files []*model.FileInfo, ns model.AccountFileNamespace, exists model.AccountFileExists) ([]*model.FileInfo, error) {
@@ -1051,22 +1117,33 @@ func (fs SqlFileInfoStore) CommitLegacyPostFiles(r request.CTX, post *model.Post
 		if err = lockWriteOwners(ctx, tx, owners); err != nil {
 			return err
 		}
-		db := fs.GetMaster()
 		if post.OriginalId != "" {
 			return store.ErrFileWriteFenced
 		}
-		if err = lockPostRoots(newSqlxTxWrapper(tx, db.queryTimeout, db.trace, db), []*model.Post{post}); err != nil {
+		// This conversion only normalizes an existing attachment relation.
+		// Serialize with readonly activation, then validate the old relation
+		// before allowing the metadata-only update on an archived DM.
+		if _, err := lockedReadOnlyConversations(ctx, tx, []string{post.ChannelId}); err != nil {
 			return err
 		}
+		if post.RootId != "" {
+			var root string
+			if err := tx.GetContext(ctx, &root, `SELECT id FROM posts WHERE id=$1 AND channelid=$2 AND rootid='' AND originalid='' AND deleteat=0 FOR UPDATE`, post.RootId, post.ChannelId); err != nil {
+				return err
+			}
+		}
 		var original, ids model.StringArray
-		err = tx.QueryRowContext(ctx, "SELECT filenames,fileids FROM posts WHERE id=$1 AND channelid=$2 AND userid=$3 AND COALESCE(rootid,'')=$4 AND COALESCE(originalid,'')='' AND deleteat=0 FOR UPDATE", post.Id, post.ChannelId, post.UserId, post.RootId).Scan(&original, &ids)
+		err = tx.QueryRowContext(ctx, "SELECT filenames,fileids FROM posts WHERE id=$1 AND channelid=$2 AND userid=$3 AND COALESCE(rootid,'')=$4 AND COALESCE(originalid,'')='' AND deleteat=0 AND createat=$5 FOR UPDATE", post.Id, post.ChannelId, post.UserId, post.RootId, post.CreateAt).Scan(&original, &ids)
 		if err != nil {
 			return err
 		}
 		if !slices.Equal(original, post.Filenames) || !slices.Equal(ids, post.FileIds) {
 			return store.ErrFileWriteFenced
 		}
-		if err = guardFilePublications(ctx, tx, keys); err != nil {
+		if err = verifyLegacyFileSlots(ctx, tx, post, files); err != nil {
+			return err
+		}
+		if err = guardLegacyFileConversion(ctx, tx, ns, keys); err != nil {
 			return err
 		}
 		now, err := fileOwnersForKeys(ctx, tx, keys)
@@ -1115,7 +1192,7 @@ func (fs SqlFileInfoStore) CommitLegacyPostFiles(r request.CTX, post *model.Post
 					return err
 				}
 				f = prior
-			} else if err = insertManagedFileInfo(ctx, tx, f, ns.StorageID); err != nil {
+			} else if err = insertFileInfoWithStorage(ctx, tx, f, ns.StorageID); err != nil {
 				return err
 			}
 			byPath[f.Path] = f

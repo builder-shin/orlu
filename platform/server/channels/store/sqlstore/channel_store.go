@@ -2736,6 +2736,12 @@ func (s SqlChannelStore) GetMemberForPost(postId string, userId string) (*model.
 }
 
 func (s SqlChannelStore) GetAllChannelMembersForUser(rctx request.CTX, userId string, allowFromCache bool, includeDeleted bool) (_ map[string]string, err error) {
+	return s.channelMembershipReadRoles(rctx, userId, "", includeDeleted)
+}
+
+// Both ordinary channel reads and primary purge notifications use Process to
+// preserve explicit legacy roles alongside permissions implied by schemes.
+func (s *SqlStore) channelMembershipReadRoles(rctx request.CTX, userID, channelID string, includeDeleted bool) (_ map[string]string, err error) {
 	query := s.getQueryBuilder().
 		Select(`
 				ChannelMembers.ChannelId, ChannelMembers.Roles, ChannelMembers.SchemeGuest,
@@ -2752,7 +2758,10 @@ func (s SqlChannelStore) GetAllChannelMembersForUser(rctx request.CTX, userId st
 		LeftJoin("Schemes ChannelScheme ON Channels.SchemeId = ChannelScheme.Id").
 		LeftJoin("Teams ON Channels.TeamId = Teams.Id").
 		LeftJoin("Schemes TeamScheme ON Teams.SchemeId = TeamScheme.Id").
-		Where(sq.Eq{"ChannelMembers.UserId": userId})
+		Where(sq.Eq{"ChannelMembers.UserId": userID})
+	if channelID != "" {
+		query = query.Where(sq.Eq{"ChannelMembers.ChannelId": channelID})
+	}
 	if !includeDeleted {
 		query = query.Where(sq.Eq{"Channels.DeleteAt": 0})
 	}
@@ -2761,7 +2770,7 @@ func (s SqlChannelStore) GetAllChannelMembersForUser(rctx request.CTX, userId st
 		return nil, errors.Wrap(err, "channel_tosql")
 	}
 
-	rows, err := s.SqlStore.DBXFromContext(rctx.Context()).Query(queryString, args...)
+	rows, err := s.DBXFromContext(rctx.Context()).Query(queryString, args...)
 	if err != nil {
 		return nil, errors.Wrap(err, "failed to find ChannelMembers, TeamScheme and ChannelScheme data")
 	}

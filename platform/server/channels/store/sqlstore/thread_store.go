@@ -7,7 +7,7 @@ import (
 	"database/sql"
 	"time"
 
-	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
+	"github.com/lib/pq"
 	"github.com/pkg/errors"
 	"golang.org/x/sync/errgroup"
 
@@ -15,6 +15,7 @@ import (
 	"github.com/builder-shin/orlu/platform/server/channels/utils"
 	"github.com/builder-shin/orlu/platform/server/public/model"
 	"github.com/builder-shin/orlu/platform/server/public/shared/request"
+	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
 )
 
 // JoinedThread allows querying the Threads + Posts table in a single query, before looking up
@@ -596,7 +597,7 @@ func (s *SqlThreadStore) GetThreadForUser(rctx request.CTX, threadMembership *mo
 			LeftJoin("PostsPriority ON PostsPriority.PostId = Threads.PostId")
 	}
 
-	err := s.GetReplica().GetBuilder(&thread, query)
+	err := s.DBXFromContext(rctx.Context()).GetBuilder(&thread, query)
 	if err != nil {
 		if err == sql.ErrNoRows {
 			return nil, store.NewErrNotFound("Thread", threadMembership.PostId)
@@ -724,6 +725,27 @@ func (s *SqlThreadStore) saveMembership(ex sqlxExecutor, membership *model.Threa
 	return membership, nil
 }
 
+// Membership and drafts may continue to refer to a visible anonymous root.
+func lockVisibleThreadRoots(tx *sqlxTxWrapper, ids []string) error {
+	if len(ids) == 0 {
+		return nil
+	}
+	var live []string
+	if err := tx.Select(&live, `SELECT id FROM posts WHERE id=ANY($1) AND rootid='' AND originalid='' AND deleteat=0 ORDER BY id FOR UPDATE`, pq.Array(ids)); err != nil {
+		return err
+	}
+	seen := make(map[string]bool, len(live))
+	for _, id := range live {
+		seen[id] = true
+	}
+	for _, id := range ids {
+		if !seen[id] {
+			return store.NewErrNotFound("Thread", id)
+		}
+	}
+	return nil
+}
+
 func (s *SqlThreadStore) UpdateMembership(membership *model.ThreadMembership) (*model.ThreadMembership, error) {
 	tx, err := s.GetMaster().Begin()
 	if err != nil {
@@ -731,6 +753,9 @@ func (s *SqlThreadStore) UpdateMembership(membership *model.ThreadMembership) (*
 	}
 	defer tx.Rollback()
 	if err := tx.lockWriteOwners(membership.UserId); err != nil {
+		return nil, err
+	}
+	if err := lockVisibleThreadRoots(tx, []string{membership.PostId}); err != nil {
 		return nil, err
 	}
 	member, err := s.updateMembership(tx, membership)
@@ -871,6 +896,9 @@ func (s *SqlThreadStore) MaintainMembership(userID, postID string, opts store.Th
 		return nil, err
 	}
 
+	if err := lockVisibleThreadRoots(trx, []string{postID}); err != nil {
+		return nil, err
+	}
 	membership, err := s.maintainMembershipTx(trx, userID, postID, opts)
 	if err != nil {
 		return nil, err
@@ -894,6 +922,13 @@ func (s *SqlThreadStore) MaintainMultipleFromImport(memberships []*model.ThreadM
 		ownerIDs = append(ownerIDs, entry.UserId)
 	}
 	if err := trx.lockWriteOwners(ownerIDs...); err != nil {
+		return nil, err
+	}
+	var roots []string
+	for _, m := range memberships {
+		roots = append(roots, m.PostId)
+	}
+	if err := lockVisibleThreadRoots(trx, roots); err != nil {
 		return nil, err
 	}
 
@@ -1127,6 +1162,13 @@ func (s *SqlThreadStore) SaveMultipleMemberships(memberships []*model.ThreadMemb
 		ownerIDs = append(ownerIDs, entry.UserId)
 	}
 	if err := tx.lockWriteOwners(ownerIDs...); err != nil {
+		return nil, err
+	}
+	var roots []string
+	for _, m := range memberships {
+		roots = append(roots, m.PostId)
+	}
+	if err := lockVisibleThreadRoots(tx, roots); err != nil {
 		return nil, err
 	}
 

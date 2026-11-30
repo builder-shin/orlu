@@ -15,6 +15,7 @@ const (
 	ClusterEventNone                                        ClusterEvent = "none"
 	ClusterEventPublish                                     ClusterEvent = "publish"
 	ClusterEventUpdateStatus                                ClusterEvent = "update_status"
+	ClusterEventPurgePostPermalinks                         ClusterEvent = "purge_post_permalinks"
 	ClusterEventInvalidateAllCaches                         ClusterEvent = "inv_all_caches"
 	ClusterEventInvalidateCacheForReactions                 ClusterEvent = "inv_reactions"
 	ClusterEventInvalidateCacheForChannelMembersNotifyProps ClusterEvent = "inv_channel_members_notify_props"

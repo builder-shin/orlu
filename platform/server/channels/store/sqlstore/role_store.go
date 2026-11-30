@@ -88,7 +88,7 @@ func (role Role) ToModel() *model.Role {
 	}
 }
 
-func newSqlRoleStore(sqlStore *SqlStore) store.RoleStore {
+func newSqlRoleStore(sqlStore *SqlStore) *SqlRoleStore {
 	s := SqlRoleStore{
 		SqlStore: sqlStore,
 	}
@@ -262,6 +262,10 @@ func (s *SqlRoleStore) GetByName(rctx request.CTX, name string) (*model.Role, er
 }
 
 func (s *SqlRoleStore) GetByNames(names []string) ([]*model.Role, error) {
+	return s.getByNames(s.GetReplica(), names)
+}
+
+func (s *SqlRoleStore) getByNames(db *sqlxDBWrapper, names []string) ([]*model.Role, error) {
 	if len(names) == 0 {
 		return []*model.Role{}, nil
 	}
@@ -272,7 +276,7 @@ func (s *SqlRoleStore) GetByNames(names []string) ([]*model.Role, error) {
 		return nil, errors.Wrap(err, "role_tosql")
 	}
 
-	rows, err := s.GetReplica().Query(queryString, args...)
+	rows, err := db.Query(queryString, args...)
 	if err != nil {
 		return nil, errors.Wrap(err, "failed to find Roles")
 	}
@@ -417,10 +421,14 @@ func (s *SqlRoleStore) channelHigherScopedPermissionsQuery(roleNames []string) s
 }
 
 func (s *SqlRoleStore) ChannelHigherScopedPermissions(roleNames []string) (map[string]*model.RolePermissions, error) {
+	return s.channelHigherScopedPermissions(s.GetReplica(), roleNames)
+}
+
+func (s *SqlRoleStore) channelHigherScopedPermissions(db *sqlxDBWrapper, roleNames []string) (map[string]*model.RolePermissions, error) {
 	query := s.channelHigherScopedPermissionsQuery(roleNames)
 
 	rolesPermissions := []*channelRolesPermissions{}
-	if err := s.GetReplica().Select(&rolesPermissions, query); err != nil {
+	if err := db.Select(&rolesPermissions, query); err != nil {
 		return nil, errors.Wrap(err, "failed to find RolePermissions")
 	}
 

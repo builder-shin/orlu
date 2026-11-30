@@ -7,10 +7,11 @@ import (
 	"context"
 	"strings"
 
+	"github.com/jmoiron/sqlx"
+
 	"github.com/builder-shin/orlu/platform/server/channels/store"
 	"github.com/builder-shin/orlu/platform/server/public/model"
 	"github.com/builder-shin/orlu/platform/server/public/shared/request"
-	"github.com/jmoiron/sqlx"
 )
 
 // Historical server uploads may derive their owner from an attached post. A mutable
@@ -122,13 +123,17 @@ func (s *SqlAccountFileWriteStore) CommitProfile(rctx request.CTX, op *model.Acc
 
 func insertManagedFileInfo(ctx context.Context, tx *sqlx.Tx, info *model.FileInfo, storageID string) error {
 	if info.PostId != "" {
-		if _, err := tx.ExecContext(ctx, "SELECT id FROM posts WHERE id=$1 FOR KEY SHARE", info.PostId); err != nil {
+		if err := lockLivePostTargetsTx(ctx, tx, []string{info.PostId}, info.ChannelId); err != nil {
 			return err
 		}
 	}
 	if err := guardFilePublications(ctx, tx, fileSlotKeys(info)); err != nil {
 		return err
 	}
+	return insertFileInfoWithStorage(ctx, tx, info, storageID)
+}
+
+func insertFileInfoWithStorage(ctx context.Context, tx *sqlx.Tx, info *model.FileInfo, storageID string) error {
 	if _, err := tx.NamedExecContext(ctx, namedParamRegex.ReplaceAllStringFunc(insertFileInfo, strings.ToLower), info); err != nil {
 		return err
 	}

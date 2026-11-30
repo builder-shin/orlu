@@ -116,7 +116,7 @@ type LocalCacheStore struct {
 	cluster   einterfaces.ClusterInterface
 	logger    mlog.LoggerIFace
 
-	reaction      LocalCacheReactionStore
+	reaction      *LocalCacheReactionStore
 	reactionCache cache.Cache
 
 	fileInfo      LocalCacheFileInfoStore
@@ -210,7 +210,7 @@ func NewLocalCacheLayer(baseStore store.Store, metrics einterfaces.MetricsInterf
 	}); err != nil {
 		return
 	}
-	localCacheStore.reaction = LocalCacheReactionStore{ReactionStore: baseStore.Reaction(), rootStore: &localCacheStore}
+	localCacheStore.reaction = &LocalCacheReactionStore{ReactionStore: baseStore.Reaction(), rootStore: &localCacheStore}
 
 	// Roles
 	if localCacheStore.roleCache, err = cacheProvider.NewCache(&cache.CacheOptions{
@@ -806,7 +806,7 @@ func (s *LocalCacheStore) doClearCacheCluster(cache cache.Cache) {
 }
 
 func (s *LocalCacheStore) Invalidate() {
-	s.doClearCacheCluster(s.reactionCache)
+	s.reaction.clear()
 	s.doClearCacheCluster(s.schemeCache)
 	s.doClearCacheCluster(s.roleCache)
 	s.doClearCacheCluster(s.fileInfoCache)

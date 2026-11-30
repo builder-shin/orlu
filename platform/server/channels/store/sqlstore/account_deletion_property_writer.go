@@ -83,6 +83,15 @@ func lockPropertyValueWriters(tx *sqlxTxWrapper, values []*model.PropertyValue) 
 	if err := tx.lockWriteOwners(owners...); err != nil {
 		return err
 	}
+	var targets []string
+	for _, v := range values {
+		if v.TargetType == model.PropertyValueTargetTypePost {
+			targets = append(targets, v.TargetID)
+		}
+	}
+	if err := lockLivePostTargets(tx, targets); err != nil {
+		return err
+	}
 	after, err := propertyWriteTypes(tx, fields, "FOR SHARE")
 	if err != nil {
 		return err

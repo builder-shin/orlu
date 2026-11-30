@@ -6,11 +6,11 @@ package sqlstore
 import (
 	"database/sql"
 
-	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
 	"github.com/pkg/errors"
 
 	"github.com/builder-shin/orlu/platform/server/channels/store"
 	"github.com/builder-shin/orlu/platform/server/public/model"
+	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
 )
 
 type SqlPostAcknowledgementStore struct {
@@ -62,6 +62,9 @@ func (s *SqlPostAcknowledgementStore) SaveWithModel(acknowledgement *model.PostA
 	}
 
 	if err := transaction.lockStoredPostConversations([]string{acknowledgement.PostId}); err != nil {
+		return nil, err
+	}
+	if err := lockLivePostTargets(transaction, []string{acknowledgement.PostId}, acknowledgement.ChannelId); err != nil {
 		return nil, err
 	}
 	query := s.buildUpsertQuery(acknowledgement)
@@ -319,6 +322,13 @@ func (s *SqlPostAcknowledgementStore) BatchSave(acknowledgements []*model.PostAc
 		postIDs = append(postIDs, ack.PostId)
 	}
 	if err := transaction.lockStoredPostConversations(postIDs); err != nil {
+		return nil, err
+	}
+	var channels []string
+	for _, ack := range acknowledgements {
+		channels = append(channels, ack.ChannelId)
+	}
+	if err := lockLivePostTargets(transaction, postIDs, channels...); err != nil {
 		return nil, err
 	}
 	// Keep track of which posts need to be updated

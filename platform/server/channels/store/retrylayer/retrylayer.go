@@ -1158,6 +1158,48 @@ func (s *RetryLayerAccountDeletionStore) PrepareFilePurge(rctx request.CTX, leas
 
 }
 
+func (s *RetryLayerAccountDeletionStore) PurgePostBatch(rctx request.CTX, lease model.AccountDeletionLease, verified model.AccountFileNamespace, ack string) (*model.AccountPostPurgeBatch, error) {
+
+	tries := 0
+	for {
+		result, err := s.AccountDeletionStore.PurgePostBatch(rctx, lease, verified, ack)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerAccountDeletionStore) PurgeThreadAudience(rctx request.CTX, postID string, channel *model.Channel, allowPublic bool) ([]*model.ThreadMembership, error) {
+
+	tries := 0
+	for {
+		result, err := s.AccountDeletionStore.PurgeThreadAudience(rctx, postID, channel, allowPublic)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
 func (s *RetryLayerAccountDeletionStore) RemoveFilePayloads(rctx request.CTX, files []*model.FileInfo, namespace model.AccountFileNamespace, remove model.AccountFileRemove) error {
 
 	tries := 0
@@ -12936,6 +12978,12 @@ func (s *RetryLayerReactionStore) GetUniqueCountForPost(postID string) (int, err
 		}
 		timepkg.Sleep(100 * timepkg.Millisecond)
 	}
+
+}
+
+func (s *RetryLayerReactionStore) InvalidateReactionsForPost(postID string) {
+
+	s.ReactionStore.InvalidateReactionsForPost(postID)
 
 }
 

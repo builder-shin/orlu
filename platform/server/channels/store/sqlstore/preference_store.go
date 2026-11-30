@@ -4,12 +4,12 @@
 package sqlstore
 
 import (
-	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
 	"github.com/pkg/errors"
 
 	"github.com/builder-shin/orlu/platform/server/channels/store"
 	"github.com/builder-shin/orlu/platform/server/public/model"
 	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
+	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
 )
 
 type SqlPreferenceStore struct {
@@ -54,6 +54,15 @@ func (s SqlPreferenceStore) Save(preferences model.Preferences) (err error) {
 		ownerIDs = append(ownerIDs, entry.UserId)
 	}
 	if err := transaction.lockWriteOwners(ownerIDs...); err != nil {
+		return err
+	}
+	var saved []string
+	for _, pref := range preferences {
+		if pref.Category == model.PreferenceCategoryFlaggedPost {
+			saved = append(saved, pref.Name)
+		}
+	}
+	if err := lockLivePostTargets(transaction, saved); err != nil {
 		return err
 	}
 	for _, preference := range preferences {

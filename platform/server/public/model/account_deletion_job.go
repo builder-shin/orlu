@@ -30,3 +30,21 @@ type AccountDeletionProgress struct {
 	Phase  string                `json:"-"`
 	Cursor string                `json:"-"`
 }
+
+// AccountPostPurgeBatch is the commit-to-notification checkpoint of one private
+// deletion job. Only routing and timing fields are persisted, never post bodies.
+type AccountPostPurgeBatch struct {
+	Token   string
+	Posts   []AccountPostPurgeEvent
+	Threads []AccountPostPurgeThread
+	Files   []AccountPostPurgeFile
+	Done    bool
+}
+type AccountPostPurgeThread struct{ ID, ChannelID string }
+type AccountPostPurgeFile struct{ ID, PostID string }
+type AccountPostPurgeEvent struct {
+	ID, ChannelID, RootID, Kind  string
+	CreateAt, UpdateAt, DeleteAt int64
+}
+
+const PostTypeAccountDeletedRoot = "account_deleted_root"

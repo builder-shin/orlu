@@ -4,16 +4,19 @@
 package sqlstore
 
 import (
+	"context"
 	"database/sql"
 	"sync"
 
-	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
+	"github.com/jmoiron/sqlx"
 	"github.com/pkg/errors"
 
 	"github.com/builder-shin/orlu/platform/server/channels/store"
 	"github.com/builder-shin/orlu/platform/server/einterfaces"
 	"github.com/builder-shin/orlu/platform/server/public/model"
 	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
+	"github.com/builder-shin/orlu/platform/server/public/shared/request"
+	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
 )
 
 type SqlDraftStore struct {
@@ -115,7 +118,7 @@ func (s *SqlDraftStore) Upsert(draft *model.Draft) (*model.Draft, error) {
 		return nil, errors.Wrap(err, "save_draft_tosql")
 	}
 
-	if err = s.execConversationWrite(nil, []string{draft.UserId}, []string{draft.ChannelId}, query, args...); err != nil {
+	if err = s.writeDraft(nil, draft, query, args...); err != nil {
 		return nil, errors.Wrap(err, "failed to upsert Draft")
 	}
 
@@ -350,4 +353,35 @@ func (s *SqlDraftStore) DeleteOrphanDraftsByCreateAtAndUserId(createAt int64, us
 	}
 
 	return nil
+}
+
+func (s *SqlStore) writeDraft(r request.CTX, draft *model.Draft, query string, args ...any) error {
+	return s.withWriteOwners(r, nil, func(ctx context.Context, tx *sqlx.Tx) error {
+		db := s.GetMaster()
+		wrapper := newSqlxTxWrapper(tx, db.queryTimeout, db.trace, db)
+		owners, err := attachmentOwners(wrapper, draft.FileIds)
+		if err != nil {
+			return err
+		}
+		if err = lockWriteOwners(ctx, tx, append(owners, draft.UserId)); err != nil {
+			return err
+		}
+		if err = lockConversationWrites(ctx, tx, []string{draft.ChannelId}); err != nil {
+			return err
+		}
+		if draft.RootId != "" {
+			if err = lockVisibleThreadRoots(wrapper, []string{draft.RootId}); err != nil {
+				return err
+			}
+			var channel string
+			if err = tx.GetContext(ctx, &channel, "SELECT channelid FROM posts WHERE id=$1", draft.RootId); err != nil {
+				return err
+			}
+			if channel != draft.ChannelId {
+				return store.NewErrInvalidInput("Draft", "root_id", draft.RootId)
+			}
+		}
+		_, err = tx.ExecContext(ctx, tx.Rebind(query), args...)
+		return err
+	})
 }

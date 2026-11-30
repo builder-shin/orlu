@@ -1044,6 +1044,38 @@ func (s *TimerLayerAccountDeletionStore) PrepareFilePurge(rctx request.CTX, leas
 	return result, err
 }
 
+func (s *TimerLayerAccountDeletionStore) PurgePostBatch(rctx request.CTX, lease model.AccountDeletionLease, verified model.AccountFileNamespace, ack string) (*model.AccountPostPurgeBatch, error) {
+	start := time.Now()
+
+	result, err := s.AccountDeletionStore.PurgePostBatch(rctx, lease, verified, ack)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountDeletionStore.PurgePostBatch", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerAccountDeletionStore) PurgeThreadAudience(rctx request.CTX, postID string, channel *model.Channel, allowPublic bool) ([]*model.ThreadMembership, error) {
+	start := time.Now()
+
+	result, err := s.AccountDeletionStore.PurgeThreadAudience(rctx, postID, channel, allowPublic)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountDeletionStore.PurgeThreadAudience", success, elapsed)
+	}
+	return result, err
+}
+
 func (s *TimerLayerAccountDeletionStore) RemoveFilePayloads(rctx request.CTX, files []*model.FileInfo, namespace model.AccountFileNamespace, remove model.AccountFileRemove) error {
 	start := time.Now()
 
@@ -10313,6 +10345,21 @@ func (s *TimerLayerReactionStore) GetUniqueCountForPost(postID string) (int, err
 		s.Root.Metrics.ObserveStoreMethodDuration("ReactionStore.GetUniqueCountForPost", success, elapsed)
 	}
 	return result, err
+}
+
+func (s *TimerLayerReactionStore) InvalidateReactionsForPost(postID string) {
+	start := time.Now()
+
+	s.ReactionStore.InvalidateReactionsForPost(postID)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if true {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("ReactionStore.InvalidateReactionsForPost", success, elapsed)
+	}
 }
 
 func (s *TimerLayerReactionStore) PermanentDeleteBatch(endTime int64, limit int64) (int64, error) {

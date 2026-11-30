@@ -6,16 +6,18 @@ package sqlstore
 import (
 	"context"
 	"fmt"
-	"github.com/jmoiron/sqlx"
-	"github.com/lib/pq"
+	"slices"
 	"strings"
 	"sync"
+
+	"github.com/jmoiron/sqlx"
+	"github.com/lib/pq"
+	"github.com/pkg/errors"
 
 	"github.com/builder-shin/orlu/platform/server/public/model"
 	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
 	"github.com/builder-shin/orlu/platform/server/public/shared/request"
 	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
-	"github.com/pkg/errors"
 )
 
 type SqlScheduledPostStore struct {
@@ -104,7 +106,7 @@ func (s *SqlScheduledPostStore) CreateScheduledPost(rctx request.CTX, scheduledP
 		return nil, errors.Wrap(err, "SqlScheduledPostStore.CreateScheduledPost failed to generate SQL from query builder")
 	}
 
-	if err := s.execConversationWrite(rctx, []string{scheduledPost.UserId}, []string{scheduledPost.ChannelId}, query, args...); err != nil {
+	if err := s.writeDraft(rctx, &scheduledPost.Draft, query, args...); err != nil {
 		rctx.Logger().Error("SqlScheduledPostStore.CreateScheduledPost failed to insert scheduled post", mlog.Err(err))
 		return nil, errors.Wrap(err, "SqlScheduledPostStore.CreateScheduledPost failed to insert scheduled post")
 	}
@@ -222,7 +224,7 @@ func (s *SqlScheduledPostStore) PermanentlyDeleteScheduledPosts(scheduledPostIDs
 		return errToReturn
 	}
 
-	if err := s.updateScheduledRows(nil, scheduledPostIDs, sql, params...); err != nil {
+	if err := s.updateScheduledRows(nil, scheduledPostIDs, nil, sql, params...); err != nil {
 		errToReturn := errors.Wrapf(err, "PermanentlyDeleteScheduledPosts: failed to delete batch of scheduled posts from database")
 		s.Logger().Error(errToReturn.Error())
 		return errToReturn
@@ -247,7 +249,7 @@ func (s *SqlScheduledPostStore) UpdatedScheduledPost(rctx request.CTX, scheduled
 		return errors.Wrap(err, "SqlScheduledPostStore.UpdatedScheduledPost failed to generate SQL from bulk updating scheduled posts")
 	}
 
-	err = s.updateScheduledRows(rctx, []string{scheduledPost.Id}, query, args...)
+	err = s.updateScheduledRows(rctx, []string{scheduledPost.Id}, scheduledPost.FileIds, query, args...)
 	if err != nil {
 		rctx.Logger().Error("SqlScheduledPostStore.UpdatedScheduledPost failed to update scheduled post", mlog.String("scheduled_post_id", scheduledPost.Id), mlog.Err(err))
 		return errors.Wrap(err, "SqlScheduledPostStore.UpdatedScheduledPost failed to update scheduled post")
@@ -289,7 +291,7 @@ func (s *SqlScheduledPostStore) UpdateRecurringScheduledPosts(rctx request.CTX, 
 		return errors.Wrap(err, "SqlScheduledPostStore.UpdateRecurringScheduledPosts failed to generate SQL from updating scheduled posts")
 	}
 
-	if err := s.updateScheduledRows(rctx, ids, query, args...); err != nil {
+	if err := s.updateScheduledRows(rctx, ids, nil, query, args...); err != nil {
 		rctx.Logger().Error("SqlScheduledPostStore.UpdateRecurringScheduledPosts failed to update scheduled posts", mlog.Int("scheduled_post_count", len(scheduledPosts)), mlog.Err(err))
 		return errors.Wrap(err, "SqlScheduledPostStore.UpdateRecurringScheduledPosts failed to update scheduled posts")
 	}
@@ -371,13 +373,18 @@ func (s *SqlScheduledPostStore) PermanentDeleteByUser(userId string) error {
 	return nil
 }
 
-func (s *SqlScheduledPostStore) updateScheduledRows(rctx request.CTX, ids []string, query string, args ...any) error {
+func (s *SqlScheduledPostStore) updateScheduledRows(rctx request.CTX, ids []string, files []string, query string, args ...any) error {
 	return s.withWriteOwners(rctx, nil, func(ctx context.Context, tx *sqlx.Tx) error {
 		var owners []string
 		if err := tx.SelectContext(ctx, &owners, "SELECT DISTINCT userid FROM scheduledposts WHERE id=ANY($1)", pq.Array(ids)); err != nil {
 			return err
 		}
-		if err := lockWriteOwners(ctx, tx, owners); err != nil {
+		db := s.GetMaster()
+		refs, err := attachmentOwners(newSqlxTxWrapper(tx, db.queryTimeout, db.trace, db), files)
+		if err != nil {
+			return err
+		}
+		if err := lockWriteOwners(ctx, tx, append(slices.Clone(owners), refs...)); err != nil {
 			return err
 		}
 		var channelIDs []string
@@ -390,7 +397,7 @@ func (s *SqlScheduledPostStore) updateScheduledRows(rctx request.CTX, ids []stri
 		// Scope the UPDATE to exactly the owners read before locking. A
 		// missing row concurrently inserted for a different user is excluded.
 		args = append(args, pq.Array(owners), pq.Array(channelIDs))
-		_, err := tx.ExecContext(ctx, query+fmt.Sprintf(" AND userid=ANY($%d) AND channelid=ANY($%d)", len(args)-1, len(args)), args...)
+		_, err = tx.ExecContext(ctx, query+fmt.Sprintf(" AND userid=ANY($%d) AND channelid=ANY($%d)", len(args)-1, len(args)), args...)
 		return err
 	})
 }

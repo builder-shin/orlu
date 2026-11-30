@@ -79,6 +79,9 @@ func (a *App) PreparePostListForClient(rctx request.CTX, originalList *model.Pos
 		acknowledgements, _ := a.GetAcknowledgementsForPostList(list)
 
 		for _, id := range list.Order {
+			if list.Posts[id].Type == model.PostTypeAccountDeletedRoot {
+				continue
+			}
 			if _, ok := priority[id]; ok {
 				list.Posts[id].Metadata.Priority = priority[id]
 			}
@@ -118,6 +121,9 @@ func (a *App) populatePostListTranslations(rctx request.CTX, list *model.PostLis
 	postsNeedingTranslations := make(map[string][]string) // channelID -> postIDs
 
 	for _, post := range list.Posts {
+		if post.Type == model.PostTypeAccountDeletedRoot {
+			continue
+		}
 		// Skip if translations already populated (e.g., from CreatePost)
 		if post.Metadata != nil && len(post.Metadata.Translations) > 0 {
 			continue
@@ -210,6 +216,10 @@ func (a *App) PreparePostForClient(rctx request.CTX, originalPost *model.Post, o
 // metadata, which callers that batch work across a page need in order to skip those posts.
 func (a *App) preparePostForClient(rctx request.CTX, originalPost *model.Post, opts *model.PreparePostForClientOpts) (*model.Post, bool) {
 	post := originalPost.Clone()
+	if post.Type == model.PostTypeAccountDeletedRoot {
+		post.Metadata = &model.PostMetadata{}
+		return post, true
+	}
 
 	// Proxy image links before constructing metadata so that requests go through the proxy
 	post = a.PostWithProxyAddedToImageURLs(post)
@@ -305,6 +315,9 @@ func (a *App) PreparePostForClientWithEmbedsAndImages(rctx request.CTX, original
 
 func (a *App) preparePostForClientWithEmbedsAndImages(rctx request.CTX, originalPost *model.Post, opts *model.PreparePostForClientOpts) (*model.Post, bool) {
 	post, metadataWithheld := a.preparePostForClient(rctx, originalPost, opts)
+	if post.Type == model.PostTypeAccountDeletedRoot {
+		return post, true
+	}
 	post = a.getEmbedsAndImages(rctx, post, opts.IsNewPost)
 	post = a.preparePostFilesForClient(rctx, post, opts)
 	return post, metadataWithheld
@@ -965,6 +978,12 @@ func (a *App) getLinkMetadata(rctx request.CTX, requestURL string, timestamp int
 	}
 
 	if ok && previewedPostPropVal == "" {
+		// A reader may have stored its snapshot after a purge invalidated
+		// this cache. Resolve internal post content from the primary.
+		if permalink != nil {
+			current, err := a.getLinkMetadataForPermalink(rctx.With(RequestContextWithMaster), requestURL)
+			return nil, nil, current, err
+		}
 		og = model.TruncateOpenGraph(og)
 		image = filterSVGImage(image, requestURL)
 		return og, image, permalink, nil
@@ -983,7 +1002,7 @@ func (a *App) getLinkMetadata(rctx request.CTX, requestURL string, timestamp int
 
 	var err error
 	if looksLikeAPermalink(requestURL, a.GetSiteURL()) && *a.Config().ServiceSettings.EnablePermalinkPreviews {
-		permalink, err = a.getLinkMetadataForPermalink(rctx, requestURL)
+		permalink, err = a.getLinkMetadataForPermalink(rctx.With(RequestContextWithMaster), requestURL)
 		if err != nil {
 			return nil, nil, nil, err
 		}

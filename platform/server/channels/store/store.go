@@ -117,6 +117,8 @@ type ThreadMoveGuard interface {
 }
 
 type AccountDeletionStore interface {
+	PurgeThreadAudience(rctx request.CTX, postID string, channel *model.Channel, allowPublic bool) ([]*model.ThreadMembership, error)
+	PurgePostBatch(rctx request.CTX, lease model.AccountDeletionLease, verified model.AccountFileNamespace, ack string) (*model.AccountPostPurgeBatch, error)
 	RemoveLegacyProfile(rctx request.CTX, userID string, namespace model.AccountFileNamespace, remove model.AccountFileRemove) error
 	ExpandPostedDMFile(rctx request.CTX, lease model.AccountDeletionLease, item model.AccountFilePurgeItem, storageTeams []string) error
 	NextFileCleanup(rctx request.CTX, lease model.AccountDeletionLease, storageID string) (*model.AccountFileWrite, error)
@@ -914,6 +916,7 @@ type UploadSessionStore interface {
 }
 
 type ReactionStore interface {
+	InvalidateReactionsForPost(postID string)
 	SaveWithContext(rctx request.CTX, reaction *model.Reaction) (*model.Reaction, error)
 	Save(reaction *model.Reaction) (*model.Reaction, error)
 	Delete(reaction *model.Reaction) (*model.Reaction, error)

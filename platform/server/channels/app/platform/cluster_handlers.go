@@ -16,6 +16,11 @@ func (ps *PlatformService) RegisterClusterHandlers() {
 	ps.clusterIFace.RegisterClusterMessageHandler(model.ClusterEventPublish, ps.ClusterPublishHandler)
 	ps.clusterIFace.RegisterClusterMessageHandler(model.ClusterEventUpdateStatus, ps.ClusterUpdateStatusHandler)
 	ps.clusterIFace.RegisterClusterMessageHandler(model.ClusterEventInvalidateAllCaches, ps.ClusterInvalidateAllCachesHandler)
+	ps.clusterIFace.RegisterClusterMessageHandler(model.ClusterEventPurgePostPermalinks, func(_ *model.ClusterMessage) {
+		if err := PurgeLinkCache(); err != nil {
+			ps.logger.Error("Unable to clear cached permalinks", mlog.Err(err))
+		}
+	})
 	ps.clusterIFace.RegisterClusterMessageHandler(model.ClusterEventInvalidateWebConnCacheForUser, ps.clusterInvalidateWebConnSessionCacheForUserHandler)
 	ps.clusterIFace.RegisterClusterMessageHandler(model.ClusterEventBusyStateChanged, ps.clusterBusyStateChgHandler)
 	ps.clusterIFace.RegisterClusterMessageHandler(model.ClusterEventUpdateSessionAttributes, ps.ClusterUpdateSessionAttributesHandler)
@@ -185,5 +190,15 @@ func (ps *PlatformService) InvalidateAllCaches() *model.AppError {
 		ps.clusterIFace.SendClusterMessage(msg)
 	}
 
+	return nil
+}
+
+func (ps *PlatformService) PurgePostPermalinks() error {
+	if err := PurgeLinkCache(); err != nil {
+		return err
+	}
+	if ps.clusterIFace != nil {
+		ps.clusterIFace.SendClusterMessage(&model.ClusterMessage{Event: model.ClusterEventPurgePostPermalinks, SendType: model.ClusterSendReliable, WaitForAllToSend: true})
+	}
 	return nil
 }

@@ -89,7 +89,7 @@ type SqlStoreStores struct {
 	job                        store.JobStore
 	userAccessToken            store.UserAccessTokenStore
 	channelMemberHistory       store.ChannelMemberHistoryStore
-	role                       store.RoleStore
+	role                       *SqlRoleStore
 	scheme                     store.SchemeStore
 	TermsOfService             store.TermsOfServiceStore
 	productNotices             store.ProductNoticesStore

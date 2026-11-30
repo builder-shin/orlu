@@ -9,14 +9,13 @@ import (
 	"fmt"
 	"time"
 
-	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
+	"github.com/pkg/errors"
 
 	"github.com/builder-shin/orlu/platform/server/channels/store"
 	"github.com/builder-shin/orlu/platform/server/public/model"
 	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
 	"github.com/builder-shin/orlu/platform/server/public/shared/request"
-
-	"github.com/pkg/errors"
+	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
 )
 
 type SqlReactionStore struct {
@@ -58,6 +57,9 @@ func (s *SqlReactionStore) save(ctx context.Context, reaction *model.Reaction) (
 		return nil, errors.Wrap(err, "lookup reaction post channel")
 	}
 	if err := transaction.lockConversationWritesContext(ctx, channelID); err != nil {
+		return nil, err
+	}
+	if err := lockLivePostTargets(transaction, []string{reaction.PostId}, channelID); err != nil {
 		return nil, err
 	}
 	reaction.ChannelId = channelID
@@ -117,7 +119,8 @@ func (s *SqlReactionStore) GetForPost(postId string, allowFromCache bool) ([]*mo
 		OrderBy("CreateAt")
 
 	var reactions []*model.Reaction
-	if err := s.GetReplica().SelectBuilder(&reactions, builder); err != nil {
+	// A cache miss after invalidation must not refill from a lagging replica.
+	if err := s.GetMaster().SelectBuilder(&reactions, builder); err != nil {
 		return nil, errors.Wrapf(err, "failed to get Reactions with postId=%s", postId)
 	}
 	return reactions, nil
@@ -442,3 +445,5 @@ func (s *SqlReactionStore) GetReactionAuthorIDsForChannel(teamName string, chann
 	}
 	return userIDs, nil
 }
+
+func (s *SqlReactionStore) InvalidateReactionsForPost(postID string) {}

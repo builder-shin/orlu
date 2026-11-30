@@ -421,6 +421,66 @@ func (_m *AccountDeletionStore) PrepareFilePurge(rctx request.CTX, lease model.A
 	return r0, r1
 }
 
+// PurgePostBatch provides a mock function with given fields: rctx, lease, verified, ack
+func (_m *AccountDeletionStore) PurgePostBatch(rctx request.CTX, lease model.AccountDeletionLease, verified model.AccountFileNamespace, ack string) (*model.AccountPostPurgeBatch, error) {
+	ret := _m.Called(rctx, lease, verified, ack)
+
+	if len(ret) == 0 {
+		panic("no return value specified for PurgePostBatch")
+	}
+
+	var r0 *model.AccountPostPurgeBatch
+	var r1 error
+	if rf, ok := ret.Get(0).(func(request.CTX, model.AccountDeletionLease, model.AccountFileNamespace, string) (*model.AccountPostPurgeBatch, error)); ok {
+		return rf(rctx, lease, verified, ack)
+	}
+	if rf, ok := ret.Get(0).(func(request.CTX, model.AccountDeletionLease, model.AccountFileNamespace, string) *model.AccountPostPurgeBatch); ok {
+		r0 = rf(rctx, lease, verified, ack)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*model.AccountPostPurgeBatch)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(request.CTX, model.AccountDeletionLease, model.AccountFileNamespace, string) error); ok {
+		r1 = rf(rctx, lease, verified, ack)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
+// PurgeThreadAudience provides a mock function with given fields: rctx, postID, channel, allowPublic
+func (_m *AccountDeletionStore) PurgeThreadAudience(rctx request.CTX, postID string, channel *model.Channel, allowPublic bool) ([]*model.ThreadMembership, error) {
+	ret := _m.Called(rctx, postID, channel, allowPublic)
+
+	if len(ret) == 0 {
+		panic("no return value specified for PurgeThreadAudience")
+	}
+
+	var r0 []*model.ThreadMembership
+	var r1 error
+	if rf, ok := ret.Get(0).(func(request.CTX, string, *model.Channel, bool) ([]*model.ThreadMembership, error)); ok {
+		return rf(rctx, postID, channel, allowPublic)
+	}
+	if rf, ok := ret.Get(0).(func(request.CTX, string, *model.Channel, bool) []*model.ThreadMembership); ok {
+		r0 = rf(rctx, postID, channel, allowPublic)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]*model.ThreadMembership)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(request.CTX, string, *model.Channel, bool) error); ok {
+		r1 = rf(rctx, postID, channel, allowPublic)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
 // RemoveFilePayloads provides a mock function with given fields: rctx, files, namespace, remove
 func (_m *AccountDeletionStore) RemoveFilePayloads(rctx request.CTX, files []*model.FileInfo, namespace model.AccountFileNamespace, remove model.AccountFileRemove) error {
 	ret := _m.Called(rctx, files, namespace, remove)

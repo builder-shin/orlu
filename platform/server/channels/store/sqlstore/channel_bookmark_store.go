@@ -6,16 +6,16 @@ package sqlstore
 import (
 	"context"
 	"database/sql"
-	"github.com/jmoiron/sqlx"
 	"slices"
 	"strconv"
 
-	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
+	"github.com/jmoiron/sqlx"
 	"github.com/pkg/errors"
 
 	"github.com/builder-shin/orlu/platform/server/channels/store"
 	"github.com/builder-shin/orlu/platform/server/channels/utils"
 	"github.com/builder-shin/orlu/platform/server/public/model"
+	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
 )
 
 type SqlChannelBookmarkStore struct {
@@ -130,7 +130,11 @@ func (s *SqlChannelBookmarkStore) Save(bookmark *model.ChannelBookmark, increase
 	}
 	defer finalizeTransactionX(transaction, &err)
 
-	if err := transaction.lockWriteOwners(bookmark.OwnerId); err != nil {
+	refs, err := attachmentOwners(transaction, []string{bookmark.FileId})
+	if err != nil {
+		return nil, err
+	}
+	if err := transaction.lockWriteOwners(append(refs, bookmark.OwnerId)...); err != nil {
 		return nil, err
 	}
 
@@ -241,7 +245,15 @@ func (s *SqlChannelBookmarkStore) Update(bookmark *model.ChannelBookmark) error 
 	}
 
 	var res sql.Result
-	err = s.withWriteOwners(nil, []string{bookmark.OwnerId}, func(ctx context.Context, tx *sqlx.Tx) error {
+	err = s.withWriteOwners(nil, nil, func(ctx context.Context, tx *sqlx.Tx) error {
+		db := s.GetMaster()
+		refs, err := attachmentOwners(newSqlxTxWrapper(tx, db.queryTimeout, db.trace, db), []string{bookmark.FileId})
+		if err != nil {
+			return err
+		}
+		if err = lockWriteOwners(ctx, tx, append(refs, bookmark.OwnerId)); err != nil {
+			return err
+		}
 		if err := lockConversationWrites(ctx, tx, []string{bookmark.ChannelId}); err != nil {
 			return err
 		}

@@ -7,7 +7,6 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
-	"github.com/lib/pq"
 	"maps"
 	"reflect"
 	"regexp"
@@ -16,9 +15,9 @@ import (
 	"sync"
 	"time"
 
+	"github.com/jmoiron/sqlx"
+	"github.com/lib/pq"
 	"github.com/pkg/errors"
-
-	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
 
 	"github.com/builder-shin/orlu/platform/server/channels/store"
 	"github.com/builder-shin/orlu/platform/server/channels/utils"
@@ -26,6 +25,7 @@ import (
 	"github.com/builder-shin/orlu/platform/server/public/model"
 	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
 	"github.com/builder-shin/orlu/platform/server/public/shared/request"
+	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
 )
 
 // Regex to get quoted strings
@@ -195,13 +195,68 @@ func lockPostWriteAuthors(tx *sqlxTxWrapper, posts []*model.Post) error {
 	for _, post := range posts {
 		ids = append(ids, post.UserId)
 	}
-	return tx.lockWriteOwners(ids...)
+	owners, err := postReferenceOwners(tx, posts)
+	if err != nil {
+		return err
+	}
+	return tx.lockWriteOwners(append(ids, owners...)...)
+}
+
+// Existing file owners participate in the same ordered Users lock as the
+// writer. For an already detached FI, F2's typed inventory supplies the owner.
+func attachmentOwners(tx *sqlxTxWrapper, ids []string) ([]string, error) {
+	if len(ids) == 0 {
+		return nil, nil
+	}
+	var owners []string
+	err := tx.Select(&owners, `WITH owners AS (
+        SELECT `+purgeFileOwnerSQL+` AS owner FROM fileinfo f LEFT JOIN posts p ON p.id=f.postid WHERE f.id=ANY($1)
+        UNION SELECT j.data->>'user_id' FROM accountdeletionfileitems i JOIN jobs j ON i.jobid=j.id
+        WHERE i.resourceid=ANY($1) AND i.slot IN ('original','preview','thumbnail') AND NOT EXISTS(SELECT FROM fileinfo f WHERE f.id=i.resourceid))
+        SELECT u.id FROM users u JOIN owners o ON o.owner=u.id`, pq.Array(ids))
+	return owners, err
+}
+
+func postReferenceOwners(tx *sqlxTxWrapper, posts []*model.Post) ([]string, error) {
+	var ids, previews []string
+	for _, p := range posts {
+		ids = append(ids, p.FileIds...)
+		if ref := p.GetPreviewedPostProp(); ref != "" {
+			previews = append(previews, ref)
+		}
+	}
+	owners, err := attachmentOwners(tx, ids)
+	if err != nil || len(previews) == 0 {
+		return owners, err
+	}
+	var targets []struct{ ID, UserID string }
+	if err := tx.Select(&targets, `SELECT id,userid FROM posts WHERE id=ANY($1) AND originalid='' AND deleteat=0 AND userid<>''`, pq.Array(previews)); err != nil {
+		return nil, err
+	}
+	valid := map[string]bool{}
+	for _, target := range targets {
+		valid[target.ID] = true
+		owners = append(owners, target.UserID)
+	}
+	// This prop is generated from a permalink. Stale clients may retain
+	// the reference after the source has disappeared. Preserve their text.
+	for _, p := range posts {
+		if ref := p.GetPreviewedPostProp(); ref != "" && !valid[ref] {
+			p.DelProp(model.PostPropsPreviewedPost)
+		}
+	}
+	return owners, nil
 }
 
 // A missing Threads row is reconstructed from historical replies. Those
 // authors are optional participants, while the operation's authors are
 // mandatory. Lock both sets in a single Users order before any root.
 func lockThreadWriteOwners(tx *sqlxTxWrapper, posts []*model.Post, required []string) (map[string]bool, error) {
+	fileOwners, err := postReferenceOwners(tx, posts)
+	if err != nil {
+		return nil, err
+	}
+	required = append(slices.Clone(required), fileOwners...)
 	var roots []string
 	for _, p := range posts {
 		if p.RootId != "" {
@@ -296,9 +351,46 @@ func lockPostRoots(tx *sqlxTxWrapper, posts []*model.Post) error {
 	return nil
 }
 
+// Callers acquire actor and conversation locks first. Lock every canonical root
+// before its replies, then recheck the current target after any lock wait.
+func lockLivePostTargets(tx *sqlxTxWrapper, ids []string, channels ...string) error {
+	ctx, cancel := context.WithTimeout(context.Background(), tx.queryTimeout)
+	defer cancel()
+	return lockLivePostTargetsTx(ctx, tx.tx, ids, channels...)
+}
+
+func lockLivePostTargetsTx(ctx context.Context, tx *sqlx.Tx, ids []string, channels ...string) error {
+	if len(ids) == 0 {
+		return nil
+	}
+	var roots []string
+	if err := tx.SelectContext(ctx, &roots, `SELECT id FROM posts WHERE id IN (
+        SELECT COALESCE(NULLIF(rootid,''),id) FROM posts WHERE id=ANY($1))
+        ORDER BY id FOR UPDATE`, pq.Array(ids)); err != nil {
+		return err
+	}
+	var live []struct{ ID, ChannelID string }
+	if err := tx.SelectContext(ctx, &live, `SELECT p.id,p.channelid FROM posts p JOIN posts r ON r.id=COALESCE(NULLIF(p.rootid,''),p.id)
+        WHERE p.id=ANY($1) AND r.id=ANY($2) AND p.channelid=r.channelid
+        AND p.originalid='' AND p.deleteat=0 AND p.userid<>'' AND r.originalid='' AND r.rootid='' AND r.deleteat=0
+        ORDER BY p.id FOR UPDATE OF p`, pq.Array(ids), pq.Array(roots)); err != nil {
+		return err
+	}
+	seen := make(map[string]string, len(live))
+	for _, id := range live {
+		seen[id.ID] = id.ChannelID
+	}
+	for i, id := range ids {
+		if seen[id] == "" || len(channels) > 0 && channels[i] != "" && seen[id] != channels[i] {
+			return store.NewErrNotFound("Post", id)
+		}
+	}
+	return nil
+}
+
 // A callback only has the post ID. Read its real author and root, acquire
 // the same ordered locks as an edit, then revalidate the canonical row.
-func lockDerivedPost(tx *sqlxTxWrapper, id, channelID string) error {
+func lockDerivedPost(tx *sqlxTxWrapper, id, channelID string, files ...string) error {
 	var p model.Post
 	if err := tx.Get(&p, "SELECT id,userid,channelid,rootid FROM posts WHERE id=$1", id); err != nil {
 		return err
@@ -306,7 +398,11 @@ func lockDerivedPost(tx *sqlxTxWrapper, id, channelID string) error {
 	if channelID != "" && p.ChannelId != channelID {
 		return store.NewErrInvalidInput("Post", "channel_id", channelID)
 	}
-	if err := tx.lockWriteOwners(p.UserId); err != nil {
+	owners, err := attachmentOwners(tx, files)
+	if err != nil {
+		return err
+	}
+	if err := tx.lockWriteOwners(append(owners, p.UserId)...); err != nil {
 		return err
 	}
 	if err := lockPostRoots(tx, []*model.Post{&p}); err != nil {
@@ -431,7 +527,15 @@ func (s *SqlPostStore) SaveMultiple(rctx request.CTX, posts []*model.Post) ([]*m
 	for _, p := range posts {
 		required = append(required, p.UserId)
 	}
-	participants, err := lockThreadWriteOwners(transaction, posts, required)
+	var temporaryFiles []string
+	for _, p := range burnOnReadPosts {
+		temporaryFiles = append(temporaryFiles, p.FileIDs...)
+	}
+	extra, err := attachmentOwners(transaction, temporaryFiles)
+	if err != nil {
+		return nil, -1, err
+	}
+	participants, err := lockThreadWriteOwners(transaction, posts, append(required, extra...))
 	if err != nil {
 		return nil, -1, err
 	}
@@ -635,7 +739,7 @@ func (s *SqlPostStore) Update(rctx request.CTX, newPost, oldPost *model.Post) (*
 		return nil, err
 	}
 	defer tx.Rollback()
-	if err = tx.lockWriteOwners(newPost.UserId); err != nil {
+	if err = lockPostWriteAuthors(tx, []*model.Post{newPost}); err != nil {
 		return nil, err
 	}
 	if err = lockPostRoots(tx, []*model.Post{newPost}); err != nil {
@@ -647,6 +751,15 @@ func (s *SqlPostStore) Update(rctx request.CTX, newPost, oldPost *model.Post) (*
 	}
 	if prior.DeleteAt != 0 || oldPost.Id != prior.Id {
 		return nil, store.NewErrInvalidInput("Post", "id", newPost.Id)
+	}
+	// A normal edit carries a cloned legacy relation. The unmanaged file
+	// migration explicitly clears it and must still own its original snapshot.
+	if len(oldPost.Filenames) != 0 && len(newPost.Filenames) == 0 {
+		if !slices.Equal(prior.Filenames, oldPost.Filenames) {
+			return nil, store.NewErrConflict("Post", nil, "legacy attachments changed during conversion")
+		}
+	} else {
+		newPost.Filenames = prior.Filenames
 	}
 	newPost.UpdateAt = max(newPost.UpdateAt, prior.UpdateAt+1)
 	if _, err = tx.NamedExec(overwritePostSQL, newPost); err != nil {
@@ -702,6 +815,7 @@ func (s *SqlPostStore) OverwriteMultiple(rctx request.CTX, posts []*model.Post) 
 		if err2 != nil {
 			return nil, idx, err2
 		}
+		post.Filenames = current.Filenames
 		post.UpdateAt = max(post.UpdateAt, current.UpdateAt+1)
 		if _, err2 = tx.NamedExec(overwritePostSQL, post); err2 != nil {
 			return nil, idx, errors.Wrapf(err2, "failed to update Post with id=%s", post.Id)
@@ -3617,14 +3731,8 @@ func (s *SqlPostStore) SetPostReminder(reminder *model.PostReminder) error {
 		return err
 	}
 
-	sql := `SELECT EXISTS (SELECT 1 FROM Posts	WHERE Id=?)`
-	var exist bool
-	err = transaction.Get(&exist, sql, reminder.PostId)
-	if err != nil {
-		return errors.Wrap(err, "failed to check for post")
-	}
-	if !exist {
-		return store.NewErrNotFound("Post", reminder.PostId)
+	if err := lockLivePostTargets(transaction, []string{reminder.PostId}); err != nil {
+		return err
 	}
 
 	query := s.getQueryBuilder().

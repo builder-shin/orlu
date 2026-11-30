@@ -4,15 +4,16 @@
 package sqlstore
 
 import (
+	"context"
 	"database/sql"
 
-	"github.com/builder-shin/orlu/platform/server/public/model"
-	"github.com/builder-shin/orlu/platform/server/public/shared/request"
+	"github.com/jmoiron/sqlx"
 	"github.com/pkg/errors"
 
 	"github.com/builder-shin/orlu/platform/server/channels/store"
 	"github.com/builder-shin/orlu/platform/server/einterfaces"
-
+	"github.com/builder-shin/orlu/platform/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/shared/request"
 	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
 )
 
@@ -55,7 +56,7 @@ func (s *SqlReadReceiptStore) Save(rctx request.CTX, receipt *model.ReadReceipt)
 			receipt.ExpireAt,
 		)
 
-	_, err := s.execOwnerBuilder(rctx, receipt.UserID, query)
+	err := s.writeReceipt(rctx, receipt, query)
 	if err != nil {
 		return nil, err
 	}
@@ -69,12 +70,24 @@ func (s *SqlReadReceiptStore) Update(rctx request.CTX, receipt *model.ReadReceip
 		Set("ExpireAt", receipt.ExpireAt).
 		Where(sq.Eq{"PostId": receipt.PostID, "UserId": receipt.UserID})
 
-	_, err := s.execOwnerBuilder(rctx, receipt.UserID, query)
+	err := s.writeReceipt(rctx, receipt, query)
 	if err != nil {
 		return nil, err
 	}
 
 	return receipt, nil
+}
+
+func (s *SqlReadReceiptStore) writeReceipt(rctx request.CTX, receipt *model.ReadReceipt, query Builder) error {
+	return s.withWriteOwners(rctx, []string{receipt.UserID}, func(ctx context.Context, tx *sqlx.Tx) error {
+		master := s.GetMaster()
+		wrapper := newSqlxTxWrapper(tx, master.queryTimeout, master.trace, master)
+		if err := lockLivePostTargets(wrapper, []string{receipt.PostID}); err != nil {
+			return err
+		}
+		_, err := wrapper.ExecBuilder(query)
+		return err
+	})
 }
 
 func (s *SqlReadReceiptStore) Delete(rctx request.CTX, postID, userID string) error {

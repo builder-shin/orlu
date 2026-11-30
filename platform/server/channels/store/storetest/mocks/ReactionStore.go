@@ -267,6 +267,11 @@ func (_m *ReactionStore) GetUniqueCountForPost(postID string) (int, error) {
 	return r0, r1
 }
 
+// InvalidateReactionsForPost provides a mock function with given fields: postID
+func (_m *ReactionStore) InvalidateReactionsForPost(postID string) {
+	_m.Called(postID)
+}
+
 // PermanentDeleteBatch provides a mock function with given fields: endTime, limit
 func (_m *ReactionStore) PermanentDeleteBatch(endTime int64, limit int64) (int64, error) {
 	ret := _m.Called(endTime, limit)
