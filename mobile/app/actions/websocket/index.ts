@@ -7,6 +7,7 @@ import {markChannelAsViewed} from '@actions/local/channel';
 import {autoCacheCleanup} from '@actions/local/ephemeral_mode/cleanup';
 import {isRedactionEnforced} from '@actions/local/redaction';
 import {dataRetentionCleanup, expiredBoRPostCleanup, performVacuum} from '@actions/local/systems';
+import {reconcileDeletionCache} from '@actions/remote/account_deletion_cache';
 import {markChannelAsRead} from '@actions/remote/channel';
 import {fetchAccessControlAttributeFields, fetchChannelAttributeValues} from '@actions/remote/classification';
 import {
@@ -98,6 +99,7 @@ async function doReconnect(serverUrl: string, groupLabel?: BaseRequestGroupLabel
         // entry() commits its config models so the predicate reads the server's current state.
         await invalidateRedactionOnResync(serverUrl);
 
+        await reconcileDeletionCache(serverUrl);
         await fetchPostDataIfNeeded(serverUrl, groupLabel);
 
         const {id: currentUserId, locale: currentUserLocale} = (await getCurrentUser(database))!;

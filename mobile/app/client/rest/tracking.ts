@@ -424,6 +424,8 @@ export default class ClientTracking {
 
         const performanceRequestId = NetworkPerformanceManager.startRequestTracking(this.apiClient.baseUrl, url);
 
+        const authorization = this.requestHeaders[ClientConstants.HEADER_AUTH];
+        const belongsToRequest = (client: object) => client === this && authorization === this.requestHeaders[ClientConstants.HEADER_AUTH];
         let response: ClientResponse;
         try {
             response = await request!(url, this.buildRequestOptions(options));
@@ -442,7 +444,7 @@ export default class ClientTracking {
                 details: response_error,
                 headers: response_error.headers ? response_error.headers : undefined,
                 status_code,
-            });
+            }, status_code === 401 ? belongsToRequest : undefined);
         } finally {
             if (groupLabel && CollectNetworkMetrics) {
                 this.decrementRequestCount(groupLabel);
@@ -481,6 +483,6 @@ export default class ClientTracking {
             status_code: response.code,
             url,
             headers,
-        });
+        }, response.code === 401 ? belongsToRequest : undefined);
     };
 }

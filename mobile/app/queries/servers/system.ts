@@ -42,6 +42,23 @@ export const getCurrentChannelId = async (serverDatabase: Database): Promise<str
     }
 };
 
+const erasedPostPrefix = 'account-erased-post:';
+
+export const unavailablePostPrefix = 'account-unavailable-post:';
+export const unavailablePostKey = (id: string) => unavailablePostPrefix + id;
+export const queryUnavailablePosts = (database: Database, ids?: string[]) => database.get<SystemModel>(SYSTEM).query(
+    Q.where('id', ids ? Q.oneOf(ids.map(unavailablePostKey)) : Q.like(unavailablePostPrefix + '%')),
+);
+
+export const erasedPostKey = (id: string) => erasedPostPrefix + id;
+export async function getErasedPostIds(database: Database, ids: string[]) {
+    if (!ids.length) {
+        return new Set<string>();
+    }
+    const keys = await database.get(SYSTEM).query(Q.where('id', Q.oneOf(ids.map(erasedPostKey)))).fetchIds();
+    return new Set(keys.map((id) => id.slice(erasedPostPrefix.length)));
+}
+
 export const querySystemValue = (database: Database, key: string) => {
     return database.get<SystemModel>(SYSTEM).query(Q.where('id', (key)), Q.take(1));
 };

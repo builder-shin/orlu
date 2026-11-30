@@ -2,6 +2,7 @@
 // See LICENSE.txt for license information.
 
 import {Q} from '@nozbe/watermelondb';
+import {chunk as chunkIds} from 'lodash';
 
 import {ActionType} from '@constants';
 import {MM_TABLES} from '@constants/database';
@@ -14,14 +15,14 @@ import {
     transformPostsInChannelRecord,
     transformSchedulePostsRecord,
 } from '@database/operator/server_data_operator/transformers/post';
-import {getRawRecordPairs, getUniqueRawsBy, getValidRecordsForUpdate} from '@database/operator/utils/general';
+import {getRawRecordPairs, getUniqueRawsBy, getValidRecordsForUpdate, prepareRemoval} from '@database/operator/utils/general';
 import {createPostsChain, getPostListEdges} from '@database/operator/utils/post';
 import {queryScheduledPostsForTeam} from '@queries/servers/scheduled_post';
-import {getCurrentTeamId} from '@queries/servers/system';
+import {erasedPostKey, getCurrentTeamId, getCurrentUserId, getErasedPostIds, queryUnavailablePosts, unavailablePostKey, unavailablePostPrefix} from '@queries/servers/system';
 import FileModel from '@typings/database/models/servers/file';
 import ScheduledPostModel from '@typings/database/models/servers/scheduled_post';
 import {isUnrevealedBoRPost} from '@utils/bor';
-import {deleteDownloadedFiles} from '@utils/file';
+import {deleteDownloadedFiles, evictDownloadedFile, getDownloadedFileNames} from '@utils/file';
 import {safeParseJSON} from '@utils/helpers';
 import {logDebug, logWarning} from '@utils/log';
 
@@ -30,12 +31,13 @@ import {shouldUpdateScheduledPostRecord} from '../comparators/scheduled_post';
 import type ServerDataOperatorBase from '.';
 import type Database from '@nozbe/watermelondb/Database';
 import type Model from '@nozbe/watermelondb/Model';
-import type {HandleDraftArgs, HandleFilesArgs, HandlePostsArgs, HandleScheduledPostErrorCodeArgs, HandleScheduledPostsArgs, PostWithRedactionEpoch, RecordPair} from '@typings/database/database';
+import type {DeferModelChange, HandleDraftArgs, HandleFilesArgs, HandlePostsArgs, HandleScheduledPostErrorCodeArgs, HandleScheduledPostsArgs, PostWithRedactionEpoch, RecordPair} from '@typings/database/database';
 import type DraftModel from '@typings/database/models/servers/draft';
 import type PostModel from '@typings/database/models/servers/post';
 import type PostsInChannelModel from '@typings/database/models/servers/posts_in_channel';
 import type PostsInThreadModel from '@typings/database/models/servers/posts_in_thread';
 import type ReactionModel from '@typings/database/models/servers/reaction';
+import type SystemModel from '@typings/database/models/servers/system';
 
 const {
     DRAFT,
@@ -47,12 +49,96 @@ const {
 
 type PostActionType = keyof typeof ActionType.POSTS;
 
+type VerifiedPostChanges = {
+    defer: DeferModelChange;
+    extra: Model[];
+    files: FileModel[];
+};
+
+// The patched adapter clears preparation state synchronously before its write settles. A later
+// caller can prepare a new edit during that wait; keep its field changes on the pre-write raw.
+function restoreFailedPostChange(row: Model, raw: Model['_raw'], submitted: boolean) {
+    const model = row as Model & {__original?: Model['_raw'] | null};
+    const next = submitted ? row._preparedState : null;
+    const edits = new Map<string, ReturnType<Model['_getRaw']>>();
+    if (next === 'update' && model.__original) {
+        const baseline = model.__original as Record<string, unknown>;
+        for (const {name} of row.collection.schema.columnArray) {
+            const value = row._getRaw(name);
+            if (value !== baseline[name]) {
+                edits.set(name, value);
+            }
+        }
+    }
+    row._raw = raw;
+    row._preparedState = next;
+    model.__original = next === 'update' ? {...raw} : null;
+    row._isEditing = true;
+    for (const [name, value] of edits) {
+        row._setRaw(name, value);
+    }
+    row._isEditing = false;
+    if (next === 'destroyPermanently' || next === 'markAsDeleted') {
+        raw._status = 'deleted';
+    }
+}
+
+const fileEvictionPrefix = 'account-file-eviction:';
+
+// Called inside a database writer, so a restored or reassigned File row wins over an old eviction.
+async function finishFileEvictions(db: Database, serverUrl: string, owner: string, canCommit: () => Promise<boolean>, sameSession: () => boolean) {
+    const rows = await db.get<SystemModel>(MM_TABLES.SERVER.SYSTEM).query(Q.where('id', Q.like(fileEvictionPrefix + '%'))).fetch();
+    const pending = rows.filter((row) => row.value?.owner === owner && !row._preparedState);
+    if (!pending.length) {
+        return;
+    }
+    const ids = pending.map((row) => row.value.fileId as string);
+    const existing = await Promise.all(chunkIds(ids, 500).map((page) => db.get(MM_TABLES.SERVER.FILE).query(Q.where('id', Q.oneOf(page))).fetchIds()));
+    const live = new Set(existing.flat());
+    if (!await canCommit() || !sameSession()) {
+        return;
+    }
+    const completed = [];
+    for (const row of pending) {
+        const {fileId, name} = row.value;
+        try {
+            if (!live.has(fileId)) {
+                evictDownloadedFile(serverUrl, fileId, name);
+            }
+            completed.push(row);
+        } catch {
+            // Keep the intent; other files can still be evicted.
+        }
+    }
+    const originals = completed.map((row) => ({row, raw: {...row._raw}}));
+    const submitted = new Set<Model>();
+    try {
+        if (completed.length) {
+            const write = db.batch(completed.map((row) => row.prepareDestroyPermanently()));
+            for (const row of completed) {
+                if (!row._preparedState) {
+                    submitted.add(row);
+                }
+            }
+            await write;
+        }
+    } catch (error) {
+        for (const {row, raw} of originals) {
+            restoreFailedPostChange(row, raw, submitted.has(row));
+        }
+        throw error;
+    }
+}
+
 export interface PostHandlerMix {
+    removeUnavailablePosts: (ids: string[], permanent: boolean, canCommit?: () => Promise<boolean>) => Promise<void>;
     handleScheduledPosts: ({actionType, scheduledPosts, includeDirectChannelPosts, prepareRecordsOnly}: HandleScheduledPostsArgs) => Promise<ScheduledPostModel[]>;
     handleUpdateScheduledPostErrorCode: ({scheduledPostId, errorCode, prepareRecordsOnly}: HandleScheduledPostErrorCodeArgs) => Promise<ScheduledPostModel>;
     handleDraft: ({drafts, prepareRecordsOnly}: HandleDraftArgs) => Promise<DraftModel[]>;
-    handleFiles: ({files, prepareRecordsOnly}: HandleFilesArgs) => Promise<FileModel[]>;
-    handlePosts: ({actionType, order, posts, previousPostId, prepareRecordsOnly}: HandlePostsArgs) => Promise<Model[]>;
+    handleFiles: ({files, prepareRecordsOnly}: HandleFilesArgs, defer?: DeferModelChange) => Promise<FileModel[]>;
+    handlePosts: (args: HandlePostsArgs) => Promise<Model[]>;
+    retryFileEvictions: (owner: string, canCommit: () => Promise<boolean>, sameSession: () => boolean) => Promise<void>;
+    restoreVerifiedPosts: (posts: Post[], restore: boolean, canCommit: () => Promise<boolean>, sameSession?: () => boolean) => Promise<void>;
     handlePostsInChannel: (posts: Post[]) => Promise<void>;
     handlePostsInThread: (rootPosts: PostsInThread[]) => Promise<void>;
 
@@ -396,6 +482,157 @@ const PostHandler = <TBase extends Constructor<ServerDataOperatorBase>>(supercla
         }, 'handleDraft');
     };
 
+    removeUnavailablePosts = async (ids: string[], permanent: boolean, canCommit?: () => Promise<boolean>, changes?: VerifiedPostChanges) => {
+        const {SYSTEM, FILE, REACTION} = MM_TABLES.SERVER;
+        const db = this.database;
+        const remove = async () => {
+            const [erased, hidden, posts, files, reactions] = await Promise.all([
+                getErasedPostIds(db, ids),
+                queryUnavailablePosts(db, ids).fetch(),
+                db.get(POST).query(Q.where('id', Q.oneOf(ids))).fetch(),
+                db.get<FileModel>(FILE).query(Q.where('post_id', Q.oneOf(ids))).fetch(),
+                db.get(REACTION).query(Q.where('post_id', Q.oneOf(ids))).fetch(),
+            ]);
+            if (canCommit && !await canCommit()) {
+                return;
+            }
+            const hiddenKeys = new Set(hidden.map((r) => r.id));
+            const markers = [];
+            for (const id of ids) {
+                if (!erased.has(id) && (permanent || !hiddenKeys.has(unavailablePostKey(id)))) {
+                    markers.push(db.get<SystemModel>(SYSTEM).prepareCreate((r) => {
+                        r._raw.id = permanent ? erasedPostKey(id) : unavailablePostKey(id);
+                        r.value = true;
+                    }));
+                }
+            }
+            const removed = [...posts, ...files, ...reactions, ...(permanent ? hidden : [])];
+            if (changes) {
+                changes.extra.push(...markers, ...removed.map((row) => prepareRemoval(row, changes.defer)));
+                changes.files.push(...files);
+                return;
+            }
+            const previous = removed.map((row) => ({row, prepared: row._preparedState, status: row._raw._status}));
+            try {
+                for (const row of removed) {
+                    // Preserve the canonical observable instance but supersede its uncommitted edit.
+                    // Nothing is published between preparation and the single adapter transaction.
+                    if (row._preparedState === 'update') {
+                        row._preparedState = null;
+                    }
+                    row.prepareDestroyPermanently();
+                }
+                if (files.length) {
+                    deleteDownloadedFiles(this.serverUrl, files);
+                }
+                await db.batch([...markers, ...removed]);
+            } catch (error) {
+                for (const {row, prepared, status} of previous) {
+                    row._preparedState = prepared;
+                    row._raw._status = status;
+                }
+                throw error;
+            }
+        };
+        if (changes) {
+            await remove();
+        } else {
+            await db.write(remove);
+        }
+    };
+
+    retryFileEvictions = async (owner: string, canCommit: () => Promise<boolean>, sameSession: () => boolean) => {
+        const db = this.database;
+        const serverUrl = this.serverUrl;
+        if (serverUrl) {
+            await db.write(() => finishFileEvictions(db, serverUrl, owner, canCommit, sameSession), 'retryFileEvictions');
+        }
+    };
+
+    restoreVerifiedPosts = async (posts: Post[], restore: boolean, canCommit: () => Promise<boolean>, sameSession = () => true) => {
+        const db = this.database;
+        await db.write(async (writer) => {
+            const ids = posts.map((p) => p.id);
+            const [erased, hidden, owner] = await Promise.all([getErasedPostIds(db, ids), queryUnavailablePosts(db, ids).fetch(), getCurrentUserId(db)]);
+            if (!owner || !await canCommit() || !sameSession()) {
+                return;
+            }
+            const pending = new Map<Model, Array<() => Model>>();
+            const changes: VerifiedPostChanges = {
+                defer: (row, prepare) => {
+                    const operations = pending.get(row) ?? [];
+                    operations.push(prepare);
+                    pending.set(row, operations);
+                    return row;
+                },
+                extra: [],
+                files: [],
+            };
+            for (const marker of hidden) {
+                const id = marker.id.slice(unavailablePostPrefix.length);
+                if (restore && !erased.has(id)) {
+                    changes.extra.push(prepareRemoval(marker, changes.defer));
+                } else {
+                    erased.add(id);
+                }
+            }
+            const allowed = posts.filter((p) => !erased.has(p.id));
+            const models = allowed.length ? await this.handlePosts({
+                posts: allowed, order: [], actionType: ActionType.POSTS.RECEIVED_SINCE, skipPostsInChannel: true, prepareRecordsOnly: true,
+            }, changes) : [];
+            if (!await canCommit() || !sameSession()) {
+                return;
+            }
+
+            // Collection reads return canonical objects. Only mutate them after the last ownership
+            // check, then hand the complete set to the writer in the same JS turn.
+            const original = new Map<Model, Model['_raw']>();
+            for (const row of pending.keys()) {
+                if (row._preparedState) {
+                    throw new Error('Post recovery deferred for pending changes');
+                }
+                original.set(row, {...row._raw});
+            }
+            const submitted = new Set<Model>();
+            try {
+                for (const operations of pending.values()) {
+                    for (const prepare of operations) {
+                        prepare();
+                    }
+                }
+                for (const file of new Set(changes.files)) {
+                    if (!this.serverUrl) {
+                        throw new Error('Missing attachment cache server');
+                    }
+                    for (const name of getDownloadedFileNames(this.serverUrl, file)) {
+                        changes.extra.push(db.get<SystemModel>(MM_TABLES.SERVER.SYSTEM).prepareCreate((row) => {
+                            row._raw.id = fileEvictionPrefix + row.id;
+                            row.value = {owner, fileId: file.id, name};
+                        }));
+                    }
+                }
+                const batch = [...new Set([...models, ...changes.extra])];
+                if (batch.length) {
+                    const result = writer.batch(...batch);
+                    for (const row of pending.keys()) {
+                        if (!row._preparedState) {
+                            submitted.add(row);
+                        }
+                    }
+                    await result;
+                }
+            } catch (error) {
+                for (const [row, raw] of original) {
+                    restoreFailedPostChange(row, raw, submitted.has(row));
+                }
+                throw error;
+            }
+            if (this.serverUrl) {
+                await finishFileEvictions(db, this.serverUrl, owner, canCommit, sameSession);
+            }
+        }, 'restoreVerifiedPosts');
+    };
+
     /**
      * handlePosts: Handler responsible for the Create/Update operations occurring on the Post table from the 'Server' schema
      * @param {HandlePostsArgs} handlePosts
@@ -408,14 +645,35 @@ const PostHandler = <TBase extends Constructor<ServerDataOperatorBase>>(supercla
      * @param {number | undefined} handlePosts.redactionVerifiedEpoch - epoch the (ABAC-sanitized) response was requested under; omit for local or unsanitized posts
      * @returns {Promise<Model[]>}
      */
-    handlePosts = async ({actionType, order, posts, previousPostId = '', prepareRecordsOnly = false, skipPostsInChannel = false, redactionVerifiedEpoch}: HandlePostsArgs): Promise<Model[]> => {
+    handlePosts = async ({actionType, order, posts: incomingPosts, previousPostId = '', prepareRecordsOnly = false, skipPostsInChannel = false, redactionVerifiedEpoch}: HandlePostsArgs, changes?: VerifiedPostChanges): Promise<Model[]> => {
         const tableName = POST;
+        const deferred: [DeferModelChange?] = changes ? [changes.defer] : [];
 
         // We rely on the posts array; if it is empty, we stop processing
-        if (!posts?.length) {
+        if (!incomingPosts?.length) {
             logWarning(
                 'An empty or undefined "posts" array has been passed to the handlePosts method',
             );
+            return [];
+        }
+
+        // A delayed timeline or socket response must never restore the deleted author's content.
+        const anchors = await this.database.get<PostModel>(POST).query(
+            Q.where('id', Q.oneOf(incomingPosts.map((p) => p.id))),
+            Q.where('type', PostTypes.ACCOUNT_DELETED_ROOT),
+        ).fetchIds();
+        const anchorIdsInBatch = new Set([...anchors, ...incomingPosts.filter((p) => p.type === PostTypes.ACCOUNT_DELETED_ROOT).map((p) => p.id)]);
+        const erasures = incomingPosts.filter((p) => !p.user_id && p.delete_at > 0 && p.type !== PostTypes.ACCOUNT_DELETED_ROOT && !anchorIdsInBatch.has(p.id));
+        const erased = await getErasedPostIds(this.database, incomingPosts.map((p) => p.id));
+        if (erasures.length) {
+            const ids = [...new Set(erasures.map((p) => p.id))];
+            await this.removeUnavailablePosts(ids, true, undefined, changes);
+            ids.forEach((id) => erased.add(id));
+        }
+        const posts = incomingPosts.filter((p) =>
+            (!anchorIdsInBatch.has(p.id) || p.type === PostTypes.ACCOUNT_DELETED_ROOT) && !erased.has(p.id),
+        );
+        if (!posts.length) {
             return [];
         }
 
@@ -473,7 +731,7 @@ const PostHandler = <TBase extends Constructor<ServerDataOperatorBase>>(supercla
                 // Extracts files from post's metadata
                 if (data.files) {
                     if (!isSuperseded) {
-                        files.push(...data.files);
+                        files.push(...data.files.map((file) => (file.post_id ? file : {...file, post_id: post.id})));
                     }
                     delete data.files;
                 }
@@ -502,7 +760,7 @@ const PostHandler = <TBase extends Constructor<ServerDataOperatorBase>>(supercla
         }) as Post[];
 
         const deletedPostIds = uniquePosts.reduce((result, post) => {
-            if (post.delete_at > 0) {
+            if (post.delete_at > 0 && post.type !== PostTypes.ACCOUNT_DELETED_ROOT) {
                 result.add(post.id);
             }
 
@@ -512,7 +770,9 @@ const PostHandler = <TBase extends Constructor<ServerDataOperatorBase>>(supercla
         const database: Database = this.database;
         if (deletedPostIds.size) {
             const postsToDelete = await database.get<PostModel>(POST).query(Q.where('id', Q.oneOf(Array.from(deletedPostIds)))).fetch();
-            if (postsToDelete.length) {
+            if (changes) {
+                changes.extra.push(...postsToDelete.map((row) => prepareRemoval(row, changes.defer)));
+            } else if (postsToDelete.length) {
                 await database.write(async () => {
                     const promises = postsToDelete.map((p) => p.destroyPermanently());
                     await Promise.all(promises);
@@ -522,7 +782,7 @@ const PostHandler = <TBase extends Constructor<ServerDataOperatorBase>>(supercla
 
         // Process the posts to get which ones need to be created and which updated
         const processedPosts = (await this.processRecords({
-            createOrUpdateRawValues: uniquePosts.filter((p) => p.delete_at === 0),
+            createOrUpdateRawValues: uniquePosts.filter((p) => p.delete_at === 0 || p.type === PostTypes.ACCOUNT_DELETED_ROOT),
             deleteRawValues: pendingPostsToDelete,
             tableName,
             fieldName: 'id',
@@ -553,6 +813,7 @@ const PostHandler = <TBase extends Constructor<ServerDataOperatorBase>>(supercla
             updateRaws: processedPosts.updateRaws,
             deleteRaws: processedPosts.deleteRaws,
             transformer: transformPostRecord,
+            defer: changes?.defer,
             tableName,
         })) as PostModel[];
 
@@ -561,38 +822,46 @@ const PostHandler = <TBase extends Constructor<ServerDataOperatorBase>>(supercla
 
         if (postsReactions.length) {
             // calls handler for Reactions
-            const postReactions = (await this.handleReactions({postsReactions, prepareRecordsOnly: true})) as ReactionModel[];
+            const postReactions = (await this.handleReactions({postsReactions, prepareRecordsOnly: true}, ...deferred)) as ReactionModel[];
             batch.push(...postReactions);
         }
 
         if (files.length) {
             // calls handler for Files
-            const postFiles = await this.handleFiles({files, prepareRecordsOnly: true});
+            const postFiles = await this.handleFiles({files, prepareRecordsOnly: true}, ...deferred);
             batch.push(...postFiles);
         }
 
         // Reported as redacted, not merely absent from this payload, so the downloaded bytes go too.
         const redactedPostIds = new Set(uniquePosts.filter((p) => (p.metadata?.redacted_file_count ?? 0) > 0).map((p) => p.id));
+        const anchorIds = new Set(uniquePosts.filter((p) => p.type === PostTypes.ACCOUNT_DELETED_ROOT).map((p) => p.id));
         const revokedFiles: FileModel[] = [];
 
         const allFiles = await database.get<FileModel>(MM_TABLES.SERVER.FILE).query(Q.where('post_id', Q.oneOf(uniquePosts.map((p) => p.id)))).fetch();
         allFiles.forEach((f) => {
             if (!receivedFilesSet.has(f.id) && !supersededPostIds.has(f.postId)) {
-                if (redactedPostIds.has(f.postId)) {
+                if (redactedPostIds.has(f.postId) || deletedPostIds.has(f.postId) || anchorIds.has(f.postId)) {
                     revokedFiles.push(f);
                 }
-                batch.push(f.prepareDestroyPermanently());
+                batch.push(prepareRemoval(f, changes?.defer));
             }
         });
 
         // Whether or not the caller commits these records, the server has confirmed the denial, so
         // the bytes go now; a batch that later fails leaves rows whose files are simply re-downloaded.
-        if (revokedFiles.length) {
+        const clearedIds = [...anchorIds, ...deletedPostIds];
+        if (clearedIds.length) {
+            const reactions = await database.get<ReactionModel>(MM_TABLES.SERVER.REACTION).query(Q.where('post_id', Q.oneOf(clearedIds))).fetch();
+            batch.push(...reactions.map((r) => prepareRemoval(r, changes?.defer)));
+        }
+        if (changes) {
+            changes.files.push(...revokedFiles);
+        } else if (revokedFiles.length) {
             deleteDownloadedFiles(this.serverUrl, revokedFiles);
         }
 
         if (emojis.length) {
-            const postEmojis = await this.handleCustomEmojis({emojis, prepareRecordsOnly: true});
+            const postEmojis = await this.handleCustomEmojis({emojis, prepareRecordsOnly: true}, ...deferred);
             batch.push(...postEmojis);
         }
 
@@ -608,7 +877,7 @@ const PostHandler = <TBase extends Constructor<ServerDataOperatorBase>>(supercla
         }
 
         if (Object.keys(postsInThread).length) {
-            const postsInThreads = await this.handlePostsInThread(postsInThread, actionType as never, true);
+            const postsInThreads = await this.handlePostsInThread(postsInThread, actionType as never, true, ...deferred);
             if (postsInThreads.length) {
                 batch.push(...postsInThreads);
             }
@@ -628,7 +897,7 @@ const PostHandler = <TBase extends Constructor<ServerDataOperatorBase>>(supercla
      * @param {boolean} prepareRecordsOnly
      * @returns {Promise<void>}
      */
-    handlePostsInThread = async (postsMap: Record<string, Post[]>, actionType: PostActionType, prepareRecordsOnly = false): Promise<PostsInThreadModel[]> => {
+    handlePostsInThread = async (postsMap: Record<string, Post[]>, actionType: PostActionType, prepareRecordsOnly = false, defer?: DeferModelChange): Promise<PostsInThreadModel[]> => {
         if (!postsMap || !Object.keys(postsMap).length) {
             logWarning(
                 'An empty or undefined "postsMap" object has been passed to the handlePostsInThread method',
@@ -642,7 +911,7 @@ const PostHandler = <TBase extends Constructor<ServerDataOperatorBase>>(supercla
             case ActionType.POSTS.RECEIVED_AFTER:
             case ActionType.POSTS.RECEIVED_BEFORE:
             case ActionType.POSTS.RECEIVED_NEW:
-                return this.handleReceivedPostsInThread(postsMap, prepareRecordsOnly) as Promise<PostsInThreadModel[]>;
+                return this.handleReceivedPostsInThread(postsMap, prepareRecordsOnly, defer) as Promise<PostsInThreadModel[]>;
         }
 
         return [];
@@ -924,7 +1193,7 @@ const PostHandler = <TBase extends Constructor<ServerDataOperatorBase>>(supercla
     // POST IN THREAD
     // ========================
 
-    handleReceivedPostsInThread = async (postsMap: Record<string, Post[]>, prepareRecordsOnly = false): Promise<PostsInThreadModel[]> => {
+    handleReceivedPostsInThread = async (postsMap: Record<string, Post[]>, prepareRecordsOnly = false, defer?: DeferModelChange): Promise<PostsInThreadModel[]> => {
         if (!postsMap || !Object.keys(postsMap).length) {
             logWarning(
                 'An empty or undefined "postsMap" object has been passed to the handleReceivedPostsInThread method',
@@ -968,6 +1237,7 @@ const PostHandler = <TBase extends Constructor<ServerDataOperatorBase>>(supercla
             createRaws: getRawRecordPairs(create),
             updateRaws: update,
             transformer: transformPostInThreadRecord,
+            defer,
             tableName: POSTS_IN_THREAD,
         });
 

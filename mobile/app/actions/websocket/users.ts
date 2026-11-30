@@ -6,6 +6,7 @@ import {DeviceEventEmitter} from 'react-native';
 import {deletePostsForChannelsWithAutotranslation, updateChannelsDisplayName} from '@actions/local/channel';
 import {RedactionInvalidationReason} from '@actions/local/redaction';
 import {setCurrentUserStatus} from '@actions/local/user';
+import {reconcileDeletionCache} from '@actions/remote/account_deletion_cache';
 import {fetchMe, fetchUsersByIds} from '@actions/remote/user';
 import {invalidateRedactionForCurrentUser} from '@actions/websocket/access_control';
 import {General, Events, Preferences, WebsocketEvents} from '@constants';
@@ -40,6 +41,10 @@ export async function handleUserUpdatedEvent(serverUrl: string, msg: WebSocketMe
     }
 
     const user: UserProfile = msg.data.user;
+    if (user.id !== currentUser.id && user.delete_at > 0 && user.username === '') {
+        await reconcileDeletionCache(serverUrl, user.id);
+        return;
+    }
     const modelsToBatch: Model[] = [];
     let userToSave = user;
 

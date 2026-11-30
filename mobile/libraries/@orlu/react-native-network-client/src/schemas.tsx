@@ -57,6 +57,7 @@ const RequestOptionsSchema = z.object({
             z.string(),
         ])
         .optional(),
+    isolated: z.boolean().optional(),
     timeoutInterval: z.number().optional(),
     retryPolicyConfiguration: RetryPolicyConfigurationSchema.optional(),
 });

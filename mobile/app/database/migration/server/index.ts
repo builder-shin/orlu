@@ -37,6 +37,10 @@ const BOARD_VIEW = 'BoardView';
 
 export default schemaMigrations({migrations: [
     {
+        toVersion: 26,
+        steps: [addColumns({table: CHANNEL, columns: [{name: 'account_deletion_read_only', type: 'boolean'}]})],
+    },
+    {
         toVersion: 25,
         steps: [
 

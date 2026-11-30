@@ -26,6 +26,7 @@ type ClientHeaders = UnsafeObject;
 type RequestOptions = Readonly<{
     headers?: ClientHeaders;
     body?: UnsafeObject;
+    isolated?: boolean;
     timeoutInterval?: number;
     retryPolicyConfiguration?: RetryPolicyConfiguration;
 }>;

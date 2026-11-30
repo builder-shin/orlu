@@ -16,7 +16,7 @@ type Props = {
     containerStyle?: StyleProp<ViewStyle>;
     size?: number;
     showStatus?: boolean;
-    user: UserModel;
+    user?: UserModel;
 }
 
 const styles = StyleSheet.create({
@@ -28,13 +28,21 @@ const styles = StyleSheet.create({
 });
 
 const Member = ({channelId, containerStyle, size = 72, showStatus = true, user}: Props) => {
+    const userId = user?.id;
     const onPress = useCallback(() => {
+        if (!userId) {
+            return;
+        }
         openUserProfile({
-            userId: user.id,
+            userId,
             channelId,
             location: Screens.CHANNEL,
         });
-    }, [user.id, channelId]);
+    }, [userId, channelId]);
+
+    if (!user) {
+        return null;
+    }
 
     return (
         <TouchableWithFeedback

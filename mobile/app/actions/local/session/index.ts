@@ -108,7 +108,7 @@ export const cancelSessionNotification = async (serverUrl: string) => {
     }
 };
 
-export const terminateSession = async (serverUrl: string, removeServer: boolean) => {
+export const terminateSession = async (serverUrl: string, removeServer: boolean, deletionCleanup = false) => {
     const errors: Array<{operation: string; error: unknown}> = [];
 
     // Helper to safely execute operations and optionally track errors
@@ -137,7 +137,11 @@ export const terminateSession = async (serverUrl: string, removeServer: boolean)
 
     // Remove server credentials (critical)
     await safeExecute('removeServerCredentials', async () => {
-        await removeServerCredentials(serverUrl);
+        if (deletionCleanup) {
+            await removeServerCredentials(serverUrl, true);
+        } else {
+            await removeServerCredentials(serverUrl);
+        }
     });
 
     // Prune the audit queue (non-critical): session-attributed events can no longer be reported truthfully
@@ -174,19 +178,23 @@ export const terminateSession = async (serverUrl: string, removeServer: boolean)
             if (result && typeof result === 'object' && 'error' in result) {
                 throw result.error;
             }
-        }, false);
+        }, deletionCleanup);
         await safeExecute('removePushSigningKey', async () => {
-            const result = await removePushSigningKey(serverUrl);
+            const result = deletionCleanup ? await removePushSigningKey(serverUrl, true) : await removePushSigningKey(serverUrl);
             if (result && typeof result === 'object' && 'error' in result) {
                 throw result.error;
             }
-        }, false);
+        }, deletionCleanup);
     }
 
     // Database operations (critical)
     await safeExecute('databaseOperation', async () => {
         if (removeServer) {
-            await DatabaseManager.destroyServerDatabase(serverUrl);
+            if (deletionCleanup) {
+                await DatabaseManager.destroyServerDatabase(serverUrl, true);
+            } else {
+                await DatabaseManager.destroyServerDatabase(serverUrl);
+            }
         } else {
             await DatabaseManager.deleteServerDatabase(serverUrl);
         }
@@ -198,12 +206,20 @@ export const terminateSession = async (serverUrl: string, removeServer: boolean)
     }, false);
 
     // Clear cookies (synchronous)
-    clearCookiesForServer(serverUrl);
+    if (deletionCleanup) {
+        await clearCookiesForServer(serverUrl, true);
+    } else {
+        await clearCookiesForServer(serverUrl);
+    }
 
     // Delete file caches (synchronous, no error handling needed)
-    deleteFileCache(serverUrl);
-    deleteFileCacheByDir('mmPasteInput');
-    deleteFileCacheByDir('thumbnails');
+    if (deletionCleanup) {
+        deleteFileCache(serverUrl, true);
+    } else {
+        deleteFileCache(serverUrl);
+        deleteFileCacheByDir('mmPasteInput');
+        deleteFileCacheByDir('thumbnails');
+    }
 
     if (errors.length > 0) {
         return {error: errors};

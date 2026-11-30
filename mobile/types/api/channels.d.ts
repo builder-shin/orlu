@@ -45,6 +45,7 @@ type Channel = {
     group_constrained: boolean|null;
     shared: boolean;
     banner_info?: ChannelBannerInfo;
+    props?: {account_deletion_read_only?: boolean};
     autotranslation?: boolean;
 
     /** Whether the channel has Attribute-Based Access Control (ABAC) policy enforcement enabled, controlling access based on user attributes */

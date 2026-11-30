@@ -51,7 +51,7 @@ const {
 describe('*** Test schema for SERVER database ***', () => {
     it('=> The SERVER SCHEMA should strictly match', () => {
         expect(serverSchema).toEqual({
-            version: 25,
+            version: 26,
             unsafeSql: undefined,
             tables: {
                 [CATEGORY]: {
@@ -129,6 +129,7 @@ describe('*** Test schema for SERVER database ***', () => {
                         update_at: {name: 'update_at', type: 'number'},
                         banner_info: {name: 'banner_info', type: 'string', isOptional: true},
                         abac_policy_enforced: {name: 'abac_policy_enforced', type: 'boolean', isOptional: true},
+                        account_deletion_read_only: {name: 'account_deletion_read_only', type: 'boolean'},
                         autotranslation: {name: 'autotranslation', type: 'boolean', isOptional: true},
                     },
                     columnArray: [
@@ -144,6 +145,7 @@ describe('*** Test schema for SERVER database ***', () => {
                         {name: 'update_at', type: 'number'},
                         {name: 'banner_info', type: 'string', isOptional: true},
                         {name: 'abac_policy_enforced', type: 'boolean', isOptional: true},
+                        {name: 'account_deletion_read_only', type: 'boolean'},
                         {name: 'autotranslation', type: 'boolean', isOptional: true},
                     ],
                 },

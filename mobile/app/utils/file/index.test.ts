@@ -10,6 +10,7 @@ import {urlSafeBase64Encode} from '@utils/security';
 
 import {
     deleteDownloadedFiles,
+    deleteDatabaseFileIfPresent,
     deleteFileCache,
     deleteFileCacheByDir,
     extractFileInfo,
@@ -130,7 +131,7 @@ describe('Image utils', () => {
     });
 
     describe('deleteDownloadedFiles', () => {
-        it('should remove both the recorded path and the default download path', () => {
+        it('removes the managed download while preserving the recorded personal path', () => {
             // Opening a document downloads it to the default path without recording it on the row.
             jest.mocked(File).mockClear();
             const file = {id: 'fileid', name: 'doc.pdf', extension: 'pdf', mimeType: 'application/pdf', localPath: '/data/my%20doc.pdf'} as unknown as FileModel;
@@ -138,11 +139,33 @@ describe('Image utils', () => {
             deleteDownloadedFiles('http://server.com', [file]);
 
             const uris = jest.mocked(File).mock.calls.map(([uri]) => uri);
-            expect(uris).toEqual(['file:///data/my doc.pdf', pathWithPrefix('file://', getLocalFilePathFromFile('http://server.com', file))]);
+            expect(uris).toEqual([pathWithPrefix('file://', getLocalFilePathFromFile('http://server.com', file))]);
             for (const result of jest.mocked(File).mock.results) {
                 expect(result.value.delete).toHaveBeenCalled();
             }
         });
+    });
+
+    it('evicts native iOS and Android download names only within the owning server cache', () => {
+        const url = 'https://example.test';
+        const file = {id: 'fileid', name: '회의 #1.pdf', extension: 'pdf'} as FileModel;
+        const root = getLocalFilePathFromFile(url, file).split('/Files/')[0] + '/Files/';
+        const generated = root + encodeURIComponent('회의 #1-fileid.pdf');
+        const older = root + 'earlier%20name-fileid.pdf';
+        for (const localPath of [older, root.replace('file://', '') + 'earlier name-fileid.pdf']) {
+            jest.mocked(File).mockClear();
+            deleteDownloadedFiles(url, [{...file, localPath} as FileModel]);
+            expect(jest.mocked(File).mock.calls).toEqual([[generated], [older]]);
+        }
+        for (const localPath of [
+            'https://example.test/remote-fileid.pdf', '/Downloads/earlier-fileid.pdf', '/Photos/earlier-fileid.pdf',
+            root.replace(urlSafeBase64Encode(url), urlSafeBase64Encode('https://other.test')) + 'other-fileid.pdf',
+            root + 'other-peerid.pdf', root + '../Files/other-fileid.pdf', root + '%252fother-fileid.pdf',
+        ]) {
+            jest.mocked(File).mockClear();
+            deleteDownloadedFiles(url, [{...file, localPath} as FileModel]);
+            expect(jest.mocked(File).mock.calls).toEqual([[generated]]);
+        }
     });
 
     describe('lookupMimeType', () => {
@@ -349,3 +372,13 @@ describe('Image utils', () => {
     });
 });
 
+it('retries a SQLite sidecar I/O failure and accepts only absence as idempotent success', () => {
+    const remove = jest.fn().mockImplementationOnce(() => {
+        throw new Error('permission denied');
+    }).mockImplementationOnce(() => {
+        throw new Error("uri 'synthetic-wal' does not exist");
+    });
+    jest.mocked(File).mockImplementation(() => ({delete: remove, name: 'synthetic-wal', parentDirectory: {exists: true, uri: 'parent', list: () => []}}) as unknown as File);
+    expect(() => deleteDatabaseFileIfPresent('synthetic-wal')).toThrow('permission denied');
+    expect(() => deleteDatabaseFileIfPresent('synthetic-wal')).not.toThrow();
+});

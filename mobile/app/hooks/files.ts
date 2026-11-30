@@ -97,7 +97,15 @@ export const useChannelBookmarkFiles = (bookmarks: ChannelBookmarkModel[]) => {
     const [files, setFiles] = useState<FileInfo[]>([]);
 
     useEffect(() => {
-        getFileInfo(serverUrl, bookmarks, setFiles);
+        let active = true;
+        getFileInfo(serverUrl, bookmarks, (result) => {
+            if (active) {
+                setFiles(result);
+            }
+        });
+        return () => {
+            active = false;
+        };
     }, [serverUrl, bookmarks]);
 
     return files;

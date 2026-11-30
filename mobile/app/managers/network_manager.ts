@@ -93,6 +93,8 @@ class NetworkManagerSingleton {
         delete this.clients[serverUrl];
     };
 
+    public getExistingClient = (serverUrl: string) => this.clients[serverUrl];
+
     public getClient = (serverUrl: string) => {
         const client = this.clients[serverUrl];
         if (!client) {

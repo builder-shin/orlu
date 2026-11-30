@@ -19,6 +19,7 @@ import {
 import {getUniqueRawsBy} from '@database/operator/utils/general';
 import {getIsCRTEnabled} from '@queries/servers/thread';
 import ChannelBookmarkModel from '@typings/database/models/servers/channel_bookmark';
+import {deleteDownloadedFiles} from '@utils/file';
 import {logWarning} from '@utils/log';
 
 import type ServerDataOperatorBase from '.';
@@ -26,6 +27,7 @@ import type {HandleChannelArgs, HandleChannelBookmarkArgs, HandleChannelInfoArgs
 import type ChannelModel from '@typings/database/models/servers/channel';
 import type ChannelInfoModel from '@typings/database/models/servers/channel_info';
 import type ChannelMembershipModel from '@typings/database/models/servers/channel_membership';
+import type FileModel from '@typings/database/models/servers/file';
 import type MyChannelModel from '@typings/database/models/servers/my_channel';
 import type MyChannelSettingsModel from '@typings/database/models/servers/my_channel_settings';
 
@@ -81,6 +83,7 @@ const ChannelHandler = <TBase extends Constructor<ServerDataOperatorBase>>(super
                 e.updateAt !== c.update_at ||
                 e.deleteAt !== c.delete_at ||
                 c.fake ||
+                (c.props?.account_deletion_read_only === true && !e.accountDeletionReadOnly) ||
                 e.shared !== c.shared // Backwards compatibility: server may not update UpdateAt when sending shared updates
             ) {
                 res.push(c);
@@ -390,23 +393,26 @@ const ChannelHandler = <TBase extends Constructor<ServerDataOperatorBase>>(super
             if (!e) {
                 if (!b.delete_at) {
                     res.createOrUpdateRaws.push(b);
-                    if (b.file) {
+                    if (b.file && (b.type !== 'file' || b.file.id === b.file_id)) {
                         files.push(b.file);
                     }
                 }
                 return res;
             }
 
-            if (e.updateAt !== b.update_at || e.sortOrder !== b.sort_order) {
+            if (b.update_at < e.updateAt) {
+                return res;
+            }
+            if (e.updateAt !== b.update_at || e.sortOrder !== b.sort_order || (b.type === 'file' && !b.file_id && e.fileId)) {
                 res.createOrUpdateRaws.push(b);
-                if (b.file) {
+                if (b.file && (b.type !== 'file' || b.file.id === b.file_id)) {
                     files.push(b.file);
                 }
             }
 
             if (b.delete_at) {
                 res.deleteRaws.push(b);
-                if (b.file) {
+                if (b.file && (b.type !== 'file' || b.file.id === b.file_id)) {
                     b.file.delete_at = b.delete_at;
                     files.push(b.file);
                 }
@@ -419,6 +425,7 @@ const ChannelHandler = <TBase extends Constructor<ServerDataOperatorBase>>(super
             return [];
         }
 
+        const retired = raws.createOrUpdateRaws.filter((b) => b.type === 'file' && !b.file_id).map((b) => bookmarkMap.get(b.id)?.fileId).filter((id): id is string => Boolean(id));
         const preparedBookmarks = await this.handleRecords({
             fieldName: 'id',
             transformer: transformChannelBookmarkRecord,
@@ -429,6 +436,11 @@ const ChannelHandler = <TBase extends Constructor<ServerDataOperatorBase>>(super
         }, 'handleChannelBookmark');
 
         const batch: Model[] = [...preparedBookmarks];
+        if (retired.length) {
+            const local = await db.get<FileModel>(MM_TABLES.SERVER.FILE).query(Q.where('id', Q.oneOf(retired))).fetch();
+            deleteDownloadedFiles(this.serverUrl, local);
+            batch.push(...local.map((f) => f.prepareDestroyPermanently()));
+        }
         if (files.length) {
             const bookmarkFiles = await this.handleFiles({files, prepareRecordsOnly: true});
             if (bookmarkFiles.length) {

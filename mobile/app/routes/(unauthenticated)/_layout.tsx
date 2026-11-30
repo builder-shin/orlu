@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {Stack, Redirect} from 'expo-router';
+import {Stack, Redirect, useSegments} from 'expo-router';
 import {useMemo} from 'react';
 import {Platform, StyleSheet} from 'react-native';
 import {SafeAreaView, type Edge} from 'react-native-safe-area-context';
@@ -22,6 +22,7 @@ const styles = StyleSheet.create({
 });
 
 export default function UnauthenticatedLayout() {
+    const segments = useSegments();
     const hasCredentials = useHasCredentials();
     const theme = useThemeByAppearanceWithDefault();
 
@@ -37,7 +38,7 @@ export default function UnauthenticatedLayout() {
     }), [theme]);
 
     // Redirect to authenticated if has credentials
-    if (hasCredentials) {
+    if (hasCredentials && segments[segments.length - 1] !== Screens.DELETION_STATUS) {
         return <Redirect href='/(authenticated)/(home)'/>;
     }
 
@@ -47,6 +48,7 @@ export default function UnauthenticatedLayout() {
             edges={edges}
         >
             <Stack screenOptions={stackScreenOptions}>
+                <Stack.Screen name={Screens.DELETION_STATUS}/>
                 <Stack.Screen name={Screens.SERVER}/>
                 <Stack.Screen name={Screens.LOGIN}/>
                 <Stack.Screen name={Screens.SSO}/>

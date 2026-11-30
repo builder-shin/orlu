@@ -27,7 +27,7 @@ import {serverSchema} from '@database/schema/server';
 import {beforeUpgrade} from '@helpers/database/upgrade';
 import {removePreauthSecret} from '@init/credentials';
 import {getActiveServer, getServer, getServerByIdentifier} from '@queries/app/servers';
-import {deleteFile} from '@utils/file';
+import {deleteDatabaseFileIfPresent, deleteFile} from '@utils/file';
 import {logDebug, logError} from '@utils/log';
 import {deleteIOSDatabase, getIOSAppGroupDetails, renameIOSDatabase} from '@utils/orlu_managed';
 import {urlSafeBase64Encode} from '@utils/security';
@@ -460,20 +460,22 @@ class DatabaseManagerSingleton {
     * @param  {string} serverUrl
     * @returns {Promise<void>}
     */
-    public destroyServerDatabase = async (serverUrl: string): Promise<void> => {
+    public destroyServerDatabase = async (serverUrl: string, strict = false): Promise<void> => {
         const database = this.appDatabase?.database;
+        if (!database && strict) {
+            throw new Error('App database unavailable');
+        }
         if (database) {
-            const server = await getServer(serverUrl);
-            if (server) {
-                database.write(async () => {
-                    await server.destroyPermanently();
-                });
-
+            const server = await getServer(serverUrl, strict);
+            if (server || strict) {
                 delete this.serverDatabases[serverUrl];
-                this.deleteServerDatabaseFiles(serverUrl);
-
-                // Remove pre-auth secret when server is destroyed
-                await removePreauthSecret(serverUrl);
+                await this.deleteServerDatabaseFiles(serverUrl, strict);
+                if (!await removePreauthSecret(serverUrl, strict) && strict) {
+                    throw new Error('Preauth removal incomplete');
+                }
+                if (server) {
+                    await database.write(() => server.destroyPermanently());
+                }
             }
         }
     };
@@ -483,9 +485,9 @@ class DatabaseManagerSingleton {
     * @param  {string} serverUrl
     * @returns {Promise<void>}
     */
-    private deleteServerDatabaseFiles = async (serverUrl: string): Promise<void> => {
+    private deleteServerDatabaseFiles = async (serverUrl: string, strict = false): Promise<void> => {
         const databaseName = urlSafeBase64Encode(serverUrl);
-        return this.deleteServerDatabaseFilesByName(databaseName);
+        return this.deleteServerDatabaseFilesByName(databaseName, strict);
     };
 
     /**
@@ -493,10 +495,13 @@ class DatabaseManagerSingleton {
     * @param {string} databaseName
     * @returns {Promise<void>}
     */
-    private deleteServerDatabaseFilesByName = async (databaseName: string): Promise<void> => {
+    private deleteServerDatabaseFilesByName = async (databaseName: string, strict = false): Promise<void> => {
         if (Platform.OS === 'ios') {
             // On iOS, we'll delete the *.db file under the shared app-group/databases folder
-            await deleteIOSDatabase({databaseName});
+            const result = await deleteIOSDatabase({databaseName});
+            if (strict && !result?.success) {
+                throw new Error('Database file removal incomplete');
+            }
             return;
         }
 
@@ -507,10 +512,11 @@ class DatabaseManagerSingleton {
         const databaseWal = `${androidFilesDir}${databaseName}.db-wal`;
         const databaseJournal = `${androidFilesDir}${databaseName}.db-journal`;
 
-        deleteFile(databaseFile);
-        deleteFile(databaseShm);
-        deleteFile(databaseWal);
-        deleteFile(databaseJournal);
+        const remove = strict ? deleteDatabaseFileIfPresent : deleteFile;
+        remove(databaseFile);
+        remove(databaseShm);
+        remove(databaseWal);
+        remove(databaseJournal);
     };
 
     /**

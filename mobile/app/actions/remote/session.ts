@@ -5,7 +5,9 @@ import {defineMessages, type IntlShape} from 'react-intl';
 import {Alert, DeviceEventEmitter, type AlertButton} from 'react-native';
 
 import {cancelSessionNotification, findSession} from '@actions/local/session';
+import {isLoginInProgress, withLoginTransition} from '@actions/local/session/transition';
 import {doPing} from '@actions/remote/general';
+import ClientError from '@client/rest/error';
 import {Database, Events} from '@constants';
 import {SYSTEM_IDENTIFIERS} from '@constants/database';
 import {HTTP_UNAUTHORIZED} from '@constants/network';
@@ -89,7 +91,21 @@ export const forceLogoutIfNecessary = async (serverUrl: string, err: unknown) =>
     const currentUserId = await getCurrentUserId(database);
 
     if (isErrorWithStatusCode(err) && err.status_code === HTTP_UNAUTHORIZED && isErrorWithUrl(err) && err.url?.indexOf('/login') === -1 && currentUserId) {
-        await logout(serverUrl, undefined, {skipServerLogout: true});
+        if (err instanceof ClientError) {
+            const stillOwner = () => {
+                try {
+                    return !isLoginInProgress(serverUrl) && DatabaseManager.serverDatabases[serverUrl]?.database === database && err.matchesSession(NetworkManager.getClient(serverUrl));
+                } catch {
+                    return false;
+                }
+            };
+            if (!stillOwner()) {
+                return {error: null, logout: false};
+            }
+            await logout(serverUrl, undefined, {skipServerLogout: true, stillOwner});
+        } else {
+            await logout(serverUrl, undefined, {skipServerLogout: true});
+        }
         return {error: null, logout: true};
     }
 
@@ -114,7 +130,7 @@ export const fetchSessions = async (serverUrl: string, currentUserId: string) =>
     return undefined;
 };
 
-export const login = async (serverUrl: string, {ldapOnly = false, loginId, mfaToken, password, config, serverDisplayName}: LoginArgs): Promise<LoginActionResponse> => {
+export const login = async (serverUrl: string, {ldapOnly = false, loginId, mfaToken, password, config, serverDisplayName}: LoginArgs): Promise<LoginActionResponse> => withLoginTransition(serverUrl, async () => {
     let deviceToken;
     let user: UserProfile;
 
@@ -169,9 +185,10 @@ export const login = async (serverUrl: string, {ldapOnly = false, loginId, mfaTo
     } catch (error) {
         return {error, failed: false};
     }
-};
+});
 
 type LogoutOptions = {
+    stillOwner?: () => boolean;
     skipServerLogout?: boolean;
     removeServer?: boolean;
     skipEvents?: boolean;
@@ -183,6 +200,7 @@ export const logout = async (
     serverUrl: string,
     intl: IntlShape | undefined,
     {
+        stillOwner,
         skipServerLogout = false,
         removeServer = false,
         skipEvents = false,
@@ -232,7 +250,7 @@ export const logout = async (
 
     WebsocketManager.getClient(serverUrl)?.close(true);
     if (!skipEvents) {
-        DeviceEventEmitter.emit(Events.SERVER_LOGOUT, {serverUrl, removeServer});
+        DeviceEventEmitter.emit(Events.SERVER_LOGOUT, {serverUrl, removeServer, ...(stillOwner && {stillOwner})});
     }
 
     return {data: true};
@@ -330,7 +348,7 @@ const completeSSOLogin = async (serverUrl: string, serverDisplayName: string, se
     }
 };
 
-export const ssoLogin = async (serverUrl: string, serverDisplayName: string, serverIdentifier: string, bearerToken: string, csrfToken: string, preauthSecret?: string): Promise<LoginActionResponse> => {
+export const ssoLogin = async (serverUrl: string, serverDisplayName: string, serverIdentifier: string, bearerToken: string, csrfToken: string, preauthSecret?: string): Promise<LoginActionResponse> => withLoginTransition(serverUrl, async () => {
     const client = NetworkManager.getClient(serverUrl);
 
     client.setClientCredentials(bearerToken, preauthSecret);
@@ -338,9 +356,9 @@ export const ssoLogin = async (serverUrl: string, serverDisplayName: string, ser
 
     const result = await completeSSOLogin(serverUrl, serverDisplayName, serverIdentifier, client);
     return result;
-};
+});
 
-export const ssoLoginWithCodeExchange = async (serverUrl: string, serverDisplayName: string, serverIdentifier: string, loginCode: string, samlChallenge: Pick<SAMLChallenge, 'codeVerifier' | 'state'>, preauthSecret?: string): Promise<LoginActionResponse> => {
+export const ssoLoginWithCodeExchange = async (serverUrl: string, serverDisplayName: string, serverIdentifier: string, loginCode: string, samlChallenge: Pick<SAMLChallenge, 'codeVerifier' | 'state'>, preauthSecret?: string): Promise<LoginActionResponse> => withLoginTransition(serverUrl, async () => {
     const client = NetworkManager.getClient(serverUrl);
     const {token, csrf} = await client.exchangeSsoLoginCode(loginCode, samlChallenge.codeVerifier, samlChallenge.state);
 
@@ -349,7 +367,7 @@ export const ssoLoginWithCodeExchange = async (serverUrl: string, serverDisplayN
 
     const result = await completeSSOLogin(serverUrl, serverDisplayName, serverIdentifier, client);
     return result;
-};
+});
 
 export const getUserLoginType = async (serverUrl: string, loginId: string) => {
     try {
@@ -375,6 +393,10 @@ export const magicLinkLogin = async (serverUrl: string, token: string): Promise<
         serverUrlToUse = httpsHeadRequest.url;
     }
 
+    return completeMagicLinkLogin(serverUrlToUse, token);
+};
+
+const completeMagicLinkLogin = (serverUrlToUse: string, token: string): Promise<LoginActionResponse> => withLoginTransition(serverUrlToUse, async () => {
     const database = DatabaseManager.appDatabase?.database;
     if (!database) {
         return {error: 'App database not found', failed: true};
@@ -433,4 +455,4 @@ export const magicLinkLogin = async (serverUrl: string, token: string): Promise<
     } catch (error) {
         return {error, failed: false};
     }
-};
+});

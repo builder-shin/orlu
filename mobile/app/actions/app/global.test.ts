@@ -187,6 +187,22 @@ describe('/app/actions/app/global', () => {
         expect(records?.length).toBe(0);
     });
 
+    test('only deletion cleanup propagates a signing-key DB failure and can retry without removing another server key', async () => {
+        const {database} = DatabaseManager.getAppDatabaseAndOperator();
+        await storePushSigningKey(serverUrl, 'a');
+        await storePushSigningKey('other', 'b');
+        const failure = jest.spyOn(database, 'write').mockRejectedValueOnce(new Error('SQLite I/O'));
+        await expect(removePushSigningKey(serverUrl, true)).rejects.toThrow('SQLite I/O');
+        failure.mockRejectedValueOnce(new Error('best effort'));
+        await expect(removePushSigningKey(serverUrl)).resolves.toEqual({});
+        failure.mockRestore();
+        expect((await queryGlobalValue('pushSigningKey' + serverUrl)?.fetch())?.length).toBe(1);
+        await removePushSigningKey(serverUrl, true);
+        await removePushSigningKey(serverUrl, true);
+        expect((await queryGlobalValue('pushSigningKey' + serverUrl)?.fetch())?.length).toBe(0);
+        expect((await queryGlobalValue('pushSigningKeyother')?.fetch())?.length).toBe(1);
+    });
+
     test('removePushSigningKey does not throw when there is no cached key', async () => {
         await expect(removePushSigningKey(serverUrl)).resolves.toMatchObject({});
     });

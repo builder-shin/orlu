@@ -8,6 +8,7 @@ import {type StyleProp, View, type ViewStyle, TouchableHighlight, type LayoutCha
 import {removePost} from '@actions/local/post';
 import {showPermalink} from '@actions/remote/permalink';
 import {fetchAndSwitchToThread} from '@actions/remote/thread';
+import FormattedText from '@components/formatted_text';
 import UnrevealedBurnOnReadPost from '@components/post_list/post/burn_on_read/unrevealed';
 import SystemAvatar from '@components/system_avatar';
 import SystemHeader from '@components/system_header';
@@ -176,7 +177,8 @@ const Post = ({
     const borPost = isBoRPost(post);
     const isUnrevealedPost = isUnrevealedBoRPost(post);
     const isOwnPost = Boolean(currentUser && post.userId === currentUser.id);
-    const hasBeenDeleted = (post.deleteAt !== 0);
+    const anonymousRoot = post.type === 'account_deleted_root';
+    const hasBeenDeleted = post.deleteAt !== 0 && !anonymousRoot;
     const isWebHook = isFromWebhook(post);
     const showEphemeralAuthor = isEphemeral && Boolean(post.userId);
     const [layoutWidth, setLayoutWidth] = useState(0);
@@ -432,7 +434,7 @@ const Post = ({
             <TouchableHighlight
                 testID={itemTestID}
                 onPress={handlePress}
-                onLongPress={showPostOptions}
+                onLongPress={anonymousRoot ? undefined : showPostOptions}
                 delayLongPress={200}
                 underlayColor={changeOpacity(theme.centerChannelColor, 0.1)}
                 style={styles.postContent}
@@ -446,10 +448,16 @@ const Post = ({
                         skipPinnedHeader={skipPinnedHeader}
                     />
                     <View style={[styles.container, consecutiveStyle]}>
-                        {postAvatar}
+                        {!anonymousRoot && postAvatar}
                         <View style={rightColumnStyle}>
-                            {header}
-                            {body}
+                            {!anonymousRoot && header}
+                            {anonymousRoot ? (
+                                <FormattedText
+                                    id='account_management.deleted_root'
+                                    defaultMessage='Original message deleted'
+                                    style={{color: theme.centerChannelColor}}
+                                />
+                            ) : body}
                             {footer}
                         </View>
                         {unreadDot}

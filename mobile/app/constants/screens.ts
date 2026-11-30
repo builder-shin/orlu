@@ -59,6 +59,8 @@ const SEARCH = 'search';
 const SELECT_TEAM = 'select_team';
 const SERVER = 'server';
 const SETTINGS = '(settings)';
+const ACCOUNT_MANAGEMENT = 'account_management';
+const DELETION_STATUS = 'deletion_status';
 const SETTINGS_ADVANCED = 'settings_advanced';
 const SETTINGS_DISPLAY = 'settings_display';
 const SETTINGS_DISPLAY_CLOCK = 'settings_display_clock';
@@ -141,6 +143,8 @@ export default {
     SELECT_TEAM,
     SERVER,
     SETTINGS,
+    ACCOUNT_MANAGEMENT,
+    DELETION_STATUS,
     SETTINGS_ADVANCED,
     SETTINGS_DISPLAY,
     SETTINGS_DISPLAY_CLOCK,

@@ -46,6 +46,10 @@ const Settings = ({helpLink, showHelp, siteName}: SettingsProps) => {
         navigateToSettingsScreen(Screens.ABOUT, {headerTitle: title});
     }, [intl, serverName]));
 
+    const goToAccountManagement = usePreventDoubleTap(useCallback(() => {
+        navigateToSettingsScreen(Screens.ACCOUNT_MANAGEMENT);
+    }, []));
+
     const goToAdvancedSettings = usePreventDoubleTap(useCallback(() => {
         navigateToSettingsScreen(Screens.SETTINGS_ADVANCED);
     }, []));
@@ -58,6 +62,11 @@ const Settings = ({helpLink, showHelp, siteName}: SettingsProps) => {
 
     return (
         <SettingContainer testID='settings'>
+            <SettingItem
+                onPress={goToAccountManagement}
+                optionName='account_management'
+                testID='settings.account_management.option'
+            />
             <SettingItem
                 onPress={goToNotifications}
                 optionName='notification'

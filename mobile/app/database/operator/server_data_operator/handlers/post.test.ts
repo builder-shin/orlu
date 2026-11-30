@@ -2,24 +2,30 @@
 // See LICENSE.txt for license information.
 /* eslint-disable max-lines */
 
+import {existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, unlinkSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+
 import {Database, Q} from '@nozbe/watermelondb';
+import {File} from 'expo-file-system';
 
 import {ActionType} from '@constants';
 import {MM_TABLES, OperationType} from '@constants/database';
 import DatabaseManager from '@database/manager';
 import {buildDraftKey} from '@database/operator/server_data_operator/comparators';
+import ServerDataOperator from '@database/operator/server_data_operator/index';
 import {transformDraftRecord, transformPostsInChannelRecord} from '@database/operator/server_data_operator/transformers/post';
 import {createPostsChain} from '@database/operator/utils/post';
 import * as ScheduledPostQueries from '@queries/servers/scheduled_post';
 import TestHelper from '@test/test_helper';
-import {deleteDownloadedFiles} from '@utils/file';
+import {deleteDownloadedFiles, getLocalFilePathFromFile} from '@utils/file';
 import {logWarning} from '@utils/log';
 
 import {shouldUpdateScheduledPostRecord} from '../comparators/scheduled_post';
 
 import {exportedForTest} from './post';
 
-import type ServerDataOperator from '@database/operator/server_data_operator/index';
+import type LokiJSAdapter from '@nozbe/watermelondb/adapters/lokijs';
 import type PostModel from '@typings/database/models/servers/post';
 import type PostsInChannelModel from '@typings/database/models/servers/posts_in_channel';
 import type ScheduledPostModel from '@typings/database/models/servers/scheduled_post';
@@ -36,12 +42,263 @@ jest.mock('@utils/log', () => ({
     logDebug: jest.fn(),
     logWarning: jest.fn(),
 }));
+async function checkSavedDatabase(database: Database, check: (reopened: Database) => Promise<void>) {
+    const adapter = database.adapter.underlyingAdapter as LokiJSAdapter;
+    const dir = mkdtempSync(join(tmpdir(), 'orlu-erased-post-'));
+    const path = join(dir, 'server.db');
+    try {
+        adapter._driver.loki.persistenceAdapter = {
+            saveDatabase: (_name: string, snapshot: string, cb: () => void) => {
+                writeFileSync(path, snapshot, {mode: 0o600});
+                cb();
+            },
+            loadDatabase: (_name: string, cb: (snapshot: string) => void) => cb(readFileSync(path, 'utf8')),
+        };
+        await new Promise<void>((resolve, reject) => adapter._driver.loki.saveDatabase((error: Error | undefined) => (error ? reject(error) : resolve())));
+        const {POST, FILE, REACTION, SYSTEM, DRAFT} = MM_TABLES.SERVER;
+        const reopened = new Database({
+            adapter: await adapter.testClone(),
+            modelClasses: [POST, FILE, REACTION, SYSTEM, DRAFT].map((table) => database.get(table).modelClass),
+        });
+        await check(reopened);
+    } finally {
+        rmSync(dir, {recursive: true, force: true});
+    }
+}
+
 describe('*** Operator: Post Handlers tests ***', () => {
     let operator: ServerDataOperator;
     let database: Database;
 
     let posts: Post[] = [];
     let scheduledPosts: ScheduledPost[] = [];
+    it('refuses already prepared post and attachment batches after purge and on a reopened database', async () => {
+        const original = TestHelper.fakePost({id: 'erased-message', user_id: 'former'});
+        const file = TestHelper.fakeFileInfo({id: 'erased-file', post_id: original.id});
+        const postArgs = {order: [], actionType: ActionType.POSTS.RECEIVED_SINCE, skipPostsInChannel: true};
+        await operator.handlePosts({...postArgs, posts: [original]});
+        await operator.handleFiles({files: [file], prepareRecordsOnly: false});
+        const {POST, FILE, REACTION, DRAFT, SYSTEM} = MM_TABLES.SERVER;
+        const reply = TestHelper.fakePost({id: 'peer-reply', user_id: 'peer', root_id: original.id, message: 'peer reply'});
+        await operator.handlePosts({...postArgs, posts: [reply]});
+        const draft = await database.write(() => database.get(DRAFT).create((row) => {
+            row._setRaw('root_id', original.id);
+            row._setRaw('message', 'peer draft');
+        }));
+        const reaction = await database.write(() => database.get(REACTION).create((r) => {
+            r._raw.id = 'erased-reaction';
+            r._setRaw('post_id', original.id);
+        }));
+        const existing = [await database.get(POST).find(original.id), await database.get(FILE).find(file.id!), reaction];
+
+        // Simulate production, where deferred batches do not run the dev-only nextTick diagnostic.
+        const tick = jest.spyOn(process, 'nextTick').mockImplementation(() => undefined);
+        const fields = ['message', 'name', 'emoji_name'];
+        const updates = existing.map((row, index) => row.prepareUpdate((model) => model._setRaw(fields[index], 'late update')));
+        tick.mockRestore();
+
+        // The uncompiled Watermelon implementation refuses to destroy a pending model. The compiled
+        // build in this checkout only logs that condition. Exercise the stricter contract on both.
+        const requireUnprepared = existing.map((row) => {
+            const destroy = row.prepareDestroyPermanently.bind(row);
+            return jest.spyOn(row, 'prepareDestroyPermanently').mockImplementation(() => {
+                if (row._preparedState === 'update') {
+                    throw new Error('Cannot destroy permanently record with pending changes');
+                }
+                return destroy();
+            });
+        });
+        const failWrite = jest.spyOn(database, 'batch').mockRejectedValueOnce(new Error('database unavailable'));
+        await expect(operator.removeUnavailablePosts([original.id], true)).rejects.toThrow('database unavailable');
+        failWrite.mockRestore();
+        expect(existing.map((row) => row._preparedState)).toEqual(['update', 'update', 'update']);
+        expect(await database.get(SYSTEM).query().fetchIds()).not.toContain('account-erased-post:' + original.id);
+        await operator.handlePosts({...postArgs, posts: [{...original, user_id: '', delete_at: 1}]});
+        requireUnprepared.forEach((spy) => spy.mockRestore());
+        await operator.batchRecords(updates, 'late response', true);
+        expect(await database.get(REACTION).query().fetchIds()).not.toContain(reaction.id);
+        expect(await database.get(MM_TABLES.SERVER.POST).query().fetchIds()).not.toContain(original.id);
+        expect(await database.get(MM_TABLES.SERVER.FILE).query().fetchIds()).not.toContain(file.id);
+
+        await checkSavedDatabase(database, async (reopened) => {
+            const afterRestart = new ServerDataOperator(reopened, 'test');
+            expect(await afterRestart.handlePosts({...postArgs, posts: [original]})).toEqual([]);
+            expect(await afterRestart.handleFiles({files: [file], prepareRecordsOnly: true})).toEqual([]);
+            expect(await reopened.get(MM_TABLES.SERVER.POST).query().fetchIds()).not.toContain(original.id);
+            expect(await reopened.get(FILE).query().fetchIds()).not.toContain(file.id);
+            expect(await reopened.get(REACTION).query().fetchIds()).not.toContain(reaction.id);
+            expect((await reopened.get(POST).find(reply.id))._raw).toMatchObject({root_id: original.id, message: 'peer reply'});
+            expect((await reopened.get(DRAFT).find(draft.id))._raw).toMatchObject({root_id: original.id, message: 'peer draft'});
+        });
+    });
+
+    it('resumes confirmed file eviction on disk after ownership changes at metadata commit', async () => {
+        const {POST, FILE, SYSTEM} = MM_TABLES.SERVER;
+        const original = TestHelper.fakePost({id: 'anchor', user_id: 'removed', message: 'old', update_at: 1});
+        const file = TestHelper.fakeFileInfo({id: 'attachment', post_id: original.id});
+        const anchor: Post = {...original, type: 'account_deleted_root', user_id: '', message: '', update_at: 10, delete_at: 10};
+        const server = operator.serverUrl!;
+        await operator.handleSystem({systems: [{id: 'currentUserId', value: 'reader'}], prepareRecordsOnly: false});
+        await operator.handlePosts({posts: [original], order: [], actionType: ActionType.POSTS.RECEIVED_SINCE, skipPostsInChannel: true});
+        await operator.handleFiles({files: [file], prepareRecordsOnly: false});
+        const target = getLocalFilePathFromFile(server, file);
+        const dir = mkdtempSync(join(tmpdir(), 'orlu-pending-download-'));
+        const name = target.slice(target.lastIndexOf('/') + 1);
+        const path = join(dir, name);
+        writeFileSync(path, 'cached attachment', {mode: 0o600});
+        const sibling = join(dir, 'independent.png');
+        writeFileSync(sibling, 'keep', {mode: 0o600});
+        const remove = jest.fn(() => unlinkSync(path));
+        const fs = jest.mocked(File);
+        const makeFile = fs.getMockImplementation()!;
+        fs.mockImplementation((...args) => {
+            const entry = makeFile(...args);
+            if (args[0] === target) {
+                Object.defineProperties(entry, {
+                    exists: {get: () => existsSync(path)},
+                    name: {value: name},
+                    parentDirectory: {value: {exists: true, uri: dir, list: () => readdirSync(dir).map((child) => ({name: child}))}},
+                });
+                entry.delete = remove;
+            }
+            return entry;
+        });
+        try {
+            await operator.restoreVerifiedPosts([anchor], false, async () => Boolean((await database.get(FILE).query().fetchIds()).length));
+            expect((await database.get(POST).find(original.id))._raw).toMatchObject({type: 'account_deleted_root'});
+            expect(await database.get(FILE).query().fetchIds()).toEqual([]);
+            expect(remove).not.toHaveBeenCalled();
+            await checkSavedDatabase(database, async (reopened) => {
+                const retry = new ServerDataOperator(reopened, server);
+                const setOwner = async (value: string) => retry.handleSystem({systems: [{id: 'currentUserId', value}], prepareRecordsOnly: false});
+                const allowed = async () => true;
+                await setOwner('another');
+                await retry.restoreVerifiedPosts([anchor], false, allowed);
+                expect(remove).not.toHaveBeenCalled();
+                await setOwner('reader');
+                remove.mockImplementationOnce(() => {
+                    throw new Error('disk busy');
+                });
+                await retry.restoreVerifiedPosts([anchor], false, allowed);
+                expect(remove).toHaveBeenCalledTimes(1);
+                expect(await reopened.get(SYSTEM).query().fetchIds()).toHaveLength(2);
+                expect(existsSync(path)).toBe(true);
+                const marker = (await reopened.get(SYSTEM).query().fetch()).find((row) => row.id !== 'currentUserId')!;
+                const prepare = marker.prepareDestroyPermanently.bind(marker);
+                jest.spyOn(marker, 'prepareDestroyPermanently').mockImplementationOnce(() => {
+                    prepare();
+                    throw new Error('ack preparation failed');
+                });
+                await expect(retry.restoreVerifiedPosts([anchor], false, allowed)).rejects.toThrow('ack preparation failed');
+                expect(marker._preparedState).toBeNull();
+                expect(existsSync(path)).toBe(false);
+                jest.spyOn(marker, 'prepareDestroyPermanently').mockImplementationOnce(() => {
+                    jest.spyOn(reopened.adapter, 'batch').mockRejectedValueOnce(new Error('journal busy'));
+                    return prepare();
+                });
+                await expect(retry.restoreVerifiedPosts([anchor], false, allowed)).rejects.toThrow('journal busy');
+                const remaining = await reopened.get(SYSTEM).query().fetch();
+                expect(remaining).toHaveLength(2);
+                expect(remaining.every((row) => !row._preparedState && row._raw._status !== 'deleted')).toBe(true);
+                await retry.restoreVerifiedPosts([anchor], false, allowed);
+                expect(await reopened.get(SYSTEM).query().fetchIds()).toEqual(['currentUserId']);
+                await retry.restoreVerifiedPosts([anchor], false, allowed);
+                expect(remove).toHaveBeenCalledTimes(2);
+                expect(readFileSync(sibling, 'utf8')).toBe('keep');
+            });
+        } finally {
+            fs.mockImplementation(makeFile);
+            rmSync(dir, {recursive: true, force: true});
+        }
+    });
+
+    it('keeps existing rows, pending edits and peer replies through aborted and failed anchor writes', async () => {
+        const {POST, FILE, REACTION, DRAFT} = MM_TABLES.SERVER;
+        const args = {order: [], actionType: ActionType.POSTS.RECEIVED_SINCE, skipPostsInChannel: true};
+        const original = TestHelper.fakePost({id: 'original', user_id: 'removed', message: 'original', update_at: 1});
+        const file = TestHelper.fakeFileInfo({id: 'attachment', post_id: original.id});
+        const anchor: Post = {...original, type: 'account_deleted_root', user_id: '', message: '', update_at: 10, delete_at: 10};
+        const reply = TestHelper.fakePost({id: 'peer', user_id: 'peer', root_id: original.id, message: 'peer reply'});
+        await operator.handlePosts({...args, posts: [original, reply]});
+        await operator.handleFiles({files: [file], prepareRecordsOnly: false});
+        const draft = await database.write(() => database.get(DRAFT).create((row) => {
+            row._setRaw('root_id', original.id);
+            row._setRaw('message', 'peer draft');
+        }));
+        const reaction = await database.write(() => database.get(REACTION).create((row) => row._setRaw('post_id', original.id)));
+        const postRow = await database.get(POST).find(original.id);
+        const fileRow = await database.get(FILE).find(file.id!);
+        const existing = [postRow, fileRow, reaction];
+        const originals = existing.map((row) => ({...row._raw}));
+        const verifyOriginals = () => {
+            expect(existing.map((row) => row._raw)).toEqual(originals);
+            expect(existing.map((row) => row._preparedState)).toEqual([null, null, null]);
+        };
+        await operator.handleSystem({systems: [{id: 'currentUserId', value: 'reader'}], prepareRecordsOnly: false});
+        const cancelled = jest.fn().mockResolvedValueOnce(true).mockResolvedValue(false);
+        await operator.restoreVerifiedPosts([anchor], false, cancelled);
+        expect(cancelled).toHaveBeenCalledTimes(2);
+        verifyOriginals();
+        expect(deleteDownloadedFiles).not.toHaveBeenCalled();
+        const duringPreparation = fileRow.prepareDestroyPermanently.bind(fileRow);
+        jest.spyOn(fileRow, 'prepareDestroyPermanently').mockImplementationOnce(() => {
+            duringPreparation();
+            throw new Error('preparation failed');
+        });
+        const allowed = async () => true;
+        await expect(operator.restoreVerifiedPosts([anchor], false, allowed)).rejects.toThrow('preparation failed');
+        verifyOriginals();
+        const markers = database.get(MM_TABLES.SERVER.SYSTEM);
+        const prepareIntent = markers.prepareCreate.bind(markers);
+        jest.spyOn(markers, 'prepareCreate').mockImplementationOnce((change) => {
+            prepareIntent(change);
+            throw new Error('intent preparation failed');
+        });
+        await expect(operator.restoreVerifiedPosts([anchor], false, allowed)).rejects.toThrow('intent preparation failed');
+        verifyOriginals();
+        expect(await markers.query().fetchIds()).toEqual(['currentUserId']);
+        jest.spyOn(database.adapter, 'batch').mockRejectedValueOnce(new Error('adapter failed'));
+        await expect(operator.restoreVerifiedPosts([anchor], false, allowed)).rejects.toThrow('adapter failed');
+        verifyOriginals();
+        expect(deleteDownloadedFiles).not.toHaveBeenCalled();
+        await checkSavedDatabase(database, async (reopened) => {
+            for (const [index, row] of existing.entries()) {
+                // eslint-disable-next-line no-await-in-loop
+                const saved = await reopened.get(row.table).find(row.id);
+                expect(saved._raw).toEqual(originals[index]);
+            }
+            expect((await reopened.get(POST).find(reply.id))._raw).toMatchObject({message: 'peer reply', root_id: original.id});
+            expect((await reopened.get(DRAFT).find(draft.id))._raw).toMatchObject({message: 'peer draft', root_id: original.id});
+        });
+        jest.spyOn(database.adapter, 'batch').mockImplementationOnce(async () => {
+            await Promise.resolve();
+            const tick = jest.spyOn(process, 'nextTick').mockImplementation(() => undefined);
+            postRow.prepareUpdate((row) => row._setRaw('message', 'pending edit'));
+            tick.mockRestore();
+            throw new Error('delayed failure');
+        });
+        await expect(operator.restoreVerifiedPosts([anchor], false, allowed)).rejects.toThrow('delayed failure');
+        expect(postRow._raw).toMatchObject({type: original.type, user_id: original.user_id, message: 'pending edit'});
+        await expect(operator.restoreVerifiedPosts([anchor], false, allowed)).rejects.toThrow('pending changes');
+        expect(postRow._preparedState).toBe('update');
+        expect(postRow._raw).toMatchObject({message: 'pending edit'});
+        await operator.batchRecords([postRow], 'local edit', true);
+        await operator.restoreVerifiedPosts([anchor], false, allowed);
+        expect(await database.get(POST).find(original.id)).toBe(postRow);
+        expect(postRow._raw).toMatchObject({type: 'account_deleted_root', message: ''});
+        expect(postRow._preparedState).toBeNull();
+        expect(await database.get(FILE).query().fetchIds()).not.toContain(file.id);
+        expect(await database.get(REACTION).query().fetchIds()).not.toContain(reaction.id);
+        expect(jest.mocked(File).mock.calls.map(([path]) => path)).toContain(getLocalFilePathFromFile(operator.serverUrl!, file));
+        await checkSavedDatabase(database, async (reopened) => {
+            expect((await reopened.get(POST).find(original.id))._raw).toEqual(postRow._raw);
+            expect(await reopened.get(FILE).query().fetchIds()).not.toContain(file.id);
+            expect(await reopened.get(REACTION).query().fetchIds()).not.toContain(reaction.id);
+            expect((await reopened.get(POST).find(reply.id))._raw).toMatchObject({message: 'peer reply', root_id: original.id});
+            expect((await reopened.get(DRAFT).find(draft.id))._raw).toMatchObject({message: 'peer draft', root_id: original.id});
+        });
+    });
+
     beforeEach(async () => {
         posts = [
             {

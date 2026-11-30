@@ -58,6 +58,7 @@ type UserProfile = {
     auth_data?: string;
     auth_service: string;
     email: string;
+    mfa_active?: boolean;
     email_verified?: boolean;
     nickname: string;
     first_name: string;

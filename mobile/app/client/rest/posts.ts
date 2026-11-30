@@ -10,6 +10,7 @@ import type ClientBase from './base';
 export interface ClientPostsMix {
     createPost: (post: Post) => Promise<Post>;
     updatePost: (post: Post) => Promise<Post>;
+    getPostsByIds: (ids: string[]) => Promise<Post[]>;
     getPost: (postId: string, groupLabel?: RequestGroupLabel) => Promise<Post>;
     patchPost: (postPatch: Partial<Post> & {id: string}) => Promise<Post>;
     deletePost: (postId: string) => Promise<any>;
@@ -53,6 +54,8 @@ const ClientPosts = <TBase extends Constructor<ClientBase>>(superclass: TBase) =
             {method: 'put', body: post},
         );
     };
+
+    getPostsByIds = async (ids: string[]) => this.doFetch(`${this.getPostsRoute()}/ids`, {method: 'post', body: ids});
 
     getPost = async (postId: string, groupLabel?: RequestGroupLabel) => {
         return this.doFetch(

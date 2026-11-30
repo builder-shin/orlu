@@ -146,6 +146,8 @@ export default class ChannelModel extends Model implements ChannelModelInterface
     @immutableRelation(CATEGORY_CHANNEL, 'channel_id') categoryChannel!: Relation<CategoryChannelModel>;
 
     /** autotranslation : Whether the channel has automatic translation enabled */
+    @field('account_deletion_read_only') accountDeletionReadOnly!: boolean;
+
     @field('autotranslation') autotranslation!: boolean;
 
     toApi = (): Channel => {
@@ -169,6 +171,7 @@ export default class ChannelModel extends Model implements ChannelModelInterface
             shared: this.shared,
             banner_info: this.bannerInfo,
             policy_enforced: this.abacPolicyEnforced,
+            props: {account_deletion_read_only: this.accountDeletionReadOnly},
             autotranslation: this.autotranslation,
         };
     };

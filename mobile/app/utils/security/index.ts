@@ -11,24 +11,23 @@ export async function getCSRFFromCookie(url: string) {
     return cookies.ORLUCSRF?.value;
 }
 
-export async function clearCookies(serverUrl: string, webKit: boolean) {
+export async function clearCookies(serverUrl: string, webKit: boolean, strict = false) {
     try {
         const cookies = await CookieManager.get(serverUrl, webKit);
         const values = Object.values(cookies);
-        values.forEach((cookie: Cookie) => {
-            CookieManager.clearByName(serverUrl, cookie.name, webKit);
-        });
+        await Promise.all(values.map((cookie: Cookie) => CookieManager.clearByName(serverUrl, cookie.name, webKit)));
     } catch (error) {
-        // Nothing to clear
+        if (strict) {
+            throw error;
+        }
     }
 }
 
-export async function clearCookiesForServer(serverUrl: string) {
+export async function clearCookiesForServer(serverUrl: string, strict = false) {
     if (Platform.OS === 'ios') {
-        clearCookies(serverUrl, false);
-        clearCookies(serverUrl, true);
+        await Promise.all([clearCookies(serverUrl, false, strict), clearCookies(serverUrl, true, strict)]);
     } else if (Platform.OS === 'android') {
-        CookieManager.flush();
+        await CookieManager.flush();
     }
 }
 

@@ -7,6 +7,7 @@ import {useIntl} from 'react-intl';
 import {Pressable, StyleSheet} from 'react-native';
 import Animated from 'react-native-reanimated';
 
+import FormattedText from '@components/formatted_text';
 import {ITEM_HEIGHT} from '@components/option_item';
 import {useServerUrl} from '@context/server';
 import {useGalleryItem} from '@hooks/gallery';
@@ -49,8 +50,10 @@ const styles = StyleSheet.create({
 
 const ChannelBookmark = ({
     bookmark, canDeleteBookmarks, canDownloadFiles, canEditBookmarks, enableSecureFilePreview,
-    file, galleryIdentifier, index, onPress, publicLinkEnabled, siteURL,
+    file: observedFile, galleryIdentifier, index, onPress, publicLinkEnabled, siteURL,
 }: Props) => {
+    const unavailable = bookmark.type === 'file' && !bookmark.fileId;
+    const file = unavailable ? undefined : observedFile;
     const managedConfig = useManagedConfig<ManagedConfig>();
     const serverUrl = useServerUrl();
     const intl = useIntl();
@@ -58,16 +61,21 @@ const ChannelBookmark = ({
     const canCopyPublicLink = !enableSecureFilePreview && Boolean((bookmark.type === 'link' || (file?.id && publicLinkEnabled)) && managedConfig.copyAndPasteProtection !== 'true');
 
     const handlePress = useCallback(() => {
+        if (unavailable) {
+            return;
+        }
         if (bookmark.linkUrl) {
             openLink(bookmark.linkUrl, serverUrl, siteURL, intl);
             return;
         }
 
-        onPress?.(index ?? 0);
-    }, [bookmark.linkUrl, index, intl, onPress, serverUrl, siteURL]);
+        if (index !== undefined && index >= 0) {
+            onPress?.(index);
+        }
+    }, [bookmark.linkUrl, index, intl, onPress, serverUrl, siteURL, unavailable]);
 
     const handleLongPress = useCallback(() => {
-        const canShare = !enableSecureFilePreview && (canDownloadFiles || bookmark.type === 'link');
+        const canShare = !unavailable && !enableSecureFilePreview && (canDownloadFiles || bookmark.type === 'link');
         const count = [canCopyPublicLink, canDeleteBookmarks, canShare, canEditBookmarks].
             filter((e) => e).length;
 
@@ -76,7 +84,7 @@ const ChannelBookmark = ({
                 bookmark={bookmark}
                 canCopyPublicLink={canCopyPublicLink}
                 canDeleteBookmarks={canDeleteBookmarks}
-                canDownloadFiles={!enableSecureFilePreview && canDownloadFiles}
+                canDownloadFiles={!unavailable && !enableSecureFilePreview && canDownloadFiles}
                 canEditBookmarks={canEditBookmarks}
                 enableSecureFilePreview={enableSecureFilePreview}
                 file={file}
@@ -85,9 +93,9 @@ const ChannelBookmark = ({
 
         const snapPoints = [1, bottomSheetSnapPoint(count, ITEM_HEIGHT) + TITLE_HEIGHT];
         bottomSheet(renderContent, snapPoints);
-    }, [bookmark, canCopyPublicLink, canDeleteBookmarks, canDownloadFiles, canEditBookmarks, enableSecureFilePreview, file]);
+    }, [bookmark, canCopyPublicLink, canDeleteBookmarks, canDownloadFiles, canEditBookmarks, enableSecureFilePreview, file, unavailable]);
 
-    const {onGestureEvent, ref} = useGalleryItem(galleryIdentifier, index ?? 0, handlePress);
+    const {onGestureEvent, ref} = useGalleryItem(galleryIdentifier, index ?? -1, handlePress);
 
     if (isDocumentFile) {
         return (
@@ -108,7 +116,7 @@ const ChannelBookmark = ({
             <Pressable
                 accessibilityRole='button'
                 style={({pressed}) => [styles.pressable, pressed && {opacity: 0.72}]}
-                onPress={onGestureEvent}
+                onPress={unavailable ? handlePress : onGestureEvent}
                 onLongPress={handleLongPress}
                 testID={`channel_bookmark.${bookmark.id}`}
             >
@@ -116,6 +124,12 @@ const ChannelBookmark = ({
                     bookmark={bookmark}
                     file={file}
                 />
+                {unavailable && (
+                    <FormattedText
+                        id='account_management.deleted_attachment'
+                        defaultMessage='Attachment deleted'
+                    />
+                )}
             </Pressable>
         </Animated.View>
     );

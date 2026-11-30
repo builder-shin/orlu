@@ -4,7 +4,7 @@
 import {MM_TABLES} from '@constants/database';
 
 import type {Model} from '@nozbe/watermelondb';
-import type {IdenticalRecordArgs, RangeOfValueArgs, RecordPair, RetrieveRecordsArgs} from '@typings/database/database';
+import type {DeferModelChange, IdenticalRecordArgs, RangeOfValueArgs, RecordPair, RetrieveRecordsArgs} from '@typings/database/database';
 
 const {CHANNEL, POST, TEAM, USER} = MM_TABLES.SERVER;
 
@@ -91,3 +91,7 @@ export const getUniqueRawsBy = <T extends RawValue>({raws, key}: { raws: T[]; ke
 export const retrieveRecords = <T extends Model>({database, tableName, condition}: RetrieveRecordsArgs) => {
     return database.collections.get<T>(tableName).query(condition).fetch();
 };
+
+export function prepareRemoval<T extends Model>(record: T, defer?: DeferModelChange) {
+    return defer ? defer(record, () => record.prepareDestroyPermanently()) : record.prepareDestroyPermanently();
+}

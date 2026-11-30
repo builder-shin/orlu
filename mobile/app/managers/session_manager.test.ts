@@ -3,14 +3,18 @@
 
 import CookieManager from '@preeternal/react-native-cookie-manager';
 import {AppState, DeviceEventEmitter, Platform} from 'react-native';
+import * as Keychain from 'react-native-keychain';
 
+import {removePushSigningKey} from '@actions/app/global';
 import {attachAuditEventErrorReason} from '@actions/local/ephemeral_mode/audit_queue';
 import {cancelAllSessionNotifications} from '@actions/local/session';
+import {finishRecoveredDeletion} from '@actions/remote/account_deletion';
 import {flushAuditQueue} from '@actions/remote/ephemeral_mode';
 import {logout, scheduleSessionNotification} from '@actions/remote/session';
 import {Events} from '@constants';
 import DatabaseManager from '@database/manager';
-import {getAllServerCredentials, removeServerCredentials} from '@init/credentials';
+import {getAllServerCredentials, getStoredServerToken, removeServerCredentials} from '@init/credentials';
+import * as receiptStore from '@init/deletion_receipts';
 import {determineRouteFromLaunchProps} from '@init/launch';
 import PushNotifications from '@init/push_notifications';
 import EphemeralModeManager from '@managers/ephemeral_mode_manager';
@@ -142,6 +146,50 @@ describe('SessionManager', () => {
             expect(AppState.addEventListener).toHaveBeenCalledWith('blur', expect.any(Function));
             expect(AppState.addEventListener).toHaveBeenCalledWith('focus', expect.any(Function));
         });
+    });
+
+    it.each(['database', 'push key'])('recovers A after credential removal and %s failure while protecting a replacement login', async (failure) => {
+        const original = {serverUrl: mockServerUrl, userId: 'a', requestedAt: 1, receipt: 'A'.repeat(43), tokenHash: 'binding-a', attempts: 1};
+        let payload = JSON.stringify([original]);
+        let credential: string | undefined = 'a';
+        const read = jest.spyOn(Keychain, 'getGenericPassword').mockImplementation(async () => ({password: payload} as Keychain.UserCredentials));
+        const write = jest.spyOn(Keychain, 'setGenericPassword').mockImplementation(async (_name, value) => {
+            payload = value;
+            return {service: 'unit-test'} as Keychain.Result;
+        });
+        const hash = jest.spyOn(receiptStore, 'deletionTokenHash').mockImplementation(async (t) => 'binding-' + t);
+        jest.mocked(getStoredServerToken).mockImplementation(async () => credential);
+        jest.mocked(removeServerCredentials).mockImplementation(async () => {
+            credential = undefined;
+        });
+        const destroy = jest.mocked(DatabaseManager.destroyServerDatabase);
+        destroy.mockResolvedValue(undefined);
+        if (failure === 'database') {
+            destroy.mockRejectedValueOnce(new Error('SQLite I/O failure'));
+        } else {
+            jest.mocked(removePushSigningKey).mockRejectedValueOnce(new Error('push key I/O failure'));
+        }
+        try {
+            await expect(finishRecoveredDeletion(original)).rejects.toThrow('Local session cleanup incomplete');
+            const [pending] = await receiptStore.getActiveDeletionReceipts();
+            expect(pending.cleanup).toBe('pending');
+            expect(credential).toBeUndefined();
+            credential = 'b';
+            expect(await finishRecoveredDeletion(pending)).toBe(false);
+            expect(credential).toBe('b');
+            expect(destroy).toHaveBeenCalledTimes(1);
+            credential = undefined;
+            expect(await finishRecoveredDeletion(pending)).toBe(true);
+            expect((await receiptStore.getActiveDeletionReceipts())[0].cleanup).toBe('done');
+            expect(destroy).toHaveBeenCalledTimes(2);
+            expect(removePushSigningKey).toHaveBeenCalledWith(mockServerUrl, true);
+        } finally {
+            read.mockRestore();
+            write.mockRestore();
+            hash.mockRestore();
+            jest.mocked(removeServerCredentials).mockReset();
+            jest.mocked(getStoredServerToken).mockReset();
+        }
     });
 
     describe('initialization', () => {

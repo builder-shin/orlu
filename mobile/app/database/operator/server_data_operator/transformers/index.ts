@@ -26,7 +26,8 @@ export const prepareBaseRecord = async <T extends Model, R extends RawValue>({
 }: PrepareBaseRecordArgs<T, R>) => {
     if (action === OperationType.UPDATE) {
         const record = value.record!;
-        return record.prepareUpdate(() => fieldsMapper(record));
+        const prepare = () => record.prepareUpdate(() => fieldsMapper(record));
+        return value.defer ? value.defer(record, prepare) : prepare();
     }
 
     return database.collections.get<T>(tableName!).prepareCreate(fieldsMapper);

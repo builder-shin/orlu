@@ -524,6 +524,7 @@ jest.mock('@react-native-clipboard/clipboard', () => ({}));
 jest.mock('@react-native-documents/picker', () => ({}));
 
 jest.mock('@orlu/react-native-network-client', () => ({
+    getSessionAttributesHeader: jest.fn(() => undefined),
     getOrCreateAPIClient: jest.fn((serverUrl: string) => Promise.resolve({client: {
         baseUrl: serverUrl,
         get: (url: string, options?: RequestOptions) => mockApiClient.get(`${serverUrl}${url}`, options),

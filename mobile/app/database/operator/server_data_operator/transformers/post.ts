@@ -48,7 +48,7 @@ export const transformPostRecord = ({action, database, value}: TransformerArgs<P
 
         // When we extract the posts from the threads, we don't get the metadata
         // So, it might not be present in the raw post, so we use the one from the record
-        const metadata = raw.metadata ?? post.metadata;
+        const metadata = raw.type === 'account_deleted_root' ? null : raw.metadata ?? post.metadata;
         post.metadata = metadata && Object.keys(metadata).length ? metadata : null;
 
         // Only a sanitized server response carries an epoch, so a local edit cannot promote a post to

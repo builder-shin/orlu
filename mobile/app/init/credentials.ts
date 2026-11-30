@@ -9,6 +9,8 @@ import {getFullErrorMessage} from '@utils/errors';
 import {logDebug, logWarning} from '@utils/log';
 import {getIOSAppGroupDetails} from '@utils/orlu_managed';
 
+import {RECEIPT_SERVICE} from './deletion_receipts';
+
 // Account value written into the pre-auth secret keychain entry. Must stay in lockstep with
 // ios/Gekidou/Sources/Gekidou/Keychain.swift getPreauthSecret(for:).
 const PREAUTH_SECRET_ACCOUNT = 'preauth_secret';
@@ -86,7 +88,7 @@ const getAllKeychainServerUrls = async (): Promise<string[]> => {
     // Android lists every generic-password alias, which includes our per-server pre-auth aliases
     // and, before the migration runs, the legacy shared empty alias.
     const services = await KeyChain.getAllGenericPasswordServices();
-    return services.filter((service) => service && !service.startsWith(ANDROID_PREAUTH_SERVICE_PREFIX));
+    return services.filter((service) => service && service !== RECEIPT_SERVICE && !service.startsWith(ANDROID_PREAUTH_SERVICE_PREFIX));
 };
 
 export const getAllServerCredentials = async (knownServerUrls?: string[]): Promise<ServerCredential[]> => {
@@ -171,15 +173,29 @@ export const setPreauthSecret = async (serverUrl: string, preauthSecret: string)
     }
 };
 
-export const removeServerCredentials = async (serverUrl: string) => {
-    await KeyChain.resetInternetCredentials({server: serverUrl});
+export const getStoredServerToken = async (serverUrl: string) => {
+    const entry = await KeyChain.getInternetCredentials(serverUrl);
+    if (!entry) {
+        return undefined;
+    }
+    if (!entry.password || entry.password === 'undefined') {
+        throw new Error('Unreadable stored credential');
+    }
+    return entry.password;
+};
+
+export const removeServerCredentials = async (serverUrl: string, strict = false) => {
+    const reset: unknown = await KeyChain.resetInternetCredentials({server: serverUrl});
+    if (strict && reset === false && await getStoredServerToken(serverUrl)) {
+        throw new Error('Server credential removal failed');
+    }
     replaceCachedCredential(serverUrl, null);
 };
 
-export const removePreauthSecret = async (serverUrl: string): Promise<boolean> => {
+export const removePreauthSecret = async (serverUrl: string, strict = false): Promise<boolean> => {
     try {
         const reset = await KeyChain.resetGenericPassword(getPreauthSecretOptions(serverUrl));
-        if (reset === false) {
+        if (reset === false && (!strict || await KeyChain.getGenericPassword(getPreauthSecretOptions(serverUrl)))) {
             return false;
         }
         updateCachedPreauthSecret(serverUrl, undefined);

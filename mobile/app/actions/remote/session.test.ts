@@ -5,14 +5,20 @@ import {createIntl} from 'react-intl';
 import {Alert, DeviceEventEmitter, Platform} from 'react-native';
 
 import {cancelSessionNotification, findSession} from '@actions/local/session';
+import * as deletionApi from '@client/rest/account_deletion';
 import {Events} from '@constants';
 import {GLOBAL_IDENTIFIERS, SYSTEM_IDENTIFIERS} from '@constants/database';
 import DatabaseManager from '@database/manager';
+import * as credentialStore from '@init/credentials';
+import * as receiptStore from '@init/deletion_receipts';
 import NetworkManager from '@managers/network_manager';
+import SessionManager from '@managers/session_manager';
 import WebsocketManager from '@managers/websocket_manager';
+import {getCurrentUserId} from '@queries/servers/system';
 import TestHelper from '@test/test_helper';
 import {logWarning} from '@utils/log';
 
+import {submitAccountDeletion} from './account_deletion';
 import {
     addPushProxyVerificationStateFromLogin,
     forceLogoutIfNecessary,
@@ -44,6 +50,9 @@ const throwFunc = () => {
 };
 
 const mockClient = {
+    getBaseRoute: () => serverUrl,
+    requestHeaders: {Authorization: ''},
+    requestAccountDeletion: jest.fn(),
     login: jest.fn(() => user1),
     setCSRFToken: jest.fn(),
     setClientCredentials: jest.fn(),
@@ -124,6 +133,7 @@ describe('Session Actions', () => {
     beforeAll(() => {
     // @ts-ignore
         NetworkManager.getClient = () => mockClient;
+        NetworkManager.getExistingClient = NetworkManager.getClient;
 
         // @ts-ignore
         WebsocketManager.getClient = () => mockWebsocketClient;
@@ -207,6 +217,57 @@ describe('Session Actions', () => {
             expect(result).toBeDefined();
             expect(result.error).toBeUndefined();
             expect(result.failed).toBe(false);
+        });
+
+        it.each([202, 401])('keeps B after B logs in and A receives a delayed %s', async (code) => {
+            await operator.handleSystem({systems: [{id: SYSTEM_IDENTIFIERS.CURRENT_USER_ID, value: 'account-a'}], prepareRecordsOnly: false});
+            mockClient.requestHeaders.Authorization = 'BEARER first';
+            const selected = jest.spyOn(DatabaseManager, 'getActiveServerUrl').mockResolvedValue(serverUrl);
+            const stored = jest.spyOn(credentialStore, 'getStoredServerToken').mockResolvedValue('first');
+            const credentials = jest.spyOn(credentialStore, 'getServerCredentials').mockResolvedValue({serverUrl, token: 'first', userId: 'first'});
+            const hash = jest.spyOn(receiptStore, 'deletionTokenHash').mockResolvedValue('binding');
+            const receipt = jest.spyOn(receiptStore, 'prepareDeletionReceipt').mockResolvedValue({serverUrl, userId: 'account-a', receipt: 'local-only', requestedAt: 1});
+            const status = {status: 'processing', requested_at: 1} as const;
+            const lookup = jest.spyOn(deletionApi, 'getAnonymousDeletionStatus').mockResolvedValue(status);
+            const logoutAccount = jest.spyOn(SessionManager, 'logoutDeletedAccount');
+            let finish!: () => void;
+            let started!: () => void;
+            const sent = new Promise<void>((resolve) => {
+                started = resolve;
+            });
+            mockClient.requestAccountDeletion.mockImplementationOnce(() => new Promise((resolve, reject) => {
+                finish = () => (code === 202 ? resolve(status) : reject(Object.assign(new Error('expired'), {status_code: 401})));
+                started();
+            }));
+            try {
+                const firstRequest = submitAccountDeletion(serverUrl, 'account-a', 'sample', '');
+                await sent;
+                mockClient.login.mockImplementationOnce(() => {
+                    mockClient.requestHeaders.Authorization = 'BEARER second';
+                    stored.mockResolvedValue('second');
+                    credentials.mockResolvedValue({serverUrl, token: 'second', userId: 'second'});
+                    return user1;
+                });
+                const signedIn = await login(serverUrl, {config: {DiagnosticId: 'diagnosticid'}} as LoginArgs);
+                expect(signedIn.failed).toBe(false);
+                const currentDatabase = DatabaseManager.serverDatabases[serverUrl]!.database;
+                expect(await getCurrentUserId(currentDatabase)).toBe(user1.id);
+                finish();
+                expect(await firstRequest).toBe('previousAccount');
+                expect(DatabaseManager.serverDatabases[serverUrl]?.database).toBe(currentDatabase);
+                expect(await getCurrentUserId(currentDatabase)).toBe(user1.id);
+                expect((await credentialStore.getServerCredentials(serverUrl))?.token).toBe('second');
+                expect(logoutAccount).not.toHaveBeenCalled();
+            } finally {
+                mockClient.requestHeaders.Authorization = '';
+                selected.mockRestore();
+                stored.mockRestore();
+                credentials.mockRestore();
+                hash.mockRestore();
+                receipt.mockRestore();
+                lookup.mockRestore();
+                logoutAccount.mockRestore();
+            }
         });
 
         it('login - handle throw on login request', async () => {

@@ -23,6 +23,7 @@ export type ClientHeaders = Record<string, string>;
 export type RequestOptions = {
     headers?: ClientHeaders;
     body?: Record<string, unknown> | string;
+    isolated?: boolean;
     timeoutInterval?: number;
     retryPolicyConfiguration?: RetryPolicyConfiguration;
 };

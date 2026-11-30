@@ -1,6 +1,8 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
+import {Q} from '@nozbe/watermelondb';
+
 import {Tutorial} from '@constants';
 import {GLOBAL_IDENTIFIERS, MM_TABLES} from '@constants/database';
 import DatabaseManager from '@database/manager';
@@ -124,15 +126,19 @@ export const storePushSigningKey = async (serverUrl: string, key: string) => {
     return storeGlobal(`${GLOBAL_IDENTIFIERS.PUSH_SIGNING_KEY}${serverUrl}`, key, false);
 };
 
-export const removePushSigningKey = async (serverUrl: string) => {
+export const removePushSigningKey = async (serverUrl: string, strict = false) => {
     try {
         const {database} = DatabaseManager.getAppDatabaseAndOperator();
-        const record = await database.get<GlobalModel>(GLOBAL).find(`${GLOBAL_IDENTIFIERS.PUSH_SIGNING_KEY}${serverUrl}`);
         await database.write(async () => {
-            await record.destroyPermanently();
+            const records = await database.get<GlobalModel>(GLOBAL).query(Q.where('id', GLOBAL_IDENTIFIERS.PUSH_SIGNING_KEY + serverUrl)).fetch();
+            if (records.length) {
+                await database.batch(records.map((record) => record.prepareDestroyPermanently()));
+            }
         });
-    } catch {
-        // no cached signing key to remove
+    } catch (error) {
+        if (strict) {
+            throw error;
+        }
     }
     return {};
 };

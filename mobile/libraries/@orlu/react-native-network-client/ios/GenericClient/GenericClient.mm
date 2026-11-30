@@ -67,6 +67,9 @@ RCT_EXPORT_METHOD(methodDelete:(NSString *)url withOptions:(NSDictionary *)optio
     NSMutableDictionary *dict = [[NSMutableDictionary alloc] init];
     dict[@"headers"] = options.headers();
     dict[@"body"] = options.body();
+    if (options.isolated().has_value()) {
+        dict[@"isolated"] = @(options.isolated().value());
+    }
     if (options.timeoutInterval().has_value()) {
         dict[@"timeoutInterval"] = @(options.timeoutInterval().value());
     }

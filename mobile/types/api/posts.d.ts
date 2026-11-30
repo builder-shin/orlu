@@ -6,6 +6,7 @@ type PostTypesUserCreatable =
     | 'burn_on_read';
 
 type PostType = PostTypesUserCreatable
+    | 'account_deleted_root'
     | 'system_add_remove'
     | 'system_add_to_channel'
     | 'system_add_to_team'

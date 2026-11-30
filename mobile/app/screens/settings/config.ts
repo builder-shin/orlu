@@ -3,6 +3,7 @@
 
 import {defineMessages, type IntlShape} from 'react-intl';
 
+import accountMessages from '@screens/settings/account_management/messages';
 import {typography} from '@utils/typography';
 
 import type {CompassIconName} from '@components/compass_icon';
@@ -84,6 +85,7 @@ const messages = defineMessages({
 });
 
 export const SettingOptionConfig: Record<string, SettingConfigDetails> = {
+    account_management: {...accountMessages.title, icon: 'account-outline'},
     notification: {
         defaultMessage: messages.notifications.defaultMessage,
         id: messages.notifications.id,

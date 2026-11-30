@@ -155,16 +155,19 @@ import React
         let databaseDirOrFile = shouldRemoveDirectory ? appGroupDatabaseDir : databaseFile
         let fileManager = FileManager.default
         
-        let walFile = "\(databaseFile)-wal"
-        if !shouldRemoveDirectory && fileManager.fileExists(atPath: walFile) {
-            try? fileManager.removeItem(atPath: walFile)
+        if !shouldRemoveDirectory {
+            for path in [databaseFile, databaseFile + "-wal", databaseFile + "-shm", databaseFile + "-journal"] {
+                do {
+                    try fileManager.removeItem(atPath: path)
+                } catch let error as NSError where error.domain == NSCocoaErrorDomain && error.code == NSFileNoSuchFileError {
+                    continue
+                } catch {
+                    return ["error": error.localizedDescription, "success": false]
+                }
+            }
+            return ["error": "", "success": true]
         }
-        
-        let shmFile = "\(databaseFile)-shm"
-        if !shouldRemoveDirectory && fileManager.fileExists(atPath: shmFile) {
-            try? fileManager.removeItem(atPath: shmFile)
-        }
-        
+
         do {
             try fileManager.removeItem(atPath: databaseDirOrFile)
             return [

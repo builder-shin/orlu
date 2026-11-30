@@ -14,11 +14,13 @@ import {PostTypes} from '@constants/post';
 import {getDefaultThemeByAppearance} from '@context/theme';
 import DatabaseManager from '@database/manager';
 import {getActiveServerUrl, getServerCredentials} from '@init/credentials';
+import {getActiveDeletionReceipts} from '@init/deletion_receipts';
 import PerformanceMetricsManager from '@managers/performance_metrics_manager';
 import {getLastViewedChannelIdAndServer, getLastViewedTeamIdAndServer, getLastViewedThreadIdAndServer, getOnboardingViewed} from '@queries/app/global';
 import {getActiveServer, getAllServers, getServer} from '@queries/app/servers';
 import {queryPostsByType} from '@queries/servers/post';
 import {getThemeForCurrentTeam} from '@queries/servers/preference';
+import {getCurrentUserId} from '@queries/servers/system';
 import {queryMyTeams} from '@queries/servers/team';
 import {getExpoRouterPath} from '@screens/navigation';
 import EphemeralStore from '@store/ephemeral_store';
@@ -189,6 +191,15 @@ export async function determineRouteFromLaunchProps(props: LaunchProps): Promise
         if (credentials) {
             try {
                 const {database} = DatabaseManager.getServerDatabaseAndOperator(props.serverUrl);
+                if (props.coldStart && props.launchType === Launch.Normal) {
+                    const records = await getActiveDeletionReceipts();
+                    if (records.some((r) => r.serverUrl === props.serverUrl)) {
+                        const currentId = await getCurrentUserId(database);
+                        if (records.some((r) => r.serverUrl === props.serverUrl && r.userId === currentId)) {
+                            return {route: '/(modals)/(settings)/deletion_status', params: {}};
+                        }
+                    }
+                }
                 const theme = await getThemeForCurrentTeam(database);
                 EphemeralStore.setTheme(theme || getDefaultThemeByAppearance());
             } catch {
@@ -196,6 +207,16 @@ export async function determineRouteFromLaunchProps(props: LaunchProps): Promise
             }
 
             return determineAuthenticatedRoute(props);
+        }
+    }
+
+    if (props.launchType === Launch.Normal) {
+        try {
+            if ((await getActiveDeletionReceipts()).length) {
+                return {route: '/(unauthenticated)/deletion_status', params: {}};
+            }
+        } catch {
+            // A locked keychain must not prevent sign-in.
         }
     }
 

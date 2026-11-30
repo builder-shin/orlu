@@ -5,12 +5,14 @@ import {Database, Model, Q} from '@nozbe/watermelondb';
 import {DeviceEventEmitter} from 'react-native';
 
 import {Events} from '@constants';
-import {OperationType} from '@constants/database';
+import {MM_TABLES, OperationType} from '@constants/database';
 import {
     getRangeOfValues,
     getValidRecordsForUpdate,
+    prepareRemoval,
     retrieveRecords,
 } from '@database/operator/utils/general';
+import {getErasedPostIds, queryUnavailablePosts, unavailablePostPrefix} from '@queries/servers/system';
 import {isDatabaseCorruptionError} from '@utils/database_errors';
 import {logWarning} from '@utils/log';
 
@@ -27,7 +29,7 @@ export interface BaseDataOperatorType {
     handleRecords: <T extends Model, R extends RawValue>({buildKeyRecordBy, fieldName, transformer, createOrUpdateRawValues, deleteRawValues, tableName, prepareRecordsOnly}: HandleRecordsArgs<T, R>, description: string) => Promise<Model[]>;
     processRecords: <T extends Model, R extends RawValue>({createOrUpdateRawValues, deleteRawValues, tableName, buildKeyRecordBy, fieldName}: ProcessRecordsArgs<R>) => Promise<ProcessRecordResults<T, R>>;
     batchRecords: (models: Model[], description: string, propagateError?: boolean) => Promise<void>;
-    prepareRecords: <T extends Model, R extends RawValue>({tableName, createRaws, deleteRaws, updateRaws, transformer}: OperationArgs<T, R>) => Promise<Model[]>;
+    prepareRecords: <T extends Model, R extends RawValue>({tableName, createRaws, deleteRaws, updateRaws, transformer, defer}: OperationArgs<T, R>) => Promise<Model[]>;
 }
 
 export default class BaseDataOperator {
@@ -131,7 +133,7 @@ export default class BaseDataOperator {
      * @param {(TransformerArgs) => Promise<T extends Model>;} transformer
      * @returns {Promise<T extends Model[]>}
      */
-    prepareRecords = async <T extends Model, R extends RawValue>({tableName, createRaws, deleteRaws, updateRaws, transformer}: OperationArgs<T, R>): Promise<T[]> => {
+    prepareRecords = async <T extends Model, R extends RawValue>({tableName, createRaws, deleteRaws, updateRaws, transformer, defer}: OperationArgs<T, R>): Promise<T[]> => {
         if (!this.database) {
             logWarning('Database not defined in prepareRecords');
             return [];
@@ -162,7 +164,7 @@ export default class BaseDataOperator {
                     return transformer({
                         database: this.database,
                         tableName,
-                        value: updateRecord,
+                        value: defer ? {...updateRecord, defer} : updateRecord,
                         action: OperationType.UPDATE,
                     });
                 },
@@ -175,7 +177,7 @@ export default class BaseDataOperator {
 
         if (deleteRaws?.length) {
             deleteRaws.forEach((deleteRecord) => {
-                results.push(deleteRecord.prepareDestroyPermanently());
+                results.push(prepareRemoval(deleteRecord, defer));
             });
         }
 
@@ -192,7 +194,31 @@ export default class BaseDataOperator {
         try {
             if (models.length > 0) {
                 await this.database.write(async (writer) => {
-                    await writer.batch(...models);
+                    // A timeline/upload can prepare a batch before an account purge wins this writer.
+                    const {POST, FILE, REACTION} = MM_TABLES.SERVER;
+                    const postId = (m: Model) => {
+                        if (m.table === POST) {
+                            return m.id;
+                        }
+                        if (m.table === FILE || m.table === REACTION) {
+                            return (m as Model & {postId: string}).postId;
+                        }
+                        return '';
+                    };
+                    const ids = [...new Set(models.map(postId).filter(Boolean))];
+                    let accepted = models;
+                    if (ids.length) {
+                        const [erased, hidden] = await Promise.all([getErasedPostIds(this.database, ids), queryUnavailablePosts(this.database, ids).fetch()]);
+
+                        for (const row of hidden) {
+                            const id = row.id.slice(unavailablePostPrefix.length);
+                            erased.add(id);
+                        }
+                        accepted = models.filter((m) => !erased.has(postId(m)));
+                    }
+                    if (accepted.length) {
+                        await writer.batch(...accepted);
+                    }
                 }, description);
             }
         } catch (e) {
@@ -221,7 +247,7 @@ export default class BaseDataOperator {
      * @param {string} handleRecordsArgs.tableName
      * @returns {Promise<Model[]>}
      */
-    async handleRecords<T extends Model, R extends RawValue>({buildKeyRecordBy, fieldName, transformer, createOrUpdateRawValues, deleteRawValues = [], tableName, prepareRecordsOnly = true, shouldUpdate}: HandleRecordsArgs<T, R>, description: string): Promise<T[]> {
+    async handleRecords<T extends Model, R extends RawValue>({buildKeyRecordBy, fieldName, transformer, createOrUpdateRawValues, deleteRawValues = [], tableName, prepareRecordsOnly = true, shouldUpdate, defer}: HandleRecordsArgs<T, R>, description: string): Promise<T[]> {
         if (!createOrUpdateRawValues.length && !deleteRawValues.length) {
             logWarning(
                 `An empty "rawValues" array has been passed to the handleRecords method for tableName ${tableName}`,
@@ -245,6 +271,7 @@ export default class BaseDataOperator {
             updateRaws,
             deleteRaws,
             transformer,
+            defer,
         });
 
         if (!prepareRecordsOnly && models?.length) {

@@ -30,6 +30,7 @@ import {handleFirstConnect, handleReconnect} from './index';
 jest.mock('@actions/local/channel');
 jest.mock('@actions/local/ephemeral_mode/cleanup');
 jest.mock('@actions/local/systems');
+jest.mock('@actions/remote/account_deletion_cache');
 jest.mock('@actions/remote/channel');
 jest.mock('@actions/remote/ephemeral_mode');
 jest.mock('@actions/remote/entry/common');

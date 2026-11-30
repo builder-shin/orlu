@@ -322,6 +322,12 @@ export async function handlePostDeleted(serverUrl: string, msg: WebSocketMessage
 
         const post: Post = JSON.parse(msg.data.post);
 
+        // Account erasure sends a content-free tombstone. Keep local drafts/thread references intact.
+        if (!post.user_id && post.delete_at > 0) {
+            await operator.handlePosts({posts: [post], order: [], actionType: ActionType.POSTS.RECEIVED_SINCE, skipPostsInChannel: true});
+            return;
+        }
+
         const oldPost = await getPostById(database, post.id);
         if (!oldPost) {
             EphemeralStore.addRemovingPost(serverUrl, post.id);

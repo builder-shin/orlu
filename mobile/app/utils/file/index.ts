@@ -9,7 +9,6 @@ import {Alert, Linking, Platform} from 'react-native';
 import Permissions, {PERMISSIONS} from 'react-native-permissions';
 
 import {Files, ServerErrors} from '@constants';
-import {getFullErrorMessage} from '@utils/errors';
 import {generateId} from '@utils/general';
 import keyMirror from '@utils/key_mirror';
 import {logDebug, logError} from '@utils/log';
@@ -148,60 +147,114 @@ function populateMaps() {
     });
 }
 
-export function deleteFileCache(serverUrl: string) {
+export function deleteFileCache(serverUrl: string, strict = false) {
     const serverDir = urlSafeBase64Encode(serverUrl);
-    return deleteFileCacheByDir(serverDir);
+    return deleteFileCacheByDir(serverDir, strict);
 }
 
-export function deleteFileCacheByDir(dir: string) {
+export function deleteFileCacheByDir(dir: string, strict = false) {
     if (Platform.OS === 'ios') {
         const appGroupCacheDir = `${getIOSAppGroupDetails().appGroupSharedDirectory}/Library/Caches/${dir}`;
-        deleteFilesInDir(appGroupCacheDir);
+        deleteFilesInDir(appGroupCacheDir, strict);
     }
 
     const cacheDir = `${Paths.cache.uri}/${dir}`;
-    deleteFilesInDir(cacheDir);
+    deleteFilesInDir(cacheDir, strict);
 
     return true;
 }
 
-/**
- * Per-file eviction, for when the server confirms a denial: the FileModel rows are destroyed, but the
- * downloaded bytes would stay readable on disk. Each file is looked for both where its row says it
- * was saved and where downloads land by default, because opening a document never records its path.
- * Failures are swallowed: a file that cannot be removed must not stop the denial being recorded.
- */
-export function deleteDownloadedFiles(serverUrl: string | undefined, files: FileModel[]) {
-    for (const f of files) {
-        const paths = new Set<string>();
-        if (f.localPath) {
+const downloadedFileDirectory = (serverUrl: string) => `${Paths.cache.uri}${urlSafeBase64Encode(serverUrl)}/Files/`;
+
+// Downloads use a single filename with the sanitized file ID as the stem or final suffix.
+// A recorded localPath can also point at a picked photo or a user-owned copy.
+function matchesDownloadName(name: string, fileId: string) {
+    const id = fileId.replace(/[^0-9a-z]/g, '');
+    const dot = name.lastIndexOf('.');
+    const stem = dot < 0 ? name : name.slice(0, dot);
+    return Boolean(id) && !/[/\\\u0000-\u001f]|%(?:2f|5c|00|25)/i.test(name) &&
+        (stem === id || stem.endsWith('-' + id));
+}
+
+export function getDownloadedFileNames(serverUrl: string, file: FileModel) {
+    const root = downloadedFileDirectory(serverUrl);
+    const names = new Set<string>();
+
+    // Both native downloaders receive a filesystem path. Percent signs in the generated name are literal.
+    const generated = getLocalFilePathFromFile(serverUrl, file).slice(root.length);
+    if (matchesDownloadName(generated, file.id)) {
+        names.add(generated);
+    }
+    if (file.localPath) {
+        // iOS returns URL.absoluteString; Android returns the original native path.
+        const path = pathWithPrefix('file://', file.localPath);
+        if (path.startsWith(root)) {
+            const leaf = path.slice(root.length);
             try {
-                paths.add(decodeURIComponent(f.localPath));
+                const name = file.localPath.startsWith('file://') ? decodeURIComponent(leaf) : leaf;
+                if (matchesDownloadName(name, file.id)) {
+                    names.add(name);
+                }
             } catch {
-                paths.add(f.localPath);
+                // Invalid URI. The generated download name still applies.
             }
         }
-        if (serverUrl) {
-            paths.add(getLocalFilePathFromFile(serverUrl, f));
-        }
+    }
+    return [...names];
+}
 
-        for (const path of paths) {
+export function evictDownloadedFile(serverUrl: string, fileId: string, name: string) {
+    if (!matchesDownloadName(name, fileId)) {
+        throw new Error('Invalid cached attachment name');
+    }
+    const file = new File(downloadedFileDirectory(serverUrl) + encodeURIComponent(name));
+    if (file.exists) {
+        file.delete();
+    } else if (!absentFromParent(file)) {
+        throw new Error('Cached attachment is inaccessible');
+    }
+}
+
+export function deleteDownloadedFiles(serverUrl: string | undefined, files: FileModel[]) {
+    if (!serverUrl) {
+        return;
+    }
+    for (const file of files) {
+        for (const name of getDownloadedFileNames(serverUrl, file)) {
             try {
-                const file = new File(pathWithPrefix('file://', path));
-                if (file.exists) {
-                    file.delete();
-                }
-            } catch (error) {
-                logDebug('deleteDownloadedFiles: could not remove a cached file', getFullErrorMessage(error));
+                evictDownloadedFile(serverUrl, file.id, name);
+            } catch {
+                logDebug('deleteDownloadedFiles: could not remove a cached file');
             }
         }
     }
 }
 
-function deleteFilesInDir(directory: string) {
+// Expo checks write access before reporting absence for paths outside its own cache (iOS app group).
+// Confirm a missing child from an accessible parent's listing. An existing inaccessible child must retry.
+function absentFromParent(entry: Directory | File): boolean {
+    const parent = entry.parentDirectory;
+    if (!parent || parent.uri === entry.uri) {
+        return false;
+    }
+    if (parent.exists) {
+        return !parent.list().some((child) => child.name === entry.name);
+    }
+    return absentFromParent(parent);
+}
+
+function deleteFilesInDir(directory: string, strict = false) {
     if (directory) {
         const dir = new Directory(directory);
-        if (dir.exists) {
+        if (strict) {
+            try {
+                dir.delete();
+            } catch (error) {
+                if (!isAbsentPath(error) && !absentFromParent(dir)) {
+                    throw error;
+                }
+            }
+        } else if (dir.exists) {
             dir.delete();
         }
     }
@@ -639,6 +692,19 @@ export const getAllFilesInCachesDirectory = (serverUrl: string) => {
 export const pathWithPrefix = (prefix: string, path: string) => {
     const p = path.startsWith(prefix) ? '' : prefix;
     return `${p}${path}`;
+};
+
+const isAbsentPath = (error: unknown) => error instanceof Error && /does not exist(?:$|\s)|ENOENT\b/.test(error.message);
+
+export const deleteDatabaseFileIfPresent = (path: string) => {
+    const file = new File(pathWithPrefix('file://', path));
+    try {
+        file.delete();
+    } catch (error) {
+        if (!isAbsentPath(error) || !absentFromParent(file)) {
+            throw error;
+        }
+    }
 };
 
 export const deleteFile = (path: string) => {

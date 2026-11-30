@@ -11,15 +11,16 @@ import {
     transformRoleRecord,
     transformSystemRecord,
 } from '@database/operator/server_data_operator/transformers/general';
-import {getUniqueRawsBy} from '@database/operator/utils/general';
+import {getUniqueRawsBy, prepareRemoval} from '@database/operator/utils/general';
 import {sanitizeReactions} from '@database/operator/utils/reaction';
 import {queryCustomEmojisByName} from '@queries/servers/custom_emoji';
+import {getErasedPostIds} from '@queries/servers/system';
 import {logWarning} from '@utils/log';
 
 import {transformReactionRecord} from '../transformers/reaction';
 
 import type {Model} from '@nozbe/watermelondb';
-import type {HandleConfigArgs, HandleCustomEmojiArgs, HandleFilesArgs, HandleReactionsArgs, HandleRoleArgs, HandleSystemArgs, OperationArgs} from '@typings/database/database';
+import type {DeferModelChange, HandleConfigArgs, HandleCustomEmojiArgs, HandleFilesArgs, HandleReactionsArgs, HandleRoleArgs, HandleSystemArgs, OperationArgs} from '@typings/database/database';
 import type CustomEmojiModel from '@typings/database/models/servers/custom_emoji';
 import type FileModel from '@typings/database/models/servers/file';
 import type ReactionModel from '@typings/database/models/servers/reaction';
@@ -50,7 +51,7 @@ export default class ServerDataOperatorBase extends BaseDataOperator {
         }, 'handleRole') as Promise<RoleModel[]>;
     };
 
-    handleCustomEmojis = async ({emojis, prepareRecordsOnly = true}: HandleCustomEmojiArgs) => {
+    handleCustomEmojis = async ({emojis, prepareRecordsOnly = true}: HandleCustomEmojiArgs, defer?: DeferModelChange) => {
         if (!emojis?.length) {
             logWarning(
                 'An empty or undefined "emojis" array has been passed to the handleCustomEmojis',
@@ -75,6 +76,7 @@ export default class ServerDataOperatorBase extends BaseDataOperator {
             createOrUpdateRawValues: getUniqueRawsBy({raws: emojis, key: 'name'}),
             deleteRawValues,
             tableName: CUSTOM_EMOJI,
+            defer,
         }, 'handleCustomEmojis') as Promise<CustomEmojiModel[]>;
     };
 
@@ -121,7 +123,7 @@ export default class ServerDataOperatorBase extends BaseDataOperator {
      * @param {boolean} handleReactions.skipSync
      * @returns {Promise<Array<(ReactionModel | CustomEmojiModel)>>}
      */
-    handleReactions = async ({postsReactions, prepareRecordsOnly, skipSync}: HandleReactionsArgs): Promise<ReactionModel[]> => {
+    handleReactions = async ({postsReactions, prepareRecordsOnly, skipSync}: HandleReactionsArgs, defer?: DeferModelChange): Promise<ReactionModel[]> => {
         const batchRecords: ReactionModel[] = [];
 
         if (!postsReactions?.length) {
@@ -154,7 +156,7 @@ export default class ServerDataOperatorBase extends BaseDataOperator {
             }
 
             if (deleteReactions?.length && !skipSync) {
-                deleteReactions.forEach((outCast) => outCast.prepareDestroyPermanently());
+                deleteReactions.forEach((outCast) => prepareRemoval(outCast, defer));
                 batchRecords.push(...deleteReactions);
             }
         }
@@ -177,7 +179,7 @@ export default class ServerDataOperatorBase extends BaseDataOperator {
      * @param {boolean} handleFiles.prepareRecordsOnly
      * @returns {Promise<FileModel[]>}
      */
-    handleFiles = async ({files, prepareRecordsOnly}: HandleFilesArgs): Promise<FileModel[]> => {
+    handleFiles = async ({files, prepareRecordsOnly}: HandleFilesArgs, defer?: DeferModelChange): Promise<FileModel[]> => {
         if (!files?.length) {
             logWarning(
                 'An empty or undefined "files" array has been passed to the handleFiles method',
@@ -185,7 +187,8 @@ export default class ServerDataOperatorBase extends BaseDataOperator {
             return [];
         }
 
-        const raws = files.reduce<{createOrUpdateFiles: FileInfo[]; deleteFiles: FileInfo[]}>((res, f) => {
+        const erased = await getErasedPostIds(this.database, files.flatMap((f) => (f.post_id ? [f.post_id] : [])));
+        const raws = files.filter((f) => f.delete_at || !f.post_id || !erased.has(f.post_id)).reduce<{createOrUpdateFiles: FileInfo[]; deleteFiles: FileInfo[]}>((res, f) => {
             if (f.delete_at) {
                 res.deleteFiles.push(f);
             } else {
@@ -207,6 +210,7 @@ export default class ServerDataOperatorBase extends BaseDataOperator {
             createRaws: processedFiles.createRaws,
             updateRaws: processedFiles.updateRaws,
             deleteRaws: processedFiles.deleteRaws,
+            defer,
             transformer: transformFileRecord,
             tableName: FILE,
         });

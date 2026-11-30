@@ -4,7 +4,10 @@
 import {Platform} from 'react-native';
 import * as KeyChain from 'react-native-keychain';
 
+import DatabaseManager from '@database/manager';
+
 import {
+    getActiveServerUrl,
     LEGACY_PREAUTH_SECRET_ACCOUNT,
     getAllServerCredentials,
     getLegacyPreauthSecret,
@@ -17,6 +20,7 @@ import {
     removePreauthSecret,
     clearCachedServerCredentials,
 } from './credentials';
+import {RECEIPT_SERVICE} from './deletion_receipts';
 
 jest.mock('react-native-keychain', () => ({
     SECURITY_LEVEL: {
@@ -298,6 +302,14 @@ describe('credentials', () => {
 
             await expect(getPreauthSecret(mockServerUrl)).resolves.toBeUndefined();
         });
+    });
+
+    it('keeps credentials on a failed native reset and treats a verified absent entry as cleared', async () => {
+        jest.mocked(KeyChain.resetInternetCredentials).mockResolvedValue(false as never);
+        jest.mocked(KeyChain.getInternetCredentials).mockResolvedValueOnce({password: 'existing'} as KeyChain.UserCredentials);
+        await expect(removeServerCredentials('test', true)).rejects.toThrow('removal failed');
+        jest.mocked(KeyChain.getInternetCredentials).mockResolvedValueOnce(false);
+        await expect(removeServerCredentials('test', true)).resolves.toBeUndefined();
     });
 
     describe('getServerCredentials', () => {
@@ -754,4 +766,16 @@ describe('credentials', () => {
             await expect(getServerCredentials(mockServerUrl)).resolves.toMatchObject({preauthSecret: undefined});
         });
     });
+});
+
+it('does not pick the Android receipt vault as a server after the last logout', async () => {
+    const os = Platform.OS;
+    Platform.OS = 'android';
+    try {
+        jest.mocked(DatabaseManager.getActiveServerUrl).mockResolvedValueOnce(undefined);
+        jest.mocked(KeyChain.getAllGenericPasswordServices).mockResolvedValueOnce([RECEIPT_SERVICE]);
+        expect(await getActiveServerUrl()).toBeUndefined();
+    } finally {
+        Platform.OS = os;
+    }
 });

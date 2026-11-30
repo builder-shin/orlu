@@ -290,6 +290,12 @@ describe('session actions', () => {
             expect(deleteFileCacheByDir).toHaveBeenCalledWith('mmPasteInput');
             expect(deleteFileCacheByDir).toHaveBeenCalledWith('thumbnails');
         });
+        it('reports strict signing-key failure so deletion cleanup stays pending', async () => {
+            jest.mocked(removePushSigningKey).mockRejectedValueOnce(new Error('SQLite I/O'));
+            const result = await terminateSession(mockServerUrl, true, true);
+            expect(result.error?.some((err) => err.operation === 'removePushSigningKey')).toBe(true);
+            expect(removePushSigningKey).toHaveBeenCalledWith(mockServerUrl, true);
+        });
 
         it('should call deleteServerDatabase when removeServer=false', async () => {
             await terminateSession(mockServerUrl, false);

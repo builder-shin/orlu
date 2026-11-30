@@ -9,6 +9,7 @@ import {addPostAcknowledgement, removePost, removePostAcknowledgement, storePost
 import {addRecentReaction} from '@actions/local/reactions';
 import {captureRedactionEpoch, getRequiredRedactionEpoch, isRedactionEnforced} from '@actions/local/redaction';
 import {createThreadFromNewPost} from '@actions/local/thread';
+import {reconcileDeletionCache} from '@actions/remote/account_deletion_cache';
 import {fetchChannelStats} from '@actions/remote/channel';
 import {ActionType, General, Post, ServerErrors} from '@constants';
 import DatabaseManager from '@database/manager';
@@ -369,6 +370,9 @@ export async function fetchPostsForChannel(serverUrl: string, channelId: string,
         }
         let authors: UserProfile[] = [];
         if (data.posts?.length && data.order?.length) {
+            // A channel reopening can regain view access without a websocket reconnection. Recheck
+            // only previously unavailable IDs; never treat a delayed ordinary page as permission proof.
+            await reconcileDeletionCache(serverUrl, undefined, data.posts.map((post) => post.id));
             if (!skipAuthors) {
                 const {authors: fetchedAuthors} = await fetchPostAuthors(serverUrl, data.posts, true, groupLabel);
                 authors = fetchedAuthors || [];

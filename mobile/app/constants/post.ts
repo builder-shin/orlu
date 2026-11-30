@@ -4,6 +4,7 @@
 import {toMilliseconds} from '@utils/datetime';
 
 export const PostTypes = {
+    ACCOUNT_DELETED_ROOT: 'account_deleted_root',
     CHANNEL_DELETED: 'system_channel_deleted',
     CHANNEL_UNARCHIVED: 'system_channel_restored',
     DISPLAYNAME_CHANGE: 'system_displayname_change',

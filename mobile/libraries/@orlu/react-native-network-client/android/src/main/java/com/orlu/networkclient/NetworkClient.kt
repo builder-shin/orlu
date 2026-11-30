@@ -38,6 +38,7 @@ import java.security.MessageDigest
 import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
+import java.util.concurrent.TimeUnit
 import java.util.Collections
 import java.util.Locale
 import javax.net.ssl.HttpsURLConnection
@@ -235,7 +236,19 @@ internal class NetworkClient(private val context: Context, private val baseUrl: 
             requestRetryInterceptors[request] = retryInterceptor
         }
 
-        val call = okHttpClient.newCall(request)
+        val client = if (baseUrl == null && options?.hasKey("isolated") == true && options.getBoolean("isolated")) {
+            okHttpClient.newBuilder()
+                .cookieJar(CookieJar.NO_COOKIES)
+                .cache(null)
+                .followRedirects(false)
+                .followSslRedirects(false)
+                .retryOnConnectionFailure(false)
+                .callTimeout(if (options.hasKey("timeoutInterval")) options.getDouble("timeoutInterval").toLong() else 15000L, TimeUnit.MILLISECONDS)
+                .build()
+        } else {
+            okHttpClient
+        }
+        val call = client.newCall(request)
         call.enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {
                 metricsEventFactory?.removeMetadata(call)

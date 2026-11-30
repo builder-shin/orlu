@@ -45,7 +45,7 @@ import {
 } from './table_schemas';
 
 export const serverSchema: AppSchema = appSchema({
-    version: 25,
+    version: 26,
     tables: [
         CategorySchema,
         CategoryChannelSchema,

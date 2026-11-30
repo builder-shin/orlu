@@ -3,6 +3,7 @@
 
 import TestHelper from '@test/test_helper';
 
+import * as deletion from './account_deletion';
 import {PER_PAGE_DEFAULT} from './constants';
 
 import type ClientBase from './base';
@@ -14,6 +15,26 @@ describe('ClientUsers', () => {
     beforeAll(() => {
         client = TestHelper.createClient();
         client.doFetch = jest.fn();
+    });
+
+    test('checks the selected URL and sends only the verified bearer on isolated identity and admission requests', async () => {
+        const verify = jest.spyOn(deletion, 'getIsolatedAccountId').mockResolvedValue('a');
+        const submit = jest.spyOn(deletion, 'fetchDeletionStatus').mockResolvedValue({status: 'pending', requested_at: 1});
+        const headers = jest.spyOn(client, 'getRequestHeaders').mockReturnValue({cookie: 'session=fixture', authorization: 'old', 'Accept-Language': 'ko'});
+        try {
+            await client.verifyAccountDeletionUser('BEARER verified');
+            await client.requestAccountDeletion('test', '', 'sample', 'BEARER verified');
+            const me = client.getBaseRoute() + client.getUserRoute('me');
+            const expected = expect.objectContaining({Authorization: 'BEARER verified', 'Accept-Language': 'ko'});
+            expect(verify).toHaveBeenCalledWith(me, expected);
+            expect(submit).toHaveBeenCalledWith(me + '/deletion', {password: 'test', receipt: 'sample'}, expected);
+            expect(Object.keys(verify.mock.calls[0][1])).not.toEqual(expect.arrayContaining(['cookie']));
+            expect(verify.mock.calls[0][1]).toEqual(submit.mock.calls[0][2]);
+        } finally {
+            headers.mockRestore();
+            verify.mockRestore();
+            submit.mockRestore();
+        }
     });
 
     test('createUser', async () => {

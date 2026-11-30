@@ -814,7 +814,7 @@ export const observeIsReadOnlyChannel = (database: Database, channelId: string) 
     const experimentalTownSquareIsReadOnly = observeConfigBooleanValue(database, 'ExperimentalTownSquareIsReadOnly');
     const user = observeCurrentUser(database);
     return combineLatest([channel, user, experimentalTownSquareIsReadOnly]).pipe(
-        switchMap(([c, u, readOnly]) => of$(isDefaultChannel(c) && !isSystemAdmin(u?.roles || '') && readOnly)),
+        switchMap(([c, u, readOnly]) => of$(Boolean(c?.accountDeletionReadOnly) || (isDefaultChannel(c) && !isSystemAdmin(u?.roles || '') && readOnly))),
     );
 };
 

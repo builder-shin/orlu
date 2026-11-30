@@ -3,6 +3,7 @@
 
 import {Database} from '@nozbe/watermelondb';
 
+import {handleChannelUpdatedEvent} from '@actions/websocket/channel';
 import {General} from '@constants';
 import DatabaseManager from '@database/manager';
 import ServerDataOperator from '@database/operator/server_data_operator';
@@ -226,6 +227,18 @@ describe('observeIsReadOnlyChannel', () => {
 
     afterEach(async () => {
         await DatabaseManager.deleteServerDatabase(serverUrl);
+    });
+
+    it('locks an account-deleted group even after membership and user rows disappear', async () => {
+        const channel = TestHelper.fakeChannel({id: 'group', type: 'G', update_at: 1});
+        await operator.handleChannel({channels: [channel], prepareRecordsOnly: false});
+        const locked = {...channel, props: {account_deletion_read_only: true}, update_at: 2};
+        await handleChannelUpdatedEvent(serverUrl, {data: {channel: JSON.stringify(locked)}});
+        await handleChannelUpdatedEvent(serverUrl, {data: {channel: JSON.stringify(channel)}});
+        const next = jest.fn();
+        const sub = observeIsReadOnlyChannel(database, channel.id).subscribe(next);
+        expect(next).toHaveBeenCalledWith(true);
+        sub.unsubscribe();
     });
 
     it('should return true for town square when user is not admin and setting is enabled', async () => {

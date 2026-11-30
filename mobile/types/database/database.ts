@@ -56,7 +56,10 @@ export type PrepareBaseRecordArgs<T extends Model, R extends RawValue> = Transfo
   fieldsMapper: (model: Model) => void;
 }
 
+export type DeferModelChange = <T extends Model>(record: T, prepare: () => T) => T;
+
 export type OperationArgs<T extends Model, R extends RawValue> = {
+  defer?: DeferModelChange;
   tableName: string;
   createRaws?: Array<RecordPair<T, R>>;
   updateRaws?: Array<RecordPair<T, R>>;
@@ -173,6 +176,7 @@ export type ProcessRecordsArgs<R extends RawValue> = {
 };
 
 export type HandleRecordsArgs<T extends Model, R extends RawValue> = {
+  defer?: DeferModelChange;
   buildKeyRecordBy?: (obj: Record<string, any>) => string;
   fieldName: string;
   transformer: (args: TransformerArgs<T, R>) => Promise<T>;
@@ -189,6 +193,7 @@ export type RangeOfValueArgs = {
 };
 
 export type RecordPair<T extends Model, R extends RawValue> = {
+  defer?: DeferModelChange;
   record?: T;
   raw: R;
 };

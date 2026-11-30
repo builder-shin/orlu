@@ -13,7 +13,7 @@ export function openJoinTeamModal() {
     navigateToScreen(Screens.JOIN_TEAM);
 }
 
-export function confirmLeaveTeam(intl: IntlShape, serverUrl: string, teamId: string, teamDisplayName: string) {
+export function confirmLeaveTeam(intl: IntlShape, serverUrl: string, teamId: string, teamDisplayName: string, options?: {title: string; body: string; onResult: (error?: unknown) => void}) {
     const title = intl.formatMessage(
         {id: 'mobile.team_menu.leave_team_confirm_title', defaultMessage: 'Leave {teamName}?'},
         {teamName: teamDisplayName},
@@ -22,16 +22,17 @@ export function confirmLeaveTeam(intl: IntlShape, serverUrl: string, teamId: str
         id: 'mobile.team_menu.leave_team_confirm_body',
         defaultMessage: "You'll need to be invited or join again to come back.",
     });
-    Alert.alert(title, message, [
+    Alert.alert(options?.title ?? title, options?.body ?? message, [
         {
             text: intl.formatMessage({id: 'mobile.post.cancel', defaultMessage: 'Cancel'}),
             style: 'cancel',
         },
         {
-            text: intl.formatMessage({id: 'mobile.team_menu.leave_team_confirm_button', defaultMessage: 'Leave'}),
+            text: options?.title ?? intl.formatMessage({id: 'mobile.team_menu.leave_team_confirm_button', defaultMessage: 'Leave'}),
             style: 'destructive',
-            onPress: () => {
-                removeCurrentUserFromTeam(serverUrl, teamId);
+            onPress: async () => {
+                const result = await removeCurrentUserFromTeam(serverUrl, teamId);
+                options?.onResult(result?.error);
             },
         },
     ]);

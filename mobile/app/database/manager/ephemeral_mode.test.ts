@@ -36,8 +36,12 @@ jest.mock('@init/credentials', () => ({
     removePreauthSecret: jest.fn(),
 }));
 
+import {Platform} from 'react-native';
+
 import DatabaseManager from '@database/manager';
+import {removePreauthSecret} from '@init/credentials';
 import {getServer} from '@queries/app/servers';
+import {deleteIOSDatabase} from '@utils/orlu_managed';
 
 import type ServersModel from '@typings/database/models/app/servers';
 
@@ -84,4 +88,24 @@ describe('DatabaseManager ZPM wiring', () => {
 
         expect(deleteDbSpy).not.toHaveBeenCalled();
     });
+});
+
+it('keeps the server row retryable when native SQLite removal reports a failure', async () => {
+    const os = Platform.OS;
+    const previous = DatabaseManager.appDatabase;
+    Platform.OS = 'ios';
+    try {
+        DatabaseManager.appDatabase = {database: {write: (callback: () => Promise<void>) => callback()}} as NonNullable<typeof previous>;
+        const destroyPermanently = jest.fn().mockResolvedValue(undefined);
+        jest.mocked(getServer).mockResolvedValue({destroyPermanently} as unknown as ServersModel);
+        jest.mocked(removePreauthSecret).mockResolvedValue(true);
+        jest.mocked(deleteIOSDatabase).mockResolvedValueOnce({success: false, error: 'I/O'}).mockResolvedValue({success: true, error: ''});
+        await expect(DatabaseManager.destroyServerDatabase(serverUrl, true)).rejects.toThrow('Database file removal incomplete');
+        expect(destroyPermanently).not.toHaveBeenCalled();
+        await expect(DatabaseManager.destroyServerDatabase(serverUrl, true)).resolves.toBeUndefined();
+        expect(destroyPermanently).toHaveBeenCalledTimes(1);
+    } finally {
+        DatabaseManager.appDatabase = previous;
+        Platform.OS = os;
+    }
 });

@@ -7,6 +7,7 @@ import {AppState, type AppStateStatus, DeviceEventEmitter, type EventSubscriptio
 import {storeGlobal, storeOnboardingViewedValue} from '@actions/app/global';
 import {attachAuditEventErrorReason} from '@actions/local/ephemeral_mode/audit_queue';
 import {cancelAllSessionNotifications, terminateSession} from '@actions/local/session';
+import {withSessionTransition} from '@actions/local/session/transition';
 import {flushAuditQueue} from '@actions/remote/ephemeral_mode';
 import {logout, scheduleSessionNotification} from '@actions/remote/session';
 import {Events, Launch} from '@constants';
@@ -34,6 +35,8 @@ type LogoutCallbackArg = {
     serverUrl: string;
     removeServer: boolean;
     auditEventId?: string;
+    deletionAccepted?: boolean;
+    stillOwner?: () => boolean;
 }
 
 export class SessionManagerSingleton {
@@ -125,48 +128,76 @@ export class SessionManagerSingleton {
         }
     };
 
-    private onLogout = async ({serverUrl, removeServer, auditEventId}: LogoutCallbackArg) => {
-        if (this.terminatingSessionUrl.has(serverUrl)) {
-            return;
+    logoutDeletedAccount = (serverUrl: string, stillOwner: () => Promise<boolean>, finishCleanup: () => Promise<unknown>, showRecoveryOnFailure = false) => withSessionTransition(serverUrl, async () => {
+        if (!await stillOwner()) {
+            return false;
         }
         try {
-            this.terminatingSessionUrl.add(serverUrl);
-
-            const activeServerUrl = await DatabaseManager.getActiveServerUrl();
-            const activeServerDisplayName = await DatabaseManager.getActiveServerDisplayName();
-
-            const result = await terminateSession(serverUrl, removeServer);
-            await this.recordSessionWipeOutcome(serverUrl, auditEventId, result);
-            SecurityManager.removeServer(serverUrl);
-            EphemeralModeManager.removeServer(serverUrl);
-            SessionAttributesManager.removeServer(serverUrl);
-
-            if (activeServerUrl === serverUrl) {
-                let displayName = '';
-                let launchType: LaunchType = Launch.AddServer;
-                if (!Object.keys(DatabaseManager.serverDatabases).length) {
-                    EphemeralStore.setTheme(getDefaultThemeByAppearance());
-                    launchType = Launch.Normal;
-
-                    if (activeServerDisplayName) {
-                        displayName = activeServerDisplayName;
-                    }
-                }
-
-                // set the onboardingViewed value to false so the launch will show the onboarding screen after all servers were removed
-                const servers = await getAllServers();
-                if (!servers.length) {
-                    await storeOnboardingViewedValue(false);
-                }
-                const launchRoute = await determineRouteFromLaunchProps({launchType, serverUrl, displayName});
-
-                requestAnimationFrame(() => {
-                    router.replace({pathname: launchRoute.route, params: propsToParams(launchRoute.params)});
-                });
+            await this.finishLogout({serverUrl, removeServer: true, deletionAccepted: true}, finishCleanup);
+        } catch (error) {
+            // The durable receipt keeps device cleanup retryable even after credentials or the DB are gone.
+            if (showRecoveryOnFailure) {
+                router.replace('/(unauthenticated)/deletion_status');
             }
-        } finally {
-            this.terminatingSessionUrl.delete(serverUrl);
+            throw error;
         }
+        return true;
+    });
+
+    private onLogout = async (event: LogoutCallbackArg) => {
+        if (this.terminatingSessionUrl.has(event.serverUrl)) {
+            return;
+        }
+        this.terminatingSessionUrl.add(event.serverUrl);
+        try {
+            await withSessionTransition(event.serverUrl, async () => {
+                if (!event.stillOwner || event.stillOwner()) {
+                    await this.finishLogout(event);
+                }
+            });
+        } finally {
+            this.terminatingSessionUrl.delete(event.serverUrl);
+        }
+    };
+
+    private finishLogout = async ({serverUrl, removeServer, auditEventId, deletionAccepted}: LogoutCallbackArg, finishCleanup?: () => Promise<unknown>) => {
+        const activeServerUrl = await DatabaseManager.getActiveServerUrl();
+        const activeServerDisplayName = await DatabaseManager.getActiveServerDisplayName();
+
+        const result = deletionAccepted ? await terminateSession(serverUrl, removeServer, true) : await terminateSession(serverUrl, removeServer);
+        if (deletionAccepted && result.error) {
+            throw new Error('Local session cleanup incomplete');
+        }
+        await finishCleanup?.();
+        await this.recordSessionWipeOutcome(serverUrl, auditEventId, result);
+        SecurityManager.removeServer(serverUrl);
+        EphemeralModeManager.removeServer(serverUrl);
+        SessionAttributesManager.removeServer(serverUrl);
+
+        if (activeServerUrl === serverUrl) {
+            let displayName = '';
+            let launchType: LaunchType = Launch.AddServer;
+            if (!Object.keys(DatabaseManager.serverDatabases).length) {
+                EphemeralStore.setTheme(getDefaultThemeByAppearance());
+                launchType = Launch.Normal;
+
+                if (activeServerDisplayName) {
+                    displayName = activeServerDisplayName;
+                }
+            }
+
+            // set the onboardingViewed value to false so the launch will show the onboarding screen after all servers were removed
+            const servers = await getAllServers();
+            if (!servers.length) {
+                await storeOnboardingViewedValue(false);
+            }
+            const launchRoute = deletionAccepted ? {route: '/(unauthenticated)/deletion_status', params: {}} :await determineRouteFromLaunchProps({launchType, serverUrl, displayName});
+
+            requestAnimationFrame(() => {
+                router.replace({pathname: launchRoute.route, params: propsToParams(launchRoute.params)});
+            });
+        }
+        return result;
     };
 
     // Runs for every logout; without an auditEventId (non-push triggers) only the opportunistic flush runs.

@@ -74,15 +74,19 @@ const ChannelBookmarks = ({
     const galleryIdentifier = `${channelId}-bookmarks`;
     const theme = useTheme();
     const styles = getStyleSheet(theme);
-    const files = useChannelBookmarkFiles(bookmarks);
+    const loadedFiles = useChannelBookmarkFiles(bookmarks);
+    const files = useMemo(() => {
+        const ids = new Set(bookmarks.filter((b) => b.type === 'file').map((b) => b.fileId));
+        return loadedFiles.filter((f) => f.id && ids.has(f.id));
+    }, [bookmarks, loadedFiles]);
     const [allowEndFade, setAllowEndFade] = useState(true);
 
     const attachmentIndex = useCallback((fileId: string) => {
-        return files.findIndex((file) => file.id === fileId) || 0;
+        return files.findIndex((file) => file.id === fileId);
     }, [files]);
 
     const handlePreviewPress = usePreventDoubleTap(useCallback((idx: number) => {
-        if (files.length) {
+        if (idx >= 0 && idx < files.length) {
             const items = files.map((f) => fileToGalleryItem(f, f.user_id, undefined, 0, f.id));
             openGalleryAtIndex(galleryIdentifier, idx, items);
         }

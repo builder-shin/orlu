@@ -60,6 +60,7 @@ declare class ChannelModel extends Model {
     abacPolicyEnforced?: boolean;
 
     /** autotranslation : Whether the channel has automatic translation enabled */
+    accountDeletionReadOnly: boolean;
     autotranslation: boolean;
 
     /** members : Users belonging to this channel */

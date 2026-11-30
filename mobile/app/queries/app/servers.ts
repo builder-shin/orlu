@@ -38,12 +38,15 @@ export const queryAllActiveServers = () => {
     }
 };
 
-export const getServer = async (serverUrl: string) => {
+export const getServer = async (serverUrl: string, strict = false) => {
     try {
         const {database} = DatabaseManager.getAppDatabaseAndOperator();
         const servers = (await database.get<ServerModel>(SERVERS).query(Q.where('url', serverUrl)).fetch());
         return servers?.[0];
-    } catch {
+    } catch (error) {
+        if (strict) {
+            throw error;
+        }
         return undefined;
     }
 };

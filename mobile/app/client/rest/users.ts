@@ -1,14 +1,21 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
+import {getSessionAttributesHeader} from '@orlu/react-native-network-client';
+
 import {General} from '@constants';
 import {buildQueryString} from '@utils/helpers';
 
+import {fetchDeletionStatus, getAnonymousDeletionStatus, getIsolatedAccountId, type DeletionEligibility, type DeletionStatus} from './account_deletion';
 import {PER_PAGE_DEFAULT} from './constants';
 
 import type ClientBase from './base';
 
 export interface ClientUsersMix {
+    getAccountDeletionEligibility: () => Promise<DeletionEligibility>;
+    verifyAccountDeletionUser: (authorization: string) => Promise<string | undefined>;
+    requestAccountDeletion: (password: string, mfaCode: string, receipt: string, authorization: string) => Promise<DeletionStatus>;
+    getAccountDeletionStatus: (receipt: string) => Promise<DeletionStatus>;
     createUser: (user: UserProfile, token: string, inviteId: string) => Promise<UserProfile>;
     patchMe: (userPatch: Partial<UserProfile>, groupLabel?: RequestGroupLabel) => Promise<UserProfile>;
     patchUser: (userPatch: Partial<UserProfile> & {id: string}) => Promise<UserProfile>;
@@ -53,6 +60,40 @@ export interface ClientUsersMix {
 }
 
 const ClientUsers = <TBase extends Constructor<ClientBase>>(superclass: TBase) => class extends superclass {
+    getAccountDeletionEligibility = async (): Promise<DeletionEligibility> => {
+        const response = await this.doFetch(`${this.getUserRoute('me')}/deletion`, {method: 'get'});
+        return response as DeletionEligibility;
+    };
+
+    getDeletionHeaders = (authorization: string) => {
+        const headers = {...this.apiClient.config?.headers, ...this.getRequestHeaders('post')};
+        const attributes = getSessionAttributesHeader(this.getBaseRoute());
+        if (attributes) {
+            headers['X-Orlu-Session-Attributes'] = attributes;
+        }
+        for (const key of Object.keys(headers)) {
+            if (['authorization', 'cookie'].includes(key.toLowerCase())) {
+                delete headers[key];
+            }
+        }
+        headers.Authorization = authorization;
+        return headers;
+    };
+
+    verifyAccountDeletionUser = (authorization: string) => getIsolatedAccountId(
+        this.getBaseRoute() + this.getUserRoute('me'), this.getDeletionHeaders(authorization),
+    );
+
+    requestAccountDeletion = (password: string, mfaCode: string, receipt: string, authorization: string) => {
+        return fetchDeletionStatus(
+            `${this.getBaseRoute()}${this.getUserRoute('me')}/deletion`,
+            mfaCode ? {password, mfa_code: mfaCode, receipt} : {password, receipt},
+            this.getDeletionHeaders(authorization),
+        );
+    };
+
+    getAccountDeletionStatus = (receipt: string) => getAnonymousDeletionStatus(this.getBaseRoute(), receipt);
+
     createUser = async (user: UserProfile, token: string, inviteId: string) => {
         const queryParams: any = {};
 

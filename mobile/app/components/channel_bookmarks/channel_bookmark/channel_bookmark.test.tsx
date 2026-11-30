@@ -51,9 +51,30 @@ describe('components/channel_bookmarks/channel_bookmark/ChannelBookmark', () => 
         mockOnPress.mockClear();
     });
 
+    it('does not open another attachment when a file bookmark has lost its file ID', () => {
+        const bookmark = {id: 'retired', displayName: 'Shared document', type: 'file', fileId: ''} as ChannelBookmarkModel;
+        const {getByTestId, getByText} = renderWithIntl(
+            <ChannelBookmark
+                bookmark={bookmark}
+                canDeleteBookmarks={true}
+                canDownloadFiles={true}
+                canEditBookmarks={true}
+                enableSecureFilePreview={false}
+                galleryIdentifier='channel-bookmarks'
+                onPress={mockOnPress}
+                publicLinkEnabled={true}
+                siteURL='https://example.com'
+            />,
+        );
+        fireEvent.press(getByTestId('channel_bookmark.retired'));
+        expect(mockOnPress).not.toHaveBeenCalled();
+        expect(getByText('Attachment deleted')).toBeTruthy();
+    });
+
     it('should invoke the gallery handler when the bookmark test element is pressed', () => {
         const bookmark = {
             id: 'bookmark-id',
+            fileId: 'file-id',
             linkUrl: '',
             type: 'file',
         } as ChannelBookmarkModel;

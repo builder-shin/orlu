@@ -618,6 +618,7 @@ class TestHelperSingleton {
             teamId: this.generateId(),
             type: 'O' as const,
             autotranslation: false,
+            accountDeletionReadOnly: false,
             members: this.fakeQuery([]),
             drafts: this.fakeQuery([]),
             bookmarks: this.fakeQuery([]),

@@ -10,9 +10,18 @@ export default class ClientError extends Error {
     status_code?: number;
     details?: unknown;
     headers?: Record<string, string>;
-    constructor(baseUrl: string, data: ClientErrorProps) {
+
+    // Kept out of enumerable error payloads and logs. A delayed response belongs to its dispatching session.
+    #sessionMatches?: (client: object) => boolean;
+
+    matchesSession(client: object) {
+        return !this.#sessionMatches || this.#sessionMatches(client);
+    }
+
+    constructor(baseUrl: string, data: ClientErrorProps, sessionMatches?: (client: object) => boolean) {
         super(data.message + ': ' + cleanUrlForLogging(baseUrl, data.url));
 
+        this.#sessionMatches = sessionMatches;
         this.message = data.message;
         this.url = data.url;
         this.intl = data.intl;
