@@ -239,7 +239,7 @@ const config = {
         publisherDisplayName: '비긴버디',
         displayName: '오를루',
         applicationId: 'orlu',
-        backgroundColor: '#1E325C',
+        backgroundColor: '#FFFFFF',
         languages: ['ko-KR', 'en-US'],
         artifactName: '${name}-${version}-store-${arch}.${ext}',
     },

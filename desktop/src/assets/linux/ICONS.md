@@ -1,3 +1,5 @@
-## Figma
+## 아이콘 원본
 
-Canonical vector source images for icons can be found on [Figma](https://www.figma.com/file/7V9FN9l9c4zHIls2ZUCoPU/MM-30584-Desktop-App-Icon-Update?node-id=9%3A1170). The files on GitHub are exports.
+앱 아이콘은 저장소 루트의 [logo.png](../../../../logo.png)를 사용한다. macOS ICNS, Windows ICO·Store 이미지, Linux PNG와 알림 아이콘에 같은 원본을 적용한다.
+
+트레이 아이콘은 [무한대 심볼의 단색 원본](../../../../assets/branding/orlu-symbol-monochrome.png)을 사용한다. 밝은 테마·어두운 테마와 읽지 않음·멘션 표시를 각각 유지한다.

@@ -33,12 +33,12 @@
 
 <h2>모바일</h2>
 <a class="btn" data-os="ios" href="https://testflight.apple.com/join/vaWhNdj5">iPhone (TestFlight)<small>App Store에서 TestFlight 앱을 먼저 설치한 뒤 이 링크를 엽니다.</small></a>
-<p class="muted">Android 앱은 준비 중입니다. 그 전까지는 휴대폰 브라우저에서 orlu에 접속해 쓸 수 있습니다.</p>
+<a class="btn" data-os="android" href="https://updates.beginbuddy.com/android/orlu-2.46.0-836.apk">Android (APK)<small>APK 파일을 내려받아 설치합니다. Android 11 이상에서 사용할 수 있습니다.</small></a>
 </main>
 <script>
   // 지금 쓰는 기기에 맞는 버튼을 강조한다
   var ua = navigator.userAgent;
-  var os = /iPhone|iPad/.test(ua) ? 'ios' : /Mac/.test(ua) ? 'mac' : /Windows/.test(ua) ? 'win' : '';
+  var os = /iPhone|iPad/.test(ua) ? 'ios' : /Android/.test(ua) ? 'android' : /Mac/.test(ua) ? 'mac' : /Windows/.test(ua) ? 'win' : '';
   var btn = os && document.querySelector('[data-os="' + os + '"]');
   if (btn) { btn.classList.add('primary'); }
 </script>
