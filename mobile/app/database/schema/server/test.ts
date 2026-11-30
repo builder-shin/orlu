@@ -51,7 +51,7 @@ const {
 describe('*** Test schema for SERVER database ***', () => {
     it('=> The SERVER SCHEMA should strictly match', () => {
         expect(serverSchema).toEqual({
-            version: 24,
+            version: 25,
             unsafeSql: undefined,
             tables: {
                 [CATEGORY]: {

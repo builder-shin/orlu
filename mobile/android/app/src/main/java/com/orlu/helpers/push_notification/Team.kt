@@ -12,12 +12,13 @@ suspend fun PushNotificationDataRunnable.Companion.fetchTeamIfNeeded(db: WMDatab
         var myTeam: ReadableMap? = null
         val teamExists = findTeam(db, teamId)
         val myTeamExists = findMyTeam(db, teamId)
-        if (!teamExists) {
-            team = fetch(serverUrl, "/api/v4/teams/$teamId")
+        // The JavaScript notification handler joins memberships to the team payload.
+        if (!teamExists || !myTeamExists) {
+            team = fetch(serverUrl, "/api/v4/teams/$teamId")?.getMap("data")
         }
 
         if (!myTeamExists) {
-            myTeam = fetch(serverUrl, "/api/v4/teams/$teamId/members/me")
+            myTeam = fetch(serverUrl, "/api/v4/teams/$teamId/members/me")?.getMap("data")
         }
 
         Pair(team, myTeam)

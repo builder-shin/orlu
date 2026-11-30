@@ -17,6 +17,8 @@ const {
     DRAFT,
     FILE,
     MY_CHANNEL,
+    MY_TEAM,
+    TEAM_MEMBERSHIP,
     POST,
     PROPERTY_FIELD,
     PROPERTY_VALUE,
@@ -34,6 +36,15 @@ const AI_THREAD = 'AiThread';
 const BOARD_VIEW = 'BoardView';
 
 export default schemaMigrations({migrations: [
+    {
+        toVersion: 25,
+        steps: [
+
+            // Older Android notification handlers could insert memberships without a team ID.
+            unsafeExecuteSql(`DELETE FROM ${MY_TEAM} WHERE id IS NULL OR id = '';`),
+            unsafeExecuteSql(`DELETE FROM ${TEAM_MEMBERSHIP} WHERE team_id IS NULL OR team_id = '';`),
+        ],
+    },
     {
         toVersion: 24,
         steps: [

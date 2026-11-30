@@ -1,7 +1,6 @@
 package com.orlu.helpers.database_extension
 
 import com.facebook.react.bridge.Arguments
-import com.facebook.react.bridge.NoSuchKeyException
 import com.facebook.react.bridge.ReadableMap
 import com.orlu.helpers.mapCursor
 import com.nozbe.watermelondb.WMDatabase
@@ -38,69 +37,60 @@ fun queryMyTeams(db: WMDatabase?): ArrayList<ReadableMap>? {
     return null
 }
 
+private fun ReadableMap.hasValue(key: String) = hasKey(key) && !isNull(key)
+
 fun insertTeam(db: WMDatabase, team: ReadableMap): Boolean {
-    val id = try { team.getString("id") } catch (e: Exception) { return false }
-    val deleteAt = try {team.getDouble("delete_at") } catch (e: Exception) { 0 }
-    if (deleteAt.toInt() > 0) {
+    val id = team.getString("id")?.takeIf { it.isNotBlank() } ?: return false
+    if (team.hasValue("delete_at") && team.getDouble("delete_at") > 0) {
         return false
     }
 
-    val isAllowOpenInvite = try { team.getBoolean("allow_open_invite") } catch (e: NoSuchKeyException) { false }
-    val description = try { team.getString("description") } catch (e: NoSuchKeyException) { "" }
-    val displayName = try { team.getString("display_name") } catch (e: NoSuchKeyException) { "" }
-    val name = try { team.getString("name") } catch (e: NoSuchKeyException) { "" }
-    val updateAt = try { team.getDouble("update_at") } catch (e: NoSuchKeyException) { 0 }
-    val type = try { team.getString("type") } catch (e: NoSuchKeyException) { "O" }
-    val allowedDomains = try { team.getString("allowed_domains") } catch (e: NoSuchKeyException) { "" }
-    val isGroupConstrained = try { team.getBoolean("group_constrained") } catch (e: NoSuchKeyException) { false }
-    val lastTeamIconUpdatedAt = try { team.getDouble("last_team_icon_update") } catch (e: NoSuchKeyException) { 0 }
-    val inviteId = try { team.getString("invite_id") } catch (e: NoSuchKeyException) { "" }
-    val status = "created"
-
-    return try {
-        db.execute(
-                """
-                INSERT INTO Team (
-                  id, allow_open_invite, description, display_name, name, update_at, type, allowed_domains,
-                  group_constrained, last_team_icon_update, invite_id, _changed, _status
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', ?)
-                """.trimIndent(),
-                arrayOf(
-                        id, isAllowOpenInvite, description, displayName, name, updateAt,
-                        type, allowedDomains, isGroupConstrained, lastTeamIconUpdatedAt, inviteId, status
-                )
-        )
-
-        true
-    } catch (e: Exception) {
-        e.printStackTrace()
-        false
-    }
+    db.execute(
+            """
+            INSERT INTO Team (
+                id, is_allow_open_invite, description, display_name, name, update_at, type, allowed_domains,
+                is_group_constrained, last_team_icon_updated_at, invite_id, _changed, _status
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', 'created')
+            ON CONFLICT(id) DO NOTHING
+            """.trimIndent(),
+            arrayOf(
+                    id, team.hasValue("allow_open_invite") && team.getBoolean("allow_open_invite"),
+                    team.getString("description").orEmpty(), team.getString("display_name").orEmpty(),
+                    team.getString("name").orEmpty(), if (team.hasValue("update_at")) team.getDouble("update_at") else 0,
+                    team.getString("type") ?: "O", team.getString("allowed_domains").orEmpty(),
+                    team.hasValue("group_constrained") && team.getBoolean("group_constrained"),
+                    if (team.hasValue("last_team_icon_update")) team.getDouble("last_team_icon_update") else 0,
+                    team.getString("invite_id").orEmpty()
+            )
+    )
+    return true
 }
 
 fun insertMyTeam(db: WMDatabase, myTeam: ReadableMap): Boolean {
-    val currentUserId = queryCurrentUserId(db) ?: return false
-    val id = try { myTeam.getString("id") } catch (e: NoSuchKeyException) { return false }
-    val roles = try { myTeam.getString("roles") } catch (e: NoSuchKeyException) { "" }
-    val schemeAdmin = try { myTeam.getBoolean("scheme_admin") } catch (e: NoSuchKeyException) { false }
-    val status = "created"
-    val membershipId = "$id-$currentUserId"
+    val teamId = myTeam.getString("team_id")?.takeIf { it.isNotBlank() } ?: return false
+    val currentUserId = queryCurrentUserId(db)?.takeIf { it.isNotBlank() } ?: return false
+    if (myTeam.getString("user_id") != currentUserId ||
+            (myTeam.hasValue("delete_at") && myTeam.getDouble("delete_at") > 0)) {
+        return false
+    }
+    val roles = myTeam.getString("roles").orEmpty()
+    val schemeAdmin = myTeam.hasValue("scheme_admin") && myTeam.getBoolean("scheme_admin")
 
-    return try {
+    db.transaction {
         db.execute(
-                "INSERT INTO MyTeam (id, roles, _changed, _status) VALUES (?, ?, '', ?)",
-                arrayOf(id, roles, status)
+                """
+                INSERT INTO MyTeam (id, roles, _changed, _status) VALUES (?, ?, '', 'created')
+                ON CONFLICT(id) DO NOTHING
+                """.trimIndent(),
+                arrayOf(teamId, roles)
         )
         db.execute(
                 """
-                    INSERT INTO TeamMembership (id, team_id, user_id, scheme_admin, _changed, _status)
-                    VALUES (?, ?, ?, ?, '', ?)
-                    """.trimIndent(),
-                arrayOf(membershipId, id, currentUserId, schemeAdmin, status)
+                INSERT INTO TeamMembership (id, team_id, user_id, scheme_admin, _changed, _status)
+                VALUES (?, ?, ?, ?, '', 'created') ON CONFLICT(id) DO NOTHING
+                """.trimIndent(),
+                arrayOf("$teamId-$currentUserId", teamId, currentUserId, schemeAdmin)
         )
-        true
-    } catch (e: Exception) {
-        e.printStackTrace()
-        false
     }
+    return true
 }
