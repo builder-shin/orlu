@@ -19,7 +19,7 @@ import SwiftyJSON
     }
 
     @objc public func head(url: String, options: Dictionary<String, Any>, resolve: @escaping RCTPromiseResolveBlock, reject: @escaping RCTPromiseRejectBlock) -> Void {
-        handleRequest(for: url, withMethod: .head, withSession: session, withOptions: JSON(options), withResolver: resolve, withRejecter: reject)
+        handleRequest(for: url, withMethod: .head, withSession: session(for: options), withOptions: JSON(options), withResolver: resolve, withRejecter: reject)
     }
 
     @objc public func get(url: String, options: Dictionary<String, Any>, resolve: @escaping RCTPromiseResolveBlock, reject: @escaping RCTPromiseRejectBlock) -> Void {

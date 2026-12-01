@@ -9,7 +9,7 @@ export default defineMessages({
     leaveScope: {id: 'account_management.leave_scope', defaultMessage: 'Conversations and attachments stay in {team}. Your account and your other organizations are kept. You may need a new invitation to return.'},
     leaveError: {id: 'account_management.leave_error', defaultMessage: 'Could not leave this organization. If you are the last administrator, assign another administrator and try again.'},
     erase: {id: 'account_management.erase', defaultMessage: 'Permanently delete account and my data'},
-    scope: {id: 'account_management.scope', defaultMessage: 'Your account, messages, and attachments will be deleted from all organizations on this server. Other people’s replies and independent copies are kept. Shared integrations transfer to an administrator. Once deletion starts, it cannot be undone.'},
+    scope: {id: 'account_management.scope', defaultMessage: 'Your account, messages, and attachments will be deleted from all organizations on this server. This includes your one-to-one conversations with shared bots, their replies, related notifications, and attachments. Other people’s replies and independent copies are kept. Shared integrations transfer to an administrator. Once deletion starts, it cannot be undone.'},
     password: {id: 'account_management.password', defaultMessage: 'Current password'},
     mfa: {id: 'account_management.mfa', defaultMessage: 'MFA code'},
     confirm: {id: 'account_management.confirm', defaultMessage: 'Confirm permanent deletion'},

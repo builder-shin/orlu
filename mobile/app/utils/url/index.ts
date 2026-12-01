@@ -81,6 +81,42 @@ export async function getUrlAfterRedirect(url: string, useHttp = false) {
     }
 }
 
+export function normalizeServerBaseUrl(value: string, base?: string) {
+    try {
+        const parsed = new URL(value, base);
+        if (!['http:', 'https:'].includes(parsed.protocol) || parsed.username || parsed.password || parsed.search || parsed.hash) {
+            return undefined;
+        }
+        return parsed.origin + parsed.pathname.replace(/\/+$/, '');
+    } catch {
+        return undefined;
+    }
+}
+
+// A fixed server may redirect its landing page to the same base with a trailing
+// slash. Validate Location without making another HEAD or adopting its URL.
+export async function checkFixedServerUrl(url: string, preauthSecret?: string) {
+    const headers: Record<string, string> = preauthSecret && isSecureUrl(url) ? {[ClientConstants.HEADER_X_ORLU_PREAUTH_SECRET]: preauthSecret} : {};
+    try {
+        const response = await GenericClient.head(url, {isolated: true, headers});
+        if (response.redirectUrls?.some((hop) => normalizeServerBaseUrl(hop) !== url)) {
+            return {};
+        }
+        if ([301, 302, 303, 307, 308].includes(response.code)) {
+            const location = Object.entries(response.headers || {}).find(([name]) => name.toLowerCase() === 'location')?.[1];
+            if (!location || normalizeServerBaseUrl(location, url) !== url) {
+                return {};
+            }
+            return {url};
+        }
+
+        // Some servers challenge unauthenticated HEAD or only support GET.
+        return response.ok || [401, 403, 405].includes(response.code) ? {url} : {};
+    } catch {
+        return {};
+    }
+}
+
 export async function getServerUrlAfterRedirect(serverUrl: string, useHttp = false, preauthSecret?: string) {
     let url = sanitizeUrl(serverUrl, useHttp);
 

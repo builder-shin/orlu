@@ -33,6 +33,12 @@ COPY --from=webapp /src/platform/webapp/channels/dist ./client
 # 업로드 파일은 Railway 버킷에 있다(README "배포"). data(/orlu/data)는 버킷으로 옮기기 전 파일이 남은 볼륨을 붙이는 자리다.
 RUN mkdir -p logs config plugins client/plugins data
 ENV PATH="/orlu/bin:${PATH}" \
-    ORLU_SERVICESETTINGS_ENABLELOCALMODE=true
+    ORLU_SERVICESETTINGS_ENABLELOCALMODE=true \
+    ORLU_SUPPORTSETTINGS_PRIVACYPOLICYLINK=https://orlu.beginbuddy.com/static/privacy.html \
+    ORLU_SUPPORTSETTINGS_TERMSOFSERVICELINK=https://orlu.beginbuddy.com/static/terms.html \
+    ORLU_SUPPORTSETTINGS_HELPLINK=https://orlu.beginbuddy.com/static/support.html \
+    ORLU_SUPPORTSETTINGS_REPORTAPROBLEMLINK=https://orlu.beginbuddy.com/static/support.html \
+    ORLU_SUPPORTSETTINGS_REPORTAPROBLEMTYPE=link \
+    ORLU_SUPPORTSETTINGS_SUPPORTEMAIL=sjw@beginbuddy.com
 EXPOSE 8065
 CMD ["orlu"]

@@ -30,7 +30,7 @@ import {getErrorMessage, preauthSecretInvalidMessage} from '@utils/errors';
 import {canReceiveNotifications} from '@utils/push_proxy';
 import {getLoginScreen, loginOptions} from '@utils/server';
 import {changeOpacity, makeStyleSheetFromTheme} from '@utils/theme';
-import {getServerUrlAfterRedirect, isValidUrl, sanitizeUrl} from '@utils/url';
+import {checkFixedServerUrl, getServerUrlAfterRedirect, isValidUrl, normalizeServerBaseUrl, sanitizeUrl} from '@utils/url';
 
 import ServerForm from './form';
 import ServerHeader from './header';
@@ -41,6 +41,32 @@ interface ServerProps extends LaunchProps {
     animated?: boolean;
     isModal?: boolean;
     theme: Theme;
+}
+
+type ConnectionMode = 'fixed' | 'discover' | 'retryHttp';
+
+function getLinkedServerUrl(link?: DeepLinkWithData) {
+    const base = link?.data?.serverUrl;
+    const sourceUrl = link?.url?.replace(/^orlu:\/\//i, 'https://');
+    if (!base || !sourceUrl || !isValidUrl(sourceUrl)) {
+        return undefined;
+    }
+
+    try {
+        const source = new URL(sourceUrl);
+        if (source.username || source.password) {
+            return undefined;
+        }
+
+        // The parser supplies the server base without its scheme or the in-app route.
+        const target = normalizeServerBaseUrl(isValidUrl(base) ? base : `${source.protocol}//${base}`);
+        if (target === source.origin || target?.startsWith(source.origin + '/')) {
+            return target;
+        }
+    } catch {
+        // Invalid links have no automatic connection target.
+    }
+    return undefined;
 }
 
 let cancelPing: undefined | (() => void);
@@ -100,6 +126,9 @@ const Server = ({
     const {formatMessage} = intl;
     const disableServerUrl = Boolean(managedConfig?.allowOtherServers === 'false' && managedConfig?.serverUrl);
     const additionalServer = launchType === Launch.AddServerFromDeepLink || launchType === Launch.AddServer;
+    const fromDeepLink = launchType === Launch.DeepLink || launchType === Launch.AddServerFromDeepLink;
+    const deepLink = fromDeepLink ? extra as DeepLinkWithData | undefined : undefined;
+    const linkedUrl = getLinkedServerUrl(deepLink);
 
     // orlu: 사내 서버 하나만 쓴다. 입력 화면 없이 DefaultServerUrl에 연결해 로그인 화면으로 바꾼다
     const lockedServer = LocalConfig.LockServerUrl && !additionalServer;
@@ -108,22 +137,23 @@ const Server = ({
 
     useEffect(() => {
         let serverName: string | undefined = defaultDisplayName || managedConfig?.serverName || LocalConfig.DefaultServerName;
-        let serverUrl: string | undefined = defaultServerUrl || managedConfig?.serverUrl || LocalConfig.DefaultServerUrl;
+        const suggestedUrl = defaultServerUrl && defaultServerUrl === deepLink?.data?.serverUrl ? linkedUrl : defaultServerUrl;
+        let serverUrl: string | undefined = suggestedUrl || managedConfig?.serverUrl || LocalConfig.DefaultServerUrl;
         let autoconnect = managedConfig?.allowOtherServers === 'false' || LocalConfig.AutoSelectServerUrl || lockedServer;
 
-        if (launchType === Launch.DeepLink || launchType === Launch.AddServerFromDeepLink) {
-            const deepLinkServerUrl = (extra as DeepLinkWithData).data?.serverUrl;
+        if (fromDeepLink) {
             if (managedConfig.serverUrl) {
-                autoconnect = (managedConfig.allowOtherServers === 'false' && managedConfig.serverUrl === deepLinkServerUrl);
-                if (managedConfig.serverUrl !== deepLinkServerUrl || launchError) {
+                const matchesPolicy = Boolean(linkedUrl && linkedUrl === normalizeServerBaseUrl(managedConfig.serverUrl));
+                autoconnect = !launchError && managedConfig.allowOtherServers === 'false' && matchesPolicy;
+                if (!matchesPolicy || launchError) {
                     Alert.alert('', intl.formatMessage({
                         id: 'mobile.server_url.deeplink.emm.denied',
                         defaultMessage: 'This app is controlled by an EMM and the DeepLink server url does not match the EMM allowed server',
                     }));
                 }
             } else {
-                autoconnect = true;
-                serverUrl = deepLinkServerUrl;
+                autoconnect = !launchError;
+                serverUrl = linkedUrl;
             }
         } else if (launchType === Launch.AddServer) {
             serverName = defaultDisplayName;
@@ -131,7 +161,9 @@ const Server = ({
         }
 
         if (serverUrl) {
-            // If a server Url is set by the managed or local configuration, use it.
+            if (lockedServer || disableServerUrl) {
+                serverUrl = managedConfig?.serverUrl || LocalConfig.DefaultServerUrl;
+            }
             setUrl(serverUrl);
         }
 
@@ -141,12 +173,12 @@ const Server = ({
 
         if (serverUrl && serverName && autoconnect) {
             // If no other servers are allowed or the local config for AutoSelectServerUrl is set, attempt to connect
-            handleConnect(managedConfig?.serverUrl || LocalConfig.DefaultServerUrl);
+            handleConnect(serverUrl);
         }
 
         // We only want to handle connect when a smaller set of variables change
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [managedConfig?.allowOtherServers, managedConfig?.serverUrl, managedConfig?.serverName, defaultServerUrl]);
+    }, [managedConfig?.allowOtherServers, managedConfig?.serverUrl, managedConfig?.serverName, defaultServerUrl, fromDeepLink, linkedUrl]);
 
     useEffect(() => {
         // 서버가 고정이면 주소를 고칠 수 없으니, 오류가 나도 '연결'로 다시 시도할 수 있게 둔다
@@ -234,8 +266,8 @@ const Server = ({
         setUrl(serverUrl);
     };
 
-    const handleConnect = async (manualUrl?: string) => {
-        if (buttonDisabled && !manualUrl) {
+    const handleConnect = async (autoUrl?: string) => {
+        if (buttonDisabled && !autoUrl) {
             return;
         }
 
@@ -244,8 +276,10 @@ const Server = ({
             return;
         }
 
-        const serverUrl = typeof manualUrl === 'string' ? manualUrl : url;
-        if (!serverUrl || serverUrl.trim() === '') {
+        const selectedUrl = autoUrl ?? url;
+        const fixed = Boolean(autoUrl || lockedServer || disableServerUrl || (linkedUrl && linkedUrl === selectedUrl));
+        const serverUrl = fixed ? normalizeServerBaseUrl(selectedUrl) : selectedUrl;
+        if (!serverUrl?.trim()) {
             setUrlError(formatMessage(defaultServerUrlMessage));
             return;
         }
@@ -274,7 +308,7 @@ const Server = ({
             return;
         }
 
-        pingServer(serverUrl);
+        pingServer(serverUrl, fixed ? 'fixed' : 'discover');
     };
 
     const handleDisplayNameTextChanged = useCallback((text: string) => {
@@ -317,11 +351,11 @@ const Server = ({
         if (urlParse(currentUrl).pathname === '/') {
             return false;
         }
-        pingServer(currentUrl.substring(0, currentUrl.lastIndexOf('/')));
+        pingServer(currentUrl.substring(0, currentUrl.lastIndexOf('/')), 'discover');
         return true;
     };
 
-    const pingServer = async (pingUrl: string, retryWithHttp = true) => {
+    const pingServer = async (pingUrl: string, mode: ConnectionMode) => {
         let canceled = false;
         setConnecting(true);
         cancelPing = () => {
@@ -330,24 +364,33 @@ const Server = ({
             cancelPing = undefined;
         };
 
-        const headRequest = await getServerUrlAfterRedirect(pingUrl, !retryWithHttp, preauthSecret.trim() || undefined);
-        if (!headRequest.url) {
+        const secret = preauthSecret.trim() || undefined;
+        const fixed = mode === 'fixed';
+        const request = fixed ? checkFixedServerUrl(pingUrl, secret) : getServerUrlAfterRedirect(pingUrl, mode === 'retryHttp', secret);
+        const {url: serverBaseUrl, error}: {url?: string; error?: unknown} = await request;
+        if (canceled) {
+            return;
+        }
+        if (!serverBaseUrl) {
             cancelPing();
-            if (retryWithHttp) {
+            if (mode === 'discover') {
                 const nurl = pingUrl.replace('https:', 'http:');
-                pingServer(nurl, false);
+                pingServer(nurl, 'retryHttp');
             } else {
-                setUrlError(getErrorMessage(headRequest.error, intl));
+                setUrlError(fixed ? formatMessage({
+                    id: 'mobile.server.validation.error',
+                    defaultMessage: 'Unable to validate server. Please check your connection and try again.',
+                }) : getErrorMessage(error, intl));
                 setButtonDisabled(true);
                 setConnecting(false);
             }
             return;
         }
         const result = await doPing(
-            headRequest.url,
+            serverBaseUrl,
             true, // verifyPushProxy
             managedConfig?.timeout ? parseInt(managedConfig?.timeout, 10) : undefined, // timeoutInterval
-            preauthSecret.trim() || undefined, // preauthSecret
+            secret,
         );
 
         if (canceled) {
@@ -377,13 +420,13 @@ const Server = ({
         // has already completed.
         const pushProxyVerification = result.canReceiveNotifications as string;
 
-        const data = await fetchConfigAndLicense(headRequest.url, true);
+        const data = await fetchConfigAndLicense(serverBaseUrl, true);
         if (canceled) {
             return;
         }
 
         if (data.error) {
-            if (retryWithBaseUrl(headRequest.url)) {
+            if (!fixed && retryWithBaseUrl(serverBaseUrl)) {
                 return;
             }
             setButtonDisabled(true);
@@ -393,7 +436,7 @@ const Server = ({
         }
 
         if (!data.config?.DiagnosticId) {
-            if (retryWithBaseUrl(headRequest.url)) {
+            if (!fixed && retryWithBaseUrl(serverBaseUrl)) {
                 return;
             }
             setUrlError(formatMessage({
@@ -405,7 +448,7 @@ const Server = ({
         }
 
         if (data.config.MobileJailbreakProtection === 'true') {
-            const isJailbroken = await SecurityManager.isDeviceJailbroken(headRequest.url, data.config.SiteName);
+            const isJailbroken = await SecurityManager.isDeviceJailbroken(serverBaseUrl, data.config.SiteName);
             if (isJailbroken) {
                 setConnecting(false);
                 return;
@@ -413,7 +456,7 @@ const Server = ({
         }
 
         if (data.config.MobileEnableBiometrics === 'true') {
-            const biometricsResult = await SecurityManager.authenticateWithBiometrics(headRequest.url, data.config.SiteName);
+            const biometricsResult = await SecurityManager.authenticateWithBiometrics(serverBaseUrl, data.config.SiteName);
             if (!biometricsResult) {
                 setConnecting(false);
                 return;
@@ -421,7 +464,7 @@ const Server = ({
         }
 
         const server = await getServerByIdentifier(data.config.DiagnosticId);
-        const credentials = await getServerCredentials(headRequest.url);
+        const credentials = await getServerCredentials(serverBaseUrl);
         setConnecting(false);
 
         if (server && server.lastActiveAt > 0 && credentials?.token) {
@@ -433,7 +476,7 @@ const Server = ({
             return;
         }
 
-        displayLogin(headRequest.url, data.config!, data.license!);
+        displayLogin(serverBaseUrl, data.config!, data.license!);
 
         // Fire the push-proxy verification alert AFTER the RNN transition to
         // LoginScreen has FULLY settled. We use setTimeout (not
@@ -450,7 +493,7 @@ const Server = ({
         // unaffected — the alert still targets the same serverUrl, it just
         // renders on the login screen instead of the server screen.
         setTimeout(() => {
-            canReceiveNotifications(headRequest.url, pushProxyVerification, intl);
+            canReceiveNotifications(serverBaseUrl, pushProxyVerification, intl);
         }, 1000);
     };
 

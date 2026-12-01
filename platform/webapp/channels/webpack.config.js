@@ -166,6 +166,8 @@ var config = {
             patterns: [
                 {from: 'src/images/emoji', to: 'emoji'},
                 {from: 'src/legal/privacy.html', to: 'privacy.html'},
+                {from: 'src/legal/support.html', to: 'support.html'},
+                {from: 'src/legal/terms.html', to: 'terms.html'},
                 {from: 'src/download.html', to: 'download.html'},
                 {from: 'src/images/img_trans.gif', to: 'images'},
                 {from: 'src/images/logo-email.png', to: 'images'},

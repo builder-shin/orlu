@@ -199,7 +199,7 @@ func createPreferences(ss store.Store, userId string) model.Preferences {
 	preferences := model.Preferences{
 		{
 			UserId:   userId,
-			Name:     model.NewId(),
+			Name:     userId,
 			Category: model.PreferenceCategoryDirectChannelShow,
 			Value:    "somevalue",
 		},

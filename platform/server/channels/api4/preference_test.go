@@ -163,7 +163,7 @@ func TestGetPreferenceByCategoryAndName(t *testing.T) {
 
 	th.LoginBasic(t)
 	user := th.BasicUser
-	name := model.NewId()
+	name := th.BasicUser2.Id
 	value := model.NewId()
 
 	preferences := model.Preferences{
@@ -176,13 +176,19 @@ func TestGetPreferenceByCategoryAndName(t *testing.T) {
 		{
 			UserId:   user.Id,
 			Category: model.PreferenceCategoryDirectChannelShow,
-			Name:     model.NewId(),
+			Name:     th.SystemAdminUser.Id,
 			Value:    model.NewId(),
 		},
 	}
 
 	_, err := client.UpdatePreferences(context.Background(), user.Id, preferences)
 	require.NoError(t, err)
+
+	missingPeer := preferences[0]
+	missingPeer.Name = model.NewId()
+	rejected, err := client.UpdatePreferences(context.Background(), user.Id, model.Preferences{missingPeer})
+	require.Error(t, err)
+	CheckBadRequestStatus(t, rejected)
 
 	pref, _, err := client.GetPreferenceByCategoryAndName(context.Background(), user.Id, model.PreferenceCategoryDirectChannelShow, name)
 	require.NoError(t, err)
@@ -631,7 +637,7 @@ func TestDeletePreferences(t *testing.T) {
 	for range 10 {
 		preference := model.Preference{
 			UserId:   th.BasicUser.Id,
-			Category: model.PreferenceCategoryDirectChannelShow,
+			Category: model.PreferenceCategoryDisplaySettings,
 			Name:     model.NewId(),
 		}
 		preferences = append(preferences, preference)

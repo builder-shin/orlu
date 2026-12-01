@@ -49,32 +49,6 @@ func readPurgeOwner(ctx context.Context, tx *sqlx.Tx, l model.AccountDeletionLea
 // that later stages consume. Its proof is issued together with the inventory.
 const deletionBotDMChecked = `data->>'bot_dm_checked'='true'`
 
-func checkDeletionBotDMs(ctx context.Context, q sqlx.QueryerContext, owner string) error {
-	var unsupported bool
-	err := sqlx.GetContext(ctx, q, &unsupported, `SELECT EXISTS(
-		SELECT FROM channelmembers a JOIN channels c ON c.id=a.channelid AND c.type='D'
-		JOIN channelmembers peer ON peer.channelid=c.id AND peer.userid<>a.userid
-		JOIN bots b ON b.userid=peer.userid
-		WHERE a.userid=$1 AND NOT EXISTS(SELECT FROM channelmembers m WHERE m.channelid=c.id AND m.userid NOT IN (a.userid,peer.userid))
-		AND (EXISTS(SELECT FROM posts p WHERE p.channelid=c.id AND p.userid=b.userid)
-          OR EXISTS(SELECT FROM accountfilewrites w WHERE w.channelid=c.id AND w.ownerid=b.userid AND w.state<>'linked')
-          OR EXISTS(SELECT FROM uploadsessions us WHERE us.channelid=c.id AND us.userid=b.userid)
-		  OR EXISTS(SELECT FROM (
-		     SELECT id FROM fileinfo WHERE channelid=c.id
-		     UNION ALL SELECT f.id FROM posts link JOIN fileinfo f ON f.postid=link.id WHERE link.channelid=c.id
-		     UNION ALL SELECT jsonb_array_elements_text(CASE WHEN left(trim(link.fileids),1)='[' THEN link.fileids::jsonb ELSE '[]'::jsonb END)
-		       FROM posts link WHERE link.channelid=c.id
-		   ) linked JOIN fileinfo f ON f.id=linked.id LEFT JOIN posts p ON p.id=f.postid
-		   WHERE `+purgeFileOwnerSQL+`=b.userid)))`, owner)
-	if err != nil {
-		return err
-	}
-	if unsupported {
-		return store.ErrAccountDeletionConflict
-	}
-	return nil
-}
-
 func (s *SqlAccountDeletionStore) withPurge(rctx request.CTX, l model.AccountDeletionLease, others []string, work func(context.Context, *sqlx.Tx, string) error) error {
 	return s.withPurgeOwner(rctx, l, others, func(ctx context.Context, tx *sqlx.Tx, owner string) error {
 		var checked bool
@@ -157,7 +131,7 @@ func (s *SqlAccountDeletionStore) PrepareFilePurge(rctx request.CTX, l model.Acc
 			}
 			return nil
 		}
-		if err := checkDeletionBotDMs(ctx, tx, owner); err != nil {
+		if err := bindDeletionBotFiles(ctx, tx, owner, l.JobID); err != nil {
 			return err
 		}
 		if _, err := tx.ExecContext(ctx, "SELECT set_config('orlu.file_prefix',$1,true)", prefix); err != nil {
@@ -581,14 +555,14 @@ var legacyPostedName = regexp.MustCompile(`^/([a-z0-9]{26})/([a-z0-9]{26})/([a-z
 
 // Preserve the old post ID as the resource identity when no FileInfo ever existed.
 func capturePostedFiles(ctx context.Context, tx *sqlx.Tx, l model.AccountDeletionLease, owner, storageID string) error {
-	var posts []struct{ ID, ChannelID, TeamID, Filenames string }
-	err := tx.SelectContext(ctx, &posts, `SELECT p.id,p.channelid,COALESCE(c.teamid,'') AS teamid,p.filenames
-        FROM posts p LEFT JOIN channels c ON c.id=p.channelid WHERE p.userid=$1 AND COALESCE(p.filenames,'') NOT IN ('','[]','null')`, owner)
+	var posts []struct{ ID, ChannelID, UserID, TeamID, Filenames string }
+	err := tx.SelectContext(ctx, &posts, `SELECT p.id,p.channelid,p.userid,COALESCE(c.teamid,'') AS teamid,p.filenames
+        FROM posts p LEFT JOIN channels c ON c.id=p.channelid WHERE `+deletionPostAuthor("p", "$1")+` AND COALESCE(p.filenames,'') NOT IN ('','[]','null')`, owner)
 	if err != nil {
 		return err
 	}
 	for _, post := range posts {
-		keys, err := legacyPostedKeys(post.ChannelID, owner, post.TeamID, post.Filenames)
+		keys, err := legacyPostedKeys(post.ChannelID, post.UserID, post.TeamID, post.Filenames)
 		if err != nil {
 			return err
 		}
@@ -684,7 +658,7 @@ func survivingPostedFile(ctx context.Context, tx *sqlx.Tx, deleting, key string,
         FROM posts p JOIN channels c ON c.id=p.channelid WHERE ($4='' OR p.id=$4) AND p.channelid=$1 AND p.userid=$2
         AND (c.teamid=$3 OR (c.type IN('D','G') AND COALESCE(c.teamid,'')=''))
         AND COALESCE(p.filenames,'') NOT IN('','[]','null') AND ($5 OR NOT EXISTS(
-        SELECT FROM jobs j WHERE j.type='account_deletion' AND j.data->>'user_id'=p.userid))`, parts[3], parts[5], parts[1], postID, deleting == ""); err != nil {
+        SELECT FROM jobs j WHERE j.type='account_deletion' AND (j.data->>'user_id'=p.userid OR j.data->'bot_dm_peers'->>p.channelid=p.userid)))`, parts[3], parts[5], parts[1], postID, deleting == ""); err != nil {
 		return false, err
 	}
 	for _, post := range posts {

@@ -56,7 +56,7 @@ func (s *SqlAccountDeletionStore) Accept(rctx request.CTX, authorization model.A
 	defer cancel()
 	for {
 		op, err := s.acceptOnce(rctx.WithContext(ctx), authorization, receiptHash)
-		if errors.Is(err, errDeletionConfigBusy) {
+		if errors.Is(err, errDeletionConfigBusy) || errors.Is(err, errDeletionBotWriterBusy) {
 			// acceptOnce has rolled back. Let the configuration writer and any
 			// metadata transaction in front of it finish before reacquiring rows.
 			select {
@@ -76,6 +76,7 @@ func (s *SqlAccountDeletionStore) Accept(rctx request.CTX, authorization model.A
 	}
 }
 
+var errDeletionBotWriterBusy = errors.New("bot attachment writer is active")
 var errDeletionConfigBusy = errors.New("account deletion configuration is changing")
 
 type busyThreadMove int64
@@ -170,6 +171,17 @@ func (s *SqlAccountDeletionStore) acceptOnce(rctx request.CTX, authorization mod
 	if err := tx.tx.GetContext(ctx, &supported, "SELECT NOT pg_is_in_recovery() AND "+supportedFileSearchSQL+" AND "+supportedDeletionRemote); err != nil || !supported {
 		return nil, store.ErrAccountDeletionDenied
 	}
+	// Ordinary attachment and post writers lock their payload owner before
+	// channels. A busy bot can also be waiting for this user: release all
+	// admission locks and retry from authentication instead of waiting here.
+	if _, err = tx.tx.ExecContext(ctx, `SELECT id FROM users WHERE id IN (
+		SELECT bot FROM (`+deletionBotPeers+`) peers) ORDER BY id FOR UPDATE NOWAIT`, owner); err != nil {
+		var pgErr *pq.Error
+		if errors.As(err, &pgErr) && pgErr.Code == "55P03" {
+			return nil, errDeletionBotWriterBusy
+		}
+		return nil, store.ErrAccountDeletionFailed
+	}
 	var busyKey int64
 	err = tx.tx.GetContext(ctx, &busyKey, `WITH keys AS MATERIALIZED (SELECT DISTINCT `+threadMoveKey+` AS key
 		FROM channels c JOIN channelmembers m ON m.channelid=c.id WHERE m.userid=$1 AND c.type IN ('D','G') ORDER BY key)
@@ -194,9 +206,7 @@ func (s *SqlAccountDeletionStore) acceptOnce(rctx request.CTX, authorization mod
         WHERE m.userid=$1 AND c.type IN ('D','G') ORDER BY c.id FOR NO KEY UPDATE OF c)`, owner); err != nil {
 		return nil, store.ErrAccountDeletionFailed
 	}
-	// A bot publication or bound upload can win the channel lock after the preview.
-	// The read-only marker and support decision commit or roll back together.
-	if err := checkDeletionBotDMs(ctx, tx.tx, owner); err != nil {
+	if err = freezeDeletionBotAttachments(ctx, tx.tx, owner); err != nil {
 		if errors.Is(err, store.ErrAccountDeletionConflict) {
 			return nil, store.ErrAccountDeletionDenied
 		}
@@ -227,6 +237,9 @@ func (s *SqlAccountDeletionStore) acceptOnce(rctx request.CTX, authorization mod
 	}
 
 	if _, err = tx.tx.ExecContext(ctx, "UPDATE jobs SET data=data||jsonb_build_object('accepted_storage',$2::text,'accepted_prefix',$3::text,'contact_hash',encode(sha256(convert_to(lower($4),'UTF8')),'hex')) WHERE id=$1", op.Lease.JobID, ns.StorageID, ns.Prefix, user.Email); err != nil {
+		return nil, store.ErrAccountDeletionFailed
+	}
+	if err = pinDeletionBotDMs(ctx, tx.tx, owner, op.Lease.JobID); err != nil {
 		return nil, store.ErrAccountDeletionFailed
 	}
 	if err = checkAdminChange(tx); err != nil {

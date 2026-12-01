@@ -64,7 +64,7 @@ func verifyMetadataFiles(ctx context.Context, tx *sqlx.Tx, owner, job string, ns
           AND objectkey='users/'||$2::text||'/profile.png' AND storageid=$3 AND done)
        AND NOT EXISTS(SELECT FROM accountdeletionfileitems WHERE jobid=$1 AND (NOT done OR storageid<>$3))
        AND NOT EXISTS(SELECT FROM fileinfo f LEFT JOIN posts p ON p.id=f.postid WHERE `+purgeFileOwnerSQL+`=$2)
-       AND NOT EXISTS(SELECT FROM posts WHERE userid=$2)
+       AND NOT EXISTS(SELECT FROM posts p WHERE `+deletionPostAuthor("p", "$2")+`)
        AND NOT EXISTS(SELECT FROM accountfilewrites WHERE repairjobid=$1 OR (state<>'linked' AND NOT previouslylinked AND (ownerid=$2 OR sourceownerid=$2 OR actorid=$2)))`, job, owner, ns.StorageID)
 	if err != nil {
 		return err
@@ -72,7 +72,7 @@ func verifyMetadataFiles(ctx context.Context, tx *sqlx.Tx, owner, job string, ns
 	if !ready {
 		return store.ErrFileWriteFenced
 	}
-	return nil
+	return verifyDeletionBotDMs(ctx, tx, owner)
 }
 
 func readMetadataBatch(ctx context.Context, tx *sqlx.Tx, job string, ns model.AccountFileNamespace) (*model.AccountMetadataPurgeBatch, error) {
@@ -235,6 +235,9 @@ func (s *SqlAccountDeletionStore) FinalizeDeletion(r request.CTX, l model.Accoun
 		if err != nil || ns == nil || !deletionReceiptHashPattern.MatchString(ns.StorageID) {
 			return store.ErrAccountDeletionDenied
 		}
+		if err := verifyDeletionBotDMs(ctx, tx, owner); err != nil {
+			return err
+		}
 		return changedOne(tx.ExecContext(ctx, `UPDATE jobs SET status='success',progress=100,lastactivityat=`+deletionNow+`,
           data=jsonb_build_object('receipt_hash',data->>'receipt_hash','requested_at',data->>'requested_at')
           WHERE id=$1 AND type='account_deletion' AND data->>'phase'='frozen' AND status='in_progress'
@@ -242,6 +245,11 @@ func (s *SqlAccountDeletionStore) FinalizeDeletion(r request.CTX, l model.Accoun
           AND (data->>'metadata_batch')::jsonb @> jsonb_build_object('Final',true,'Token',$2::text,'UserID',$3::text)
           AND data->>'lease_owner'=$4 AND data->>'lease_generation'=$5::bigint::text
           AND (data->>'lease_until')::bigint>`+deletionNow+` AND `+deletionBotDMChecked+` AND `+supportedDeletionRemote+` AND `+supportedFileSearchSQL+`
+          AND NOT EXISTS(SELECT FROM (`+deletionPinnedBotPeers+`$3) dm WHERE
+             EXISTS(SELECT FROM channels c WHERE c.id=dm.channel AND (c.name IS DISTINCT FROM 'deleted-'||c.id OR NOT COALESCE(c.props @> '{"account_deletion_read_only":true}',false)))
+             OR EXISTS(SELECT FROM channelmembers m WHERE m.channelid=dm.channel AND m.userid IN(dm.bot,$3))
+             OR EXISTS(SELECT FROM channelmemberhistory m WHERE m.channelid=dm.channel AND m.userid=dm.bot)
+             OR EXISTS(SELECT FROM preferences p WHERE p.userid=dm.bot AND p.category='direct_channel_show' AND p.name=$3))
           AND NOT EXISTS(SELECT FROM preferences WHERE category='blocked_user' AND (userid=$3 OR name=$3))
           AND NOT EXISTS(SELECT FROM safetyreports WHERE reporterid=$3 OR targetid=$3 OR reviewerid=$3)
           AND NOT EXISTS(SELECT FROM outgoingwebhooks WHERE creatorid=$3) AND NOT EXISTS(SELECT FROM users WHERE id=$3) AND NOT EXISTS(SELECT FROM accountdeletionfileitems WHERE jobid=$1)`, l.JobID, ack, owner, l.Owner, l.Generation, ns.StorageID, ns.Prefix))
@@ -299,6 +307,24 @@ func purgeMembershipChannels(ctx context.Context, tx *sqlx.Tx, user *model.User,
 		batch.Channels = append(batch.Channels, ch.ID)
 	}
 	if len(batch.Channels) > 0 {
+		// Keep the immutable channel ID for independent threads, but retire the
+		// identifying DM name and the bot's membership in this exact pair.
+		const pairs = " FROM (" + deletionPinnedBotPeers + "$1) dm WHERE dm.channel=ANY($2)"
+		if _, err := tx.ExecContext(ctx, `UPDATE channels c SET name='deleted-'||c.id,
+			updateat=GREATEST(c.updateat+1,`+deletionNow+`)`+pairs+` AND c.id=dm.channel AND c.type='D'
+			AND c.props @> '{"account_deletion_read_only":true}'`, user.Id, pq.Array(batch.Channels)); err != nil {
+			return err
+		}
+		const members = " USING (" + deletionPinnedBotPeers + "$1) dm WHERE dm.channel=ANY($2) AND m.channelid=dm.channel AND m.userid=dm.bot"
+		for _, table := range []string{"channelmembers", "channelmemberhistory", "sidebarchannels"} {
+			if _, err := tx.ExecContext(ctx, "DELETE FROM "+table+" m"+members, user.Id, pq.Array(batch.Channels)); err != nil {
+				return err
+			}
+		}
+		if _, err := tx.ExecContext(ctx, `DELETE FROM preferences p USING (`+deletionPinnedBotPeers+`$1) dm
+			WHERE dm.channel=ANY($2) AND p.userid=dm.bot AND p.category='direct_channel_show' AND p.name=$1`, user.Id, pq.Array(batch.Channels)); err != nil {
+			return err
+		}
 		if _, err := tx.ExecContext(ctx, "DELETE FROM channelmembers WHERE userid=$1 AND channelid=ANY($2)", user.Id, pq.Array(batch.Channels)); err != nil {
 			return err
 		}

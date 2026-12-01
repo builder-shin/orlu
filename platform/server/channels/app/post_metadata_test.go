@@ -3226,6 +3226,7 @@ func TestLooksLikeAPermalink(t *testing.T) {
 		siteURL string
 		expect  bool
 	}{
+		"similar subpath":                  {input: siteURLWithSubpath + "bar/pl/dppezk51jp8afbhwxf1jpag66r", siteURL: siteURLWithSubpath, expect: false},
 		"happy path":                       {input: fmt.Sprintf("%s/private-core/pl/dppezk51jp8afbhwxf1jpag66r", siteURLWithSubpath), siteURL: siteURLWithSubpath, expect: true},
 		"happy path redirect":              {input: fmt.Sprintf("%s/_redirect/pl/dppezk51jp8afbhwxf1jpag66r", siteURLWithSubpath), siteURL: siteURLWithSubpath, expect: true},
 		"looks nothing like a permalink":   {input: "foobar", siteURL: siteURLWithSubpath, expect: false},

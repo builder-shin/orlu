@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
+	"net"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -90,10 +91,17 @@ func (s *observedFinalAck) FinalizeDeletion(r request.CTX, l model.AccountDeleti
 }
 
 func TestSelfServiceDeletionPipeline(t *testing.T) {
-	if os.Getenv("ORLU_TASK1B_MINIO") != "1" {
-		t.Skip("requires disposable MinIO")
+	endpoint := os.Getenv("ORLU_UGC_TEST_MINIO")
+	if endpoint == "" {
+		if os.Getenv("ORLU_TASK1B_MINIO") != "1" {
+			t.Skip("requires disposable MinIO")
+		}
+		endpoint = "127.0.0.1:55900"
 	}
-	cfg := filestore.FileBackendSettings{AmazonS3AccessKeyId: os.Getenv("MINIO_ROOT_USER"), AmazonS3SecretAccessKey: os.Getenv("MINIO_ROOT_PASSWORD"), AmazonS3Endpoint: "127.0.0.1:55900", AmazonS3Bucket: "receipt-" + model.NewId(), AmazonS3PathPrefix: "files", AmazonS3Region: "us-east-1", AmazonS3RequestTimeoutMilliseconds: 5000}
+	host, _, err := net.SplitHostPort(endpoint)
+	require.NoError(t, err)
+	require.Equal(t, "127.0.0.1", host)
+	cfg := filestore.FileBackendSettings{AmazonS3AccessKeyId: os.Getenv("MINIO_ROOT_USER"), AmazonS3SecretAccessKey: os.Getenv("MINIO_ROOT_PASSWORD"), AmazonS3Endpoint: endpoint, AmazonS3Bucket: "receipt-" + model.NewId(), AmazonS3PathPrefix: "files", AmazonS3Region: "us-east-1", AmazonS3RequestTimeoutMilliseconds: 5000}
 	backend, err := filestore.NewS3FileBackendWithoutBifrost(cfg)
 	require.NoError(t, err)
 	require.NoError(t, backend.MakeBucket())

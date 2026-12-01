@@ -203,7 +203,7 @@ func (s *SqlAccountFileWriteStore) RetireImport(rctx request.CTX, name string) (
 			if err != nil {
 				return err
 			}
-			ref := detachedFileSlot{f.Id, f.CreatorId, []string{"original", "preview", "thumbnail"}[i], key, f.PostId}
+			ref := detachedFileSlot{f.Id, f.CreatorId, []string{"original", "preview", "thumbnail"}[i], key, f.PostId, f.ChannelId}
 			if err = recordFileRetirement(ctx, tx, *ns, relative, f.CreatorId, id, []detachedFileSlot{ref}); err != nil {
 				return err
 			}

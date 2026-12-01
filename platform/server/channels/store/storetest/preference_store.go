@@ -36,13 +36,13 @@ func testPreferenceSave(t *testing.T, rctx request.CTX, ss store.Store) {
 		{
 			UserId:   id,
 			Category: model.PreferenceCategoryDirectChannelShow,
-			Name:     model.NewId(),
+			Name:     newPreferenceFixtureUser(t, rctx, ss),
 			Value:    "value1a",
 		},
 		{
 			UserId:   id,
 			Category: model.PreferenceCategoryDirectChannelShow,
-			Name:     model.NewId(),
+			Name:     newPreferenceFixtureUser(t, rctx, ss),
 			Value:    "value1b",
 		},
 	}
@@ -68,7 +68,7 @@ func testPreferenceSave(t *testing.T, rctx request.CTX, ss store.Store) {
 func testPreferenceGet(t *testing.T, rctx request.CTX, ss store.Store) {
 	userId := newPreferenceFixtureUser(t, rctx, ss)
 	category := model.PreferenceCategoryDirectChannelShow
-	name := model.NewId()
+	name := newPreferenceFixtureUser(t, rctx, ss)
 
 	preferences := model.Preferences{
 		{
@@ -79,7 +79,7 @@ func testPreferenceGet(t *testing.T, rctx request.CTX, ss store.Store) {
 		{
 			UserId:   userId,
 			Category: category,
-			Name:     model.NewId(),
+			Name:     newPreferenceFixtureUser(t, rctx, ss),
 		},
 		{
 			UserId:   userId,
@@ -172,7 +172,7 @@ func testPreferenceGetCategoryAndName(t *testing.T, rctx request.CTX, ss store.S
 func testPreferenceGetCategory(t *testing.T, rctx request.CTX, ss store.Store) {
 	userId := newPreferenceFixtureUser(t, rctx, ss)
 	category := model.PreferenceCategoryDirectChannelShow
-	name := model.NewId()
+	name := newPreferenceFixtureUser(t, rctx, ss)
 
 	preferences := model.Preferences{
 		{
@@ -184,7 +184,7 @@ func testPreferenceGetCategory(t *testing.T, rctx request.CTX, ss store.Store) {
 		{
 			UserId:   userId,
 			Category: category,
-			Name:     model.NewId(),
+			Name:     newPreferenceFixtureUser(t, rctx, ss),
 		},
 		// same user/name, different category
 		{
@@ -221,7 +221,7 @@ func testPreferenceGetCategory(t *testing.T, rctx request.CTX, ss store.Store) {
 func testPreferenceGetAll(t *testing.T, rctx request.CTX, ss store.Store) {
 	userId := newPreferenceFixtureUser(t, rctx, ss)
 	category := model.PreferenceCategoryDirectChannelShow
-	name := model.NewId()
+	name := newPreferenceFixtureUser(t, rctx, ss)
 
 	preferences := model.Preferences{
 		{
@@ -233,7 +233,7 @@ func testPreferenceGetAll(t *testing.T, rctx request.CTX, ss store.Store) {
 		{
 			UserId:   userId,
 			Category: category,
-			Name:     model.NewId(),
+			Name:     newPreferenceFixtureUser(t, rctx, ss),
 		},
 		// same user/name, different category
 		{
@@ -264,7 +264,7 @@ func testPreferenceGetAll(t *testing.T, rctx request.CTX, ss store.Store) {
 func testPreferenceDeleteByUser(t *testing.T, rctx request.CTX, ss store.Store) {
 	userId := newPreferenceFixtureUser(t, rctx, ss)
 	category := model.PreferenceCategoryDirectChannelShow
-	name := model.NewId()
+	name := newPreferenceFixtureUser(t, rctx, ss)
 
 	preferences := model.Preferences{
 		{
@@ -276,7 +276,7 @@ func testPreferenceDeleteByUser(t *testing.T, rctx request.CTX, ss store.Store) 
 		{
 			UserId:   userId,
 			Category: category,
-			Name:     model.NewId(),
+			Name:     newPreferenceFixtureUser(t, rctx, ss),
 		},
 		// same user/name, different category
 		{
@@ -303,7 +303,7 @@ func testPreferenceDelete(t *testing.T, rctx request.CTX, ss store.Store) {
 	preference := model.Preference{
 		UserId:   newPreferenceFixtureUser(t, rctx, ss),
 		Category: model.PreferenceCategoryDirectChannelShow,
-		Name:     model.NewId(),
+		Name:     newPreferenceFixtureUser(t, rctx, ss),
 		Value:    "value1a",
 	}
 

@@ -73,7 +73,7 @@ func (s *SqlAccountFileWriteStore) RetireLegacyReportPart(r request.CTX, ns mode
 		if !valid {
 			return store.ErrFileWriteFenced
 		}
-		if err := recordFileRetirement(ctx, tx, ns, key, owner, jobID, []detachedFileSlot{{jobID, owner, "report-chunk", key, ""}}); err != nil {
+		if err := recordFileRetirement(ctx, tx, ns, key, owner, jobID, []detachedFileSlot{{jobID, owner, "report-chunk", key, "", ""}}); err != nil {
 			return err
 		}
 		return tx.SelectContext(ctx, &keys, "SELECT objectkey FROM accountlegacyuploadpaths WHERE storageid=$1 AND scopeid=$2 ORDER BY objectkey", ns.StorageID, jobID)

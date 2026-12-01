@@ -276,12 +276,12 @@ func (s *SqlAccountDeletionStore) ReleaseWorkerLease(r request.CTX, l model.Acco
 
 func deletionResourceBlockers(ctx context.Context, q sqlx.QueryerContext, owner string) ([]string, error) {
 	var username string
-	var contact, oauth, outgoing, compliance, remote, recap bool
+	var contact, oauth, outgoing, compliance, remote, recap, ambiguousBotFile bool
 	err := q.QueryRowxContext(ctx, `SELECT COALESCE(username,''),
       EXISTS(SELECT FROM teams WHERE email<>'' AND lower(email)=lower(u.email)),
       EXISTS(SELECT FROM oauthapps WHERE creatorid=$1),EXISTS(SELECT FROM outgoingoauthconnections WHERE creatorid=$1),
-      EXISTS(SELECT FROM compliances WHERE userid=$1), NOT (`+supportedDeletionRemote+`),(`+unclassifiedDeletionRecap+`)
-      FROM users u WHERE id=$1`, owner).Scan(&username, &contact, &oauth, &outgoing, &compliance, &remote, &recap)
+      EXISTS(SELECT FROM compliances WHERE userid=$1), NOT (`+supportedDeletionRemote+`),(`+unclassifiedDeletionRecap+`),(`+ambiguousDeletionBotFile+`)
+      FROM users u WHERE id=$1`, owner).Scan(&username, &contact, &oauth, &outgoing, &compliance, &remote, &recap, &ambiguousBotFile)
 	if err != nil {
 		return nil, err
 	}
@@ -290,16 +290,11 @@ func deletionResourceBlockers(ctx context.Context, q sqlx.QueryerContext, owner 
 		blocked bool
 		id      string
 	}{
-		{contact, "shared_team_contact"}, {oauth, "personal_oauth_client"}, {outgoing, "outgoing_oauth"}, {compliance, "compliance_record"}, {remote, "remote_integration"}, {recap, "unclassified_recap"},
+		{contact, "shared_team_contact"}, {oauth, "personal_oauth_client"}, {outgoing, "outgoing_oauth"}, {compliance, "compliance_record"}, {remote, "remote_integration"}, {recap, "unclassified_recap"}, {ambiguousBotFile, "unclassified_bot_dm"},
 	} {
 		if v.blocked {
 			blockers = append(blockers, v.id)
 		}
-	}
-	if err := checkDeletionBotDMs(ctx, q, owner); errors.Is(err, store.ErrAccountDeletionConflict) {
-		blockers = append(blockers, "unclassified_bot_dm")
-	} else if err != nil {
-		return nil, err
 	}
 	if err := classifyGitHubMetadata(ctx, q, nil, owner, username); errors.Is(err, errUnknownGitHubMetadata) {
 		blockers = append(blockers, "unclassified_github")

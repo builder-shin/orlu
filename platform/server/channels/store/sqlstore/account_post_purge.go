@@ -126,7 +126,7 @@ func purgeOwnedPostRows(ctx context.Context, tx *sqlx.Tx, owner string, batch *m
 	// before anonymizing its author. Then drain replies before their roots.
 	var rows []struct{ ID, ChannelID, RootID, OriginalID string }
 	if err := tx.SelectContext(ctx, &rows, `SELECT id,channelid,COALESCE(rootid,'') rootid,COALESCE(originalid,'') originalid FROM posts p
-        WHERE p.userid=$1 OR (p.originalid<>'' AND EXISTS(SELECT FROM posts o WHERE o.id=p.originalid AND o.userid=$1 AND COALESCE(o.originalid,'')=''))
+        WHERE `+deletionPostAuthor("p", "$1")+` OR (p.originalid<>'' AND EXISTS(SELECT FROM posts o WHERE o.id=p.originalid AND `+deletionPostAuthor("o", "$1")+` AND COALESCE(o.originalid,'')=''))
         ORDER BY (COALESCE(originalid,'')=''),(COALESCE(rootid,'')=''),id LIMIT 128`, owner); err != nil {
 		return err
 	}
@@ -154,7 +154,7 @@ func purgeOwnedPostRows(ctx context.Context, tx *sqlx.Tx, owner string, batch *m
 	// before the root locks were obtained. Repeat selection from the primary.
 	var checked []struct{ ID, ChannelID, RootID, OriginalID string }
 	if err := tx.SelectContext(ctx, &checked, `SELECT id,channelid,COALESCE(rootid,'') rootid,COALESCE(originalid,'') originalid FROM posts p
-        WHERE id=ANY($1) AND (p.userid=$2 OR (p.originalid<>'' AND EXISTS(SELECT FROM posts o WHERE o.id=p.originalid AND o.userid=$2 AND COALESCE(o.originalid,'')='')))
+        WHERE id=ANY($1) AND (`+deletionPostAuthor("p", "$2")+` OR (p.originalid<>'' AND EXISTS(SELECT FROM posts o WHERE o.id=p.originalid AND `+deletionPostAuthor("o", "$2")+` AND COALESCE(o.originalid,'')='')))
         ORDER BY (COALESCE(originalid,'')=''),(COALESCE(rootid,'')=''),id`, pq.Array(ids), owner); err != nil {
 		return err
 	}
@@ -163,7 +163,7 @@ func purgeOwnedPostRows(ctx context.Context, tx *sqlx.Tx, owner string, batch *m
 	}
 	var anchors []string
 	if err := tx.SelectContext(ctx, &anchors, `SELECT p.id FROM posts p WHERE p.id=ANY($1) AND COALESCE(p.rootid,'')='' AND COALESCE(p.originalid,'')=''
-        AND (EXISTS(SELECT FROM posts r WHERE r.rootid=p.id AND r.userid<>$2 AND COALESCE(r.originalid,'')='')
+        AND (EXISTS(SELECT FROM posts r WHERE r.rootid=p.id AND NOT `+deletionPostAuthor("r", "$2")+` AND COALESCE(r.originalid,'')='')
         OR EXISTS(SELECT FROM drafts d WHERE d.rootid=p.id AND d.channelid=p.channelid AND d.userid<>$2)
         OR EXISTS(SELECT FROM scheduledposts d WHERE d.rootid=p.id AND d.channelid=p.channelid AND d.userid<>$2))`, pq.Array(ids), owner); err != nil {
 		return err
@@ -257,17 +257,22 @@ const keptFiles = `(SELECT COALESCE(jsonb_agg(x.id ORDER BY x.n),'[]')::text FRO
 
 func purgeLegacyPostNames(ctx context.Context, tx *sqlx.Tx, owner, job string, batch *model.AccountPostPurgeBatch) error {
 	var rows []struct {
-		ID, ChannelID, RootID, TeamID string
-		Filenames                     model.StringArray
+		ID, ChannelID, RootID, TeamID, Peer string
+		Filenames                           model.StringArray
 	}
-	if err := tx.SelectContext(ctx, &rows, `SELECT p.id,p.channelid,COALESCE(p.rootid,'') rootid,COALESCE(c.teamid,'') teamid,p.filenames
-        FROM posts p JOIN channels c ON c.id=p.channelid WHERE p.userid IS DISTINCT FROM $1 AND p.filenames LIKE '%/'||$1||'/%' ORDER BY id`, owner); err != nil {
+	if err := tx.SelectContext(ctx, &rows, `SELECT p.id,p.channelid,COALESCE(p.rootid,'') rootid,COALESCE(c.teamid,'') teamid,COALESCE(dm.bot,'') peer,p.filenames
+        FROM posts p JOIN channels c ON c.id=p.channelid LEFT JOIN (`+deletionPinnedBotPeers+`$1) dm ON dm.channel=c.id
+        WHERE p.userid IS DISTINCT FROM $1 AND (p.filenames LIKE '%/'||$1||'/%' OR p.filenames LIKE '%/'||dm.bot||'/%') ORDER BY p.id`, owner); err != nil {
 		return err
 	}
 	for _, p := range rows {
 		kept := make(model.StringArray, 0, len(p.Filenames))
 		for _, name := range p.Filenames {
-			slots, err := legacyPostedKeys(p.ChannelID, owner, p.TeamID, model.ArrayToJSON([]string{name}))
+			author := owner
+			if parts := legacyPostedName.FindStringSubmatch(name); len(parts) == 5 && parts[2] == p.Peer {
+				author = p.Peer
+			}
+			slots, err := legacyPostedKeys(p.ChannelID, author, p.TeamID, model.ArrayToJSON([]string{name}))
 			if err != nil {
 				kept = append(kept, name)
 				continue
@@ -348,7 +353,7 @@ func purgePostRelations(ctx context.Context, tx *sqlx.Tx, owner, job, importDire
 
 	var changed []model.AccountPostPurgeEvent
 	if err := tx.SelectContext(ctx, &changed, `SELECT id,channelid,COALESCE(rootid,'') rootid,COALESCE(createat,0) createat,COALESCE(updateat,0) updateat,COALESCE(deleteat,0) deleteat
-        FROM posts p WHERE p.userid IS DISTINCT FROM $1 AND (`+accountPostAttribution+` OR `+hasFile+` OR EXISTS(SELECT FROM posts preview WHERE preview.id=p.props->>'previewed_post' AND preview.userid=$1)
+        FROM posts p WHERE p.userid IS DISTINCT FROM $1 AND (`+accountPostAttribution+` OR `+hasFile+` OR EXISTS(SELECT FROM posts preview WHERE preview.id=p.props->>'previewed_post' AND `+deletionPostAuthor("preview", "$1")+`)
         OR EXISTS(SELECT FROM temporaryposts t WHERE t.postid=p.id AND `+hasFile+`) OR EXISTS(SELECT FROM reactions r WHERE r.postid=p.id AND r.userid=$1)
         OR EXISTS(SELECT FROM postacknowledgements a WHERE a.postid=p.id AND a.userid=$1)
         OR EXISTS(SELECT FROM readreceipts a WHERE a.postid=p.id AND a.userid=$1))
@@ -384,7 +389,7 @@ func purgePostRelations(ctx context.Context, tx *sqlx.Tx, owner, job, importDire
                 || CASE WHEN `+removedAccountPost+` THEN ARRAY['removedUserId','removedUsername'] ELSE '{}'::text[] END
                 || CASE WHEN props->>'deleteBy'=$1 THEN ARRAY['deleteBy'] ELSE '{}'::text[] END
                 || CASE WHEN props->>'ai_generated_by'=$1 THEN ARRAY['ai_generated_by','ai_generated_by_username'] ELSE '{}'::text[] END
-                || CASE WHEN EXISTS(SELECT FROM posts o WHERE o.id=posts.props->>'previewed_post' AND o.userid=$1) THEN ARRAY['previewed_post'] ELSE '{}'::text[] END),
+                || CASE WHEN EXISTS(SELECT FROM posts o WHERE o.id=posts.props->>'previewed_post' AND `+deletionPostAuthor("o", "$1")+`) THEN ARRAY['previewed_post'] ELSE '{}'::text[] END),
             updateat=GREATEST(updateat+1,`+deletionNow+`),
             hasreactions=EXISTS(SELECT FROM reactions r WHERE r.postid=posts.id AND COALESCE(r.deleteat,0)=0)
             WHERE id=ANY($2) RETURNING id,channelid,COALESCE(rootid,'') rootid,COALESCE(createat,0) createat,updateat,COALESCE(deleteat,0) deleteat,'refresh' AS kind`, owner, pq.Array(ids)); err != nil {
@@ -397,6 +402,9 @@ func purgePostRelations(ctx context.Context, tx *sqlx.Tx, owner, job, importDire
 		return nil
 	}
 	for _, table := range []string{"drafts", "scheduledposts"} {
+		if _, err := tx.ExecContext(ctx, "DELETE FROM "+table+" d USING ("+deletionPinnedBotPeers+"$1) dm WHERE d.channelid=dm.channel AND d.userid=dm.bot", owner); err != nil {
+			return err
+		}
 		if _, err := tx.ExecContext(ctx, `UPDATE `+table+` SET updateat=GREATEST(updateat+1,`+deletionNow+`),fileids=`+keptFiles+` WHERE `+hasFile); err != nil {
 			return err
 		}
@@ -516,5 +524,6 @@ func (s *SqlAccountDeletionStore) PurgeThreadAudience(r request.CTX, postID stri
 	return allowed, nil
 }
 
-const unclassifiedDeletionRecap = `SELECT EXISTS(SELECT FROM recapchannels c JOIN recaps r ON r.id=c.recapid
-		WHERE r.userid<>$1 AND EXISTS(SELECT FROM posts p WHERE p.channelid=c.channelid AND p.userid=$1))`
+var unclassifiedDeletionRecap = `SELECT EXISTS(SELECT FROM recapchannels c JOIN recaps r ON r.id=c.recapid
+		WHERE r.userid<>$1 AND EXISTS(SELECT FROM posts p WHERE p.channelid=c.channelid AND (` + deletionPostAuthor("p", "$1") + ` OR
+        EXISTS(SELECT FROM (` + deletionBotPeers + `) live WHERE live.id=c.channelid AND live.bot=p.userid))))`

@@ -813,3 +813,93 @@ func TestDeletionThreadMoveAttachmentCleanupFailure(t *testing.T) {
 		}
 	}
 }
+
+func TestDeletionBotAttachmentAdmission(t *testing.T) {
+	th := Setup(t).InitBasic(t)
+	th.App.UpdateConfig(func(c *model.Config) { *c.ServiceSettings.EnableSelfServiceAccountDeletion = true })
+	r, st, db := th.Context, th.Server.Store(), th.SQLStore.GetMaster().DB()
+	for _, writerFirst := range []bool{true, false} {
+		t.Run(fmt.Sprintf("writerFirst=%v", writerFirst), func(t *testing.T) {
+			a, session, proof := deletionProof(t, th)
+			bot, ae := th.App.CreateBot(r, &model.Bot{Username: "bot" + model.NewId(), OwnerId: a.Id})
+			require.Nil(t, ae)
+			d, ae := th.App.GetOrCreateDirectChannel(r, a.Id, bot.UserId)
+			require.Nil(t, ae)
+			other, ae := th.App.GetOrCreateDirectChannel(r, th.BasicUser2.Id, bot.UserId)
+			require.Nil(t, ae)
+			fi, err := st.FileInfo().Save(r, &model.FileInfo{CreatorId: bot.UserId, Path: "legacy/" + model.NewId(), Name: "kept.txt"})
+			require.NoError(t, err)
+			dest := &model.Post{ChannelId: other.Id, UserId: bot.UserId, Message: "outside"}
+			if writerFirst {
+				dest.FileIds = model.StringArray{fi.Id}
+			}
+			dest, err = st.Post().Save(r, dest)
+			require.NoError(t, err)
+			hash := strings.Repeat("7", 64)
+			waiter := func(holder int) int {
+				t.Helper()
+				var pid int
+				require.Eventually(t, func() bool {
+					return db.Get(&pid, "SELECT pid FROM pg_stat_activity WHERE datname=current_database() AND $1=ANY(pg_blocking_pids(pid)) LIMIT 1", holder) == nil
+				}, 5*time.Second, 10*time.Millisecond)
+				return pid
+			}
+			if writerFirst {
+				// Finish the pending source write only after admission reaches the
+				// channel lock. This fixture never creates a real external account.
+				tx, err := db.BeginTxx(t.Context(), nil)
+				require.NoError(t, err)
+				defer tx.Rollback()
+				_, err = tx.Exec("SELECT id FROM channels WHERE id=$1 FOR NO KEY UPDATE", d.Id)
+				require.NoError(t, err)
+				var holder int
+				require.NoError(t, tx.Get(&holder, "SELECT pg_backend_pid()"))
+				done := make(chan error, 1)
+				go func() { _, e := st.AccountDeletion().Accept(r, proof, hash); done <- e }()
+				waiter(holder)
+				_, err = tx.Exec("INSERT INTO posts(id,channelid,userid,fileids) VALUES($1,$2,$3,$4)", model.NewId(), d.Id, bot.UserId, model.ArrayToJSON([]string{fi.Id}))
+				require.NoError(t, err)
+				require.NoError(t, tx.Commit())
+				require.ErrorIs(t, <-done, store.ErrAccountDeletionDenied)
+				var intact bool
+				require.NoError(t, db.Get(&intact, `SELECT EXISTS(SELECT FROM sessions WHERE id=$1) AND EXISTS(SELECT FROM users WHERE id=$2 AND deleteat=0)
+					AND NOT EXISTS(SELECT FROM jobs WHERE data->>'user_id'=$2) AND NOT EXISTS(SELECT FROM channels WHERE id=$3 AND props @> '{"account_deletion_read_only":true}')`, session.Id, a.Id, d.Id))
+				require.True(t, intact)
+				return
+			}
+			origin, err := st.Post().Save(r, &model.Post{ChannelId: d.Id, UserId: bot.UserId, FileIds: model.StringArray{fi.Id}, Message: "source"})
+			require.NoError(t, err)
+			gate, err := db.BeginTxx(t.Context(), nil)
+			require.NoError(t, err)
+			defer gate.Rollback()
+			_, err = gate.Exec("LOCK TABLE jobs IN SHARE MODE")
+			require.NoError(t, err)
+			var holder int
+			require.NoError(t, gate.Get(&holder, "SELECT pg_backend_pid()"))
+			accepted, attached := make(chan error, 1), make(chan error, 1)
+			var job *model.AccountDeletionProgress
+			go func() {
+				var e error
+				job, e = st.AccountDeletion().Accept(r, proof, strings.Repeat("8", 64))
+				accepted <- e
+			}()
+			freezer := waiter(holder)
+			go func() { attached <- st.FileInfo().AttachToPost(r, fi.Id, dest.Id, other.Id, bot.UserId) }()
+			waiter(freezer)
+			require.NoError(t, gate.Commit())
+			require.NoError(t, <-accepted)
+			require.Error(t, <-attached)
+
+			var pinned bool
+			require.NoError(t, db.Get(&pinned, "SELECT postid=$2 AND channelid=$3 FROM fileinfo WHERE id=$1", fi.Id, origin.Id, d.Id))
+			require.True(t, pinned)
+			claim, err := st.AccountDeletion().Claim(r, job.Lease.JobID, model.NewId(), time.Minute)
+			require.NoError(t, err)
+			ns := model.AccountFileNamespace{StorageID: strings.Repeat("a", 64)}
+			_, err = st.AccountDeletion().PrepareFilePurge(r, claim.Lease, ns, ns)
+			require.NoError(t, err)
+			require.NoError(t, db.Get(&pinned, "SELECT EXISTS(SELECT FROM accountdeletionfileitems WHERE jobid=$1 AND resourceid=$2 AND slot='original')", job.Lease.JobID, fi.Id))
+			require.True(t, pinned)
+		})
+	}
+}

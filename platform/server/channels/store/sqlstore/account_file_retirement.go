@@ -219,11 +219,12 @@ func (fs SqlFileInfoStore) GetForUserRemoval(r request.CTX, userID string) ([]*m
 }
 
 type detachedFileSlot struct {
-	ID    string `json:"id"`
-	Owner string `json:"owner"`
-	Slot  string `json:"slot"`
-	Key   string `json:"key"`
-	Post  string `json:"post,omitempty"`
+	ID      string `json:"id"`
+	Owner   string `json:"owner"`
+	Slot    string `json:"slot"`
+	Key     string `json:"key"`
+	Post    string `json:"post,omitempty"`
+	Channel string `json:"channel,omitempty"`
 }
 
 func recordFileRetirement(ctx context.Context, tx *sqlx.Tx, ns model.AccountFileNamespace, key, owner, scope string, refs []detachedFileSlot) error {
@@ -411,7 +412,7 @@ func (fs SqlFileInfoStore) retireFiles(r request.CTX, scope model.AccountFileRem
 						}
 						sizes[key] = f.Size
 					}
-					refByKey[key] = append(refByKey[key], detachedFileSlot{f.Id, owner, []string{"original", "preview", "thumbnail"}[i], raw, f.PostId})
+					refByKey[key] = append(refByKey[key], detachedFileSlot{f.Id, owner, []string{"original", "preview", "thumbnail"}[i], raw, f.PostId, f.ChannelId})
 				}
 			}
 		}
@@ -737,7 +738,7 @@ func (s *SqlAccountFileWriteStore) RetireLegacyImport(r request.CTX, ns model.Ac
 			return err
 		}
 		for i, k := range keys {
-			ref := detachedFileSlot{uploadID, ledgerOwner, []string{"session", "session-part", "import-tmp", "import-part"}[i], k, ""}
+			ref := detachedFileSlot{uploadID, ledgerOwner, []string{"session", "session-part", "import-tmp", "import-part"}[i], k, "", ""}
 			if err := recordFileRetirement(ctx, tx, ns, k, ledgerOwner, uploadID, []detachedFileSlot{ref}); err != nil {
 				return err
 			}
@@ -792,7 +793,7 @@ func (s *SqlAccountDeletionStore) RemoveFilePayloads(r request.CTX, files []*mod
 					return err
 				}
 				keys = append(keys, key)
-				grouped[key] = append(grouped[key], detachedFileSlot{f.Id, "", []string{"raw-original", "raw-preview", "raw-thumbnail"}[i], raw, f.PostId})
+				grouped[key] = append(grouped[key], detachedFileSlot{f.Id, "", []string{"raw-original", "raw-preview", "raw-thumbnail"}[i], raw, f.PostId, f.ChannelId})
 			}
 		}
 	}
@@ -893,7 +894,7 @@ func (s *SqlAccountDeletionStore) RemoveLegacyProfile(r request.CTX, userID stri
 		if err := guardFilePublications(ctx, tx, []string{key}); err != nil {
 			return err
 		}
-		return recordFileRetirement(ctx, tx, ns, key, userID, userID, []detachedFileSlot{{userID, userID, "profile", key, ""}})
+		return recordFileRetirement(ctx, tx, ns, key, userID, userID, []detachedFileSlot{{userID, userID, "profile", key, "", ""}})
 	})
 	if err != nil {
 		return err

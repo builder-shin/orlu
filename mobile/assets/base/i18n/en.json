@@ -31,7 +31,7 @@
   "account_management.remove_scope": "Without this receipt, this device cannot look up this deletion again.",
   "account_management.retry_cleanup": "Retry clearing this device",
   "account_management.retrying": "Server is retrying deletion",
-  "account_management.scope": "Your account, messages, and attachments will be deleted from all organizations on this server. Other people’s replies and independent copies are kept. Shared integrations transfer to an administrator. Once deletion starts, it cannot be undone.",
+  "account_management.scope": "Your account, messages, and attachments will be deleted from all organizations on this server. This includes your one-to-one conversations with shared bots, their replies, related notifications, and attachments. Other people’s replies and independent copies are kept. Shared integrations transfer to an administrator. Once deletion starts, it cannot be undone.",
   "account_management.session_changed": "Could not verify the selected server and account. Reopen Account Management on the intended server and try again.",
   "account_management.signin": "Continue to sign in",
   "account_management.status": "Account deletion status",

@@ -4,11 +4,13 @@
 package sqlstore
 
 import (
+	"encoding/json"
 	"os"
 	"strings"
 	"testing"
 	"time"
 
+	"github.com/jmoiron/sqlx"
 	"github.com/lib/pq"
 	"github.com/stretchr/testify/require"
 
@@ -248,10 +250,34 @@ func TestDeletionMetadataFinalizeReplay(t *testing.T) {
 	require.Error(t, d.FinalizeDeletion(r, next.Lease, batch.Token))
 	_, err = db.Exec("DELETE FROM preferences WHERE userid=$1 AND category='blocked_user'", blockOwner)
 	require.NoError(t, err)
+	botUser, err := ss.User().Save(r, &model.User{Username: model.NewId(), Email: model.NewId() + "@example.org"})
+	require.NoError(t, err)
+	channel, bot := model.NewId(), botUser.Id
+	_, err = db.Exec("UPDATE jobs SET data=jsonb_set(data,'{bot_dm_peers}',jsonb_build_object($2::text,$3::text)) WHERE id=$1", id, channel, bot)
+	require.NoError(t, err)
+	_, err = db.Exec(`INSERT INTO channels(id,type,name,props) VALUES ($1,'D',$2,'{"account_deletion_read_only":true}')`, channel, model.GetDMNameFromIds(a.Id, bot))
+	require.NoError(t, err)
+	require.Error(t, d.FinalizeDeletion(r, next.Lease, batch.Token), "the original pair name prevents anonymous completion")
+	_, err = db.Exec("UPDATE channels SET name='deleted-'||id WHERE id=$1", channel)
+	require.NoError(t, err)
+	_, err = db.Exec("INSERT INTO channelmembers(channelid,userid) VALUES($1,$2)", channel, bot)
+	require.NoError(t, err)
+	require.Error(t, d.FinalizeDeletion(r, next.Lease, batch.Token), "the bot membership prevents anonymous completion")
+	_, err = db.Exec("DELETE FROM channelmembers WHERE channelid=$1 AND userid=$2", channel, bot)
+	require.NoError(t, err)
+	show := model.Preference{UserId: bot, Category: model.PreferenceCategoryDirectChannelShow, Name: a.Id, Value: "true"}
+	_, err = db.Exec("INSERT INTO preferences(userid,category,name,value) VALUES($1,$2,$3,$4)", bot, show.Category, a.Id, show.Value)
+	require.NoError(t, err)
+	require.Error(t, d.FinalizeDeletion(r, next.Lease, batch.Token), "a pair referenced by a DM display preference prevents anonymous completion")
+	require.NoError(t, ss.Preference().Delete(bot, show.Category, a.Id))
+	require.Error(t, ss.Preference().Save(model.Preferences{show}), "a late write cannot restore the frozen pair")
 	require.NoError(t, d.FinalizeDeletion(r, next.Lease, batch.Token))
 	status, err = d.LookupReceipt(r, hash)
 	require.NoError(t, err)
 	require.Equal(t, model.AccountDeletionCompleted, status.Status)
+	require.Error(t, ss.Preference().Save(model.Preferences{show}), "absence of the deleted peer still fences writes after the receipt becomes anonymous")
+	require.NoError(t, db.Get(&n, "SELECT count(*) FROM preferences WHERE userid=$1 AND category=$2 AND name=$3", bot, show.Category, a.Id))
+	require.Zero(t, n)
 	var receiptOnly bool
 	require.NoError(t, db.Get(&receiptOnly, "SELECT data=jsonb_build_object('receipt_hash',$2::text,'requested_at','777') FROM jobs WHERE id=$1", id, hash))
 	require.True(t, receiptOnly)
@@ -363,55 +389,55 @@ func TestHandedOffWebhookMigrationDowngrade(t *testing.T) {
 	require.NoError(t, err)
 }
 
-func TestDeletionHoldsOnlyUnclassifiedBotDMs(t *testing.T) {
+func TestDeletionCapturesOnlyPrivateBotDMs(t *testing.T) {
 	ss := openDeletionJobStore(t, deletionJobTestDB(t))
 	r := request.TestContext(t)
 	a, err := ss.User().Save(r, &model.User{Username: model.NewId(), Email: model.NewId() + "@example.org"})
 	require.NoError(t, err)
 	db := ss.GetMaster().DB()
 	run := func(query string, args ...any) {
+		t.Helper()
 		_, err := db.Exec(query, args...)
 		require.NoError(t, err)
 	}
-	dm, bot, human, post, file, id := model.NewId(), model.NewId(), model.NewId(), model.NewId(), model.NewId(), model.NewId()
+	dm, other, bot, human, post, file, id := model.NewId(), model.NewId(), model.NewId(), model.NewId(), model.NewId(), model.NewId(), model.NewId()
 	run("UPDATE users SET deleteat=1 WHERE id=$1", a.Id)
 	run("INSERT INTO bots(userid,ownerid) VALUES($1,$2)", bot, human)
-	run("INSERT INTO channels(id,type,name) VALUES($1,'D',$2)", dm, model.GetDMNameFromIds(a.Id, bot))
-	run("INSERT INTO channelmembers(channelid,userid) VALUES($1,$2),($1,$3)", dm, a.Id, bot)
-	run("INSERT INTO posts(id,userid,channelid) VALUES($1,$2,$3)", post, bot, dm)
+	run(`INSERT INTO channels(id,type,name,props) VALUES($1,'D',$2,'{"account_deletion_read_only":true}'),($3,'D',$4,NULL)`, dm, model.GetDMNameFromIds(a.Id, bot), other, model.GetDMNameFromIds(human, bot))
+	run("INSERT INTO channelmembers(channelid,userid) VALUES($1,$2),($1,$3),($4,$5),($4,$3)", dm, a.Id, bot, other, human)
+	run("INSERT INTO posts(id,userid,channelid,fileids) VALUES($1,$2,$3,$4)", post, bot, dm, model.ArrayToJSON([]string{file}))
+	run("INSERT INTO fileinfo(id,creatorid,postid,path) VALUES($1,$2,'',$3)", file, bot, "files/"+file)
 	require.NoError(t, insertDeletionJob(ss, id, model.JobTypeAccountDeletion, a.Id, deletionReceiptHash()))
 	d := ss.AccountDeletion()
 	claim, err := d.Claim(r, id, model.NewId(), time.Minute)
 	require.NoError(t, err)
 	ns := model.AccountFileNamespace{StorageID: strings.Repeat("a", 64)}
-	prepare := func() error {
-		_, err := d.PrepareFilePurge(r, claim.Lease, ns, ns)
-		return err
-	}
-	require.ErrorIs(t, prepare(), store.ErrAccountDeletionConflict)
-	var count int
-	require.NoError(t, db.Get(&count, "SELECT count(*) FROM accountdeletionfileitems WHERE jobid=$1", id))
-	require.Zero(t, count)
-	run("UPDATE posts SET userid=$1 WHERE id=$2", a.Id, post)
-	journal := model.NewId()
-	run("INSERT INTO accountfilewrites(id,ownerid,fileid,storageid,state,channelid) VALUES($1,$2,$3,$4,'reserved',$5)", journal, bot, model.NewId(), ns.StorageID, dm)
-	require.ErrorIs(t, prepare(), store.ErrAccountDeletionConflict)
-	run("DELETE FROM accountfilewrites WHERE id=$1", journal)
-
-	run("INSERT INTO fileinfo(id,creatorid,postid) VALUES($1,$2,$3)", file, bot, post)
-	require.ErrorIs(t, prepare(), store.ErrAccountDeletionConflict)
-	run("UPDATE fileinfo SET postid='',channelid='' WHERE id=$1", file)
-	run("UPDATE posts SET fileids=$1 WHERE id=$2", `["`+file+`"]`, post)
-	require.ErrorIs(t, prepare(), store.ErrAccountDeletionConflict)
-	run("INSERT INTO channelmembers(channelid,userid) VALUES($1,$2)", dm, human)
-	ownHook, otherHook := model.NewId(), model.NewId()
-	run("INSERT INTO outgoingwebhooks(id,creatorid,deleteat) VALUES($1,$2,0),($3,$4,0)", ownHook, a.Id, otherHook, human)
+	prepare := func() error { _, err := d.PrepareFilePurge(r, claim.Lease, ns, ns); return err }
+	bound, unrelated := model.NewId(), model.NewId()
+	run("INSERT INTO accountfilewrites(id,ownerid,fileid,storageid,state,channelid) VALUES($1,$2,$3,$4,'reserved',$5),($6,$2,$7,$4,'reserved',$8)", bound, bot, model.NewId(), ns.StorageID, dm, unrelated, model.NewId(), other)
+	ownHook := model.NewId()
+	run("INSERT INTO outgoingwebhooks(id,creatorid,deleteat) VALUES($1,$2,0)", ownHook, a.Id)
 	require.ErrorIs(t, prepare(), store.ErrAccountDeletionConflict)
 	run("UPDATE outgoingwebhooks SET deleteat=1 WHERE id=$1", ownHook)
+	outside := model.NewId()
+	run("INSERT INTO posts(id,userid,channelid,fileids) VALUES($1,$2,$3,$4)", outside, bot, other, model.ArrayToJSON([]string{file}))
+	require.ErrorIs(t, prepare(), store.ErrAccountDeletionConflict, "an unbound payload referenced by two conversations has no proven source")
+	run("UPDATE posts SET fileids='[]' WHERE id=$1", outside)
 	require.NoError(t, prepare())
-	var checked bool
-	require.NoError(t, db.Get(&checked, "SELECT data->>'bot_dm_checked'='true' FROM jobs WHERE id=$1", id))
-	require.True(t, checked)
+	var scoped bool
+	require.NoError(t, db.Get(&scoped, `SELECT data->'bot_dm_peers'=jsonb_build_object($2::text,$3::text)
+		AND EXISTS(SELECT FROM accountdeletionfileitems WHERE jobid=$1 AND resourceid=$4 AND slot='original')
+		AND EXISTS(SELECT FROM accountfilewrites WHERE id=$5 AND ownerid=$6)
+		AND EXISTS(SELECT FROM accountfilewrites WHERE id=$7 AND ownerid=$3) FROM jobs WHERE id=$1`, id, dm, bot, file, bound, a.Id, unrelated))
+	require.True(t, scoped)
+	tx, err := db.BeginTxx(t.Context(), nil)
+	require.NoError(t, err)
+	defer tx.Rollback()
+	require.ErrorIs(t, verifyDeletionBotDMs(t.Context(), tx, a.Id), store.ErrAccountDeletionConflict, "a classification marker cannot prove a remaining bot post was purged")
+	_, err = tx.Exec("DELETE FROM posts WHERE id=$1", post)
+	require.NoError(t, err)
+	require.NoError(t, verifyDeletionBotDMs(t.Context(), tx, a.Id), "the other conversation is independent")
+	require.NoError(t, tx.Rollback())
 	run("UPDATE jobs SET data=data-'bot_dm_checked' WHERE id=$1", id)
 	require.ErrorIs(t, prepare(), store.ErrAccountDeletionConflict)
 }
@@ -464,4 +490,56 @@ func TestDeletionGroupMembershipAndTitles(t *testing.T) {
 	var remaining []string
 	require.NoError(t, tx.Select(&remaining, "SELECT userid FROM channelmembers WHERE channelid=$1", auto))
 	require.ElementsMatch(t, []string{b.Id, c.Id}, remaining)
+}
+
+func TestDeletionBotRetirementSharedLedger(t *testing.T) {
+	ss := openDeletionJobStore(t, deletionJobTestDB(t))
+	ctx := t.Context()
+	db := ss.GetMaster().DB()
+	bot, third := model.NewId(), model.NewId()
+	_, err := db.Exec("INSERT INTO bots(userid,ownerid) VALUES($1,$2)", bot, third)
+	require.NoError(t, err)
+	var owners, channels, jobs [2]string
+	for i := range owners {
+		owners[i], channels[i], jobs[i] = model.NewId(), model.NewId(), model.NewId()
+		_, err = db.Exec(`INSERT INTO channels(id,type,name,props) VALUES($1,'D',$2,'{"account_deletion_read_only":true}')`, channels[i], model.GetDMNameFromIds(owners[i], bot))
+		require.NoError(t, err)
+		_, err = db.Exec("INSERT INTO channelmembers(channelid,userid) VALUES($1,$2),($1,$3)", channels[i], owners[i], bot)
+		require.NoError(t, err)
+		require.NoError(t, insertDeletionJob(ss, jobs[i], model.JobTypeAccountDeletion, owners[i], deletionReceiptHash()))
+	}
+	ns := model.AccountFileNamespace{StorageID: strings.Repeat("a", 64)}
+	key := "independent/objects"
+	refs := []detachedFileSlot{{ID: model.NewId(), Owner: bot, Channel: channels[0], Slot: "original", Key: key}, {ID: model.NewId(), Owner: bot, Channel: channels[1], Slot: "preview", Key: key}}
+	toJSON := func(v any) string { raw, e := json.Marshal(v); require.NoError(t, e); return string(raw) }
+	_, err = db.Exec("INSERT INTO accountlegacyuploadpaths(storageid,objectkey,ownerid,detachedrefs) VALUES($1,$2,$3,$4)", ns.StorageID, key, bot, toJSON(refs))
+	require.NoError(t, err)
+	start := func() *sqlx.Tx {
+		tx, e := db.BeginTxx(ctx, nil)
+		require.NoError(t, e)
+		t.Cleanup(func() { _ = tx.Rollback() })
+		return tx
+	}
+	first, second := start(), start()
+	require.NoError(t, bindDeletionBotFiles(ctx, first, owners[0], jobs[0]))
+	var firstPID, secondPID int
+	require.NoError(t, first.Get(&firstPID, "SELECT pg_backend_pid()"))
+	require.NoError(t, second.Get(&secondPID, "SELECT pg_backend_pid()"))
+	pending := make(chan error, 1)
+	go func() { pending <- bindDeletionBotFiles(ctx, second, owners[1], jobs[1]) }()
+	require.Eventually(t, func() bool {
+		var b bool
+		return db.Get(&b, "SELECT $1=ANY(pg_blocking_pids($2))", firstPID, secondPID) == nil && b
+	}, 5*time.Second, 10*time.Millisecond)
+	extra := detachedFileSlot{ID: model.NewId(), Owner: third, Channel: model.NewId(), Slot: "thumbnail", Key: key}
+	require.NoError(t, recordFileRetirement(ctx, first, ns, key, third, extra.ID, []detachedFileSlot{extra}))
+	require.NoError(t, first.Commit())
+	require.NoError(t, <-pending)
+	require.NoError(t, second.Commit())
+	var stored string
+	require.NoError(t, db.Get(&stored, "SELECT detachedrefs::text FROM accountlegacyuploadpaths WHERE storageid=$1 AND objectkey=$2", ns.StorageID, key))
+	var got []detachedFileSlot
+	require.NoError(t, json.Unmarshal([]byte(stored), &got))
+	refs[0].Owner, refs[1].Owner = owners[0], owners[1]
+	require.ElementsMatch(t, append(refs, extra), got)
 }
