@@ -18,6 +18,7 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.os.Build;
 import android.os.Bundle;
+import android.service.notification.StatusBarNotification;
 import android.text.TextUtils;
 import android.util.Base64;
 
@@ -192,9 +193,8 @@ public class CustomPushNotificationHelper {
         final NotificationCompat.Builder notification = new NotificationCompat.Builder(context, CHANNEL_HIGH_IMPORTANCE_ID);
 
         String channelId = bundle.getString("channel_id");
-        String postId = bundle.getString("post_id");
         String rootId = bundle.getString("root_id");
-        int notificationId = postId != null ? postId.hashCode() : NotificationHelper.INSTANCE.MESSAGE_NOTIFICATION_ID;
+        int notificationId = NotificationHelper.INSTANCE.getNotificationId(bundle);
 
         boolean is_crt_enabled = bundle.containsKey("is_crt_enabled") && Objects.equals(bundle.getString("is_crt_enabled"), "true");
         String groupId = is_crt_enabled && !android.text.TextUtils.isEmpty(rootId) ? rootId : channelId;
@@ -440,29 +440,42 @@ public class CustomPushNotificationHelper {
         return title;
     }
 
-    private static NotificationCompat.MessagingStyle getMessagingStyle(Context context, Bundle bundle) {
-        NotificationCompat.MessagingStyle messagingStyle;
-        final String senderId = "me";
-        final String serverUrl = bundle.getString("server_url");
-        final String type = bundle.getString("type");
-        String urlOverride = bundle.getString("override_icon_url");
-
-        Person.Builder sender = new Person.Builder()
-                .setKey(senderId)
-                .setName("Me");
-
-        if (serverUrl != null && type != null && !type.equals(CustomPushNotificationHelper.PUSH_TYPE_SESSION)) {
-            try {
-                Bitmap avatar = userAvatar(context, serverUrl, "me", urlOverride);
-                if (avatar != null) {
-                    sender.setIcon(IconCompat.createWithBitmap(avatar));
-                }
-            } catch (IOException e) {
-                e.printStackTrace();
+    public static NotificationCompat.MessagingStyle getActiveMessagingStyle(Context context, int notificationId) {
+        NotificationManager notificationManager = context.getSystemService(NotificationManager.class);
+        for (StatusBarNotification sbn : notificationManager.getActiveNotifications()) {
+            if (sbn.getId() == notificationId) {
+                return NotificationCompat.MessagingStyle.extractMessagingStyleFromNotification(sbn.getNotification());
             }
         }
+        return null;
+    }
 
-        messagingStyle = new NotificationCompat.MessagingStyle(sender.build());
+    private static NotificationCompat.MessagingStyle getMessagingStyle(Context context, Bundle bundle) {
+        // Add to the conversation's notification that is still showing instead of starting a new one
+        NotificationCompat.MessagingStyle messagingStyle = getActiveMessagingStyle(context, NotificationHelper.INSTANCE.getNotificationId(bundle));
+        if (messagingStyle == null) {
+            final String senderId = "me";
+            final String serverUrl = bundle.getString("server_url");
+            final String type = bundle.getString("type");
+            String urlOverride = bundle.getString("override_icon_url");
+
+            Person.Builder sender = new Person.Builder()
+                    .setKey(senderId)
+                    .setName("Me");
+
+            if (serverUrl != null && type != null && !type.equals(CustomPushNotificationHelper.PUSH_TYPE_SESSION)) {
+                try {
+                    Bitmap avatar = userAvatar(context, serverUrl, "me", urlOverride);
+                    if (avatar != null) {
+                        sender.setIcon(IconCompat.createWithBitmap(avatar));
+                    }
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+
+            messagingStyle = new NotificationCompat.MessagingStyle(sender.build());
+        }
 
         String conversationTitle = getConversationTitle(bundle);
         setMessagingStyleConversationTitle(messagingStyle, conversationTitle, bundle);

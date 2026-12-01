@@ -129,11 +129,14 @@ public class NotificationReplyBroadcastReceiver extends BroadcastReceiver {
         final PushNotificationProps notificationProps = new PushNotificationProps(bundle);
         final PendingIntent pendingIntent = NotificationIntentAdapter.createPendingNotificationIntent(mContext, notificationProps);
         NotificationCompat.Builder builder = CustomPushNotificationHelper.createNotificationBuilder(mContext, pendingIntent, bundle, false);
-        Notification notification =  builder.build();
-        NotificationCompat.MessagingStyle messagingStyle = NotificationCompat.MessagingStyle.extractMessagingStyleFromNotification(notification);
+        // The showing notification already holds the conversation; the rebuilt one would repeat its last message
+        NotificationCompat.MessagingStyle messagingStyle = CustomPushNotificationHelper.getActiveMessagingStyle(mContext, notificationId);
+        if (messagingStyle == null) {
+            messagingStyle = NotificationCompat.MessagingStyle.extractMessagingStyleFromNotification(builder.build());
+        }
         assert messagingStyle != null;
         messagingStyle.addMessage(message, System.currentTimeMillis(), (Person)null);
-        notification = builder.setStyle(messagingStyle).build();
+        Notification notification = builder.setStyle(messagingStyle).build();
         notificationManager.notify(notificationId, notification);
     }
 

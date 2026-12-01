@@ -46,18 +46,12 @@ object NotificationHelper {
         }
     }
 
+    // One notification per conversation (the thread when CRT is on, else the channel) so new messages stack into it
     fun getNotificationId(notification: Bundle): Int {
-        val postId = getPostId(notification)
-        val channelId = getChannelId(notification)
+        val rootId = getRootId(notification)
+        val groupId = if (isCRTEnabled(notification) && !TextUtils.isEmpty(rootId)) rootId else getChannelId(notification)
 
-        var notificationId: Int = MESSAGE_NOTIFICATION_ID
-        if (postId != null) {
-            notificationId = postId.hashCode()
-        } else if (channelId != null) {
-            notificationId = channelId.hashCode()
-        }
-
-        return notificationId
+        return groupId?.hashCode() ?: getPostId(notification)?.hashCode() ?: MESSAGE_NOTIFICATION_ID
     }
 
     fun getDeliveredNotifications(context: Context): Array<StatusBarNotification> {
