@@ -49,6 +49,8 @@ const {
 
 type PostActionType = keyof typeof ActionType.POSTS;
 
+type UnavailablePosts = {erased: string[]; hidden: string[]};
+
 type VerifiedPostChanges = {
     defer: DeferModelChange;
     extra: Model[];
@@ -138,7 +140,7 @@ export interface PostHandlerMix {
     handleFiles: ({files, prepareRecordsOnly}: HandleFilesArgs, defer?: DeferModelChange) => Promise<FileModel[]>;
     handlePosts: (args: HandlePostsArgs) => Promise<Model[]>;
     retryFileEvictions: (owner: string, canCommit: () => Promise<boolean>, sameSession: () => boolean) => Promise<void>;
-    restoreVerifiedPosts: (posts: Post[], restore: boolean, canCommit: () => Promise<boolean>, sameSession?: () => boolean) => Promise<void>;
+    restoreVerifiedPosts: (posts: Post[], restore: boolean, canCommit: () => Promise<boolean>, sameSession?: () => boolean, unavailable?: UnavailablePosts) => Promise<void>;
     handlePostsInChannel: (posts: Post[]) => Promise<void>;
     handlePostsInThread: (rootPosts: PostsInThread[]) => Promise<void>;
 
@@ -549,7 +551,7 @@ const PostHandler = <TBase extends Constructor<ServerDataOperatorBase>>(supercla
         }
     };
 
-    restoreVerifiedPosts = async (posts: Post[], restore: boolean, canCommit: () => Promise<boolean>, sameSession = () => true) => {
+    restoreVerifiedPosts = async (posts: Post[], restore: boolean, canCommit: () => Promise<boolean>, sameSession = () => true, unavailable?: UnavailablePosts) => {
         const db = this.database;
         await db.write(async (writer) => {
             const ids = posts.map((p) => p.id);
@@ -575,6 +577,12 @@ const PostHandler = <TBase extends Constructor<ServerDataOperatorBase>>(supercla
                 } else {
                     erased.add(id);
                 }
+            }
+            if (unavailable?.erased.length) {
+                await this.removeUnavailablePosts(unavailable.erased, true, canCommit, changes);
+            }
+            if (unavailable?.hidden.length) {
+                await this.removeUnavailablePosts(unavailable.hidden, false, canCommit, changes);
             }
             const allowed = posts.filter((p) => !erased.has(p.id));
             const models = allowed.length ? await this.handlePosts({

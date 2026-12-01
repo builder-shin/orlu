@@ -10,7 +10,7 @@ import type {Post, PostList} from '@orlu/types/posts';
 import type {GlobalState} from '@orlu/types/store';
 import type {IDMappedObjects} from '@orlu/types/utilities';
 
-import {PostTypes, UserTypes} from '@orlu/redux/action_types';
+import {FileTypes, PostTypes, SearchTypes, UserTypes} from '@orlu/redux/action_types';
 import {getChannelStats} from '@orlu/redux/actions/channels';
 import {createCustomEmoji} from '@orlu/redux/actions/emojis';
 import * as Actions from '@orlu/redux/actions/posts';
@@ -458,6 +458,82 @@ describe('Actions.Posts', () => {
         const {posts} = getState().entities.posts;
 
         expect(posts[recentPost.id]).toBeTruthy();
+    });
+
+    it('refreshes cached replies after a missed deletion while preserving replies outside the fetched page', async () => {
+        const reader = TestHelper.basicUser!;
+        store.dispatch({type: UserTypes.RECEIVED_ME, data: reader});
+        const root = TestHelper.getPostMock({id: 'root', root_id: '', user_id: reader.id});
+        const reply = (id: string, time: number) => TestHelper.getPostMock({
+            id,
+            root_id: root.id,
+            user_id: 'active-author',
+            create_at: time,
+            message: id,
+            file_ids: [id + '-file'],
+            metadata: {files: [TestHelper.getFileInfoMock({id: id + '-file', post_id: id})]} as Post['metadata'],
+        });
+        const before = reply('before', 1);
+        const retired = reply('retired', 2);
+        const after = reply('after', 3);
+        const inputs = [root, before, retired, after];
+        const initial = {posts: Object.fromEntries(inputs.map((p) => [p.id, p])), order: inputs.map((p) => p.id)} as PostList;
+        store.dispatch(Actions.receivedPosts(initial));
+        store.dispatch(Actions.receivedPostsInThread(initial, root.id));
+        const link = TestHelper.getPostMock({
+            id: 'link',
+            message: 'independent message',
+            metadata: {
+                embeds: [{type: 'permalink', url: '/pl/retired', data: {post_id: retired.id, post: retired}}],
+            } as Post['metadata'],
+        });
+        store.dispatch(Actions.receivedPost(link));
+        const searchFiles = [before, retired].map((p) => p.metadata!.files[0]);
+        store.dispatch({type: FileTypes.RECEIVED_FILES_FOR_SEARCH, data: Object.fromEntries(searchFiles.map((f) => [f.id, f]))});
+        store.dispatch({type: SearchTypes.RECEIVED_SEARCH_FILES, data: {order: searchFiles.map((f) => f.id)}});
+        expect(store.getState().entities.files.files['retired-file']).toBeDefined();
+
+        const partial = {posts: {[root.id]: root, [after.id]: after}, order: [root.id, after.id]};
+        nock(Client4.getBaseRoute()).get('/posts/root/thread').query(true).reply(200, partial);
+        nock(Client4.getBaseRoute()).post('/posts/ids', (ids) => ids.length === 2 && ids.includes(before.id) && ids.includes(retired.id)).reply(200, [before]);
+        nock(Client4.getBaseRoute()).post('/posts/ids', [retired.id]).reply(404, {id: 'app.post.get.app_error', status_code: 404, message: 'missing'});
+        await store.dispatch(Actions.getPostThread(root.id, true, 1));
+        const {posts, files} = store.getState().entities;
+        expect(posts.posts[retired.id]).toBeUndefined();
+        expect([...posts.postsInThread[root.id]].sort()).toEqual([after.id, before.id]);
+        expect(posts.posts[before.id].message).toBe(before.message);
+        expect(files.files['retired-file']).toBeUndefined();
+        expect(files.files['before-file']).toBeDefined();
+        expect(posts.posts[link.id].message).toBe(link.message);
+        expect(posts.posts[link.id].metadata?.embeds).toEqual([]);
+        expect(files.filesFromSearch['retired-file']).toBeUndefined();
+        expect(store.getState().entities.search.fileResults).toEqual(['before-file']);
+    });
+
+    it('keeps an existing reply when the lookup is filtered, inconclusive, or completes after an actor change', async () => {
+        store.dispatch({type: UserTypes.RECEIVED_ME, data: TestHelper.basicUser!});
+        const post = TestHelper.getPostMock({id: 'reply', root_id: 'root', channel_id: 'channel'});
+        store.dispatch(Actions.receivedPost(post));
+        const lookup = jest.spyOn(Client4, 'getPostsByIds');
+        try {
+            lookup.mockResolvedValueOnce([]);
+            await store.dispatch(Actions.reconcileCachedReplies({channelId: post.channel_id}));
+            expect(store.getState().entities.posts.posts[post.id]).toBeDefined();
+
+            lookup.mockRejectedValueOnce({status_code: 404, server_error_id: 'proxy.unavailable'});
+            await store.dispatch(Actions.reconcileCachedReplies({rootId: post.root_id}));
+            expect(store.getState().entities.posts.posts[post.id]).toBeDefined();
+
+            lookup.mockImplementationOnce(async () => {
+                store.dispatch({type: UserTypes.RECEIVED_ME, data: {...TestHelper.basicUser, id: 'other-actor'}});
+                throw Object.assign(new Error('post absent'), {status_code: 404, server_error_id: 'app.post.get.app_error'});
+            });
+            await store.dispatch(Actions.reconcileCachedReplies({rootId: post.root_id}));
+            expect(lookup).toHaveBeenCalledTimes(3);
+            expect(store.getState().entities.posts.posts[post.id]).toBeDefined();
+        } finally {
+            lookup.mockRestore();
+        }
     });
 
     it('getPostThread', async () => {

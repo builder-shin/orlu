@@ -74,6 +74,7 @@ import {
     postDeleted,
     receivedNewPost,
     receivedPost,
+    reconcileCachedReplies,
     resetReloadPostsInChannel,
     resetReloadPostsInTranslatedChannels,
 } from '@orlu/redux/actions/posts';
@@ -292,6 +293,9 @@ export function reconnect() {
         dispatch(fetchMyCategories(currentTeamId));
         loadProfilesForSidebar();
 
+        if (currentChannelId) {
+            dispatch(reconcileCachedReplies({channelId: currentChannelId}));
+        }
         if (mostRecentPost) {
             dispatch(syncPostsInChannel(currentChannelId, mostRecentPost.create_at));
         } else if (currentChannelId) {

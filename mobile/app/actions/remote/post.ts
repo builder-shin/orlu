@@ -862,6 +862,9 @@ export async function fetchPostThread(serverUrl: string, postId: string, options
             }
             await operator.batchRecords(models, 'fetchPostThread');
         }
+        if (!fetchOnly) {
+            await reconcileDeletionCache(serverUrl, undefined, result.posts.map((p) => p.id), {rootId: postId});
+        }
         setFetchingThreadState(postId, false);
         return {posts: result.posts, redactionVerifiedEpoch};
     } catch (error) {

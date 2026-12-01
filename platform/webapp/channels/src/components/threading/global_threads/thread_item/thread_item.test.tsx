@@ -218,6 +218,18 @@ describe('components/threading/global_threads/thread_item', () => {
         expect(mockRouting.select).not.toHaveBeenCalled();
     });
 
+    test('renders an anonymous thread root with the surviving reply count', () => {
+        mockThread.reply_count = 3;
+        renderWithContext(
+            <ThreadItem
+                {...props}
+                post={{...mockPost, type: 'account_deleted_root', user_id: '', message: '', delete_at: 0}}
+            />,
+        );
+        expect(screen.getByText('(message deleted)')).toBeVisible();
+        expect(screen.getByText('3 replies')).toBeVisible();
+    });
+
     test('should report total number of replies', () => {
         mockThread.reply_count = 9;
         const {baseElement} = renderWithContext(<ThreadItem {...props}/>);

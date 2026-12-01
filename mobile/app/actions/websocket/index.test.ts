@@ -7,6 +7,7 @@ import {DeviceEventEmitter} from 'react-native';
 import {markChannelAsViewed} from '@actions/local/channel';
 import {autoCacheCleanup} from '@actions/local/ephemeral_mode/cleanup';
 import {dataRetentionCleanup, expiredBoRPostCleanup, performVacuum} from '@actions/local/systems';
+import {reconcileDeletionCache} from '@actions/remote/account_deletion_cache';
 import {markChannelAsRead} from '@actions/remote/channel';
 import {entry, handleEntryAfterLoadNavigation} from '@actions/remote/entry/common';
 import {deferredAppEntryActions} from '@actions/remote/entry/deferred';
@@ -162,6 +163,7 @@ describe('WebSocket Index Actions', () => {
             expect(error).toBeUndefined();
             expect(entry).toHaveBeenCalled();
             expect(handleEntryAfterLoadNavigation).toHaveBeenCalled();
+            expect(reconcileDeletionCache).toHaveBeenCalledWith(serverUrl, undefined, undefined, {channelId: currentChannelId});
             expect(setLastFullSync).toHaveBeenCalled();
             expect(deferredAppEntryActions).toHaveBeenCalled();
             expect(openAllUnreadChannels).toHaveBeenCalled();

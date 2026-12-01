@@ -94,7 +94,7 @@ async function classifyPostIds(getPosts: PostLookup, ids: string[]) {
 
 // Bound concurrent server traffic and apply each verified page before requesting the next.
 /* eslint-disable no-await-in-loop */
-export async function reconcileDeletionCache(serverUrl: string, deletedUserId?: string, returnedPostIds?: string[]) {
+export async function reconcileDeletionCache(serverUrl: string, deletedUserId?: string, returnedPostIds?: string[], replyScope?: {rootId: string} | {channelId: string}) {
     try {
         const {database, operator} = DatabaseManager.getServerDatabaseAndOperator(serverUrl);
         const client = NetworkManager.getClient(serverUrl);
@@ -119,9 +119,6 @@ export async function reconcileDeletionCache(serverUrl: string, deletedUserId?: 
         const canCommit = async () => sameSession() && await getCurrentUserId(database) === owner && sameSession();
 
         await operator.retryFileEvictions(owner, canCommit, sameSession);
-        if (returnedPostIds && !recheck.size) {
-            return;
-        }
 
         const refreshPosts = (postIds: string[], restore: boolean) => refreshInOrder(database, postIds, async (ids) => {
             if (!await canCommit()) {
@@ -131,18 +128,24 @@ export async function reconcileDeletionCache(serverUrl: string, deletedUserId?: 
             if (!sameSession()) {
                 return [];
             }
-            if (erased.length) {
-                await operator.removeUnavailablePosts(erased, true, canCommit);
-            }
-            if (hidden.length) {
-                await operator.removeUnavailablePosts(hidden, false, canCommit);
-            }
             const changes = restore ? visible : visible.filter((p) => p.type === PostTypes.ACCOUNT_DELETED_ROOT);
-            if (changes.length) {
-                await operator.restoreVerifiedPosts(changes, restore, canCommit, sameSession);
+            if (changes.length || erased.length || hidden.length) {
+                await operator.restoreVerifiedPosts(changes, restore, canCommit, sameSession, {erased, hidden});
             }
             return await canCommit() ? visible : [];
         });
+        if (replyScope) {
+            // Incremental thread/channel pages cannot report physically removed replies. Only
+            // verify cached, server-backed replies outside the response, including out-of-page ones.
+            const scope = 'rootId' in replyScope ? Q.where('root_id', replyScope.rootId) : Q.where('channel_id', replyScope.channelId);
+            const cached = await database.get<PostModel>(POST).query(scope, Q.where('root_id', Q.notEq('')), Q.where('delete_at', 0),
+                Q.where('id', Q.notEq(Q.column('pending_post_id'))),
+                Q.where('type', Q.notIn([PostTypes.EPHEMERAL, PostTypes.EPHEMERAL_ADD_TO_CHANNEL]))).fetchIds();
+            const returned = new Set(returnedPostIds);
+            for (const page of chunk(cached.filter((id) => !returned.has(id) && !recheck.has(id)), 100)) {
+                await refreshPosts(page, false);
+            }
+        }
         const restoredAuthors = new Set<string>();
         for (const page of chunk([...recheck], 100)) {
             const restored = await refreshPosts(page, true);

@@ -3,13 +3,23 @@
 
 import React from 'react';
 
+import type {WebSocketMessages} from '@orlu/client';
 import type {Post, PostType} from '@orlu/types/posts';
 
+import {getPostThread, receivedPost} from '@orlu/redux/actions/posts';
+import {Client4} from '@orlu/redux/client';
 import {Posts} from '@orlu/redux/constants';
+
+import {handlePostEditEvent} from 'actions/websocket_actions';
+import store from 'stores/redux_store';
 
 import PostMessageView from 'components/post_view/post_message_view/post_message_view';
 
 import {act, renderWithContext, screen, userEvent, waitFor} from 'tests/react_testing_utils';
+
+jest.mock('@orlu/redux/actions/status_profile_polling', () => ({
+    batchFetchStatusesProfilesGroupsFromPosts: () => ({type: 'TEST_PROFILES'}),
+}));
 
 jest.mock('components/properties_card_view/propertyValueRenderer/post_preview_property_renderer/post_preview_property_renderer', () => {
     return jest.fn(() => <div data-testid='post-preview-property-renderer-mock'>{'PostPreviewPropertyRenderer Mock'}</div>);
@@ -40,6 +50,10 @@ describe('components/post_view/PostAttachment', () => {
         id: 'post_id',
         message: 'post message',
     } as Post;
+
+    // The websocket module captures these methods at import time. renderWithContext
+    // redirects the global methods to a new store for each component it renders.
+    const {getState, dispatch} = store;
 
     const baseProps = {
         post,
@@ -124,6 +138,40 @@ describe('components/post_view/PostAttachment', () => {
         const {container} = renderWithContext(<PostMessageView {...props}/>);
 
         expect(container).toMatchSnapshot();
+    });
+
+    test.each(['post_edited', 'fresh REST'])('renders an anonymous thread root after %s', async (source) => {
+        const id = 'root-' + source;
+        const marker: Post = {...post, id, root_id: '', type: 'account_deleted_root', user_id: '', message: '', delete_at: 0, update_at: 2};
+        const reply: Post = {...post, id: 'reply-' + source, root_id: id, message: 'surviving reply'};
+        dispatch(receivedPost(reply));
+        if (source === 'post_edited') {
+            dispatch(receivedPost({...post, id, update_at: 1}));
+            handlePostEditEvent({data: {post: JSON.stringify(marker)}} as WebSocketMessages.PostEdited);
+        } else {
+            const request = jest.spyOn(Client4, 'getPaginatedPostThread').mockResolvedValueOnce({
+                order: [id, reply.id],
+                posts: {[id]: marker, [reply.id]: reply},
+                prev_post_id: '',
+                next_post_id: '',
+                first_inaccessible_post_time: 0,
+                has_next: false,
+            });
+            try {
+                await dispatch(getPostThread(id));
+            } finally {
+                request.mockRestore();
+            }
+        }
+        const posts = getState().entities.posts.posts;
+        renderWithContext(
+            <PostMessageView
+                {...baseProps}
+                post={posts[id]}
+            />,
+        );
+        expect(screen.getByText('(message deleted)')).toBeVisible();
+        expect(posts[reply.id].root_id).toBe(posts[id].id);
     });
 
     test('renders messageBodyFooter inside ShowMore text container', () => {

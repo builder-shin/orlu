@@ -169,9 +169,11 @@ it('applies a later denial after both the in-flight allow and its database commi
     const writer = jest.spyOn(operator, 'restoreVerifiedPosts');
     try {
         await operator.handleSystem({systems: [{id: 'currentUserId', value: 'reader'}, {id: 'account-unavailable-post:race', value: true}, {id: 'account-unavailable-post:independent', value: true}], prepareRecordsOnly: false});
-        writer.mockImplementationOnce(async (...args) => {
-            writerEntered.resolve();
-            await commit.promise;
+        writer.mockImplementation(async (...args) => {
+            if (args[0].some((post) => post.id === 'race')) {
+                writerEntered.resolve();
+                await commit.promise;
+            }
             await write(...args);
         });
         const older = reconcileDeletionCache(server, undefined, ['race']);

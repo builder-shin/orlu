@@ -6,7 +6,6 @@ import {FormattedMessage} from 'react-intl';
 
 import type {Post} from '@orlu/types/posts';
 
-import {Posts} from '@orlu/redux/constants';
 import {isPostEphemeral} from '@orlu/redux/utils/post_utils';
 
 import PostMarkdown from 'components/post_markdown';
@@ -14,7 +13,7 @@ import ShowMore from 'components/post_view/show_more';
 import type {AttachmentTextOverflowType} from 'components/post_view/show_more/show_more';
 
 import {PostTypes} from 'utils/constants';
-import {getPostTranslatedMessage, getPostTranslation} from 'utils/post_utils';
+import {displaysDeletedMessage, getPostTranslatedMessage, getPostTranslation} from 'utils/post_utils';
 import type {TextFormattingOptions} from 'utils/text_formatting';
 import * as Utils from 'utils/utils';
 
@@ -117,7 +116,7 @@ export default class PostMessageView extends React.PureComponent<Props, State> {
             messageBodyFooter,
         } = this.props;
 
-        if (post.state === Posts.POST_DELETED) {
+        if (displaysDeletedMessage(post)) {
             return this.renderDeletedPost();
         }
 

@@ -118,6 +118,17 @@ export function filesFromSearch(state: Record<string, FileSearchResultItem> = {}
         };
     }
 
+    case PostTypes.POST_REMOVED: {
+        const ids: string[] = action.data.file_ids || [];
+        if (!ids.some((id) => state[id])) {
+            return state;
+        }
+        const nextState = {...state};
+        for (const id of ids) {
+            Reflect.deleteProperty(nextState, id);
+        }
+        return nextState;
+    }
     case UserTypes.LOGOUT_SUCCESS:
         return {};
     default:

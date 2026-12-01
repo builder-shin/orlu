@@ -226,35 +226,36 @@ export function handlePosts(state: IDMappedObjects<Post> = {}, action: MMReduxAc
         return nextState;
     }
 
-    case PostTypes.POST_DELETED: {
+    case PostTypes.POST_DELETED:
+    case PostTypes.POST_REMOVED: {
         const post: Post = action.data;
-
         if (!state[post.id]) {
             return state;
         }
-
-        if (state[post.id].type === PostTypeConstants.BURN_ON_READ) {
-            const nextState = {...state};
+        const nextState: IDMappedObjects<Post & {has_reactions?: boolean}> = {...state};
+        if (action.type === PostTypes.POST_REMOVED) {
+            Reflect.deleteProperty(nextState, post.id);
+        } else if (state[post.id].type === PostTypeConstants.BURN_ON_READ) {
             Reflect.deleteProperty(nextState, post.id);
             return nextState;
-        }
-
-        // Mark the post as deleted
-        const nextState = {
-            ...state,
-            [post.id]: {
+        } else {
+            nextState[post.id] = {
                 ...state[post.id],
-                state: Posts.POST_DELETED,
+                state: Posts.POST_DELETED as 'DELETED',
                 message: '',
                 file_ids: [],
                 has_reactions: false,
-            },
-        };
+            };
+        }
 
         for (const otherPost of Object.values(state)) {
             // Remove any of its comments
             if (otherPost.root_id === post.id) {
                 Reflect.deleteProperty(nextState, otherPost.id);
+                continue;
+            }
+            if (otherPost.id === post.id) {
+                continue;
             }
 
             // a deleted post may exist in some other post's
@@ -288,27 +289,6 @@ export function handlePosts(state: IDMappedObjects<Post> = {}, action: MMReduxAc
                         },
                     };
                 }
-            }
-        }
-
-        return nextState;
-    }
-
-    case PostTypes.POST_REMOVED: {
-        const post = action.data;
-
-        if (!state[post.id]) {
-            return state;
-        }
-
-        // Remove the post itself
-        const nextState = {...state};
-        Reflect.deleteProperty(nextState, post.id);
-
-        // Remove any of its comments
-        for (const otherPost of Object.values(state)) {
-            if (otherPost.root_id === post.id) {
-                Reflect.deleteProperty(nextState, otherPost.id);
             }
         }
 

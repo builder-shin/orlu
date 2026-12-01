@@ -3,8 +3,10 @@
 
 /* eslint-disable max-lines */
 
+import {File} from 'expo-file-system';
+
 import {ActionType, General, Post, ServerErrors} from '@constants';
-import {SYSTEM_IDENTIFIERS} from '@constants/database';
+import {MM_TABLES, SYSTEM_IDENTIFIERS} from '@constants/database';
 import DatabaseManager from '@database/manager';
 import PostModel from '@database/models/server/post';
 import NetworkManager from '@managers/network_manager';
@@ -13,6 +15,7 @@ import EphemeralStore from '@store/ephemeral_store';
 import RenderPermissionsStore from '@store/render_permissions_store';
 import TestHelper from '@test/test_helper';
 import {getFullErrorMessage} from '@utils/errors';
+import {getLocalFilePathFromFile} from '@utils/file';
 
 import * as LocalChannelActions from '../local/channel';
 import {RedactionInvalidationReason, invalidateRedactionGlobally} from '../local/redaction';
@@ -102,6 +105,8 @@ const acknowledgedTime = Date.now();
 const genericGetPostsMock = jest.fn((_channelId: string) => ({posts: {[post1.id]: {...post1, channel_id: _channelId}, [post2.id]: {...post2, channel_id: _channelId}}, order: [post1.id, post2.id]}));
 
 const mockClient = {
+    requestHeaders: {},
+    getPostsByIds: jest.fn<Promise<Post[]>, [string[]]>(),
     createPost: jest.fn((post: Post) => ({...post, id: 'newid'})),
     pinPost: jest.fn(),
     unpinPost: jest.fn(),
@@ -1540,6 +1545,41 @@ describe('get posts', () => {
         const result = await fetchPostThread('foo', '');
         expect(result).toBeDefined();
         expect(result.error).toBeTruthy();
+    });
+
+    it('refreshes cached replies after a missed deletion while preserving replies outside the fetched page', async () => {
+        const db = operator.database;
+        const retired = TestHelper.fakeFileInfo({id: 'retired-file', post_id: 'retired'});
+        const kept = TestHelper.fakeFileInfo({id: 'independent-file', post_id: 'earlier'});
+        const earlier = {...reply1, id: 'earlier', create_at: 1, metadata: {files: [kept]}};
+        const missing = {...reply1, id: 'retired', create_at: 2, metadata: {files: [retired]}};
+        const later = {...reply1, create_at: 3};
+        const pending = {...reply1, id: 'pending', pending_post_id: 'pending'};
+        await operator.handleSystem({systems: [{id: SYSTEM_IDENTIFIERS.CURRENT_USER_ID, value: user1.id}], prepareRecordsOnly: false});
+        await operator.handleUsers({users: [user1, user2], prepareRecordsOnly: false});
+        await operator.handlePosts({posts: [post1, earlier, missing, later, pending], order: [], actionType: ActionType.POSTS.RECEIVED_NEW, skipPostsInChannel: true});
+        const files = db.get(MM_TABLES.SERVER.FILE);
+        expect(await files.query().fetchIds()).toEqual(expect.arrayContaining([retired.id, kept.id]));
+        mockClient.getPostsByIds.mockImplementation(async (ids) => {
+            if (ids.length === 1 && ids[0] === missing.id) {
+                throw Object.assign(new Error('post absent'), {status_code: 404, server_error_id: 'app.post.get.app_error'});
+            }
+            return [earlier];
+        });
+        jest.mocked(File).mockClear();
+        jest.mocked(File).mockImplementationOnce(() => {
+            throw new Error('temporarily unavailable cache');
+        });
+        await fetchPostThread(serverUrl, post1.id, {fromPost: later.id, fromCreateAt: 3, direction: 'down'});
+        const posts = await db.get(MM_TABLES.SERVER.POST).query().fetchIds();
+        expect(posts).not.toContain(missing.id);
+        expect(posts).toEqual(expect.arrayContaining([earlier.id, later.id, pending.id, post1.id]));
+        expect(await files.query().fetchIds()).toEqual([kept.id]);
+        expect(jest.mocked(File).mock.calls).toEqual([[getLocalFilePathFromFile(serverUrl, retired)]]);
+        expect((await db.get(MM_TABLES.SERVER.SYSTEM).query().fetchIds()).some((id) => id.startsWith('account-file-eviction:'))).toBe(true);
+        await fetchPostThread(serverUrl, post1.id);
+        expect(jest.mocked(File).mock.results[1].value.delete).toHaveBeenCalled();
+        expect((await db.get(MM_TABLES.SERVER.SYSTEM).query().fetchIds()).some((id) => id.startsWith('account-file-eviction:'))).toBe(false);
     });
 
     it('fetchPostThread - base case', async () => {

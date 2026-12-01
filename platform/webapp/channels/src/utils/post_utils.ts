@@ -88,6 +88,11 @@ export function isComment(post: Post): boolean {
     return false;
 }
 
+// An anonymized root remains a live thread anchor with delete_at = 0.
+export function displaysDeletedMessage(post: Post): boolean {
+    return post.state === Posts.POST_DELETED || post.type === 'account_deleted_root';
+}
+
 export function isEdited(post: Post): boolean {
     return post.edit_at > 0;
 }
@@ -504,7 +509,7 @@ export function createAriaLabelForPost(post: Post, author: string, isFlagged: bo
     const isTranslated = autotranslated && post.type === '' && translation?.state === 'ready';
     let message = post.message || '';
 
-    if (post.state === Posts.POST_DELETED) {
+    if (displaysDeletedMessage(post)) {
         message = formatMessage({
             id: 'post_body.deleted',
             defaultMessage: '(message deleted)',

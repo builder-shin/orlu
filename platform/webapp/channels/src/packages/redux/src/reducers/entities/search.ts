@@ -45,6 +45,10 @@ function fileResults(state: string[] = [], action: MMReduxAction) {
         }
         return action.data.order;
     }
+    case PostTypes.POST_REMOVED: {
+        const ids = new Set<string>(action.data.file_ids);
+        return state.some((id) => ids.has(id)) ? state.filter((id) => !ids.has(id)) : state;
+    }
     case SearchTypes.REMOVE_SEARCH_FILES:
     case UserTypes.LOGOUT_SUCCESS:
         return [];

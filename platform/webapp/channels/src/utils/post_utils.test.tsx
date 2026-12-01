@@ -924,6 +924,12 @@ describe('PostUtils.createAriaLabelForPost', () => {
         expect(ariaLabel.indexOf('message is saved and pinned')).not.toBe(-1);
     });
 
+    test('announces an anonymous thread root', () => {
+        const intl = createIntl({locale: 'en', messages: {}, defaultLocale: 'en'});
+        const post = TestHelper.getPostMock({type: 'account_deleted_root', user_id: '', message: '', delete_at: 0});
+        expect(PostUtils.createAriaLabelForPost(post, '', false, {}, intl, emojiMap, users, teammateNameDisplaySetting, false)).toContain('(message deleted)');
+    });
+
     test('Should show that message is a reply', () => {
         const intl = createIntl({locale: 'en', messages: {}, defaultLocale: 'en'});
 

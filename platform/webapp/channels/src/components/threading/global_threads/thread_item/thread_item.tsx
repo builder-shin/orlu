@@ -15,7 +15,6 @@ import type {UserThread} from '@orlu/types/threads';
 import {getChannel as fetchChannel} from '@orlu/redux/actions/channels';
 import {markLastPostInThreadAsUnread, updateThreadRead} from '@orlu/redux/actions/threads';
 import {getMissingProfilesByIds} from '@orlu/redux/actions/users';
-import {Posts} from '@orlu/redux/constants';
 import {getCurrentUserId} from '@orlu/redux/selectors/entities/users';
 import {ensureString} from '@orlu/redux/utils/post_utils';
 
@@ -30,7 +29,7 @@ import Timestamp from 'components/timestamp';
 import Tag from 'components/widgets/tag/tag';
 import Avatars from 'components/widgets/users/avatars';
 
-import {getPostTranslatedMessage, getPostTranslation} from 'utils/post_utils';
+import {displaysDeletedMessage, getPostTranslatedMessage, getPostTranslation} from 'utils/post_utils';
 import * as Utils from 'utils/utils';
 
 import type {GlobalState} from 'types/store';
@@ -85,7 +84,7 @@ function ThreadItem({
     const {select, goToInChannel, currentTeamId} = useThreadRouting();
     const {formatMessage, locale} = useIntl();
     const currentUserId = useSelector(getCurrentUserId);
-    const protection = useBlockedPost(post, channel?.type, post?.state === Posts.POST_DELETED);
+    const protection = useBlockedPost(post, channel?.type, post && displaysDeletedMessage(post));
     const msgDeleted = formatMessage({id: 'post_body.deleted', defaultMessage: '(message deleted)'});
     const postAuthor = ensureString(post?.props?.override_username) || displayName;
     const getMentionKeysForPost = useMemo(() => makeGetMentionKeysForPost(), []);
@@ -200,7 +199,9 @@ function ThreadItem({
 
     const translation = getPostTranslation(post, locale);
     let message = post.message;
-    if (isChannelAutotranslated && post.type === '' && translation?.state === 'ready') {
+    if (displaysDeletedMessage(post)) {
+        message = msgDeleted;
+    } else if (isChannelAutotranslated && post.type === '' && translation?.state === 'ready') {
         message = getPostTranslatedMessage(message, translation);
     }
 
@@ -208,7 +209,7 @@ function ThreadItem({
     if (!protection.concealed) {
         preview = message ? (
             <Markdown
-                message={post.state === Posts.POST_DELETED ? msgDeleted : message}
+                message={message}
                 options={markdownPreviewOptions}
                 imagesMetadata={post?.metadata && post?.metadata?.images}
                 mentionKeys={mentionsKeys}

@@ -6,6 +6,7 @@ import {batchActions} from 'redux-batched-actions';
 
 import type {Channel, ChannelUnread} from '@orlu/types/channels';
 import type {FetchPaginatedThreadOptions} from '@orlu/types/client4';
+import type {ServerError} from '@orlu/types/errors';
 import type {Group} from '@orlu/types/groups';
 import type {PostActionIntegrationFormat} from '@orlu/types/integration_actions';
 import {isMessageAttachmentArray} from '@orlu/types/message_attachments';
@@ -40,6 +41,7 @@ import type {ActionResult, DispatchFunc, GetStateFunc, ActionFunc, ActionFuncAsy
 import {DelayedDataLoader} from '@orlu/redux/utils/data_loader';
 import {scanHumanReadableStringsFromInteractiveProps} from '@orlu/redux/utils/post_interactive_utils';
 import {isCombinedUserActivityPost} from '@orlu/redux/utils/post_list';
+import {isPostEphemeral, isPostPendingOrFailed} from '@orlu/redux/utils/post_utils';
 
 import {logError, LogErrorBarMode} from './errors';
 
@@ -677,6 +679,70 @@ async function getPaginatedPostThread(rootId: string, options: FetchPaginatedThr
     return list;
 }
 
+// POST /posts/ids can omit existing posts for permissions or retention. Only its typed
+// not-found response proves all IDs in that particular request are physically absent.
+async function findErasedReplies(ids: string[], sameSession: () => boolean): Promise<string[]> {
+    if (!sameSession()) {
+        return [];
+    }
+    try {
+        const visible = new Set((await Client4.getPostsByIds(ids)).map((post) => post.id));
+        if (ids.length === 1) {
+            return [];
+        }
+        const erased: string[] = [];
+        for (const id of ids) {
+            if (!visible.has(id)) {
+                // Resolve mixed results without bursting one request per missing ID concurrently.
+                // eslint-disable-next-line no-await-in-loop
+                erased.push(...await findErasedReplies([id], sameSession));
+            }
+        }
+        return erased;
+    } catch (err) {
+        const error = err as ServerError;
+        if (error.status_code === 404 && error.server_error_id === 'app.post.get.app_error') {
+            return ids;
+        }
+        return [];
+    }
+}
+
+export function reconcileCachedReplies(scope: {rootId: string} | {channelId: string}, received?: PostList): ActionFuncAsync {
+    return async (dispatch, getState) => {
+        const state = getState();
+        const user = getCurrentUserId(state);
+        const server = Client4.getUrl();
+        const token = Client4.getToken();
+        const session = state.entities.preferences.userBlocks?.scope;
+        const sameSession = () => Boolean(user) && getCurrentUserId(getState()) === user &&
+            Client4.getUrl() === server && Client4.getToken() === token && getState().entities.preferences.userBlocks?.scope === session;
+        const cached = Object.values(state.entities.posts.posts).filter((post) => post.root_id &&
+            ('rootId' in scope ? post.root_id === scope.rootId : post.channel_id === scope.channelId) &&
+            !received?.posts[post.id] && !isPostPendingOrFailed(post) && !isPostEphemeral(post));
+        for (let start = 0; start < cached.length && sameSession(); start += 100) {
+            // eslint-disable-next-line no-await-in-loop
+            const gone = await findErasedReplies(cached.slice(start, start + 100).map((post) => post.id), sameSession);
+            if (!sameSession()) {
+                break;
+            }
+            const actions = [];
+            const current = getState();
+            for (const id of gone) {
+                const post = PostSelectors.getPost(current, id);
+                if (post) {
+                    const fileIds = current.entities.files.fileIdsByPostId[id] || [];
+                    actions.push(postRemoved({...post, file_ids: [...new Set([...(post.file_ids || []), ...fileIds])]}));
+                }
+            }
+            if (actions.length) {
+                dispatch(batchActions(actions));
+            }
+        }
+        return {data: true};
+    };
+}
+
 export function getPostThread(rootId: string, fetchThreads = true, lastUpdateAt = 0): ActionFuncAsync<PostList> {
     return async (dispatch, getState) => {
         const state = getState();
@@ -708,6 +774,7 @@ export function getPostThread(rootId: string, fetchThreads = true, lastUpdateAt 
         if (enabledUserStatuses) {
             dispatch(batchFetchStatusesProfilesGroupsFromPosts(posts.posts));
         }
+        await dispatch(reconcileCachedReplies({rootId}, posts));
 
         return {data: posts};
     };
@@ -747,6 +814,7 @@ export function getNewestPostThread(rootId: string): ActionFuncAsync {
         ]));
         dispatch(batchFetchStatusesProfilesGroupsFromPosts(posts.posts));
 
+        await dispatch(reconcileCachedReplies({rootId}, posts));
         return {data: posts};
     };
 }

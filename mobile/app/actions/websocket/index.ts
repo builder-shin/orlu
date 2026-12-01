@@ -104,7 +104,7 @@ async function doReconnect(serverUrl: string, groupLabel?: BaseRequestGroupLabel
         // entry() commits its config models so the predicate reads the server's current state.
         await invalidateRedactionOnResync(serverUrl);
 
-        await reconcileDeletionCache(serverUrl);
+        await reconcileDeletionCache(serverUrl, undefined, undefined, currentChannelId ? {channelId: currentChannelId} : undefined);
         await fetchPostDataIfNeeded(serverUrl, groupLabel);
 
         const {id: currentUserId, locale: currentUserLocale} = (await getCurrentUser(database))!;
