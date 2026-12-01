@@ -26,6 +26,7 @@ import type {OnSubmitOptions, SubmitPostReturnType} from 'actions/views/create_c
 import {onSubmit} from 'actions/views/create_comment';
 import {openModal} from 'actions/views/modals';
 import {editPost} from 'actions/views/posts';
+import {makeGetDraft} from 'selectors/drafts';
 
 import EditChannelHeaderModal from 'components/edit_channel_header_modal';
 import EditChannelPurposeModal from 'components/edit_channel_purpose_modal';
@@ -90,6 +91,7 @@ const useSubmit = (
     }, []);
 
     const getFilesIdsForPost = useMemo(() => makeGetFileIdsForPost(), []);
+    const getDraft = useMemo(() => makeGetDraft(), []);
     const postFileIds = useSelector((state: GlobalState) => getFilesIdsForPost(state, postId || ''));
 
     const isDraftSubmitting = useRef(false);
@@ -213,6 +215,7 @@ const useSubmit = (
         };
         const sameSubmission = () => latestDraft.current === draft && sameActor();
         const stillCurrent = () => mounted.current && sameSubmission();
+        const locationIsCurrent = () => mounted.current && latestDraft.current.channelId === channelId && latestDraft.current.rootId === rootId;
         const confirmed = onConfirmed?.(draft);
 
         const ignoreSlash = skipCommands || (isErrorInvalidSlashCommand(serverError) && serverError?.submittedMessage === submittingDraft.message);
@@ -223,8 +226,7 @@ const useSubmit = (
                     return;
                 }
                 if (response.created && !response.error) {
-                    const locationIsCurrent = mounted.current && latestDraft.current.channelId === channelId && latestDraft.current.rootId === rootId;
-                    confirmed?.(stillCurrent(), locationIsCurrent, Boolean(schedulingInfo));
+                    confirmed?.(stillCurrent(), locationIsCurrent(), Boolean(schedulingInfo));
                 }
                 if (sameSubmission()) {
                     afterSubmit?.(response);
@@ -240,6 +242,29 @@ const useSubmit = (
             keepDraft: true,
         };
 
+        const clearedDraft: PostDraft = {
+            message: '',
+            fileInfos: [],
+            uploadsInProgress: [],
+            createAt: 0,
+            updateAt: 0,
+            channelId,
+            rootId,
+        };
+
+        // createPost waits for the server when safety checks are on, so clear the editor right away
+        // and put the draft back if the post fails. Commands still wait, as their errors keep the text.
+        const clearEarly = !isInEditMode && !schedulingInfo && !(submittingDraft.message.startsWith('/') && !ignoreSlash);
+        const restoreDraft = () => {
+            const live = locationIsCurrent() ? latestDraft.current : getDraft(store.getState(), channelId, rootId);
+            const typedSince = live !== draft && live !== clearedDraft && !isPostDraftEmpty(live);
+            handleDraftChange(typedSince ? {
+                ...live,
+                message: `${submittingDraft.message}\n${live.message}`,
+                fileInfos: [...submittingDraft.fileInfos, ...live.fileInfos],
+            } : submittingDraft, {instant: true});
+        };
+
         try {
             let response;
             if (isInEditMode) {
@@ -247,12 +272,23 @@ const useSubmit = (
                 // mix them without assertions like this
                 response = await dispatch(editPost(submittingDraft as unknown as Post));
             } else {
-                response = await dispatch(onSubmit(channelId, rootId, submittingDraft, options, schedulingInfo));
+                const publishing = dispatch(onSubmit(channelId, rootId, submittingDraft, options, schedulingInfo));
+                if (clearEarly) {
+                    handleDraftChange(clearedDraft, {instant: true});
+                    if (!rootId) {
+                        dispatch(scrollPostListToBottom());
+                    }
+                    isDraftSubmitting.current = false;
+                }
+                response = await publishing;
             }
             if (response?.error) {
                 throw response.error;
             }
 
+            if (clearEarly) {
+                return {sent: true, current: stillCurrent()};
+            }
             if (!stillCurrent()) {
                 isDraftSubmitting.current = false;
                 return {sent: true, current: false};
@@ -261,19 +297,21 @@ const useSubmit = (
                 handleFileChange(submittingDraft);
             }
             setServerError(null);
-            handleDraftChange({
-                message: '',
-                fileInfos: [],
-                uploadsInProgress: [],
-                createAt: 0,
-                updateAt: 0,
-                channelId,
-                rootId,
-            }, {instant: true});
+            handleDraftChange(clearedDraft, {instant: true});
         } catch (err: unknown) {
-            isDraftSubmitting.current = false;
-            if (!stillCurrent()) {
-                return undefined;
+            if (clearEarly) {
+                if (!sameActor()) {
+                    return undefined;
+                }
+                restoreDraft();
+                if (!locationIsCurrent()) {
+                    return undefined;
+                }
+            } else {
+                isDraftSubmitting.current = false;
+                if (!stillCurrent()) {
+                    return undefined;
+                }
             }
             if (isServerError(err)) {
                 if (isErrorInvalidSlashCommand(err)) {
@@ -325,6 +363,7 @@ const useSubmit = (
         isInEditMode,
         handleFileChange,
         editingPostRefocusId,
+        getDraft,
     ]);
 
     const setUpdatedFileIds = useCallback((draft: PostDraft) => {
