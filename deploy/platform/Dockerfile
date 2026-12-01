@@ -34,7 +34,7 @@ COPY --from=webapp /src/platform/webapp/channels/dist ./client
 RUN mkdir -p logs config plugins client/plugins data
 ENV PATH="/orlu/bin:${PATH}" \
     ORLU_SERVICESETTINGS_ENABLELOCALMODE=true \
-    ORLU_SUPPORTSETTINGS_PRIVACYPOLICYLINK=https://orlu.beginbuddy.com/static/privacy.html \
+    ORLU_SUPPORTSETTINGS_PRIVACYPOLICYLINK=https://orlu.beginbuddy.com/static/privacy.html?v=20261201 \
     ORLU_SUPPORTSETTINGS_TERMSOFSERVICELINK=https://orlu.beginbuddy.com/static/terms.html \
     ORLU_SUPPORTSETTINGS_HELPLINK=https://orlu.beginbuddy.com/static/support.html \
     ORLU_SUPPORTSETTINGS_REPORTAPROBLEMLINK=https://orlu.beginbuddy.com/static/support.html \
