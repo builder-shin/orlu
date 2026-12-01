@@ -87,39 +87,82 @@ describe('useSubmit', () => {
         };
     }
 
-    it('does not clear composer changes entered while an earlier publication is pending', async () => {
-        let complete!: (result: {data: {created: boolean}}) => void;
-        const publishing = new Promise<{data: {created: boolean}}>((resolve) => {
+    function renderPendingSubmit(handleDraftChange: UseSubmitParams[9], setServerError: UseSubmitParams[7] = mockSetServerError) {
+        let complete!: (result: {data?: {created: boolean}; error?: unknown}) => void;
+        jest.mocked(onSubmit).mockReturnValueOnce(() => new Promise((resolve) => {
             complete = resolve;
-        });
-        jest.mocked(onSubmit).mockReturnValueOnce(() => publishing);
-        const clearDraft = jest.fn();
-        let visibleDraft = {...mockDraft, rootId: ''};
-        const {result, rerender} = renderHookWithContext(() => useSubmit(
-            visibleDraft,
+        }));
+        const visible = {draft: {...mockDraft, rootId: ''}};
+        const hook = renderHookWithContext(() => useSubmit(
+            visible.draft,
             null,
-            visibleDraft.channelId,
-            visibleDraft.rootId,
+            visible.draft.channelId,
+            visible.draft.rootId,
             null,
             mockLastBlurAt,
             mockFocusTextbox,
-            mockSetServerError,
+            setServerError,
             mockSetShowPreview,
-            clearDraft,
+            handleDraftChange,
             mockPrioritySubmitCheck,
         ), getBaseState());
 
-        let submitted: ReturnType<(typeof result.current)[0]>;
+        let submitted!: ReturnType<(typeof hook.result.current)[0]>;
         act(() => {
-            submitted = result.current[0]();
+            submitted = hook.result.current[0]();
         });
-        visibleDraft = {...visibleDraft, message: 'Next draft'};
-        rerender();
+        return {visible, hook, submitted, complete: (result: Parameters<typeof complete>[0]) => complete(result)};
+    }
+
+    const emptyEditor = expect.objectContaining({message: '', fileInfos: [], channelId: 'channel_id', rootId: ''});
+    const rejection = {server_error_id: 'app.safety_filter.blocked', message: 'Blocked', status_code: 403};
+
+    it('clears the editor before the server confirms the post', () => {
+        const handleDraftChange = jest.fn();
+        renderPendingSubmit(handleDraftChange);
+
+        expect(handleDraftChange).toHaveBeenCalledTimes(1);
+        expect(handleDraftChange).toHaveBeenCalledWith(emptyEditor, {instant: true});
+    });
+
+    it('does not clear composer changes entered while an earlier publication is pending', async () => {
+        const handleDraftChange = jest.fn();
+        const {visible, hook, submitted, complete} = renderPendingSubmit(handleDraftChange);
+        visible.draft = {...visible.draft, message: 'Next draft'};
+        hook.rerender();
+
         await act(async () => {
             complete({data: {created: true}});
             expect(await submitted).toEqual({sent: true, current: false});
         });
-        expect(clearDraft).not.toHaveBeenCalled();
+        expect(handleDraftChange).toHaveBeenCalledTimes(1);
+        expect(handleDraftChange).toHaveBeenCalledWith(emptyEditor, {instant: true});
+    });
+
+    it('puts the draft back and shows the error when the server rejects the post', async () => {
+        const handleDraftChange = jest.fn();
+        const setServerError = jest.fn();
+        const {submitted, complete} = renderPendingSubmit(handleDraftChange, setServerError);
+
+        await act(async () => {
+            complete({error: rejection});
+            expect(await submitted).toEqual({error: 'Blocked'});
+        });
+        expect(handleDraftChange).toHaveBeenLastCalledWith(expect.objectContaining({message: 'Test message', channelId: 'channel_id', rootId: ''}), {instant: true});
+        expect(setServerError).toHaveBeenLastCalledWith(expect.objectContaining({message: 'Blocked', submittedMessage: 'Test message'}));
+    });
+
+    it('keeps text typed after sending when the earlier post is rejected', async () => {
+        const handleDraftChange = jest.fn();
+        const {visible, hook, submitted, complete} = renderPendingSubmit(handleDraftChange);
+        visible.draft = {...visible.draft, message: 'Next draft'};
+        hook.rerender();
+
+        await act(async () => {
+            complete({error: rejection});
+            await submitted;
+        });
+        expect(handleDraftChange).toHaveBeenLastCalledWith(expect.objectContaining({message: 'Test message\nNext draft'}), {instant: true});
     });
 
     it('waits for priority confirmation and returns the actual scheduling failure', async () => {

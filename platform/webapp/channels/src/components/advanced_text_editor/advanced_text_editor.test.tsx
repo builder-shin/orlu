@@ -20,6 +20,7 @@ import {renderWithContext, userEvent, screen, act, createEvent} from 'tests/reac
 import Constants, {Locations, PostTypes, StoragePrefixes} from 'utils/constants';
 import {TestHelper} from 'utils/test_helper';
 
+import type {GlobalState} from 'types/store';
 import type {PostDraft} from 'types/store/draft';
 
 import AdvancedTextEditor from './advanced_text_editor';
@@ -563,26 +564,34 @@ describe('components/avanced_text_editor/advanced_text_editor', () => {
     });
 
     it.each([
-        {newerOriginDraft: false, returnToOrigin: false, typeAfterReturn: false, expectedPersisted: ''},
-        {newerOriginDraft: true, returnToOrigin: false, typeAfterReturn: false, expectedPersisted: 'newer origin'},
-        {newerOriginDraft: false, returnToOrigin: true, typeAfterReturn: false, expectedPersisted: ''},
-        {newerOriginDraft: false, returnToOrigin: true, typeAfterReturn: true, expectedPersisted: 'original'},
-    ])('clears the submitted revision after navigation (%j)', async ({newerOriginDraft, returnToOrigin, typeAfterReturn, expectedPersisted}) => {
+        {newerOriginDraft: false, rejected: false, expectedPersisted: ''},
+        {newerOriginDraft: true, rejected: false, expectedPersisted: 'newer origin'},
+        {newerOriginDraft: false, rejected: true, expectedPersisted: 'original'},
+        {newerOriginDraft: true, rejected: true, expectedPersisted: 'original\nnewer origin'},
+    ])('clears on send and restores a rejected draft after navigation (%j)', async ({newerOriginDraft, rejected, expectedPersisted}) => {
         const actualDrafts = jest.requireActual('actions/views/drafts');
         mockedUpdateDraft.mockImplementation(actualDrafts.updateDraft);
         mockedRemoveDraft.mockImplementation(actualDrafts.removeDraft);
         let acknowledge = () => {};
         mockedOnSubmit.mockImplementationOnce((_channel, _root, _draft, options) => () => new Promise((resolve) => {
             acknowledge = () => {
+                if (rejected) {
+                    resolve({error: {server_error_id: 'app.safety_filter.blocked', message: 'Blocked'}});
+                    return;
+                }
                 options.afterSubmit?.({created: true});
                 resolve({data: {created: true}});
             };
         }));
+        const persistedOrigin = (state: GlobalState) => getGlobalItem<Partial<PostDraft>>(state, StoragePrefixes.DRAFT + channelId, {}).message;
 
         try {
             const {rerender, store} = renderWithContext(<AdvancedTextEditor {...baseProps}/>, initialState);
             await userEvent.type(screen.getByPlaceholderText('Write to Test Channel'), 'original');
             await userEvent.click(screen.getByTestId('SendMessageButton'));
+            expect(screen.getByPlaceholderText('Write to Test Channel')).toHaveValue('');
+            expect(persistedOrigin(store.getState())).toBe('');
+
             rerender(
                 <AdvancedTextEditor
                     {...baseProps}
@@ -590,16 +599,6 @@ describe('components/avanced_text_editor/advanced_text_editor', () => {
                 />,
             );
             await userEvent.type(screen.getByPlaceholderText('Write to Other Channel'), 'new draft');
-            expect(getGlobalItem<Partial<PostDraft>>(store.getState(), StoragePrefixes.DRAFT + channelId, {}).message).toBe('original');
-
-            if (returnToOrigin) {
-                rerender(<AdvancedTextEditor {...baseProps}/>);
-                const returnedEditor = screen.getByPlaceholderText('Write to Test Channel');
-                expect(returnedEditor).toHaveValue('original');
-                if (typeAfterReturn) {
-                    await userEvent.type(returnedEditor, ' plus new text');
-                }
-            }
 
             await act(async () => {
                 if (newerOriginDraft) {
@@ -607,13 +606,11 @@ describe('components/avanced_text_editor/advanced_text_editor', () => {
                 }
                 acknowledge();
             });
-            const persisted = getGlobalItem<Partial<PostDraft>>(store.getState(), StoragePrefixes.DRAFT + channelId, {});
-            expect(persisted.message).toBe(expectedPersisted);
-            if (returnToOrigin) {
-                expect(screen.getByPlaceholderText('Write to Test Channel')).toHaveValue(typeAfterReturn ? 'original plus new text' : '');
-                return;
-            }
+            expect(persistedOrigin(store.getState())).toBe(expectedPersisted);
             expect(screen.getByPlaceholderText('Write to Other Channel')).toHaveValue('new draft');
+
+            rerender(<AdvancedTextEditor {...baseProps}/>);
+            expect(screen.getByPlaceholderText('Write to Test Channel')).toHaveValue(expectedPersisted);
         } finally {
             mockedUpdateDraft.mockImplementation((...args) => ({type: 'MOCK_UPDATE_DRAFT', args}) as never);
             mockedRemoveDraft.mockImplementation((...args) => ({type: 'MOCK_REMOVE_DRAFT', args}) as never);
