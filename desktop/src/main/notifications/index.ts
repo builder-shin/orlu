@@ -187,9 +187,11 @@ class NotificationManager {
         }
 
         const restored = await Notification.getHistory();
+        const unroutable: string[] = [];
         for (const notification of restored) {
             const target = decodeMentionId(notification.id);
             if (!target) {
+                unroutable.push(notification.id);
                 continue;
             }
 
@@ -213,7 +215,12 @@ class NotificationManager {
                 this.allActiveNotifications?.delete(notification.id);
             });
         }
-        log.debug('restoreMentions', {count: restored.length});
+
+        // Clicking an earlier run's notification without a target only brings the app forward, so clear it
+        if (unroutable.length) {
+            Notification.remove(unroutable);
+        }
+        log.debug('restoreMentions', {count: restored.length, removed: unroutable.length});
     }
 
     // Show the window after navigation has finished to avoid the focus handler
