@@ -43,11 +43,26 @@ npm ci --no-audit --no-fund
 bash scripts/autoupdate/prepare-windows-natives.sh
 npm run build-prod
 
+# electron-builder(app-builder)의 8분할 다운로드는 재시도 뒤 깨진 Electron zip을 남길 때가 있다
+# (zip: not a valid zip file, electron.exe ENOENT). 체크섬을 확인하며 미리 받고, electron-builder는 풀기만 하게 한다.
+electron_zip=""
+for attempt in 1 2 3; do
+    electron_zip=$(node --input-type=module -e "
+import {createRequire} from 'node:module';
+import {downloadArtifact} from '@electron/get';
+const require = createRequire(process.cwd() + '/');
+console.log(await downloadArtifact({version: require('electron/package.json').version, platform: 'win32', arch: 'x64', artifactName: 'electron', checksums: require('electron/checksums.json')}));
+") && break
+    echo "Electron zip 받기 실패 ($attempt/3)" >&2
+    sleep 5
+done
+[ -n "$electron_zip" ] || exit 1
+
 publish=never
 if [ -n "${ORLU_R2_BUCKET:-}" ]; then
     publish=always
 fi
-ORLU_RELEASE_VERSION="$version" npx electron-builder --win nsis --x64 -c.npmRebuild=false --publish "$publish"
+ORLU_RELEASE_VERSION="$version" npx electron-builder --win nsis --x64 -c.npmRebuild=false -c.electronDownload.cache="$(dirname "$electron_zip")" --publish "$publish"
 if [ "$publish" = always ]; then
     node scripts/autoupdate/r2.mjs prune win 3
 fi
