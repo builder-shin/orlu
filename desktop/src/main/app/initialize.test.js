@@ -8,6 +8,7 @@ import {app, session} from 'electron';
 import NavigationManager from 'app/navigationManager';
 import Config from 'common/config';
 import {leaveAppTranslocation} from 'main/appTranslocation';
+import NotificationManager from 'main/notifications';
 import parseArgs from 'main/ParseArgs';
 import LocalNetworkAccessManager from 'main/security/localNetworkAccess';
 
@@ -176,6 +177,7 @@ jest.mock('main/CriticalErrorHandler', () => ({
 jest.mock('main/notifications', () => ({
     displayDownloadCompleted: jest.fn(),
     getDoNotDisturb: jest.fn(),
+    restoreMentions: jest.fn(),
 }));
 jest.mock('main/appTranslocation', () => ({
     leaveAppTranslocation: jest.fn(),
@@ -273,6 +275,7 @@ describe('main/app/initialize', () => {
         };
     });
     beforeEach(() => {
+        NotificationManager.restoreMentions.mockResolvedValue();
         parseArgs.mockReturnValue({});
         Config.once.mockImplementation((event, cb) => {
             if (event === 'update') {

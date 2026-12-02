@@ -1,6 +1,8 @@
 // Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
+import {randomUUID} from 'crypto';
+
 import {app, shell, Notification, ipcMain} from 'electron';
 import isDev from 'electron-is-dev';
 import {getDoNotDisturb as getDarwinDoNotDisturb} from 'macos-notification-state';
@@ -25,6 +27,28 @@ import {Mention} from './Mention';
 import {NewVersionNotification, UpgradeNotification} from './Upgrade';
 
 const log = new Logger('Notifications');
+
+// macOS keeps notifications in Notification Center after the app restarts (updates included),
+// so the click target travels in the notification id and restoreMentions() can route it.
+const MENTION_ID_PREFIX = 'orlu-mention:';
+type MentionTarget = {serverUrl: string; channelId: string; teamId: string; url: string};
+
+const encodeMentionId = (target: MentionTarget) => `${MENTION_ID_PREFIX}${JSON.stringify({...target, nonce: randomUUID()})}`;
+
+export const decodeMentionId = (id: string): MentionTarget | undefined => {
+    if (!id.startsWith(MENTION_ID_PREFIX)) {
+        return undefined;
+    }
+    try {
+        const {serverUrl, channelId, teamId, url} = JSON.parse(id.slice(MENTION_ID_PREFIX.length));
+        if ([serverUrl, channelId, teamId, url].every((value) => typeof value === 'string')) {
+            return {serverUrl, channelId, teamId, url};
+        }
+    } catch {
+        // not one of ours
+    }
+    return undefined;
+};
 
 class NotificationManager {
     private mentionsPerChannel?: Map<string, Mention>;
@@ -80,6 +104,7 @@ class NotificationManager {
             body,
             silent,
             soundName,
+            ...(process.platform === 'darwin' && {id: encodeMentionId({serverUrl: server.url.toString(), channelId, teamId, url})}),
         };
 
         if (!await PermissionsManager.doPermissionRequest(webcontents.id, 'notifications', {requestingUrl: server.url.toString(), isMainFrame: false}, true)) {
@@ -94,15 +119,7 @@ class NotificationManager {
             log.debug('notification click', server.id, mention.uId);
 
             this.allActiveNotifications?.delete(mention.uId);
-
-            // Show the window after navigation has finished to avoid the focus handler
-            // being called before the current channel has updated
-            const focus = () => {
-                MainWindow.show();
-                TabManager.switchToTab(view.id);
-                ipcMain.off(BROWSER_HISTORY_PUSH, focus);
-            };
-            ipcMain.on(BROWSER_HISTORY_PUSH, focus);
+            this.focusAfterNavigation(view.id);
             webcontents.send(NOTIFICATION_CLICKED, channelId, teamId, url);
         });
 
@@ -161,6 +178,53 @@ class NotificationManager {
             });
             mention.show();
         });
+    }
+
+    // Reattach click routing to mentions a previous run left in Notification Center.
+    public async restoreMentions() {
+        if (process.platform !== 'darwin') {
+            return;
+        }
+
+        const restored = await Notification.getHistory();
+        for (const notification of restored) {
+            const target = decodeMentionId(notification.id);
+            if (!target) {
+                continue;
+            }
+
+            // Hold a reference: Electron drops the click once the JS object is garbage collected
+            this.allActiveNotifications?.set(notification.id, notification);
+            notification.on('click', () => {
+                log.debug('restored notification click');
+                this.allActiveNotifications?.delete(notification.id);
+
+                const server = ServerManager.lookupServerByURL(target.serverUrl);
+                const view = server && viewManager.getPrimaryView(server.id);
+                const webContentsView = view && WebContentsManager.getView(view.id);
+                if (!webContentsView) {
+                    MainWindow.show();
+                    return;
+                }
+                this.focusAfterNavigation(webContentsView.id);
+                webContentsView.sendToRenderer(NOTIFICATION_CLICKED, target.channelId, target.teamId, target.url);
+            });
+            notification.on('close', () => {
+                this.allActiveNotifications?.delete(notification.id);
+            });
+        }
+        log.debug('restoreMentions', {count: restored.length});
+    }
+
+    // Show the window after navigation has finished to avoid the focus handler
+    // being called before the current channel has updated
+    private focusAfterNavigation(viewId: string) {
+        const focus = () => {
+            MainWindow.show();
+            TabManager.switchToTab(viewId);
+            ipcMain.off(BROWSER_HISTORY_PUSH, focus);
+        };
+        ipcMain.on(BROWSER_HISTORY_PUSH, focus);
     }
 
     public async displayDownloadCompleted(fileName: string, path: string, serverName: string) {
