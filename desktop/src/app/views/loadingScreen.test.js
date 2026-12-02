@@ -3,6 +3,7 @@
 
 import MainWindow from 'app/mainWindow/mainWindow';
 import {TOGGLE_LOADING_SCREEN_VISIBILITY} from 'common/communication';
+import performanceMonitor from 'main/performanceMonitor';
 
 import {LoadingScreen} from './loadingScreen';
 
@@ -30,6 +31,7 @@ jest.mock('electron', () => {
 });
 jest.mock('main/performanceMonitor', () => ({
     registerView: jest.fn(),
+    unregisterView: jest.fn(),
 }));
 jest.mock('main/utils', () => ({
     getLocalPreload: jest.fn(),
@@ -144,6 +146,43 @@ describe('main/views/loadingScreen', () => {
 
             // The second fade is only a no-op if the first one advanced out of VISIBLE.
             expect(webContents.send).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('destroy', () => {
+        const mainWindow = {
+            contentView: {
+                addChildView: jest.fn(),
+                on: jest.fn(),
+            },
+            webContents: {
+                id: 123,
+            },
+            isDestroyed: jest.fn(() => false),
+        };
+        let loadingScreen;
+
+        beforeEach(() => {
+            jest.clearAllMocks();
+            loadingScreen = new LoadingScreen(mainWindow);
+            loadingScreen.view.webContents.id = 7;
+            loadingScreen.view.webContents.close = jest.fn();
+        });
+
+        it('should unregister and close the webContents', () => {
+            const webContents = loadingScreen.view.webContents;
+
+            loadingScreen.destroy();
+
+            expect(performanceMonitor.unregisterView).toHaveBeenCalledWith(7);
+            expect(webContents.close).toHaveBeenCalled();
+        });
+
+        it('should not throw when webContents is undefined while the app quits', () => {
+            loadingScreen.view.webContents = undefined;
+
+            expect(() => loadingScreen.destroy()).not.toThrow();
+            expect(performanceMonitor.unregisterView).not.toHaveBeenCalled();
         });
     });
 });

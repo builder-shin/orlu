@@ -98,8 +98,14 @@ export class LoadingScreen {
 
     destroy = () => {
         ipcMain.off(LOADING_SCREEN_ANIMATION_FINISHED, this.handleAnimationFinished);
-        performanceMonitor.unregisterView(this.view.webContents.id);
-        this.view.webContents.close();
+
+        // 앱 종료 중에는 창의 closed보다 webContents가 먼저 사라져 undefined일 수 있다
+        const webContents = this.view.webContents;
+        if (!webContents || webContents.isDestroyed()) {
+            return;
+        }
+        performanceMonitor.unregisterView(webContents.id);
+        webContents.close();
     };
 
     registerThemeManager = (register: (webContents: WebContents) => void) => {
