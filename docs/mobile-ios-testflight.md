@@ -1,6 +1,9 @@
 # iOS 앱 TestFlight 배포 안내
 
-iOS 앱은 TestFlight로 나눠 준다. 클라이언트는 TestFlight 앱을 깔고 초대 링크를 열면 orlu를 설치할 수 있다. 새 빌드를 올리면 TestFlight가 알아서 업데이트를 알려 준다.
+iOS 앱의 테스트 배포는 TestFlight를 쓴다. 클라이언트는 TestFlight 앱을 깔고 초대 링크를 열면 orlu를 설치할 수 있다. 새 빌드를 올리면 TestFlight가 알아서 업데이트를 알려 준다.
+
+- 현재 외부 테스트 설치 링크: [orlu TestFlight](https://testflight.apple.com/join/vaWhNdj5)
+- 테스트 빌드는 90일 후 만료된다. 정식 버전을 검색 노출 없이 링크로 배포하려면 **Unlisted App**을 신청한다. 현재 심사 준비 상태와 절차는 [iOS 정식 심사 및 링크 배포](mobile-ios-app-review.md)를 따른다.
 
 - 팀: 개인 팀 `34R3YQTSH8`(데스크톱 맥 앱과 같다)
 - 번들 ID: `com.orlu.rnbeta`(Android `applicationId`와 같다). 확장 두 개는 `com.orlu.rnbeta.NotificationService`, `com.orlu.rnbeta.OrluShare`
