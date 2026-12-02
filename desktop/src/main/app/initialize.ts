@@ -54,7 +54,7 @@ import downloadsManager from 'main/downloadsManager';
 import {maybeRegisterE2eHooks} from 'main/e2e/register';
 import i18nManager from 'main/i18nManager';
 import NonceManager from 'main/nonceManager';
-import {getDoNotDisturb} from 'main/notifications';
+import NotificationManager, {getDoNotDisturb} from 'main/notifications';
 import parseArgs from 'main/ParseArgs';
 import PerformanceMonitor from 'main/performanceMonitor';
 import secureStorage from 'main/secureStorage';
@@ -335,6 +335,7 @@ async function initializeAfterAppReady() {
     ServerManager.on(SERVER_ADDED, PreAuthManager.loadPreAuthSecretForServer);
     ServerManager.init();
     ServerManager.off(SERVER_ADDED, PreAuthManager.loadPreAuthSecretForServer);
+    NotificationManager.restoreMentions().catch((error) => log.warn('restoreMentions failed', error));
 
     app.setAppUserModelId(getWindowsAppUserModelId());
     const defaultSession = session.defaultSession;

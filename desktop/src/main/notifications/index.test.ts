@@ -21,7 +21,7 @@ import notMockedPermissionsManager from 'main/security/permissionsManager';
 
 import getLinuxDoNotDisturb from './dnd-linux';
 
-import NotificationManager from './index';
+import NotificationManager, {decodeMentionId} from './index';
 
 const Notification = jest.mocked(NotMockedNotification);
 const getFocusAssist = jest.mocked(notMockedGetFocusAssist);
@@ -49,9 +49,10 @@ jest.mock('electron', () => {
     class NotificationMock {
         callbackMap: Map<string, () => void>;
         static isSupported = jest.fn();
+        static getHistory = jest.fn();
 
         constructor(options: any) {
-            mockNotificationConstruct();
+            mockNotificationConstruct(options);
             this.callbackMap = new Map();
             mentions.push({body: options.body, value: this});
         }
@@ -104,6 +105,7 @@ jest.mock('common/views/viewManager', () => ({
     getViewByWebContentsId: jest.fn(),
     showById: jest.fn(),
     isPrimaryView: jest.fn(),
+    getPrimaryView: jest.fn(),
 }));
 jest.mock('app/mainWindow/mainWindow', () => ({
     get: jest.fn(),
@@ -127,11 +129,13 @@ jest.mock('app/tabs/tabManager', () => ({
 
 jest.mock('app/views/webContentsManager', () => ({
     getViewByWebContentsId: jest.fn(),
+    getView: jest.fn(),
 }));
 
 jest.mock('common/servers/serverManager', () => ({
     getServer: jest.fn(),
     updateCurrentServer: jest.fn(),
+    lookupServerByURL: jest.fn(),
 }));
 
 jest.mock('main/security/permissionsManager', () => ({
@@ -647,6 +651,19 @@ describe('main/notifications', () => {
             expect(webcontents.send).toHaveBeenCalledWith(NOTIFICATION_CLICKED, 'channel_id', 'team_id', url);
         });
 
+        it('NM-12: mac - should carry the click target in the notification id', async () => {
+            const originalPlatform = process.platform;
+            Object.defineProperty(process, 'platform', {value: 'darwin'});
+            await NotificationManager.displayMention(
+                'test', 'test body', 'channel_id', 'team_id', '/team/pl/post_id', false, {id: 1, send: jest.fn()} as unknown as WebContents, '',
+            );
+            Object.defineProperty(process, 'platform', {value: originalPlatform});
+
+            expect(decodeMentionId(mockNotificationConstruct.mock.calls[0][0].id)).toEqual({
+                serverUrl: 'http://server-1.com', channelId: 'channel_id', teamId: 'team_id', url: '/team/pl/post_id',
+            });
+        });
+
         it('NM-10: should suppress notification when Linux DND is active', async () => {
             const originalPlatform = process.platform;
             Object.defineProperty(process, 'platform', {value: 'linux'});
@@ -672,6 +689,42 @@ describe('main/notifications', () => {
             );
             expect(mentions.length).toBe(0);
             Object.defineProperty(process, 'platform', {value: originalPlatform});
+        });
+    });
+
+    describe('restoreMentions', () => {
+        const originalPlatform = process.platform;
+        const restored = (id: string) => {
+            const handlers: Map<string, () => void> = new Map();
+            return {id, handlers, on: jest.fn((event: string, cb: () => void) => handlers.set(event, cb))};
+        };
+
+        beforeEach(() => {
+            Object.defineProperty(process, 'platform', {value: 'darwin'});
+        });
+
+        afterEach(() => {
+            Object.defineProperty(process, 'platform', {value: originalPlatform});
+            jest.resetAllMocks();
+        });
+
+        it('RM-01: should route a mention left over from a previous run to its channel', async () => {
+            const target = {serverUrl: 'http://server-1.com/', channelId: 'channel_id', teamId: 'team_id', url: '/team/channels/town-square'};
+            const ours = restored(`orlu-mention:${JSON.stringify({...target, nonce: 'n'})}`);
+            const foreign = restored('some-other-id');
+            Notification.getHistory.mockResolvedValue([ours, foreign] as any);
+            ServerManager.lookupServerByURL.mockReturnValue({id: 'server-1'} as any);
+            ViewManager.getPrimaryView.mockReturnValue({id: 'view-1'} as any);
+            const webContentsView = {id: 'view-1', sendToRenderer: jest.fn()};
+            WebContentsManager.getView.mockReturnValue(webContentsView as any);
+
+            await NotificationManager.restoreMentions();
+            expect(foreign.on).not.toHaveBeenCalled();
+            ours.handlers.get('click')?.();
+
+            expect(ServerManager.lookupServerByURL).toHaveBeenCalledWith('http://server-1.com/');
+            expect(webContentsView.sendToRenderer).toHaveBeenCalledWith(NOTIFICATION_CLICKED, 'channel_id', 'team_id', '/team/channels/town-square');
+            expect(ipcMain.on).toHaveBeenCalled();
         });
     });
 
