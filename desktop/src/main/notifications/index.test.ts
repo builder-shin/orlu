@@ -50,6 +50,7 @@ jest.mock('electron', () => {
         callbackMap: Map<string, () => void>;
         static isSupported = jest.fn();
         static getHistory = jest.fn();
+        static remove = jest.fn();
 
         constructor(options: any) {
             mockNotificationConstruct(options);
@@ -708,7 +709,7 @@ describe('main/notifications', () => {
             jest.resetAllMocks();
         });
 
-        it('RM-01: should route a mention left over from a previous run to its channel', async () => {
+        it('RM-01: should route a mention left over from a previous run and clear ones without a target', async () => {
             const target = {serverUrl: 'http://server-1.com/', channelId: 'channel_id', teamId: 'team_id', url: '/team/channels/town-square'};
             const ours = restored(`orlu-mention:${JSON.stringify({...target, nonce: 'n'})}`);
             const foreign = restored('some-other-id');
@@ -720,6 +721,7 @@ describe('main/notifications', () => {
 
             await NotificationManager.restoreMentions();
             expect(foreign.on).not.toHaveBeenCalled();
+            expect(Notification.remove).toHaveBeenCalledWith(['some-other-id']);
             ours.handlers.get('click')?.();
 
             expect(ServerManager.lookupServerByURL).toHaveBeenCalledWith('http://server-1.com/');
