@@ -21,6 +21,7 @@ import {
 import Config from 'common/config';
 import buildConfig from 'common/config/buildConfig';
 import {Logger} from 'common/log';
+import {clearUpdateQuarantine} from 'main/appTranslocation';
 import downloadsManager from 'main/downloadsManager';
 import {localizeMessage} from 'main/i18nManager';
 import NotificationManager from 'main/notifications';
@@ -62,6 +63,11 @@ export class UpdateNotifier {
             nativeAutoUpdater.on('before-quit-for-update', () => {
                 global.willAppQuit = true;
             });
+
+            // Squirrel이 업데이트를 받아 풀고 ShipIt을 띄운 뒤에 온다. 설치는 앱이 종료된 뒤라 지금 지우면 된다
+            if (process.platform === 'darwin') {
+                nativeAutoUpdater.on('update-downloaded', clearUpdateQuarantine);
+            }
         }
     }
 

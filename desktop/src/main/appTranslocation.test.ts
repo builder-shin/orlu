@@ -2,10 +2,13 @@
 // See LICENSE.txt for license information.
 
 import {execFileSync} from 'child_process';
+import fs from 'fs';
+import os from 'os';
+import path from 'path';
 
 import {app} from 'electron';
 
-import {findOriginalApp, leaveAppTranslocation} from './appTranslocation';
+import {clearUpdateQuarantine, findOriginalApp, leaveAppTranslocation} from './appTranslocation';
 
 jest.mock('child_process', () => ({
     execFileSync: jest.fn(),
@@ -14,6 +17,7 @@ jest.mock('child_process', () => ({
 jest.mock('electron', () => ({
     app: {
         isPackaged: true,
+        getPath: jest.fn(),
         relaunch: jest.fn(),
         exit: jest.fn(),
     },
@@ -101,6 +105,37 @@ describe('main/appTranslocation', () => {
             setProcess('win32', TRANSLOCATED_EXEC);
 
             expect(leaveAppTranslocation()).toBe(false);
+            expect(exec).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('clearUpdateQuarantine', () => {
+        let home: string;
+
+        beforeEach(() => {
+            home = fs.mkdtempSync(path.join(os.tmpdir(), 'orlu-shipit-'));
+            jest.mocked(app.getPath).mockReturnValue(home);
+        });
+
+        afterEach(() => {
+            fs.rmSync(home, {recursive: true, force: true});
+        });
+
+        it('should clear the quarantine on the downloaded update bundle itself', () => {
+            const shipIt = path.join(home, 'Library/Caches/Orlu.Desktop.ShipIt');
+            fs.mkdirSync(shipIt, {recursive: true});
+            fs.writeFileSync(path.join(shipIt, 'ShipItState.plist'), JSON.stringify({
+                targetBundleURL: 'file:///Applications/orlu.app/',
+                updateBundleURL: 'file:///Users/me/Library/Caches/Orlu.Desktop.ShipIt/update.OSEpz3C/orlu.app/',
+            }));
+
+            clearUpdateQuarantine();
+
+            expect(exec).toHaveBeenCalledWith('/usr/bin/xattr', ['-dr', 'com.apple.quarantine', '/Users/me/Library/Caches/Orlu.Desktop.ShipIt/update.OSEpz3C/orlu.app/']);
+        });
+
+        it('should not throw when no update is waiting', () => {
+            expect(() => clearUpdateQuarantine()).not.toThrow();
             expect(exec).not.toHaveBeenCalled();
         });
     });
