@@ -13,6 +13,7 @@ import {
     UPDATE_SHORTCUT_MENU,
 } from 'common/communication';
 import Config from 'common/config';
+import {clearUpdateQuarantine} from 'main/appTranslocation';
 import NotificationManager from 'main/notifications';
 
 import {UpdateNotifier} from './updateNotifier';
@@ -50,6 +51,10 @@ jest.mock('electron-updater', () => ({
         autoDownload: false,
         autoInstallOnAppQuit: false,
     },
+}));
+
+jest.mock('main/appTranslocation', () => ({
+    clearUpdateQuarantine: jest.fn(),
 }));
 
 jest.mock('common/config', () => ({
@@ -266,6 +271,14 @@ describe('main/updateNotifier', () => {
 
             nativeHandler('before-quit-for-update')();
             expect(global.willAppQuit).toBe(true);
+        });
+
+        it('should clear the quarantine once Squirrel has the mac update', () => {
+            setPlatform('darwin');
+            createNotifier();
+
+            nativeHandler('update-downloaded')();
+            expect(clearUpdateQuarantine).toHaveBeenCalled();
         });
 
         it('should not install a skipped version on quit', () => {
