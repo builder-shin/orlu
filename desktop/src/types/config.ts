@@ -135,6 +135,7 @@ export type BuildConfig = {
     enableUpdateNotifications: boolean;
     macAppStoreUpdateURL?: string;
     windowsStoreUpdateURL?: string;
+    windowsStoreCatalogURL?: string;
     linuxUpdateURL?: string;
     linuxGitHubReleaseURL?: string;
     managedResources: string[];

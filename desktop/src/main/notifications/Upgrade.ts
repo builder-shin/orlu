@@ -35,8 +35,13 @@ export class NewVersionNotification extends Notification {
 export class UpgradeNotification extends Notification {
     constructor() {
         const options = {...defaultOptions};
-        options.title = localizeMessage('main.notifications.upgrade.readyToInstall.title', 'Click to restart and install update');
-        options.body = localizeMessage('main.notifications.upgrade.readyToInstall.body', 'A new desktop version is ready to install now.');
+        if (process.windowsStore) {
+            options.title = localizeMessage('main.notifications.upgrade.windowsStore.title', 'Click to update in the Microsoft Store');
+            options.body = localizeMessage('main.notifications.upgrade.windowsStore.body', 'A new desktop version is available in the Microsoft Store.');
+        } else {
+            options.title = localizeMessage('main.notifications.upgrade.readyToInstall.title', 'Click to restart and install update');
+            options.body = localizeMessage('main.notifications.upgrade.readyToInstall.body', 'A new desktop version is ready to install now.');
+        }
         if (process.platform === 'win32') {
             options.icon = appIconURL;
         } else if (process.platform === 'darwin') {

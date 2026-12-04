@@ -30,6 +30,9 @@ const buildConfig: BuildConfig = {
     // orlu: 업데이트는 electron-updater가 설치된 앱의 app-update.yml 주소(updates.beginbuddy.com)에서 받는다
     enableUpdateNotifications: true,
     windowsStoreUpdateURL: 'ms-windows-store://pdp/?productid=9P2RGFB3F4T2',
+
+    // Store에 게시된 패키지 이름(버전 포함)을 주는 공개 카탈로그. Store 앱이 새 버전을 알릴 때 쓴다
+    windowsStoreCatalogURL: 'https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds=9P2RGFB3F4T2&market=KR&languages=ko-KR',
     managedResources: ['trusted'],
     allowedProtocols: [
         'orlu',

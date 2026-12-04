@@ -30,8 +30,10 @@ const UpdateAvailable = ({item, appName, activeItem}: OwnProps) => {
     const handleMainButtonClick = (e: React.MouseEvent<HTMLButtonElement>) => {
         e?.preventDefault?.();
 
-        // win32와 앱스토어가 아닌 darwin은 이미 받아 둔 업데이트를 재시작해서 설치한다
-        if (platform === 'win32') {
+        // Store 앱은 Store에서 업데이트하고, win32와 앱스토어가 아닌 darwin은 이미 받아 둔 업데이트를 재시작해서 설치한다
+        if (window.process.windowsStore) {
+            window.desktop.openWindowsStore();
+        } else if (platform === 'win32') {
             window.desktop.downloadUpdateManually();
         } else if (platform === 'darwin') {
             if (isMacAppStore) {
@@ -50,6 +52,14 @@ const UpdateAvailable = ({item, appName, activeItem}: OwnProps) => {
     };
 
     const getMainButtonText = () => {
+        if (window.process.windowsStore) {
+            return (
+                <FormattedMessage
+                    id='renderer.downloadsDropdown.Update.OpenMicrosoftStore'
+                    defaultMessage='Open Microsoft Store'
+                />
+            );
+        }
         if (platform === 'darwin' && isMacAppStore) {
             return (
                 <FormattedMessage

@@ -1,8 +1,9 @@
 // Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {app, autoUpdater as nativeAutoUpdater, ipcMain} from 'electron';
+import {app, autoUpdater as nativeAutoUpdater, ipcMain, net} from 'electron';
 import {autoUpdater} from 'electron-updater';
+import semver from 'semver';
 
 import MessageModal from 'app/mainWindow/modals/messageModal';
 import {
@@ -119,7 +120,7 @@ export class UpdateNotifier {
 
     notifyUpgrade = (): void => {
         ipcMain.emit(UPDATE_AVAILABLE, null, this.versionAvailable);
-        NotificationManager.displayRestartToUpgrade(this.versionAvailable || 'unknown', this.installUpdate);
+        NotificationManager.displayRestartToUpgrade(this.versionAvailable || 'unknown', process.windowsStore ? this.openWindowsStore : this.installUpdate);
     };
 
     displayNoUpgrade = (): void => {
@@ -164,7 +165,12 @@ export class UpdateNotifier {
         }
         if (!this.lastNotification || manually) {
             this.performUpdateCheck(manually).then((updateInfo) => {
-                if (updateInfo) {
+                if (updateInfo && process.windowsStore) {
+                    // Store가 받아 설치하므로 받기를 기다리지 않고 바로 알린다
+                    if (!(Config.data?.skippedVersions || []).includes(updateInfo.version)) {
+                        this.onUpdateAvailable(updateInfo);
+                    }
+                } else if (updateInfo) {
                     // 알림은 받기가 끝난 뒤 update-downloaded에서 띄운다
                     log.info('New version found, downloading', {version: updateInfo.version});
                     if (manually && updateInfo.version !== this.downloadedVersion) {
@@ -190,6 +196,10 @@ export class UpdateNotifier {
     performUpdateCheck = async (manually: boolean): Promise<UpdateInfo | null> => {
         log.info('Checking for updates', {manually});
 
+        if (process.windowsStore) {
+            return this.checkWindowsStore();
+        }
+
         if (!this.isSupported()) {
             log.info('Auto update is not supported here, skipping update check');
             return null;
@@ -200,6 +210,22 @@ export class UpdateNotifier {
         // 받기 실패는 'error' 이벤트로 남는다. 여기서 받지 않으면 미처리 rejection이라 오류 창이 뜬다
         result?.downloadPromise?.catch((error) => log.warn('Update download failed', {error}));
         return result?.isUpdateAvailable ? {version: result.updateInfo.version} : null;
+    };
+
+    // Store 앱은 Store가 설치하니, Store에 게시된 버전이 더 높은지만 본다
+    private checkWindowsStore = async (): Promise<UpdateInfo | null> => {
+        if (!buildConfig.windowsStoreCatalogURL) {
+            return null;
+        }
+
+        // shortcut: 문서화되지 않은 카탈로그 API다. 응답이 바뀌면 버전을 못 찾아 알림만 안 뜬다. 깨지면 StoreContext(WinRT)로 바꾼다
+        const response = await net.fetch(buildConfig.windowsStoreCatalogURL);
+        if (!response.ok) {
+            throw new Error(`Store catalog responded with ${response.status}`);
+        }
+        const versions = [...(await response.text()).matchAll(/"PackageFullName":"[^"_]+_(\d+\.\d+\.\d+)\.\d+_/g)].map((match) => match[1]);
+        const latest = versions.sort(semver.rcompare)[0];
+        return latest && semver.gt(latest, app.getVersion()) ? {version: latest} : null;
     };
 
     private openWindowsStore = (): void => {
