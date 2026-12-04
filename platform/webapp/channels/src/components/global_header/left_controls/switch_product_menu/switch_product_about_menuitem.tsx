@@ -35,7 +35,7 @@ export default function ProductSwitcherAboutMenuItem(props: Props) {
                 <FormattedMessage
                     id='globalHeader.productSwitcherMenu.aboutMenuItem.label'
                     defaultMessage='About {appTitle}'
-                    values={{appTitle: props.siteName || 'orlu'}}
+                    values={{appTitle: props.siteName || '오를루'}}
                 />
             }
             onClick={handleClick}

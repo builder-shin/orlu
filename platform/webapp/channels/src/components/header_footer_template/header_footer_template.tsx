@@ -107,7 +107,7 @@ const HeaderFooterNotLoggedIn = (props: Props) => {
                             id='company_name'
                             className='pull-right footer-site-name'
                         >
-                            {'orlu'}
+                            {'오를루'}
                         </span>
                     </div>
                     <div className='col-xs-12'>

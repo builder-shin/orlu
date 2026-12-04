@@ -72,7 +72,7 @@ describe('SwitchProductMenu', () => {
 
         await userEvent.click(screen.getByRole('button', {name: 'Open product menu'}));
 
-        await userEvent.click(screen.getByText('About orlu'));
+        await userEvent.click(screen.getByText('About 오를루'));
 
         // The menu defers item actions until its close animation finishes.
         await waitFor(() => {

@@ -33,7 +33,7 @@ export default (props: Props) => (
             fontSize='28'
             fontWeight='700'
         >
-            {'orlu'}
+            {'오를루'}
         </text>
     </Svg>
 );

@@ -110,7 +110,7 @@ const AdminNavbarDropdown = (firstItemFocusProps: Menu.FirstMenuItemProps) => {
                     <FormattedMessage
                         id='navbar_dropdown.about'
                         defaultMessage='About {appTitle}'
-                        values={{appTitle: siteName || 'orlu'}}
+                        values={{appTitle: siteName || '오를루'}}
                     />
                 }
             />

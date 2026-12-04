@@ -26,7 +26,7 @@ export default function OrluLogo(props: React.HTMLAttributes<HTMLSpanElement>) {
                     fontSize='190'
                     fontWeight='700'
                 >
-                    {'orlu'}
+                    {'오를루'}
                 </text>
             </svg>
         </span>

@@ -22,10 +22,10 @@ export type HeaderProps = {
 const Header = ({alternateLink, backButtonURL, onBackButtonClick}: HeaderProps) => {
     const {SiteName} = useSelector(getConfig);
 
-    const ariaLabel = SiteName || 'orlu';
+    const ariaLabel = SiteName || '오를루';
 
     let title: React.ReactNode = SiteName;
-    if (title === 'orlu') {
+    if (title === '오를루') {
         title = <Logo/>;
     }
 

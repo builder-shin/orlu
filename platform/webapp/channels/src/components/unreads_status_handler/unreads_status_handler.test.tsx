@@ -85,7 +85,7 @@ describe('components/UnreadsStatusHandler', () => {
             currentTeammate: {} as Props['currentTeammate'],
         };
         rerender(<UnreadsStatusHandler {...currentProps}/>);
-        expect(document.title).toBe('orlu - Join a team');
+        expect(document.title).toBe('오를루 - Join a team');
 
         currentProps = {
             ...currentProps,

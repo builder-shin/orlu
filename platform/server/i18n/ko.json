@@ -97,7 +97,7 @@
   },
   {
     "id": "api.admin.test_email.body",
-    "translation": "orlu 이메일이 올바르게 설정된 것 같습니다!"
+    "translation": "오를루 이메일이 올바르게 설정된 것 같습니다!"
   },
   {
     "id": "api.admin.test_email.missing_server",
@@ -109,7 +109,7 @@
   },
   {
     "id": "api.admin.test_email.subject",
-    "translation": "orlu - 이메일 설정 테스트"
+    "translation": "오를루 - 이메일 설정 테스트"
   },
   {
     "id": "api.admin.test_s3.missing_s3_bucket",
@@ -353,7 +353,7 @@
   },
   {
     "id": "api.command.invite_people.desc",
-    "translation": "orlu 팀에 이메일 초대를 보냅니다"
+    "translation": "오를루 팀에 이메일 초대를 보냅니다"
   },
   {
     "id": "api.command.invite_people.email_invitations_off",
@@ -627,7 +627,7 @@
   },
   {
     "id": "api.command_help.desc",
-    "translation": "orlu 도움말을 표시합니다"
+    "translation": "오를루 도움말을 표시합니다"
   },
   {
     "id": "api.command_help.name",
@@ -733,7 +733,7 @@
   },
   {
     "id": "api.command_logout.desc",
-    "translation": "orlu에서 로그아웃합니다"
+    "translation": "오를루에서 로그아웃합니다"
   },
   {
     "id": "api.command_logout.name",
@@ -1711,7 +1711,7 @@
   },
   {
     "id": "api.templates.post_body.button",
-    "translation": "orlu에서 답글 달기"
+    "translation": "오를루에서 답글 달기"
   },
   {
     "id": "api.templates.reset_body.button",
@@ -1771,7 +1771,7 @@
   },
   {
     "id": "api.templates.verify_body.info",
-    "translation": "이 이메일 주소로 orlu 계정이 만들어졌습니다."
+    "translation": "이 이메일 주소로 오를루 계정이 만들어졌습니다."
   },
   {
     "id": "api.templates.verify_body.title",
@@ -1791,7 +1791,7 @@
   },
   {
     "id": "api.templates.welcome_body.info",
-    "translation": "이 이메일 주소로 orlu 계정이 만들어졌습니다."
+    "translation": "이 이메일 주소로 오를루 계정이 만들어졌습니다."
   },
   {
     "id": "api.templates.welcome_body.title",
@@ -2863,7 +2863,7 @@
   },
   {
     "id": "ent.elasticsearch.test_config.license.error",
-    "translation": "현재 orlu 라이선스는 인덱스 검색을 지원하지 않습니다."
+    "translation": "현재 오를루 라이선스는 인덱스 검색을 지원하지 않습니다."
   },
   {
     "id": "ent.elasticsearch.test_config.reenter_password",
@@ -2907,7 +2907,7 @@
   },
   {
     "id": "ent.ldap.do_login.user_filtered.app_error",
-    "translation": "이 AD/LDAP 계정에는 orlu 서버를 사용할 권한이 없습니다. 시스템 관리자에게 AD/LDAP 사용자 필터 확인을 요청하세요."
+    "translation": "이 AD/LDAP 계정에는 오를루 서버를 사용할 권한이 없습니다. 시스템 관리자에게 AD/LDAP 사용자 필터 확인을 요청하세요."
   },
   {
     "id": "ent.ldap.do_login.user_not_registered.app_error",
@@ -2927,7 +2927,7 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure.app_error",
-    "translation": "AD/LDAP에서 사용자를 검색하지 못했습니다. orlu 서버가 AD/LDAP 서버에 연결할 수 있는지 확인한 후 다시 시도하세요."
+    "translation": "AD/LDAP에서 사용자를 검색하지 못했습니다. 오를루 서버가 AD/LDAP 서버에 연결할 수 있는지 확인한 후 다시 시도하세요."
   },
   {
     "id": "ent.ldap.validate_filter.app_error",
@@ -2971,7 +2971,7 @@
   },
   {
     "id": "ent.migration.migratetosaml.username_already_used_by_other_user",
-    "translation": "다른 orlu 사용자가 이미 사용 중인 사용자 이름입니다."
+    "translation": "다른 오를루 사용자가 이미 사용 중인 사용자 이름입니다."
   },
   {
     "id": "ent.saml.attribute.app_error",
@@ -4171,7 +4171,7 @@
   },
   {
     "id": "oauth.gitlab.tos.error",
-    "translation": "GitLab 서비스 약관이 변경되었습니다. {{.URL}} 페이지에서 약관에 동의한 후 orlu에 다시 로그인하세요."
+    "translation": "GitLab 서비스 약관이 변경되었습니다. {{.URL}} 페이지에서 약관에 동의한 후 오를루에 다시 로그인하세요."
   },
   {
     "id": "store.sql_bot.get.missing.app_error",
@@ -4299,11 +4299,11 @@
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support_version",
-    "translation": "orlu에서 더 이상 지원하지 않는 브라우저 버전입니다"
+    "translation": "오를루에서 더 이상 지원하지 않는 브라우저 버전입니다"
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support",
-    "translation": "orlu에서 더 이상 지원하지 않는 브라우저입니다"
+    "translation": "오를루에서 더 이상 지원하지 않는 브라우저입니다"
   },
   {
     "id": "web.error.unsupported_browser.min_browser_version.safari",
@@ -4323,7 +4323,7 @@
   },
   {
     "id": "web.error.unsupported_browser.download_app_or_upgrade_browser",
-    "translation": "더 원활하게 사용하려면 orlu 앱을 다운로드하거나 지원되는 브라우저를 사용하세요."
+    "translation": "더 원활하게 사용하려면 오를루 앱을 다운로드하거나 지원되는 브라우저를 사용하세요."
   },
   {
     "id": "web.error.unsupported_browser.browser_title.safari",
@@ -5055,7 +5055,7 @@
   },
   {
     "id": "api.bot.teams_channels.add_message_mobile",
-    "translation": "저와 대화할 팀과 채널에 저를 추가해 주세요. 추가는 브라우저나 orlu 데스크톱 앱에서 할 수 있습니다."
+    "translation": "저와 대화할 팀과 채널에 저를 추가해 주세요. 추가는 브라우저나 오를루 데스크톱 앱에서 할 수 있습니다."
   },
   {
     "id": "api.bot.create_disabled",
@@ -5463,7 +5463,7 @@
   },
   {
     "id": "api.license.request-trial.bad-request.terms-not-accepted",
-    "translation": "라이선스를 요청하려면 orlu 소프트웨어 평가 계약과 개인정보 처리방침에 동의해야 합니다."
+    "translation": "라이선스를 요청하려면 오를루 소프트웨어 평가 계약과 개인정보 처리방침에 동의해야 합니다."
   },
   {
     "id": "api.job.unable_to_download_job",
@@ -5955,31 +5955,31 @@
   },
   {
     "id": "api.upgrade_to_enterprise_status.signature.app_error",
-    "translation": "orlu를 Enterprise 에디션으로 업그레이드하지 못했습니다. 다운로드한 바이너리 파일의 디지털 서명을 확인하지 못했습니다."
+    "translation": "오를루를 Enterprise 에디션으로 업그레이드하지 못했습니다. 다운로드한 바이너리 파일의 디지털 서명을 확인하지 못했습니다."
   },
   {
     "id": "api.upgrade_to_enterprise_status.app_error",
-    "translation": "orlu를 Enterprise 에디션으로 업그레이드하지 못했습니다."
+    "translation": "오를루를 Enterprise 에디션으로 업그레이드하지 못했습니다."
   },
   {
     "id": "api.upgrade_to_enterprise.system_not_supported.app_error",
-    "translation": "orlu를 Enterprise 에디션으로 업그레이드하지 못했습니다. 이 기능은 x86-64 아키텍처의 Linux 시스템에서만 작동합니다."
+    "translation": "오를루를 Enterprise 에디션으로 업그레이드하지 못했습니다. 이 기능은 x86-64 아키텍처의 Linux 시스템에서만 작동합니다."
   },
   {
     "id": "api.upgrade_to_enterprise.generic_error.app_error",
-    "translation": "orlu를 Enterprise 에디션으로 업그레이드하지 못했습니다."
+    "translation": "오를루를 Enterprise 에디션으로 업그레이드하지 못했습니다."
   },
   {
     "id": "api.upgrade_to_enterprise.app_error",
-    "translation": "orlu Enterprise 에디션으로 업그레이드하는 중입니다."
+    "translation": "오를루 Enterprise 에디션으로 업그레이드하는 중입니다."
   },
   {
     "id": "api.upgrade_to_enterprise.already-enterprise.app_error",
-    "translation": "이미 orlu Enterprise 에디션을 사용 중이므로 업그레이드할 수 없습니다."
+    "translation": "이미 오를루 Enterprise 에디션을 사용 중이므로 업그레이드할 수 없습니다."
   },
   {
     "id": "api.upgrade_to_enterprise.already-done.app_error",
-    "translation": "이미 orlu Enterprise 에디션으로 업그레이드했습니다. 업그레이드를 마치려면 서버를 다시 시작하세요."
+    "translation": "이미 오를루 Enterprise 에디션으로 업그레이드했습니다. 업그레이드를 마치려면 서버를 다시 시작하세요."
   },
   {
     "id": "ent.elasticsearch.index_channels_batch.error",
@@ -6107,15 +6107,15 @@
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-user.app_error",
-    "translation": "orlu를 Enterprise 에디션으로 업그레이드하지 못했습니다. orlu 시스템 사용자 {{.OrluUsername}}에게 필요한 바이너리 파일의 쓰기 권한이 없습니다. 시스템 관리자는 orlu가 설치된 서버에서 다음 명령을 실행해 파일 권한을 변경할 수 있습니다.\n\n```\nchown {{.OrluUsername}} \"{{.Path}}\"\n```\n\n파일 권한을 변경한 뒤 orlu 업그레이드를 다시 시도하세요. 업그레이드하고 다시 시작한 뒤에는 바이너리 파일 권한을 원래대로 되돌리세요.\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\n```"
+    "translation": "오를루를 Enterprise 에디션으로 업그레이드하지 못했습니다. 오를루 시스템 사용자 {{.OrluUsername}}에게 필요한 바이너리 파일의 쓰기 권한이 없습니다. 시스템 관리자는 오를루가 설치된 서버에서 다음 명령을 실행해 파일 권한을 변경할 수 있습니다.\n\n```\nchown {{.OrluUsername}} \"{{.Path}}\"\n```\n\n파일 권한을 변경한 뒤 오를루 업그레이드를 다시 시도하세요. 업그레이드하고 다시 시작한 뒤에는 바이너리 파일 권한을 원래대로 되돌리세요.\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\n```"
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-user-and-permission.app_error",
-    "translation": "orlu를 Enterprise 에디션으로 업그레이드하지 못했습니다. orlu 시스템 사용자 {{.OrluUsername}}에게 필요한 바이너리 파일의 쓰기 권한이 없습니다. 시스템 관리자는 orlu가 설치된 서버에서 다음 명령을 실행해 파일 권한을 변경할 수 있습니다.\n\n```\nchown {{.OrluUsername}} \"{{.Path}}\"\nchmod +w \"{{.Path}}\"\n```\n\n파일 권한을 변경한 뒤 orlu 업그레이드를 다시 시도하세요. 업그레이드하고 다시 시작한 뒤에는 바이너리 파일 권한을 원래대로 되돌리세요.\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\nchmod -w \"{{.Path}}\"\n```"
+    "translation": "오를루를 Enterprise 에디션으로 업그레이드하지 못했습니다. 오를루 시스템 사용자 {{.OrluUsername}}에게 필요한 바이너리 파일의 쓰기 권한이 없습니다. 시스템 관리자는 오를루가 설치된 서버에서 다음 명령을 실행해 파일 권한을 변경할 수 있습니다.\n\n```\nchown {{.OrluUsername}} \"{{.Path}}\"\nchmod +w \"{{.Path}}\"\n```\n\n파일 권한을 변경한 뒤 오를루 업그레이드를 다시 시도하세요. 업그레이드하고 다시 시작한 뒤에는 바이너리 파일 권한을 원래대로 되돌리세요.\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\nchmod -w \"{{.Path}}\"\n```"
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-permission.app_error",
-    "translation": "orlu를 Enterprise 에디션으로 업그레이드하지 못했습니다. orlu 시스템 사용자 {{.OrluUsername}}에게 필요한 바이너리 파일의 쓰기 권한이 없습니다. 시스템 관리자는 orlu가 설치된 서버에서 다음 명령을 실행해 파일 권한을 변경할 수 있습니다.\n\n```\nchmod +w \"{{.Path}}\"\n```\n\n파일 권한을 변경한 뒤 orlu 업그레이드를 다시 시도하세요. 업그레이드하고 다시 시작한 뒤에는 바이너리 파일 권한을 원래대로 되돌리세요.\n\n```\nchmod -w \"{{.Path}}\"\n```"
+    "translation": "오를루를 Enterprise 에디션으로 업그레이드하지 못했습니다. 오를루 시스템 사용자 {{.OrluUsername}}에게 필요한 바이너리 파일의 쓰기 권한이 없습니다. 시스템 관리자는 오를루가 설치된 서버에서 다음 명령을 실행해 파일 권한을 변경할 수 있습니다.\n\n```\nchmod +w \"{{.Path}}\"\n```\n\n파일 권한을 변경한 뒤 오를루 업그레이드를 다시 시도하세요. 업그레이드하고 다시 시작한 뒤에는 바이너리 파일 권한을 원래대로 되돌리세요.\n\n```\nchmod -w \"{{.Path}}\"\n```"
   },
   {
     "id": "api.cloud.request_error",
@@ -6167,11 +6167,11 @@
   },
   {
     "id": "api.templates.invite_body.subTitle",
-    "translation": "orlu에서 팀과 함께 협업을 시작하세요"
+    "translation": "오를루에서 팀과 함께 협업을 시작하세요"
   },
   {
     "id": "api.templates.invite_body_footer.title",
-    "translation": "orlu란?"
+    "translation": "오를루란?"
   },
   {
     "id": "api.templates.invite_body_footer.learn_more",
@@ -6271,7 +6271,7 @@
   },
   {
     "id": "api.command_remote.desc",
-    "translation": "orlu 인스턴스 간 통신을 위해 보안 연결을 초대합니다."
+    "translation": "오를루 인스턴스 간 통신을 위해 보안 연결을 초대합니다."
   },
   {
     "id": "api.command_remote.decode_invitation.error",
@@ -6295,7 +6295,7 @@
   },
   {
     "id": "api.command_remote.accept.help",
-    "translation": "외부 orlu 인스턴스에서 받은 초대를 수락합니다"
+    "translation": "외부 오를루 인스턴스에서 받은 초대를 수락합니다"
   },
   {
     "id": "api.command_channel_purpose.update_channel.max_length",
@@ -6423,7 +6423,7 @@
   },
   {
     "id": "api.command_share.invite_remote.help",
-    "translation": "외부 orlu 인스턴스를 현재 공유 채널에 초대합니다"
+    "translation": "외부 오를루 인스턴스를 현재 공유 채널에 초대합니다"
   },
   {
     "id": "api.command_share.invitation_sent",
@@ -6447,7 +6447,7 @@
   },
   {
     "id": "api.command_share.desc",
-    "translation": "현재 채널을 외부 orlu 인스턴스와 공유합니다."
+    "translation": "현재 채널을 외부 오를루 인스턴스와 공유합니다."
   },
   {
     "id": "api.command_share.could_not_uninvite.error",
@@ -6579,7 +6579,7 @@
   },
   {
     "id": "api.email_batching.send_batched_email_notification.button",
-    "translation": "orlu 열기"
+    "translation": "오를루 열기"
   },
   {
     "id": "api.context.remote_id_missing.app_error",
@@ -6923,7 +6923,7 @@
   },
   {
     "id": "api.command_help.success",
-    "translation": "orlu는 여러 도구와 팀에 걸친 안전한 소통, 협업, 업무 조율을 위한 오픈 소스 플랫폼입니다.\r\norlu의 핵심 도구는 두 가지입니다.\r\n\r\n**채널** - 1:1 메시지와 그룹 메시지로 팀과 계속 소통합니다.\r\n**[플레이북](/playbooks)** - 반복되는 업무 절차를 만들고 설정해 원하는 결과를 예측 가능하게 얻습니다.{{if .HelpLink}}\r\n\r\n[문서와 가이드 보기]({{.HelpLink}}){{end}}"
+    "translation": "오를루는 여러 도구와 팀에 걸친 안전한 소통, 협업, 업무 조율을 위한 오픈 소스 플랫폼입니다.\r\n오를루의 핵심 도구는 두 가지입니다.\r\n\r\n**채널** - 1:1 메시지와 그룹 메시지로 팀과 계속 소통합니다.\r\n**[플레이북](/playbooks)** - 반복되는 업무 절차를 만들고 설정해 원하는 결과를 예측 가능하게 얻습니다.{{if .HelpLink}}\r\n\r\n[문서와 가이드 보기]({{.HelpLink}}){{end}}"
   },
   {
     "id": "api.error_set_first_admin_complete_setup",
@@ -6935,7 +6935,7 @@
   },
   {
     "id": "api.command_remote.invite_summary",
-    "translation": "AES 256비트로 암호화된 아래 초대를 비밀번호와 함께 외부 orlu 시스템 관리자에게 보내세요. 상대방은 `{{.Command}}` 슬래시 명령어로 초대를 수락합니다.\n\n```\n{{.Invitation}}\n```\n\n**보안 연결에서 다음 주소로 orlu 인스턴스에 접근할 수 있는지 확인하세요:** {{.SiteURL}}"
+    "translation": "AES 256비트로 암호화된 아래 초대를 비밀번호와 함께 외부 오를루 시스템 관리자에게 보내세요. 상대방은 `{{.Command}}` 슬래시 명령어로 초대를 수락합니다.\n\n```\n{{.Invitation}}\n```\n\n**보안 연결에서 다음 주소로 오를루 인스턴스에 접근할 수 있는지 확인하세요:** {{.SiteURL}}"
   },
   {
     "id": "sharedchannel.cannot_deliver_post",
@@ -7131,7 +7131,7 @@
   },
   {
     "id": "api.templates.license_up_for_renewal_title",
-    "translation": "orlu 라이선스 갱신 시기가 되었습니다"
+    "translation": "오를루 라이선스 갱신 시기가 되었습니다"
   },
   {
     "id": "api.templates.license_up_for_renewal_contact_sales",
@@ -7143,7 +7143,7 @@
   },
   {
     "id": "api.templates.invite_body_footer.info",
-    "translation": "orlu는 안전한 팀 협업을 위한 유연한 오픈 소스 메시징 플랫폼입니다."
+    "translation": "오를루는 안전한 팀 협업을 위한 유연한 오픈 소스 메시징 플랫폼입니다."
   },
   {
     "id": "api.templates.email_us_anytime_at",
@@ -7195,7 +7195,7 @@
   },
   {
     "id": "api.templates.cloud_welcome_email.button",
-    "translation": "orlu 열기"
+    "translation": "오를루 열기"
   },
   {
     "id": "api.license.request-trial.can-start-trial.error",
@@ -7435,7 +7435,7 @@
   },
   {
     "id": "api.config.update.elasticsearch.autocomplete_cannot_be_enabled_error",
-    "translation": "채널 인덱스 스키마가 오래되어 채널 자동 완성을 켤 수 없습니다. 채널 인덱스를 다시 생성하는 것이 좋습니다. 자세한 내용은 orlu 변경 내역을 참고하세요"
+    "translation": "채널 인덱스 스키마가 오래되어 채널 자동 완성을 켤 수 없습니다. 채널 인덱스를 다시 생성하는 것이 좋습니다. 자세한 내용은 오를루 변경 내역을 참고하세요"
   },
   {
     "id": "api.context.get_session.app_error",
@@ -7687,11 +7687,11 @@
   },
   {
     "id": "api.server.cws.disabled",
-    "translation": "시스템 관리자가 orlu 고객 포털 연동을 사용 안 함으로 설정했습니다."
+    "translation": "시스템 관리자가 오를루 고객 포털 연동을 사용 안 함으로 설정했습니다."
   },
   {
     "id": "api.server.cws.needs_enterprise_edition",
-    "translation": "orlu Enterprise 에디션에서만 사용할 수 있는 서비스입니다"
+    "translation": "오를루 Enterprise 에디션에서만 사용할 수 있는 서비스입니다"
   },
   {
     "id": "api.server.hosted_signup_unavailable.error",
@@ -7767,7 +7767,7 @@
   },
   {
     "id": "api.templates.cloud_welcome_email.download_mm_info",
-    "translation": "orlu 앱 다운로드"
+    "translation": "오를루 앱 다운로드"
   },
   {
     "id": "api.templates.cloud_welcome_email.info",
@@ -8571,7 +8571,7 @@
   },
   {
     "id": "app.notification.footer.infoLogin",
-    "translation": "orlu에 로그인"
+    "translation": "오를루에 로그인"
   },
   {
     "id": "app.notification.footer.title",
@@ -10723,11 +10723,11 @@
   },
   {
     "id": "api.templates.email_footer_v2",
-    "translation": "© 2015 - {{ .CurrentYear }} orlu. 2100 Geng Road, Suite 210, Palo Alto, CA, 94303"
+    "translation": "© 2015 - {{ .CurrentYear }} 오를루. 2100 Geng Road, Suite 210, Palo Alto, CA, 94303"
   },
   {
     "id": "api.templates.guest_magic_link_body.footer.info",
-    "translation": "누군가 orlu 로그인 링크를 요청해 이 이메일이 발송되었습니다. 요청하지 않았다면 이 이메일을 무시해도 됩니다."
+    "translation": "누군가 오를루 로그인 링크를 요청해 이 이메일이 발송되었습니다. 요청하지 않았다면 이 이메일을 무시해도 됩니다."
   },
   {
     "id": "api.templates.guest_magic_link_body.footer.title",
@@ -10739,7 +10739,7 @@
   },
   {
     "id": "api.templates.guest_magic_link_body.title",
-    "translation": "orlu 로그인"
+    "translation": "오를루 로그인"
   },
   {
     "id": "api.templates.guest_magic_link_subject",
@@ -10759,7 +10759,7 @@
   },
   {
     "id": "api.templates.license_up_for_renewal_subtitle",
-    "translation": "<a href=\"{{.SiteURL}}\">{{.SiteName}}</a>의 {{.SkuName}} 라이선스가 {{.Days}}일 후 만료됩니다. orlu로 안전하고 중요한 업무 협업을 잘 하고 계시길 바랍니다."
+    "translation": "<a href=\"{{.SiteURL}}\">{{.SiteName}}</a>의 {{.SkuName}} 라이선스가 {{.Days}}일 후 만료됩니다. 오를루로 안전하고 중요한 업무 협업을 잘 하고 계시길 바랍니다."
   },
   {
     "id": "api.templates.license_up_for_renewal_subtitle_two",
@@ -10767,7 +10767,7 @@
   },
   {
     "id": "api.templates.remove_expired_license.body.heading",
-    "translation": "orlu 라이선스가 만료되었습니다"
+    "translation": "오를루 라이선스가 만료되었습니다"
   },
   {
     "id": "api.templates.remove_expired_license.body.subtitle",
@@ -10775,7 +10775,7 @@
   },
   {
     "id": "api.templates.remove_expired_license.body.subtitle_two",
-    "translation": "orlu의 모든 기능을 계속 사용하려면 지금 라이선스를 갱신하세요."
+    "translation": "오를루의 모든 기능을 계속 사용하려면 지금 라이선스를 갱신하세요."
   },
   {
     "id": "api.templates.remove_expired_license.subject",
@@ -11567,7 +11567,7 @@
   },
   {
     "id": "app.export.generate_presigned_url.direct_download.app_error",
-    "translation": "내보내기 파일 직접 다운로드는 orlu Cloud에서만 사용할 수 있습니다."
+    "translation": "내보내기 파일 직접 다운로드는 오를루 Cloud에서만 사용할 수 있습니다."
   },
   {
     "id": "app.export.generate_presigned_url.driver.app_error",
@@ -12519,7 +12519,7 @@
   },
   {
     "id": "ent.intune.login.account_not_found.app_error",
-    "translation": "계정 설정이 아직 끝나지 않았습니다. 먼저 웹이나 데스크톱 앱에서 orlu에 로그인하세요."
+    "translation": "계정 설정이 아직 끝나지 않았습니다. 먼저 웹이나 데스크톱 앱에서 오를루에 로그인하세요."
   },
   {
     "id": "ent.intune.login.extract_auth_data.app_error",
@@ -12815,7 +12815,7 @@
   },
   {
     "id": "model.config.is_valid.atmos_camo_image_proxy_removed.app_error",
-    "translation": "'atmos/camo' 이미지 프록시 유형은 orlu v12.0에서 제거되었습니다. ImageProxySettings.ImageProxyType을 'local'로 설정하거나, 이미지 프록시를 끄려면 ImageProxySettings.Enable을 false로 설정하세요."
+    "translation": "'atmos/camo' 이미지 프록시 유형은 오를루 v12.0에서 제거되었습니다. ImageProxySettings.ImageProxyType을 'local'로 설정하거나, 이미지 프록시를 끄려면 ImageProxySettings.Enable을 false로 설정하세요."
   },
   {
     "id": "model.config.is_valid.autotranslation.agents.llm_service_id.app_error",
@@ -13907,7 +13907,7 @@
   },
   {
     "id": "health.rule.site_url_http.remediation",
-    "translation": "orlu를 HTTPS로 제공하고 SiteURL을 https:// 주소로 바꾸세요."
+    "translation": "오를루를 HTTPS로 제공하고 SiteURL을 https:// 주소로 바꾸세요."
   },
   {
     "id": "health.rule.site_url_http.title",
