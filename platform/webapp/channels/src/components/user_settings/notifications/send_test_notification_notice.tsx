@@ -8,6 +8,8 @@ import {sendTestNotification} from 'actions/notification_actions';
 
 import SectionNotice from 'components/section_notice';
 
+import DesktopApp from 'utils/desktop_api';
+
 const sectionNoticeContainerStyle: React.CSSProperties = {marginTop: 20};
 
 const TIME_TO_SENDING = 500;
@@ -113,6 +115,10 @@ const SendTestNotificationNotice = ({
                     })}
                     title={intl.formatMessage({id: 'user_settings.notifications.test_notification.title', defaultMessage: 'Troubleshooting notifications'})}
                     primaryButton={primaryButton}
+                    secondaryButton={DesktopApp.canOpenNotificationSettings() ? {
+                        text: intl.formatMessage({id: 'user_settings.notifications.test_notification.open_system_settings', defaultMessage: 'Open system notification settings'}),
+                        onClick: DesktopApp.openNotificationSettings,
+                    } : undefined}
                     type='hint'
                 />
             </div>

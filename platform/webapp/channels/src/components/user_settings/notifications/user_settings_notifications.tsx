@@ -23,6 +23,7 @@ import {notificationSoundKeys} from 'utils/notification_sounds';
 import {a11yFocus} from 'utils/utils';
 
 import DesktopAndMobileNotificationSettings from './desktop_and_mobile_notification_setting';
+import NotificationPermissionSectionNotice from './desktop_and_mobile_notification_setting/notification_permission_section_notice';
 import DesktopNotificationSoundsSettings from './desktop_notification_sounds_setting';
 import EmailNotificationSetting from './email_notification_setting';
 import ManageAutoResponder from './manage_auto_responder/manage_auto_responder';
@@ -1076,6 +1077,7 @@ class NotificationsTab extends React.PureComponent<Props, State> {
                             />
                         }
                     />
+                    {!this.props.adminMode && <NotificationPermissionSectionNotice/>}
                     <div className='divider-dark first'/>
                     <DesktopAndMobileNotificationSettings
                         active={this.props.activeSection === UserSettingsNotificationSections.DESKTOP_AND_MOBILE}

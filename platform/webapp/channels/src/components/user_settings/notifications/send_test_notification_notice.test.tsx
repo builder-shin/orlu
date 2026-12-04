@@ -21,6 +21,17 @@ describe('components/user_settings/notifications/send_test_notification_notice',
         const {container} = renderWithContext((<SendTestNotificationNotice/>));
         expect(container).toMatchSnapshot();
     });
+    it('should open system notification settings only when the desktop app supports it', () => {
+        renderWithContext((<SendTestNotificationNotice/>));
+        expect(screen.queryByText('Open system notification settings')).not.toBeInTheDocument();
+
+        const openNotificationSettings = jest.fn();
+        window.desktopAPI = {openNotificationSettings} as unknown as typeof window.desktopAPI;
+        renderWithContext((<SendTestNotificationNotice/>));
+        act(() => screen.getByText('Open system notification settings').click());
+        expect(openNotificationSettings).toHaveBeenCalled();
+        delete window.desktopAPI;
+    });
     it('should not show on admin mode', () => {
         const {container} = renderWithContext((<SendTestNotificationNotice adminMode={true}/>));
         expect(container).toBeEmptyDOMElement();

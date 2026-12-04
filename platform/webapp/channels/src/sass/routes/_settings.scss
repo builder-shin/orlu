@@ -3,6 +3,10 @@
 @use "utils/variables";
 
 .user-settings {
+    > .extraContentBeforeSettingList {
+        padding-block: 8px 20px;
+    }
+
     min-height: 300px;
 
     .table-responsive {

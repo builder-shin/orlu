@@ -5,7 +5,7 @@ import path from 'path';
 import {pathToFileURL} from 'url';
 
 import type {IpcMainInvokeEvent} from 'electron';
-import {app, BrowserWindow, ipcMain, nativeTheme, net, protocol, session} from 'electron';
+import {app, BrowserWindow, ipcMain, nativeTheme, net, protocol, session, shell} from 'electron';
 import installExtension, {REACT_DEVELOPER_TOOLS, REDUX_DEVTOOLS} from 'electron-devtools-installer';
 import isDev from 'electron-is-dev';
 import Joi from 'joi';
@@ -28,6 +28,7 @@ import {
     UPDATE_CONFIGURATION,
     UPDATE_PATHS,
     GET_DARK_MODE,
+    OPEN_NOTIFICATION_SETTINGS,
     DOUBLE_CLICK_ON_WINDOW,
     TOGGLE_SECURE_INPUT,
     GET_APP_INFO,
@@ -276,6 +277,13 @@ function initializeInterCommunicationEventListeners() {
     ipcMain.on(UPDATE_CONFIGURATION, updateConfiguration);
 
     ipcMain.handle(GET_DARK_MODE, handleGetDarkMode);
+    ipcMain.on(OPEN_NOTIFICATION_SETTINGS, () => {
+        if (process.platform === 'darwin') {
+            shell.openExternal('x-apple.systempreferences:com.apple.preference.notifications');
+        } else if (process.platform === 'win32') {
+            shell.openExternal('ms-settings:notifications');
+        }
+    });
     ipcMain.on(DOUBLE_CLICK_ON_WINDOW, handleDoubleClick);
     DeveloperMode.on(DEVELOPER_MODE_UPDATED, handleDeveloperModeUpdated);
 

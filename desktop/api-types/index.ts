@@ -84,6 +84,7 @@ export type DesktopAPI = {
     // Utility
     unregister: (channel: string) => void;
     closeWindow: () => void;
+    openNotificationSettings?: () => void;
 
     // Popouts
     canPopout: () => Promise<boolean>;

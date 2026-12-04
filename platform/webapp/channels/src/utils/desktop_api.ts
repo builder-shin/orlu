@@ -151,6 +151,14 @@ export class DesktopAppAPI {
         return Boolean(window.desktopAPI?.canUsePopoutOption?.(optionName));
     };
 
+    canOpenNotificationSettings = () => {
+        return Boolean(window.desktopAPI?.openNotificationSettings);
+    };
+
+    openNotificationSettings = () => {
+        window.desktopAPI?.openNotificationSettings?.();
+    };
+
     getDarkMode = () => {
         return window.desktopAPI?.getDarkMode?.() ?? Promise.resolve(false);
     };

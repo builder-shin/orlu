@@ -31,6 +31,7 @@ import {
     UPDATE_THEME,
     DARK_MODE_CHANGE,
     GET_DARK_MODE,
+    OPEN_NOTIFICATION_SETTINGS,
     CAN_POPOUT,
     OPEN_POPOUT,
     CAN_USE_POPOUT_OPTION,
@@ -95,6 +96,9 @@ const desktopAPI: DesktopAPI = {
     // Utility
     unregister: (channel) => ipcRenderer.removeAllListeners(channel),
     closeWindow: () => ipcRenderer.send(WINDOW_CLOSE),
+
+    // Linux has no standard notification settings page, so the button is hidden there
+    openNotificationSettings: process.platform === 'linux' ? undefined : () => ipcRenderer.send(OPEN_NOTIFICATION_SETTINGS),
 
     // Popouts
     canPopout: () => ipcRenderer.invoke(CAN_POPOUT),
