@@ -155,6 +155,9 @@ const config = {
                     'NOTICE.txt',
                 ],
             },
+
+            // 한국어 macOS에서 앱 이름을 '오를루'로 보여 준다(LSHasLocalizedDisplayName과 함께 쓴다)
+            {from: 'resources/mac/ko.lproj', to: 'ko.lproj'},
         ],
         hardenedRuntime: true,
         gatekeeperAssess: true,
@@ -165,6 +168,7 @@ const config = {
             NSCameraUsageDescription: 'Camera access is used to capture video for video conferencing and recordings.',
             NSFocusStatusUsageDescription: 'Focus status is used by orlu to determine whether to send notifications or not.',
             LSFileQuarantineEnabled: true,
+            LSHasLocalizedDisplayName: true,
         },
         x64ArchFiles: '**/node_modules/@koromix/koffi-darwin-*/darwin_*/koffi.node',
         ...getMacVersions(),
@@ -252,6 +256,10 @@ const config = {
         allowElevation: false,
         createDesktopShortcut: true,
         createStartMenuShortcut: true,
+
+        // 바로 가기와 '앱 및 기능'에 보이는 이름. 설치 폴더와 데이터 경로는 productName(orlu)을 그대로 쓴다
+        shortcutName: '오를루',
+        uninstallDisplayName: '오를루 ${version}',
         artifactName: '${name}-Setup-${version}.${ext}',
     },
     msi: {

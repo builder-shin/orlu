@@ -10,6 +10,7 @@ import Config from 'common/config';
 import {Logger, setLoggingLevel} from 'common/log';
 import ServerManager from 'common/servers/serverManager';
 import AutoLauncher from 'main/AutoLauncher';
+import {appDisplayName} from 'main/i18nManager';
 
 import type {CombinedConfig, CurrentConfig} from 'types/config';
 import type {DeveloperSettings} from 'types/settings';
@@ -35,7 +36,7 @@ export function handleGetLocalConfiguration() {
     return {
         ...Config.defaultData,
         ...Config.localData,
-        appName: app.name,
+        appName: appDisplayName(),
         enableServerManagement: Config.enableServerManagement,
         canUpgrade: Config.canUpgrade,
     };

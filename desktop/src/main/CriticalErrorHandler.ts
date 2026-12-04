@@ -9,7 +9,7 @@ import path from 'path';
 import {app, dialog} from 'electron';
 
 import {Logger} from 'common/log';
-import {localizeMessage} from 'main/i18nManager';
+import {appDisplayName, localizeMessage} from 'main/i18nManager';
 import sentryHandler from 'main/sentryHandler';
 
 const log = new Logger('CriticalErrorHandler');
@@ -54,12 +54,12 @@ export class CriticalErrorHandler {
         dialog.showMessageBox(
             {
                 type: 'error',
-                title: app.name,
+                title: appDisplayName(),
                 message: localizeMessage(
                     'main.CriticalErrorHandler.uncaughtException.dialog.message',
                     'The {appName} app quit unexpectedly. Click "{showDetails}" to learn more or "{reopen}" to open the application again.\n\nInternal error: {err}',
                     {
-                        appName: app.name,
+                        appName: appDisplayName(),
                         showDetails: localizeMessage('main.CriticalErrorHandler.uncaughtException.button.showDetails', 'Show Details'),
                         reopen: localizeMessage('main.CriticalErrorHandler.uncaughtException.button.reopen', 'Reopen'),
                         err: err.message,

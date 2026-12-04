@@ -1,9 +1,12 @@
 // Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import i18nManager, {I18nManager, localizeMessage} from 'main/i18nManager';
+import i18nManager, {I18nManager, appDisplayName, localizeMessage} from 'main/i18nManager';
 
 jest.mock('electron', () => ({
+    app: {
+        name: 'orlu',
+    },
     ipcMain: {
         handle: jest.fn(),
     },
@@ -74,5 +77,19 @@ describe('main/i18nManager/localizeMessage', () => {
 
     it('should replace multiple of the same', () => {
         expect(localizeMessage('multiple_same', null, {replace: 'replacement', key: 'key1'})).toBe('replacement replacement key1');
+    });
+});
+
+describe('main/i18nManager/appDisplayName', () => {
+    afterEach(() => {
+        i18nManager.setLocale('ko');
+    });
+
+    it('should show the Korean name on Korean screens and keep orlu on English screens', () => {
+        i18nManager.setLocale('ko');
+        expect(appDisplayName()).toBe('오를루');
+
+        i18nManager.setLocale('en');
+        expect(appDisplayName()).toBe('orlu');
     });
 });

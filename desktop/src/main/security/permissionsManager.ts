@@ -9,7 +9,6 @@ import type {
     PermissionRequest,
     WebContents} from 'electron';
 import {
-    app,
     ipcMain,
     systemPreferences,
 } from 'electron';
@@ -32,7 +31,7 @@ import ServerManager from 'common/servers/serverManager';
 import {isTrustedURL, parseURL} from 'common/utils/url';
 import {t} from 'common/utils/util';
 import {permissionsJson} from 'main/constants';
-import {localizeMessage} from 'main/i18nManager';
+import {appDisplayName, localizeMessage} from 'main/i18nManager';
 import {openExternalSafely} from 'main/utils';
 
 import type {Permissions} from 'types/permissions';
@@ -227,8 +226,8 @@ export class PermissionsManager extends JsonFileManager<PermissionsByOrigin> {
                 // Show the dialog to ask the user
                 MessageModal.showMessageModal({
                     title: localizeMessage('main.permissionsManager.checkPermission.dialog.title', 'Permission Requested'),
-                    message: localizeMessage(`main.permissionsManager.checkPermission.dialog.message.${permission}`, '{appName} ({url}) is requesting the "{permission}" permission.', {appName: app.name, url: dialogOrigin, permission, externalURL: details.externalURL}),
-                    detail: localizeMessage(`main.permissionsManager.checkPermission.dialog.detail.${permission}`, 'Would you like to grant {appName} this permission?', {appName: app.name}),
+                    message: localizeMessage(`main.permissionsManager.checkPermission.dialog.message.${permission}`, '{appName} ({url}) is requesting the "{permission}" permission.', {appName: appDisplayName(), url: dialogOrigin, permission, externalURL: details.externalURL}),
+                    detail: localizeMessage(`main.permissionsManager.checkPermission.dialog.detail.${permission}`, 'Would you like to grant {appName} this permission?', {appName: appDisplayName()}),
                     type: 'question',
                     buttons: [
                         localizeMessage('label.deny', 'Deny'),

@@ -24,7 +24,7 @@ import buildConfig from 'common/config/buildConfig';
 import {Logger} from 'common/log';
 import {clearUpdateQuarantine} from 'main/appTranslocation';
 import downloadsManager from 'main/downloadsManager';
-import {localizeMessage} from 'main/i18nManager';
+import {appDisplayName, localizeMessage} from 'main/i18nManager';
 import NotificationManager from 'main/notifications';
 import {openExternalSafely} from 'main/utils';
 
@@ -127,17 +127,17 @@ export class UpdateNotifier {
         const version = app.getVersion();
         ipcMain.emit(NO_UPDATE_AVAILABLE);
         MessageModal.showMessageModal({
-            title: app.name,
+            title: appDisplayName(),
             message: localizeMessage('main.autoUpdater.noUpdate.message', 'You\'re up to date'),
             type: 'info',
             buttons: [localizeMessage('label.ok', 'OK')],
-            detail: localizeMessage('main.autoUpdater.noUpdate.detail', 'You are using the latest version of the {appName} Desktop App (version {version}). You\'ll be notified when a new version is available to install.', {appName: app.name, version}),
+            detail: localizeMessage('main.autoUpdater.noUpdate.detail', 'You are using the latest version of the {appName} Desktop App (version {version}). You\'ll be notified when a new version is available to install.', {appName: appDisplayName(), version}),
         });
     };
 
     displayDownloading = (version: string): void => {
         MessageModal.showMessageModal({
-            title: app.name,
+            title: appDisplayName(),
             message: localizeMessage('main.autoUpdater.downloading.message', 'Downloading version {version}', {version}),
             type: 'info',
             buttons: [localizeMessage('label.ok', 'OK')],
@@ -147,7 +147,7 @@ export class UpdateNotifier {
 
     displayCheckFailed = (): void => {
         MessageModal.showMessageModal({
-            title: app.name,
+            title: appDisplayName(),
             message: localizeMessage('main.autoUpdater.checkFailed.message', 'Couldn\'t check for updates'),
             type: 'warning',
             buttons: [localizeMessage('label.ok', 'OK')],
