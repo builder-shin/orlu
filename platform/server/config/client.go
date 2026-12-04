@@ -38,6 +38,7 @@ func GenerateClientConfig(c *model.Config, telemetryID string, license *model.Li
 	props["EnablePostUsernameOverride"] = strconv.FormatBool(*c.ServiceSettings.EnablePostUsernameOverride)
 	props["EnablePostIconOverride"] = strconv.FormatBool(*c.ServiceSettings.EnablePostIconOverride)
 	props["EnableBasicSafety"] = strconv.FormatBool(*c.ServiceSettings.EnableBasicSafety)
+	props["EnableHuddles"] = strconv.FormatBool(*c.ServiceSettings.EnableHuddles)
 	props["EnableSelfServiceAccountDeletion"] = strconv.FormatBool(*c.ServiceSettings.EnableSelfServiceAccountDeletion)
 	props["EnableUserAccessTokens"] = strconv.FormatBool(*c.ServiceSettings.EnableUserAccessTokens)
 	props["MaximumPersonalAccessTokenLifetimeDays"] = strconv.Itoa(*c.ServiceSettings.MaximumPersonalAccessTokenLifetimeDays)

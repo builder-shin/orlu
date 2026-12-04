@@ -39,6 +39,8 @@ func (cd *ConfigDiffs) Auditable() map[string]any {
 var configSensitivePaths = map[string]bool{
 	"ServiceSettings.BasicSafetyBlockedPhrases":              true,
 	"ServiceSettings.BasicSafetyBlockedDomains":              true,
+	"ServiceSettings.HuddleCloudflareAppSecret":              true,
+	"ServiceSettings.HuddleCloudflareTurnKeyApiToken":        true,
 	"LdapSettings.BindPassword":                              true,
 	"FileSettings.PublicLinkSalt":                            true,
 	"FileSettings.AmazonS3SecretAccessKey":                   true,
