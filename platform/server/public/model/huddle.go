@@ -24,6 +24,7 @@ type HuddleParticipant struct {
 	LastSeenAt   int64           `json:"last_seen_at"`
 	Muted        bool            `json:"muted"`
 	Tracks       StringInterface `json:"tracks"` // track name -> public (bool)
+	SfuMids      StringArray     `json:"-"`      // open Cloudflare track mids (published and pulled), closed on leave
 }
 
 type HuddleWithParticipants struct {

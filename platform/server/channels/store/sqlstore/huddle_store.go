@@ -18,7 +18,7 @@ type SqlHuddleStore struct{ *SqlStore }
 
 const (
 	huddleFields     = "id,channelid,teamid,creatorid,postid,createat,endat"
-	participantField = "huddleid,userid,sfusessionid,joinat,leaveat,lastseenat,muted,tracks"
+	participantField = "huddleid,userid,sfusessionid,joinat,leaveat,lastseenat,muted,tracks,sfumids"
 )
 
 func huddleConflict(err error) error {
@@ -117,10 +117,13 @@ func (s *SqlHuddleStore) Join(r request.CTX, p *model.HuddleParticipant) error {
 	if p.Tracks == nil {
 		p.Tracks = model.StringInterface{}
 	}
+	if p.SfuMids == nil {
+		p.SfuMids = model.StringArray{}
+	}
 	p.LeaveAt = 0
 	_, err := s.GetMaster().DB().ExecContext(r.Context(),
-		"INSERT INTO huddleparticipants("+participantField+") VALUES($1,$2,$3,$4,0,$5,$6,$7)",
-		p.HuddleId, p.UserId, p.SfuSessionId, p.JoinAt, p.LastSeenAt, p.Muted, p.Tracks)
+		"INSERT INTO huddleparticipants("+participantField+") VALUES($1,$2,$3,$4,0,$5,$6,$7,$8)",
+		p.HuddleId, p.UserId, p.SfuSessionId, p.JoinAt, p.LastSeenAt, p.Muted, p.Tracks, p.SfuMids)
 	return huddleConflict(err)
 }
 
@@ -172,7 +175,10 @@ func (s *SqlHuddleStore) UpdateParticipant(r request.CTX, p *model.HuddlePartici
 	if p.Tracks == nil {
 		p.Tracks = model.StringInterface{}
 	}
-	res, err := s.GetMaster().DB().ExecContext(r.Context(), "UPDATE huddleparticipants SET muted=$3,tracks=$4 WHERE huddleid=$1 AND userid=$2 AND leaveat=0", p.HuddleId, p.UserId, p.Muted, p.Tracks)
+	if p.SfuMids == nil {
+		p.SfuMids = model.StringArray{}
+	}
+	res, err := s.GetMaster().DB().ExecContext(r.Context(), "UPDATE huddleparticipants SET muted=$3,tracks=$4,sfumids=$5 WHERE huddleid=$1 AND userid=$2 AND leaveat=0", p.HuddleId, p.UserId, p.Muted, p.Tracks, p.SfuMids)
 	if err != nil {
 		return err
 	}

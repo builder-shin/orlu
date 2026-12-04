@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
+	"slices"
 	"sync"
 	"time"
 
@@ -71,6 +72,7 @@ func (a *App) JoinHuddle(rctx request.CTX, userID, channelID string) (*model.Hud
 		return nil, model.NewAppError("JoinHuddle", "app.huddle.archived_channel", nil, "", http.StatusBadRequest)
 	}
 
+	defer a.lockHuddleUser(userID)()
 	p, err := a.Srv().Store().Huddle().GetActiveParticipantForUser(rctx, userID)
 	if err == nil {
 		if appErr := a.leaveHuddle(rctx, userID, p.HuddleId, channelID); appErr != nil {
@@ -198,21 +200,28 @@ func (a *App) getOrStartHuddle(rctx request.CTX, userID string, channel *model.C
 }
 
 func (a *App) LeaveHuddle(rctx request.CTX, userID, huddleID string) *model.AppError {
+	defer a.lockHuddleUser(userID)()
 	return a.leaveHuddle(rctx, userID, huddleID, "")
 }
 
-// leaveHuddle is idempotent. When the user is rejoining the same channel, the huddle is kept open even if it empties.
+// leaveHuddle is idempotent and expects the caller to hold lockHuddleUser(userID).
+// When the user is rejoining the same channel, the huddle is kept open even if it empties.
 func (a *App) leaveHuddle(rctx request.CTX, userID, huddleID, rejoinChannelID string) *model.AppError {
 	hs := a.Srv().Store().Huddle()
-	if _, err := hs.GetParticipant(rctx, huddleID, userID); err != nil {
+	p, err := hs.GetParticipant(rctx, huddleID, userID)
+	if err != nil {
 		if isHuddleNotFound(err) {
 			return nil
 		}
 		return huddleStoreError("LeaveHuddle", err)
 	}
 
-	// shortcut: track mids aren't stored (tracks are keyed by name), so CloseTracks is skipped and the
-	// Cloudflare session's tracks go away when the session expires; store mids if tracks must close immediately.
+	// Close server-side: a user removed from the channel can't be trusted to stop receiving audio.
+	if len(p.SfuMids) > 0 {
+		if _, err := a.huddleSFU().CloseTracks(rctx.Context(), p.SfuSessionId, p.SfuMids, nil, true); err != nil {
+			rctx.Logger().Warn("Failed to close huddle tracks", mlog.String("huddle_id", huddleID), mlog.String("user_id", userID), mlog.Err(err))
+		}
+	}
 
 	left, err := hs.Leave(rctx, huddleID, userID, model.GetMillis())
 	if err != nil {
@@ -388,15 +397,32 @@ func (a *App) huddleParticipant(rctx request.CTX, where, userID, huddleID string
 	return h, p, nil
 }
 
-func (a *App) saveHuddleParticipant(rctx request.CTX, where string, h *model.Huddle, p *model.HuddleParticipant) *model.AppError {
+// updateHuddleParticipant saves p without telling the channel, for server-only fields like SfuMids.
+func (a *App) updateHuddleParticipant(rctx request.CTX, where string, p *model.HuddleParticipant) *model.AppError {
 	if err := a.Srv().Store().Huddle().UpdateParticipant(rctx, p); err != nil {
 		if isHuddleNotFound(err) {
 			return model.NewAppError(where, "app.huddle.not_participant", nil, "", http.StatusForbidden).Wrap(err)
 		}
 		return huddleStoreError(where, err)
 	}
+	return nil
+}
+
+func (a *App) saveHuddleParticipant(rctx request.CTX, where string, h *model.Huddle, p *model.HuddleParticipant) *model.AppError {
+	if appErr := a.updateHuddleParticipant(rctx, where, p); appErr != nil {
+		return appErr
+	}
 	a.publishHuddleEvent(model.WebsocketEventHuddleParticipantUpdated, h.ChannelId, map[string]any{"participant": p, "channel_id": h.ChannelId})
 	return nil
+}
+
+// addHuddleMid records an open Cloudflare track so leaving can close it; reports whether it was new.
+func addHuddleMid(p *model.HuddleParticipant, mid string) bool {
+	if mid == "" || slices.Contains(p.SfuMids, mid) {
+		return false
+	}
+	p.SfuMids = append(p.SfuMids, mid)
+	return true
 }
 
 func huddleSFUError(where string, err error) *model.AppError {
@@ -431,20 +457,28 @@ func (a *App) PublishHuddleTracks(rctx request.CTX, userID, huddleID string, req
 	for _, t := range req.Tracks {
 		names[t.Mid] = t.TrackName
 	}
-	changed := false
+	changed, newMids := false, false
 	for i := range res.Tracks {
 		r := &res.Tracks[i]
 		r.UserId = userID
 		if r.TrackName == "" {
 			r.TrackName = names[r.Mid]
 		}
-		if r.Error == "" && r.TrackName == huddleMicTrack && p.Tracks[r.TrackName] != true {
+		if r.Error != "" {
+			continue
+		}
+		newMids = addHuddleMid(p, r.Mid) || newMids
+		if r.TrackName == huddleMicTrack && p.Tracks[r.TrackName] != true {
 			p.Tracks[r.TrackName] = true
 			changed = true
 		}
 	}
 	if changed {
 		if appErr := a.saveHuddleParticipant(rctx, where, h, p); appErr != nil {
+			return nil, appErr
+		}
+	} else if newMids {
+		if appErr := a.updateHuddleParticipant(rctx, where, p); appErr != nil {
 			return nil, appErr
 		}
 	}
@@ -497,9 +531,18 @@ func (a *App) SubscribeHuddleTracks(rctx request.CTX, userID, huddleID string, r
 	if len(res.Tracks) != len(remote) {
 		return nil, huddleSFUError(where, errors.New("pulled track count mismatch"))
 	}
+	newMids := false
 	for j, i := range pulled {
 		results[i].Mid = res.Tracks[j].Mid
 		results[i].Error = res.Tracks[j].Error
+		if results[i].Error == "" {
+			newMids = addHuddleMid(p, results[i].Mid) || newMids
+		}
+	}
+	if newMids {
+		if appErr := a.updateHuddleParticipant(rctx, where, p); appErr != nil {
+			return nil, appErr
+		}
 	}
 	out.SessionDescription = res.SessionDescription
 	out.RequiresImmediateRenegotiation = res.RequiresImmediateRenegotiation
@@ -538,6 +581,15 @@ func (a *App) CloseHuddleTracks(rctx request.CTX, userID, huddleID string, req *
 	// 1단계에서 close는 구독 트랙 정리용이라 공개 상태를 바꾸지 않는다
 	for i := range res.Tracks {
 		res.Tracks[i].UserId = userID
+	}
+	// Forget every requested mid: once Cloudflare accepted the close, none of them should be closed again on leave.
+	if n := len(p.SfuMids); n > 0 {
+		p.SfuMids = slices.DeleteFunc(p.SfuMids, func(m string) bool { return slices.Contains(req.Mids, m) })
+		if len(p.SfuMids) != n {
+			if appErr := a.updateHuddleParticipant(rctx, where, p); appErr != nil {
+				return nil, appErr
+			}
+		}
 	}
 	return res, nil
 }

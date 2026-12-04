@@ -110,6 +110,19 @@ func TestHuddleStore(t *testing.T) {
 		require.EqualValues(t, 2, n)
 	})
 
+	t.Run("SfuMidsRoundTrip", func(t *testing.T) {
+		h, u := start(model.NewId()), model.NewId()
+		require.NoError(t, hs.Join(r, &model.HuddleParticipant{HuddleId: h.Id, UserId: u, JoinAt: 5, LastSeenAt: 5, SfuMids: model.StringArray{"0"}}))
+		p, err := hs.GetParticipant(r, h.Id, u)
+		require.NoError(t, err)
+		require.Equal(t, model.StringArray{"0"}, p.SfuMids)
+		p.SfuMids = append(p.SfuMids, "1")
+		require.NoError(t, hs.UpdateParticipant(r, p))
+		p, err = hs.GetActiveParticipantForUser(r, u)
+		require.NoError(t, err)
+		require.Equal(t, model.StringArray{"0", "1"}, p.SfuMids)
+	})
+
 	t.Run("EndIsIdempotent", func(t *testing.T) {
 		h := start(model.NewId())
 		ok, err := hs.End(r, h.Id, 10)

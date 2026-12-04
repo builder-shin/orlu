@@ -19,6 +19,13 @@ type fakeHuddleSFU struct {
 	Err      error
 	Sessions []string                // session id of each track/renegotiate call
 	Pulled   []cloudflareRemoteTrack // every remote track asked for
+	Closed   []fakeClose
+}
+
+type fakeClose struct {
+	SessionID string
+	Mids      []string
+	Force     bool
 }
 
 func (f *fakeHuddleSFU) recordSession(call, sessionID string) error {
@@ -64,8 +71,9 @@ func (f *fakeHuddleSFU) PullTracks(_ context.Context, sessionID string, remote [
 		return nil, err
 	}
 	res := &model.HuddleSDPResponse{SessionDescription: &model.SessionDescription{Type: "offer", SDP: "OFFER"}, RequiresImmediateRenegotiation: true}
+	// Pulled mids start at "1" so they don't collide with a published mic on mid "0".
 	for i, t := range remote {
-		res.Tracks = append(res.Tracks, model.HuddleTrackResult{Mid: fmt.Sprint(i), TrackName: t.TrackName})
+		res.Tracks = append(res.Tracks, model.HuddleTrackResult{Mid: fmt.Sprint(i + 1), TrackName: t.TrackName})
 	}
 	return res, nil
 }
@@ -74,7 +82,10 @@ func (f *fakeHuddleSFU) Renegotiate(_ context.Context, sessionID string, _ model
 	return f.recordSession("Renegotiate", sessionID)
 }
 
-func (f *fakeHuddleSFU) CloseTracks(_ context.Context, sessionID string, mids []string, _ *model.SessionDescription, _ bool) (*model.HuddleSDPResponse, error) {
+func (f *fakeHuddleSFU) CloseTracks(_ context.Context, sessionID string, mids []string, _ *model.SessionDescription, force bool) (*model.HuddleSDPResponse, error) {
+	f.mu.Lock()
+	f.Closed = append(f.Closed, fakeClose{SessionID: sessionID, Mids: append([]string(nil), mids...), Force: force})
+	f.mu.Unlock()
 	if err := f.recordSession("CloseTracks", sessionID); err != nil {
 		return nil, err
 	}

@@ -4,6 +4,7 @@
 package app
 
 import (
+	"errors"
 	"net/http"
 	"testing"
 
@@ -242,4 +243,72 @@ func TestPatchHuddleMeMuted(t *testing.T) {
 	require.NoError(t, err)
 	assert.True(t, got.Muted)
 	assert.Equal(t, true, got.Tracks["mic"], "muting keeps the published track")
+}
+
+// joinPublishSubscribe joins a and b, publishes both mics and has a subscribe to b (a gets mids "0" and "1").
+func joinPublishSubscribe(t *testing.T, th *TestHelper) (a, b *model.HuddleParticipant) {
+	t.Helper()
+	th.AddUserToChannel(t, th.BasicUser2, th.BasicChannel)
+	a = joinTestHuddle(t, th, th.BasicUser.Id)
+	b = joinTestHuddle(t, th, th.BasicUser2.Id)
+	publishMic(t, th, a)
+	publishMic(t, th, b)
+	sub, appErr := th.App.SubscribeHuddleTracks(th.Context, a.UserId, a.HuddleId, &model.HuddleSubscribeRequest{
+		Tracks: []model.HuddleRemoteTrack{{UserId: b.UserId, TrackName: "mic"}},
+	})
+	require.Nil(t, appErr)
+	require.Equal(t, "1", sub.Tracks[0].Mid)
+	return a, b
+}
+
+func TestLeaveHuddleClosesSfuTracks(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+	fake := setupHuddle(th)
+	a, _ := joinPublishSubscribe(t, th)
+
+	require.Nil(t, th.App.LeaveHuddle(th.Context, a.UserId, a.HuddleId))
+	require.Len(t, fake.Closed, 1)
+	assert.Equal(t, fakeClose{SessionID: a.SfuSessionId, Mids: []string{"0", "1"}, Force: true}, fake.Closed[0])
+}
+
+func TestHuddleSweeperClosesSfuTracks(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+	fake := setupHuddle(th)
+	a, _ := joinPublishSubscribe(t, th)
+	now := model.GetMillis()
+	require.NoError(t, th.App.Srv().Store().Huddle().Touch(th.Context, a.HuddleId, a.UserId, now-50000))
+
+	th.App.sweepHuddles(th.Context, now)
+
+	require.Len(t, fake.Closed, 1)
+	assert.Equal(t, fakeClose{SessionID: a.SfuSessionId, Mids: []string{"0", "1"}, Force: true}, fake.Closed[0])
+}
+
+func TestCloseHuddleTracksRemovesMids(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+	fake := setupHuddle(th)
+	a, _ := joinPublishSubscribe(t, th)
+
+	_, appErr := th.App.CloseHuddleTracks(th.Context, a.UserId, a.HuddleId, &model.HuddleCloseRequest{Mids: []string{"1"}})
+	require.Nil(t, appErr)
+	require.Nil(t, th.App.LeaveHuddle(th.Context, a.UserId, a.HuddleId))
+	require.Len(t, fake.Closed, 2)
+	assert.Equal(t, []string{"0"}, fake.Closed[1].Mids)
+}
+
+func TestLeaveHuddleCloseFailureStillLeaves(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+	fake := setupHuddle(th)
+	a := joinTestHuddle(t, th, th.BasicUser.Id)
+	publishMic(t, th, a)
+	fake.Err = errors.New("cloudflare down")
+
+	require.Nil(t, th.App.LeaveHuddle(th.Context, a.UserId, a.HuddleId))
+	require.Len(t, fake.Closed, 1)
+	_, err := th.App.Srv().Store().Huddle().GetParticipant(th.Context, a.HuddleId, a.UserId)
+	require.Error(t, err)
 }

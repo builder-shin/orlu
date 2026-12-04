@@ -18,6 +18,7 @@ CREATE TABLE IF NOT EXISTS HuddleParticipants (
     LastSeenAt bigint NOT NULL DEFAULT 0,
     Muted boolean NOT NULL DEFAULT false,
     Tracks jsonb NOT NULL DEFAULT '{}',
+    SfuMids jsonb NOT NULL DEFAULT '[]',
     PRIMARY KEY (HuddleId, UserId, JoinAt)
 );
 CREATE UNIQUE INDEX IF NOT EXISTS idx_huddle_participants_active_user ON HuddleParticipants(UserId) WHERE LeaveAt=0;
