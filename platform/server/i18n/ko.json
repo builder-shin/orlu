@@ -2222,6 +2222,14 @@
     "translation": "허들 인원이 가득 찼습니다."
   },
   {
+    "id": "app.huddle.invalid_track_name",
+    "translation": "마이크 트랙만 지원합니다."
+  },
+  {
+    "id": "app.huddle.invalid_tracks",
+    "translation": "트랙 목록이 비었거나 너무 깁니다."
+  },
+  {
     "id": "app.huddle.no_permission",
     "translation": "이 채널의 허들에 참여할 권한이 없습니다."
   },

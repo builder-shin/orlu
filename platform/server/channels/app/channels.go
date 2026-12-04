@@ -53,6 +53,8 @@ type Channels struct {
 
 	// huddleSFUFactory is overridden by tests; nil means Cloudflare.
 	huddleSFUFactory func() huddleSFU
+	// huddleUserLocks holds a *sync.Mutex per user id; see lockHuddleUser.
+	huddleUserLocks sync.Map
 
 	managedCategoryGroupID string
 	managedCategoryFieldID string

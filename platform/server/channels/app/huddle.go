@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
+	"sync"
 	"time"
 
 	"github.com/builder-shin/orlu/platform/server/channels/store"
@@ -305,11 +306,18 @@ func (a *App) TouchHuddle(rctx request.CTX, userID, huddleID string) *model.AppE
 		return appErr
 	}
 	hs := a.Srv().Store().Huddle()
+	notParticipant := model.NewAppError("TouchHuddle", "app.huddle.not_participant", nil, "", http.StatusNotFound)
 	if _, err := hs.GetParticipant(rctx, huddleID, userID); err != nil {
 		if isHuddleNotFound(err) {
-			return model.NewAppError("TouchHuddle", "app.huddle.not_participant", nil, "", http.StatusNotFound)
+			return notParticipant
 		}
 		return huddleStoreError("TouchHuddle", err)
+	}
+	// An ended huddle must stop accepting heartbeats, or a client that missed huddle_ended never leaves.
+	if h, err := hs.Get(rctx, huddleID); err != nil {
+		return huddleStoreError("TouchHuddle", err)
+	} else if h.EndAt != 0 {
+		return notParticipant
 	}
 	if err := hs.Touch(rctx, huddleID, userID, model.GetMillis()); err != nil {
 		return huddleStoreError("TouchHuddle", err)
@@ -351,4 +359,220 @@ func runHuddleSweeper(s *Server) {
 	s.huddleSweeperTask = model.CreateRecurringTask("Huddle Sweeper", func() {
 		a.sweepHuddles(request.EmptyContext(s.Log()), model.GetMillis())
 	}, huddleSweepInterval)
+}
+
+// huddleMicTrack is the only track name allowed in phase 1 (voice only).
+const huddleMicTrack = "mic"
+
+func (a *App) lockHuddleUser(userID string) (unlock func()) {
+	// shortcut: 인스턴스 하나 기준 잠금, 서버를 여러 대로 늘리면 DB 잠금으로 바꾼다
+	v, _ := a.ch.huddleUserLocks.LoadOrStore(userID, &sync.Mutex{})
+	mu := v.(*sync.Mutex)
+	mu.Lock()
+	return mu.Unlock
+}
+
+// huddleParticipant returns the caller's participation in a running huddle of a channel they can still read; otherwise 403.
+func (a *App) huddleParticipant(rctx request.CTX, where, userID, huddleID string) (*model.Huddle, *model.HuddleParticipant, *model.AppError) {
+	if appErr := a.huddlesEnabled(where); appErr != nil {
+		return nil, nil, appErr
+	}
+	hs := a.Srv().Store().Huddle()
+	notParticipant := model.NewAppError(where, "app.huddle.not_participant", nil, "", http.StatusForbidden)
+	p, err := hs.GetParticipant(rctx, huddleID, userID)
+	if isHuddleNotFound(err) {
+		return nil, nil, notParticipant
+	} else if err != nil {
+		return nil, nil, huddleStoreError(where, err)
+	}
+	h, err := hs.Get(rctx, huddleID)
+	if err != nil {
+		return nil, nil, huddleStoreError(where, err)
+	}
+	if h.EndAt != 0 {
+		return nil, nil, notParticipant
+	}
+	if ok, member := a.HasPermissionToChannel(rctx, userID, h.ChannelId, model.PermissionReadChannel); !ok || !member {
+		return nil, nil, model.NewAppError(where, "app.huddle.no_permission", nil, "", http.StatusForbidden)
+	}
+	if p.Tracks == nil {
+		p.Tracks = model.StringInterface{}
+	}
+	return h, p, nil
+}
+
+func (a *App) saveHuddleParticipant(rctx request.CTX, where string, h *model.Huddle, p *model.HuddleParticipant) *model.AppError {
+	if err := a.Srv().Store().Huddle().UpdateParticipant(rctx, p); err != nil {
+		if isHuddleNotFound(err) {
+			return model.NewAppError(where, "app.huddle.not_participant", nil, "", http.StatusForbidden).Wrap(err)
+		}
+		return huddleStoreError(where, err)
+	}
+	a.publishHuddleEvent(model.WebsocketEventHuddleParticipantUpdated, h.ChannelId, map[string]any{"participant": p, "channel_id": h.ChannelId})
+	return nil
+}
+
+func huddleSFUError(where string, err error) *model.AppError {
+	return model.NewAppError(where, "app.huddle.sfu.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
+}
+
+func huddleBadTracks(where, id string) *model.AppError {
+	return model.NewAppError(where, id, nil, "", http.StatusBadRequest)
+}
+
+func (a *App) PublishHuddleTracks(rctx request.CTX, userID, huddleID string, req *model.HuddlePublishRequest) (*model.HuddleSDPResponse, *model.AppError) {
+	const where = "PublishHuddleTracks"
+	defer a.lockHuddleUser(userID)()
+	h, p, appErr := a.huddleParticipant(rctx, where, userID, huddleID)
+	if appErr != nil {
+		return nil, appErr
+	}
+	if len(req.Tracks) == 0 {
+		return nil, huddleBadTracks(where, "app.huddle.invalid_tracks")
+	}
+	for _, t := range req.Tracks {
+		if t.TrackName != huddleMicTrack {
+			return nil, huddleBadTracks(where, "app.huddle.invalid_track_name")
+		}
+	}
+
+	res, err := a.huddleSFU().PublishTracks(rctx.Context(), p.SfuSessionId, req.SessionDescription, req.Tracks)
+	if err != nil {
+		return nil, huddleSFUError(where, err)
+	}
+	names := make(map[string]string, len(req.Tracks))
+	for _, t := range req.Tracks {
+		names[t.Mid] = t.TrackName
+	}
+	changed := false
+	for i := range res.Tracks {
+		r := &res.Tracks[i]
+		r.UserId = userID
+		if r.TrackName == "" {
+			r.TrackName = names[r.Mid]
+		}
+		if r.Error == "" && r.TrackName == huddleMicTrack && p.Tracks[r.TrackName] != true {
+			p.Tracks[r.TrackName] = true
+			changed = true
+		}
+	}
+	if changed {
+		if appErr := a.saveHuddleParticipant(rctx, where, h, p); appErr != nil {
+			return nil, appErr
+		}
+	}
+	return res, nil
+}
+
+func (a *App) SubscribeHuddleTracks(rctx request.CTX, userID, huddleID string, req *model.HuddleSubscribeRequest) (*model.HuddleSDPResponse, *model.AppError) {
+	const where = "SubscribeHuddleTracks"
+	defer a.lockHuddleUser(userID)()
+	_, p, appErr := a.huddleParticipant(rctx, where, userID, huddleID)
+	if appErr != nil {
+		return nil, appErr
+	}
+	if len(req.Tracks) > *a.Config().ServiceSettings.HuddleMaxParticipants {
+		return nil, huddleBadTracks(where, "app.huddle.invalid_tracks")
+	}
+	for _, t := range req.Tracks {
+		if t.TrackName != huddleMicTrack {
+			return nil, huddleBadTracks(where, "app.huddle.invalid_track_name")
+		}
+	}
+
+	hs := a.Srv().Store().Huddle()
+	results := make([]model.HuddleTrackResult, len(req.Tracks))
+	var remote []cloudflareRemoteTrack
+	var pulled []int // index into results for each remote track
+	for i, t := range req.Tracks {
+		results[i] = model.HuddleTrackResult{UserId: t.UserId, TrackName: t.TrackName, Error: "not_published"}
+		target, err := hs.GetParticipant(rctx, huddleID, t.UserId)
+		if err != nil && !isHuddleNotFound(err) {
+			return nil, huddleStoreError(where, err)
+		}
+		if err != nil || target.Tracks[t.TrackName] != true {
+			continue
+		}
+		results[i].Error = ""
+		remote = append(remote, cloudflareRemoteTrack{SessionID: target.SfuSessionId, TrackName: t.TrackName})
+		pulled = append(pulled, i)
+	}
+
+	out := &model.HuddleSDPResponse{Tracks: results}
+	if len(remote) == 0 {
+		return out, nil
+	}
+	res, err := a.huddleSFU().PullTracks(rctx.Context(), p.SfuSessionId, remote)
+	if err != nil {
+		return nil, huddleSFUError(where, err)
+	}
+	// Cloudflare answers tracks in request order.
+	if len(res.Tracks) != len(remote) {
+		return nil, huddleSFUError(where, errors.New("pulled track count mismatch"))
+	}
+	for j, i := range pulled {
+		results[i].Mid = res.Tracks[j].Mid
+		results[i].Error = res.Tracks[j].Error
+	}
+	out.SessionDescription = res.SessionDescription
+	out.RequiresImmediateRenegotiation = res.RequiresImmediateRenegotiation
+	return out, nil
+}
+
+func (a *App) RenegotiateHuddle(rctx request.CTX, userID, huddleID string, answer model.SessionDescription) *model.AppError {
+	const where = "RenegotiateHuddle"
+	defer a.lockHuddleUser(userID)()
+	_, p, appErr := a.huddleParticipant(rctx, where, userID, huddleID)
+	if appErr != nil {
+		return appErr
+	}
+	if err := a.huddleSFU().Renegotiate(rctx.Context(), p.SfuSessionId, answer); err != nil {
+		return huddleSFUError(where, err)
+	}
+	return nil
+}
+
+func (a *App) CloseHuddleTracks(rctx request.CTX, userID, huddleID string, req *model.HuddleCloseRequest) (*model.HuddleSDPResponse, *model.AppError) {
+	const where = "CloseHuddleTracks"
+	defer a.lockHuddleUser(userID)()
+	h, p, appErr := a.huddleParticipant(rctx, where, userID, huddleID)
+	if appErr != nil {
+		return nil, appErr
+	}
+	if len(req.Mids) == 0 {
+		return nil, huddleBadTracks(where, "app.huddle.invalid_tracks")
+	}
+
+	// Without an offer Cloudflare only closes the tracks when forced.
+	res, err := a.huddleSFU().CloseTracks(rctx.Context(), p.SfuSessionId, req.Mids, req.SessionDescription, req.SessionDescription == nil)
+	if err != nil {
+		return nil, huddleSFUError(where, err)
+	}
+	closed := false
+	for i := range res.Tracks {
+		res.Tracks[i].UserId = userID
+		closed = closed || res.Tracks[i].Error == ""
+	}
+	// shortcut: 1단계는 mic 하나라 mid→이름 매핑을 저장하지 않음, 트랙이 늘면 저장
+	if closed && p.Tracks[huddleMicTrack] == true {
+		p.Tracks[huddleMicTrack] = false
+		if appErr := a.saveHuddleParticipant(rctx, where, h, p); appErr != nil {
+			return nil, appErr
+		}
+	}
+	return res, nil
+}
+
+func (a *App) PatchHuddleMe(rctx request.CTX, userID, huddleID string, patch *model.HuddleParticipantPatch) *model.AppError {
+	const where = "PatchHuddleMe"
+	defer a.lockHuddleUser(userID)()
+	h, p, appErr := a.huddleParticipant(rctx, where, userID, huddleID)
+	if appErr != nil {
+		return appErr
+	}
+	if patch.Muted == nil {
+		return nil
+	}
+	p.Muted = *patch.Muted
+	return a.saveHuddleParticipant(rctx, where, h, p)
 }

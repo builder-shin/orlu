@@ -17,6 +17,15 @@ type fakeHuddleSFU struct {
 	sessions int
 	Calls    []string
 	Err      error
+	Sessions []string                // session id of each track/renegotiate call
+	Pulled   []cloudflareRemoteTrack // every remote track asked for
+}
+
+func (f *fakeHuddleSFU) recordSession(call, sessionID string) error {
+	f.mu.Lock()
+	f.Sessions = append(f.Sessions, sessionID)
+	f.mu.Unlock()
+	return f.record(call)
 }
 
 func (f *fakeHuddleSFU) record(call string) error {
@@ -36,8 +45,8 @@ func (f *fakeHuddleSFU) NewSession(context.Context) (string, error) {
 	return fmt.Sprintf("session-%d", f.sessions), nil
 }
 
-func (f *fakeHuddleSFU) PublishTracks(_ context.Context, _ string, _ model.SessionDescription, tracks []model.HuddleLocalTrack) (*model.HuddleSDPResponse, error) {
-	if err := f.record("PublishTracks"); err != nil {
+func (f *fakeHuddleSFU) PublishTracks(_ context.Context, sessionID string, _ model.SessionDescription, tracks []model.HuddleLocalTrack) (*model.HuddleSDPResponse, error) {
+	if err := f.recordSession("PublishTracks", sessionID); err != nil {
 		return nil, err
 	}
 	res := &model.HuddleSDPResponse{SessionDescription: &model.SessionDescription{Type: "answer", SDP: "ANSWER"}}
@@ -47,8 +56,11 @@ func (f *fakeHuddleSFU) PublishTracks(_ context.Context, _ string, _ model.Sessi
 	return res, nil
 }
 
-func (f *fakeHuddleSFU) PullTracks(_ context.Context, _ string, remote []cloudflareRemoteTrack) (*model.HuddleSDPResponse, error) {
-	if err := f.record("PullTracks"); err != nil {
+func (f *fakeHuddleSFU) PullTracks(_ context.Context, sessionID string, remote []cloudflareRemoteTrack) (*model.HuddleSDPResponse, error) {
+	f.mu.Lock()
+	f.Pulled = append(f.Pulled, remote...)
+	f.mu.Unlock()
+	if err := f.recordSession("PullTracks", sessionID); err != nil {
 		return nil, err
 	}
 	res := &model.HuddleSDPResponse{SessionDescription: &model.SessionDescription{Type: "offer", SDP: "OFFER"}, RequiresImmediateRenegotiation: true}
@@ -58,12 +70,12 @@ func (f *fakeHuddleSFU) PullTracks(_ context.Context, _ string, remote []cloudfl
 	return res, nil
 }
 
-func (f *fakeHuddleSFU) Renegotiate(context.Context, string, model.SessionDescription) error {
-	return f.record("Renegotiate")
+func (f *fakeHuddleSFU) Renegotiate(_ context.Context, sessionID string, _ model.SessionDescription) error {
+	return f.recordSession("Renegotiate", sessionID)
 }
 
-func (f *fakeHuddleSFU) CloseTracks(_ context.Context, _ string, mids []string, _ *model.SessionDescription, _ bool) (*model.HuddleSDPResponse, error) {
-	if err := f.record("CloseTracks"); err != nil {
+func (f *fakeHuddleSFU) CloseTracks(_ context.Context, sessionID string, mids []string, _ *model.SessionDescription, _ bool) (*model.HuddleSDPResponse, error) {
+	if err := f.recordSession("CloseTracks", sessionID); err != nil {
 		return nil, err
 	}
 	res := &model.HuddleSDPResponse{}

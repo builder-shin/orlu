@@ -8586,6 +8586,16 @@
     "description": "Error when a voice huddle already has the maximum number of participants."
   },
   {
+    "id": "app.huddle.invalid_track_name",
+    "translation": "Only the microphone track is supported.",
+    "description": "Error when a voice huddle request names a media track other than the microphone."
+  },
+  {
+    "id": "app.huddle.invalid_tracks",
+    "translation": "The list of tracks is empty or too long.",
+    "description": "Error when a voice huddle track request has no tracks or more tracks than allowed."
+  },
+  {
     "id": "app.huddle.no_permission",
     "translation": "You don't have permission to join a huddle in this channel.",
     "description": "Error when a user who is not a channel member tries to join the channel's voice huddle."

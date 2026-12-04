@@ -1,0 +1,215 @@
+// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// See LICENSE.txt for license information.
+
+package app
+
+import (
+	"net/http"
+	"testing"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+
+	"github.com/builder-shin/orlu/platform/server/public/model"
+)
+
+var testOffer = model.SessionDescription{Type: "offer", SDP: "OFFER"}
+
+func joinTestHuddle(t *testing.T, th *TestHelper, userID string) *model.HuddleParticipant {
+	t.Helper()
+	res, appErr := th.App.JoinHuddle(th.Context, userID, th.BasicChannel.Id)
+	require.Nil(t, appErr)
+	p, err := th.App.Srv().Store().Huddle().GetParticipant(th.Context, res.Huddle.Id, userID)
+	require.NoError(t, err)
+	return p
+}
+
+func publishMic(t *testing.T, th *TestHelper, p *model.HuddleParticipant) *model.HuddleSDPResponse {
+	t.Helper()
+	res, appErr := th.App.PublishHuddleTracks(th.Context, p.UserId, p.HuddleId, &model.HuddlePublishRequest{
+		SessionDescription: testOffer,
+		Tracks:             []model.HuddleLocalTrack{{Mid: "0", TrackName: "mic"}},
+	})
+	require.Nil(t, appErr)
+	return res
+}
+
+func TestPublishHuddleTracksMarksTrack(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+	fake := setupHuddle(th)
+	p := joinTestHuddle(t, th, th.BasicUser.Id)
+
+	res := publishMic(t, th, p)
+	require.NotNil(t, res.SessionDescription)
+	require.Len(t, res.Tracks, 1)
+	assert.Equal(t, "mic", res.Tracks[0].TrackName)
+	assert.Equal(t, th.BasicUser.Id, res.Tracks[0].UserId)
+
+	got, err := th.App.Srv().Store().Huddle().GetParticipant(th.Context, p.HuddleId, p.UserId)
+	require.NoError(t, err)
+	assert.Equal(t, true, got.Tracks["mic"])
+	assert.Equal(t, []string{p.SfuSessionId}, fake.Sessions)
+
+	// Closing the mic marks it unpublished again.
+	closed, appErr := th.App.CloseHuddleTracks(th.Context, p.UserId, p.HuddleId, &model.HuddleCloseRequest{Mids: []string{"0"}})
+	require.Nil(t, appErr)
+	require.Len(t, closed.Tracks, 1)
+	got, err = th.App.Srv().Store().Huddle().GetParticipant(th.Context, p.HuddleId, p.UserId)
+	require.NoError(t, err)
+	assert.Equal(t, false, got.Tracks["mic"])
+}
+
+func TestPublishRejectsUnknownTrackName(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+	fake := setupHuddle(th)
+	p := joinTestHuddle(t, th, th.BasicUser.Id)
+
+	_, appErr := th.App.PublishHuddleTracks(th.Context, p.UserId, p.HuddleId, &model.HuddlePublishRequest{
+		SessionDescription: testOffer,
+		Tracks:             []model.HuddleLocalTrack{{Mid: "0", TrackName: "camera"}},
+	})
+	require.NotNil(t, appErr)
+	assert.Equal(t, http.StatusBadRequest, appErr.StatusCode)
+
+	_, appErr = th.App.PublishHuddleTracks(th.Context, p.UserId, p.HuddleId, &model.HuddlePublishRequest{SessionDescription: testOffer})
+	require.NotNil(t, appErr)
+	assert.Equal(t, http.StatusBadRequest, appErr.StatusCode)
+	assert.NotContains(t, fake.Calls, "PublishTracks")
+}
+
+func TestSubscribeHuddleTracksMapsUserToSession(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+	fake := setupHuddle(th)
+	th.AddUserToChannel(t, th.BasicUser2, th.BasicChannel)
+	a := joinTestHuddle(t, th, th.BasicUser.Id)
+	b := joinTestHuddle(t, th, th.BasicUser2.Id)
+	publishMic(t, th, b)
+
+	res, appErr := th.App.SubscribeHuddleTracks(th.Context, a.UserId, a.HuddleId, &model.HuddleSubscribeRequest{
+		Tracks: []model.HuddleRemoteTrack{{UserId: b.UserId, TrackName: "mic"}},
+	})
+	require.Nil(t, appErr)
+	require.Len(t, fake.Pulled, 1)
+	assert.Equal(t, cloudflareRemoteTrack{SessionID: b.SfuSessionId, TrackName: "mic"}, fake.Pulled[0])
+	assert.Equal(t, a.SfuSessionId, fake.Sessions[len(fake.Sessions)-1], "pulled into the subscriber's own session")
+	require.Len(t, res.Tracks, 1)
+	assert.Equal(t, b.UserId, res.Tracks[0].UserId)
+	assert.Equal(t, "mic", res.Tracks[0].TrackName)
+	assert.Empty(t, res.Tracks[0].Error)
+	require.NotNil(t, res.SessionDescription)
+
+	// Too many tracks in one request is rejected outright.
+	many := make([]model.HuddleRemoteTrack, *th.App.Config().ServiceSettings.HuddleMaxParticipants+1)
+	for i := range many {
+		many[i] = model.HuddleRemoteTrack{UserId: b.UserId, TrackName: "mic"}
+	}
+	_, appErr = th.App.SubscribeHuddleTracks(th.Context, a.UserId, a.HuddleId, &model.HuddleSubscribeRequest{Tracks: many})
+	require.NotNil(t, appErr)
+	assert.Equal(t, http.StatusBadRequest, appErr.StatusCode)
+}
+
+func TestSubscribeRejectsOtherHuddle(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+	fake := setupHuddle(th)
+	a := joinTestHuddle(t, th, th.BasicUser.Id)
+
+	other := th.CreateChannel(t, th.BasicTeam)
+	th.AddUserToChannel(t, th.BasicUser2, other)
+	res, appErr := th.App.JoinHuddle(th.Context, th.BasicUser2.Id, other.Id)
+	require.Nil(t, appErr)
+	b, err := th.App.Srv().Store().Huddle().GetParticipant(th.Context, res.Huddle.Id, th.BasicUser2.Id)
+	require.NoError(t, err)
+	publishMic(t, th, b)
+
+	sub, appErr := th.App.SubscribeHuddleTracks(th.Context, a.UserId, a.HuddleId, &model.HuddleSubscribeRequest{
+		Tracks: []model.HuddleRemoteTrack{{UserId: b.UserId, TrackName: "mic"}},
+	})
+	require.Nil(t, appErr)
+	require.Len(t, sub.Tracks, 1)
+	assert.Equal(t, "not_published", sub.Tracks[0].Error)
+	assert.Equal(t, b.UserId, sub.Tracks[0].UserId)
+	assert.Equal(t, "mic", sub.Tracks[0].TrackName)
+	assert.NotContains(t, fake.Calls, "PullTracks")
+	assert.Empty(t, fake.Pulled)
+}
+
+func TestHuddleOpsRequireChannelMembership(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+	fake := setupHuddle(th)
+	th.AddUserToChannel(t, th.BasicUser2, th.BasicChannel)
+	a := joinTestHuddle(t, th, th.BasicUser.Id)
+	b := joinTestHuddle(t, th, th.BasicUser2.Id)
+	publishMic(t, th, b)
+	calls := len(fake.Calls)
+
+	require.Nil(t, th.App.RemoveUserFromChannel(th.Context, a.UserId, "", th.BasicChannel))
+
+	_, appErr := th.App.PublishHuddleTracks(th.Context, a.UserId, a.HuddleId, &model.HuddlePublishRequest{
+		SessionDescription: testOffer,
+		Tracks:             []model.HuddleLocalTrack{{Mid: "0", TrackName: "mic"}},
+	})
+	require.NotNil(t, appErr)
+	assert.Equal(t, http.StatusForbidden, appErr.StatusCode)
+
+	_, appErr = th.App.SubscribeHuddleTracks(th.Context, a.UserId, a.HuddleId, &model.HuddleSubscribeRequest{
+		Tracks: []model.HuddleRemoteTrack{{UserId: b.UserId, TrackName: "mic"}},
+	})
+	require.NotNil(t, appErr)
+	assert.Equal(t, http.StatusForbidden, appErr.StatusCode)
+
+	appErr = th.App.RenegotiateHuddle(th.Context, a.UserId, a.HuddleId, model.SessionDescription{Type: "answer", SDP: "ANSWER"})
+	require.NotNil(t, appErr)
+	assert.Equal(t, http.StatusForbidden, appErr.StatusCode)
+
+	assert.Len(t, fake.Calls, calls, "no SFU calls for a rejected user")
+}
+
+func TestHuddleOpsRejectEndedHuddle(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+	setupHuddle(th)
+	p := joinTestHuddle(t, th, th.BasicUser.Id)
+	_, err := th.App.Srv().Store().Huddle().End(th.Context, p.HuddleId, model.GetMillis())
+	require.NoError(t, err)
+
+	appErr := th.App.RenegotiateHuddle(th.Context, p.UserId, p.HuddleId, model.SessionDescription{Type: "answer", SDP: "ANSWER"})
+	require.NotNil(t, appErr)
+	assert.Equal(t, http.StatusForbidden, appErr.StatusCode)
+	appErr = th.App.PatchHuddleMe(th.Context, p.UserId, p.HuddleId, &model.HuddleParticipantPatch{Muted: model.NewPointer(true)})
+	require.NotNil(t, appErr)
+	assert.Equal(t, http.StatusForbidden, appErr.StatusCode)
+}
+
+func TestTouchHuddleRejectsEndedHuddle(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+	setupHuddle(th)
+	p := joinTestHuddle(t, th, th.BasicUser.Id)
+	require.Nil(t, th.App.TouchHuddle(th.Context, p.UserId, p.HuddleId))
+
+	_, err := th.App.Srv().Store().Huddle().End(th.Context, p.HuddleId, model.GetMillis())
+	require.NoError(t, err)
+
+	appErr := th.App.TouchHuddle(th.Context, p.UserId, p.HuddleId)
+	require.NotNil(t, appErr)
+	assert.Equal(t, http.StatusNotFound, appErr.StatusCode)
+}
+
+func TestPatchHuddleMeMuted(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+	setupHuddle(th)
+	p := joinTestHuddle(t, th, th.BasicUser.Id)
+	publishMic(t, th, p)
+
+	require.Nil(t, th.App.PatchHuddleMe(th.Context, p.UserId, p.HuddleId, &model.HuddleParticipantPatch{Muted: model.NewPointer(true)}))
+	got, err := th.App.Srv().Store().Huddle().GetParticipant(th.Context, p.HuddleId, p.UserId)
+	require.NoError(t, err)
+	assert.True(t, got.Muted)
+	assert.Equal(t, true, got.Tracks["mic"], "muting keeps the published track")
+}
