@@ -161,7 +161,7 @@ contextBridge.exposeInMainWorld('desktop', {
     closeDownloadsDropdownMenu: () => ipcRenderer.send(CLOSE_DOWNLOADS_DROPDOWN_MENU),
     openDownloadsDropdown: () => ipcRenderer.send(OPEN_DOWNLOADS_DROPDOWN),
     goBack: () => ipcRenderer.send(HISTORY, -1),
-    checkForUpdates: () => ipcRenderer.send(CHECK_FOR_UPDATES),
+    checkForUpdates: () => ipcRenderer.invoke(CHECK_FOR_UPDATES),
     updateConfiguration: (saveQueueItems) => ipcRenderer.send(UPDATE_CONFIGURATION, saveQueueItems),
     getNonce: () => ipcRenderer.invoke(GET_NONCE),
     isDeveloperModeEnabled: () => ipcRenderer.invoke(IS_DEVELOPER_MODE_ENABLED),

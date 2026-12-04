@@ -51,7 +51,7 @@ declare global {
             closeDownloadsDropdownMenu: () => void;
             openDownloadsDropdown: () => void;
             goBack: () => void;
-            checkForUpdates: () => void;
+            checkForUpdates: () => Promise<void>;
             updateConfiguration: (saveQueueItems: SaveQueueItem[]) => void;
             getNonce: () => Promise<string | undefined>;
             isDeveloperModeEnabled: () => Promise<boolean>;

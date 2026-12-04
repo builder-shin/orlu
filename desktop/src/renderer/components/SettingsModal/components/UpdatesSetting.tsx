@@ -1,8 +1,11 @@
 // Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import React from 'react';
+import classNames from 'classnames';
+import React, {useState} from 'react';
 import {FormattedMessage} from 'react-intl';
+
+import LoadingSpinner from 'renderer/components/SaveButton/LoadingSpinner';
 
 import CheckSetting from './CheckSetting';
 
@@ -17,9 +20,19 @@ export default function UpdatesSetting({
     onSave: (key: string, value: boolean) => void;
     value: boolean;
 }) {
-    const handleCheckForUpdatesNow = (event: React.MouseEvent<HTMLButtonElement>) => {
+    const [checking, setChecking] = useState(false);
+
+    const handleCheckForUpdatesNow = async (event: React.MouseEvent<HTMLButtonElement>) => {
         event.stopPropagation();
-        window.desktop.checkForUpdates();
+        if (checking) {
+            return;
+        }
+        setChecking(true);
+        try {
+            await window.desktop.checkForUpdates();
+        } finally {
+            setChecking(false);
+        }
     };
 
     return (
@@ -41,14 +54,18 @@ export default function UpdatesSetting({
                             defaultMessage='If enabled, you will be automatically notified when a new update is available.'
                         />
                         <button
-                            className='UpdatesSetting__button btn btn-primary'
+                            className={classNames('UpdatesSetting__button btn btn-primary', {'UpdatesSetting__button--checking': checking})}
                             id='checkForUpdatesNow'
                             onClick={handleCheckForUpdatesNow}
+                            aria-busy={checking}
                         >
-                            <FormattedMessage
-                                id='renderer.components.settingsPage.updates.checkNow'
-                                defaultMessage='Check for Updates Now'
-                            />
+                            <span className='UpdatesSetting__buttonText'>
+                                <FormattedMessage
+                                    id='renderer.components.settingsPage.updates.checkNow'
+                                    defaultMessage='Check for Updates Now'
+                                />
+                            </span>
+                            {checking && <LoadingSpinner/>}
                         </button>
                     </div>
                 }

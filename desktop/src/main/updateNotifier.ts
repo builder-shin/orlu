@@ -48,7 +48,8 @@ export class UpdateNotifier {
     downloadedVersion?: string;
 
     constructor() {
-        ipcMain.on(CHECK_FOR_UPDATES, () => this.checkForUpdates(true));
+        // 설정 창 버튼이 확인이 끝날 때까지 로딩 아이콘을 보이도록 끝을 기다릴 수 있게 한다
+        ipcMain.handle(CHECK_FOR_UPDATES, () => this.checkForUpdates(true));
         ipcMain.on(OPEN_WINDOWS_STORE, this.openWindowsStore);
         ipcMain.on(DOWNLOAD_UPDATE_MANUALLY, this.installUpdate);
         ipcMain.on(OPEN_UPDATE_GUIDE, this.openUpdateGuide);
@@ -178,16 +179,17 @@ export class UpdateNotifier {
         }, checkResultModal('checkFailed'));
     };
 
-    checkForUpdates = (manually: boolean): void => {
+    checkForUpdates = (manually: boolean): Promise<void> => {
         if (!Config.canUpgrade) {
             log.info('update checks are disabled');
-            return;
+            return Promise.resolve();
         }
         if (this.lastCheck) {
             clearTimeout(this.lastCheck);
         }
+        let check = Promise.resolve();
         if (!this.lastNotification || manually) {
-            this.performUpdateCheck(manually).then((updateInfo) => {
+            check = this.performUpdateCheck(manually).then((updateInfo) => {
                 if (updateInfo && process.windowsStore) {
                     // Store가 받아 설치하므로 받기를 기다리지 않고 바로 알린다
                     if (!(Config.data?.skippedVersions || []).includes(updateInfo.version)) {
@@ -216,6 +218,7 @@ export class UpdateNotifier {
             });
             this.lastCheck = setTimeout(() => this.checkForUpdates(false), NEXT_CHECK);
         }
+        return check;
     };
 
     performUpdateCheck = async (manually: boolean): Promise<UpdateInfo | null> => {

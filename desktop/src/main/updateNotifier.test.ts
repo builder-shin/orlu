@@ -147,13 +147,14 @@ describe('main/updateNotifier', () => {
         it('should register IPC listeners', () => {
             const updateNotifier = new UpdateNotifier();
             expect(updateNotifier).toBeDefined();
-            expect(ipcMain.on).toHaveBeenCalledWith(CHECK_FOR_UPDATES, expect.any(Function));
+            expect(ipcMain.handle).toHaveBeenCalledWith(CHECK_FOR_UPDATES, expect.any(Function));
         });
 
-        it('should check for updates when CHECK_FOR_UPDATES is emitted', () => {
+        it('should check for updates when CHECK_FOR_UPDATES is invoked', () => {
             const updateNotifier = new UpdateNotifier();
             updateNotifier.checkForUpdates = jest.fn();
-            ipcHandler(CHECK_FOR_UPDATES)();
+            const call = ipcMain.handle.mock.calls.filter(([name]) => name === CHECK_FOR_UPDATES).pop();
+            (call?.[1] as () => void)();
 
             expect(updateNotifier.checkForUpdates).toHaveBeenCalledWith(true);
         });
@@ -303,6 +304,26 @@ describe('main/updateNotifier', () => {
 
             expect(performUpdateCheckSpy).not.toHaveBeenCalled();
             (Config as {canUpgrade: boolean}).canUpgrade = true;
+        });
+
+        it('should finish a manual check only after its result is shown', async () => {
+            const updateNotifier = new UpdateNotifier();
+            jest.spyOn(updateNotifier, 'performUpdateCheck').mockImplementation(async () => {
+                await flushPromises();
+                return null;
+            });
+
+            await updateNotifier.checkForUpdates(true);
+
+            expect(MessageModal.showMessageModal).toHaveBeenCalledWith(expect.objectContaining({message: 'You\'re up to date'}), expect.anything());
+        });
+
+        it('should finish a manual check that failed', async () => {
+            const updateNotifier = new UpdateNotifier();
+            jest.spyOn(updateNotifier, 'performUpdateCheck').mockRejectedValue(new Error('offline'));
+
+            await expect(updateNotifier.checkForUpdates(true)).resolves.toBeUndefined();
+            expect(MessageModal.showMessageModal).toHaveBeenCalledWith(expect.objectContaining({message: 'Couldn\'t check for updates'}), expect.anything());
         });
 
         it('should wait for the download before notifying', async () => {
