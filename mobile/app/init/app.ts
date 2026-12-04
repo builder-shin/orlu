@@ -1,6 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
+import {renameLegacyDefaultServers} from '@actions/app/server';
 import {flushOrphanedAuditQueues} from '@actions/remote/ephemeral_mode';
 import DatabaseManager from '@database/manager';
 import {getAllServerCredentials} from '@init/credentials';
@@ -48,7 +49,10 @@ export async function initialize() {
 
             // Ownership must consider inactive/soft-logged-out servers too — a sole active host is
             // not enough to attribute the legacy shared secret safely.
-            const allServerUrls = (await getAllServers()).map((s) => s.url);
+            const allServers = await getAllServers();
+            const allServerUrls = allServers.map((s) => s.url);
+
+            await renameLegacyDefaultServers(allServers);
 
             // Must precede getAllServerCredentials, which caches the secrets for the whole session.
             await migrateLegacyPreauthSecret(allServerUrls);

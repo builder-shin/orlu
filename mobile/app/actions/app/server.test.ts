@@ -248,3 +248,18 @@ describe('switchToServerAndLogin', () => {
         expect(alertServerError).toHaveBeenCalledWith(intl, 'ping error');
     });
 });
+
+describe('renameLegacyDefaultServers', () => {
+    it('should rename only servers still using the old default name', async () => {
+        const update = jest.spyOn(DatabaseManager, 'updateServerDisplayName').mockResolvedValue();
+        const servers = [
+            {url: 'https://old.example.com', displayName: 'orlu'},
+            {url: 'https://custom.example.com', displayName: '회사 서버'},
+        ] as ServersModel[];
+
+        await Actions.renameLegacyDefaultServers(servers);
+
+        expect(update).toHaveBeenCalledTimes(1);
+        expect(update).toHaveBeenCalledWith('https://old.example.com', '오를루');
+    });
+});
