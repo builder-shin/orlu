@@ -337,15 +337,36 @@ func (a *App) sweepHuddles(rctx request.CTX, now int64) {
 	if !*a.Config().ServiceSettings.EnableHuddles {
 		return
 	}
-	stale, err := a.Srv().Store().Huddle().GetStaleParticipants(rctx, now-huddleStaleAfter.Milliseconds(), huddleSweepLimit)
+	cutoff := now - huddleStaleAfter.Milliseconds()
+	stale, err := a.Srv().Store().Huddle().GetStaleParticipants(rctx, cutoff, huddleSweepLimit)
 	if err != nil {
 		rctx.Logger().Warn("Failed to load stale huddle participants", mlog.Err(err))
 		return
 	}
 	for _, p := range stale {
-		if appErr := a.LeaveHuddle(rctx, p.UserId, p.HuddleId); appErr != nil {
-			rctx.Logger().Warn("Failed to remove stale huddle participant", mlog.String("huddle_id", p.HuddleId), mlog.String("user_id", p.UserId), mlog.Err(appErr))
+		a.sweepHuddleParticipant(rctx, p, cutoff)
+	}
+}
+
+// sweepHuddleParticipant removes p only if it is still the same stale row: the user may have rejoined
+// or sent a heartbeat while we waited for their lock.
+func (a *App) sweepHuddleParticipant(rctx request.CTX, p *model.HuddleParticipant, cutoff int64) {
+	defer a.lockHuddleUser(p.UserId)()
+	logErr := func(msg string, err error) {
+		rctx.Logger().Warn(msg, mlog.String("huddle_id", p.HuddleId), mlog.String("user_id", p.UserId), mlog.Err(err))
+	}
+	cur, err := a.Srv().Store().Huddle().GetParticipant(rctx, p.HuddleId, p.UserId)
+	if err != nil {
+		if !isHuddleNotFound(err) {
+			logErr("Failed to reload stale huddle participant", err)
 		}
+		return
+	}
+	if cur.JoinAt != p.JoinAt || cur.LastSeenAt >= cutoff {
+		return
+	}
+	if appErr := a.leaveHuddle(rctx, p.UserId, p.HuddleId, ""); appErr != nil {
+		logErr("Failed to remove stale huddle participant", appErr)
 	}
 }
 
@@ -582,9 +603,15 @@ func (a *App) CloseHuddleTracks(rctx request.CTX, userID, huddleID string, req *
 	for i := range res.Tracks {
 		res.Tracks[i].UserId = userID
 	}
-	// Forget every requested mid: once Cloudflare accepted the close, none of them should be closed again on leave.
+	// Forget only mids Cloudflare closed; failed ones are retried on leave.
+	closed := make(map[string]bool, len(res.Tracks))
+	for _, r := range res.Tracks {
+		if r.Error == "" {
+			closed[r.Mid] = true
+		}
+	}
 	if n := len(p.SfuMids); n > 0 {
-		p.SfuMids = slices.DeleteFunc(p.SfuMids, func(m string) bool { return slices.Contains(req.Mids, m) })
+		p.SfuMids = slices.DeleteFunc(p.SfuMids, func(m string) bool { return closed[m] })
 		if len(p.SfuMids) != n {
 			if appErr := a.updateHuddleParticipant(rctx, where, p); appErr != nil {
 				return nil, appErr

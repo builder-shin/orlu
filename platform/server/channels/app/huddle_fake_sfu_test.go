@@ -20,6 +20,8 @@ type fakeHuddleSFU struct {
 	Sessions []string                // session id of each track/renegotiate call
 	Pulled   []cloudflareRemoteTrack // every remote track asked for
 	Closed   []fakeClose
+	// CloseErrMids makes CloseTracks report a per-track error for these mids.
+	CloseErrMids map[string]bool
 }
 
 type fakeClose struct {
@@ -91,7 +93,11 @@ func (f *fakeHuddleSFU) CloseTracks(_ context.Context, sessionID string, mids []
 	}
 	res := &model.HuddleSDPResponse{}
 	for _, m := range mids {
-		res.Tracks = append(res.Tracks, model.HuddleTrackResult{Mid: m})
+		r := model.HuddleTrackResult{Mid: m}
+		if f.CloseErrMids[m] {
+			r.Error = "close_failed"
+		}
+		res.Tracks = append(res.Tracks, r)
 	}
 	return res, nil
 }

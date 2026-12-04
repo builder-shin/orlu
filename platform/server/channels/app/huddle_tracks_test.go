@@ -312,3 +312,45 @@ func TestLeaveHuddleCloseFailureStillLeaves(t *testing.T) {
 	_, err := th.App.Srv().Store().Huddle().GetParticipant(th.Context, a.HuddleId, a.UserId)
 	require.Error(t, err)
 }
+
+func TestHuddleSweeperSkipsRejoinedUser(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+	fake := setupHuddle(th)
+	hs := th.App.Srv().Store().Huddle()
+	old := joinTestHuddle(t, th, th.BasicUser.Id)
+	now := model.GetMillis()
+	require.NoError(t, hs.Touch(th.Context, old.HuddleId, old.UserId, now-50000))
+	cutoff := now - huddleStaleAfter.Milliseconds()
+	stale, err := hs.GetStaleParticipants(th.Context, cutoff, huddleSweepLimit)
+	require.NoError(t, err)
+	require.Len(t, stale, 1)
+
+	// The user rejoins (and publishes) between the sweeper's read and its leave.
+	cur := joinTestHuddle(t, th, th.BasicUser.Id)
+	require.NotEqual(t, old.JoinAt, cur.JoinAt)
+	publishMic(t, th, cur)
+
+	th.App.sweepHuddleParticipant(th.Context, stale[0], cutoff)
+
+	got, err := hs.GetParticipant(th.Context, cur.HuddleId, cur.UserId)
+	require.NoError(t, err)
+	assert.Equal(t, cur.JoinAt, got.JoinAt)
+	for _, c := range fake.Closed {
+		assert.NotEqual(t, cur.SfuSessionId, c.SessionID)
+	}
+}
+
+func TestCloseHuddleTracksKeepsFailedMids(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+	fake := setupHuddle(th)
+	a, _ := joinPublishSubscribe(t, th)
+	fake.CloseErrMids = map[string]bool{"1": true}
+
+	_, appErr := th.App.CloseHuddleTracks(th.Context, a.UserId, a.HuddleId, &model.HuddleCloseRequest{Mids: []string{"0", "1"}})
+	require.Nil(t, appErr)
+	require.Nil(t, th.App.LeaveHuddle(th.Context, a.UserId, a.HuddleId))
+	require.Len(t, fake.Closed, 2)
+	assert.Equal(t, []string{"1"}, fake.Closed[1].Mids)
+}
