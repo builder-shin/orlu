@@ -17,7 +17,7 @@ Node.js main process managing windows, IPC, OS integrations, and security. Has d
 
 ### Auto-update (`updateNotifier.ts`)
 
-Checks for updates by fetching from a remote manifest file (configurable via `buildConfig.updateNotificationURL`). Controlled by `Config.canUpgrade`, `Config.autoCheckForUpdates`, and the `EnableAutoUpdater` GPO/MDM policy.
+Checks for updates by fetching from a remote manifest file (configurable via `buildConfig.updateNotificationURL`). Controlled by `Config.canUpgrade`, `Config.autoCheckForUpdates`, and the `EnableAutoUpdater` GPO/MDM policy. Microsoft Store builds skip `electron-updater`: they read the published version from `buildConfig.windowsStoreCatalogURL` and, when it is newer, show the update notice with a button that opens the Store.
 
 ### Performance monitoring (`performanceMonitor.ts`)
 

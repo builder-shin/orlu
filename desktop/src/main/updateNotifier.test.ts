@@ -1,7 +1,7 @@
 // Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {ipcMain as notMockedIpcMain, app as notMockedApp, autoUpdater as notMockedNativeAutoUpdater} from 'electron';
+import {ipcMain as notMockedIpcMain, app as notMockedApp, autoUpdater as notMockedNativeAutoUpdater, net as notMockedNet, shell as notMockedShell} from 'electron';
 import {autoUpdater as notMockedAutoUpdater} from 'electron-updater';
 
 import MessageModal from 'app/mainWindow/modals/messageModal';
@@ -13,6 +13,7 @@ import {
     UPDATE_SHORTCUT_MENU,
 } from 'common/communication';
 import Config from 'common/config';
+import buildConfig from 'common/config/buildConfig';
 import {clearUpdateQuarantine} from 'main/appTranslocation';
 import NotificationManager from 'main/notifications';
 
@@ -22,6 +23,8 @@ const ipcMain = jest.mocked(notMockedIpcMain);
 const app = jest.mocked(notMockedApp) as jest.Mocked<typeof notMockedApp> & {isPackaged: boolean};
 const autoUpdater = jest.mocked(notMockedAutoUpdater);
 const nativeAutoUpdater = jest.mocked(notMockedNativeAutoUpdater);
+const net = jest.mocked(notMockedNet);
+const shell = jest.mocked(notMockedShell);
 
 jest.mock('electron', () => ({
     app: {
@@ -40,6 +43,9 @@ jest.mock('electron', () => ({
     },
     autoUpdater: {
         on: jest.fn(),
+    },
+    net: {
+        fetch: jest.fn(),
     },
 }));
 
@@ -216,18 +222,6 @@ describe('main/updateNotifier', () => {
             expect(autoUpdater.checkForUpdates).not.toHaveBeenCalled();
         });
 
-        it('should leave updates to the Store when installed from the Microsoft Store', async () => {
-            Object.defineProperty(process, 'windowsStore', {value: true, configurable: true});
-            try {
-                const updateNotifier = new UpdateNotifier();
-
-                await expect(updateNotifier.performUpdateCheck(true)).resolves.toBeNull();
-                expect(autoUpdater.checkForUpdates).not.toHaveBeenCalled();
-            } finally {
-                delete (process as {windowsStore?: boolean}).windowsStore;
-            }
-        });
-
         it('should not check when the app is not packaged', async () => {
             app.isPackaged = false;
             const updateNotifier = new UpdateNotifier();
@@ -390,6 +384,75 @@ describe('main/updateNotifier', () => {
             expect(checkForUpdatesSpy).toHaveBeenCalledTimes(1);
             jest.advanceTimersByTime(1);
             expect(checkForUpdatesSpy).toHaveBeenCalledTimes(2);
+        });
+    });
+
+    describe('Microsoft Store', () => {
+        const storeConfig = buildConfig as {windowsStoreCatalogURL?: string; windowsStoreUpdateURL?: string};
+        const catalog = (version: string) => `{"Products":[{"DisplaySkuAvailabilities":[{"Sku":{"Properties":{"Packages":[{"PackageFullName":"382522C2.394311F16B9AD_${version}.0_x64__2we76w396e090"}]}}}]}]}`;
+        const respond = (body: string, status = 200) => net.fetch.mockResolvedValue({ok: status === 200, status, text: async () => body} as never);
+
+        beforeEach(() => {
+            Object.defineProperty(process, 'windowsStore', {value: true, configurable: true});
+            storeConfig.windowsStoreCatalogURL = 'https://catalog.test/products';
+            storeConfig.windowsStoreUpdateURL = 'ms-windows-store://pdp/?productid=TEST';
+        });
+
+        afterEach(() => {
+            delete (process as {windowsStore?: boolean}).windowsStore;
+            delete storeConfig.windowsStoreCatalogURL;
+            delete storeConfig.windowsStoreUpdateURL;
+        });
+
+        it('should report the version published in the Store instead of using electron-updater', async () => {
+            respond(catalog('6.4.87'));
+
+            await expect(new UpdateNotifier().performUpdateCheck(false)).resolves.toEqual({version: '6.4.87'});
+            expect(net.fetch).toHaveBeenCalledWith('https://catalog.test/products');
+            expect(autoUpdater.checkForUpdates).not.toHaveBeenCalled();
+        });
+
+        it('should report nothing when the Store has the running version', async () => {
+            app.getVersion.mockReturnValueOnce('6.4.87');
+            respond(catalog('6.4.87'));
+
+            await expect(new UpdateNotifier().performUpdateCheck(false)).resolves.toBeNull();
+        });
+
+        it('should fail the check when the catalog cannot be read', async () => {
+            respond('', 503);
+
+            await expect(new UpdateNotifier().performUpdateCheck(true)).rejects.toThrow('503');
+        });
+
+        it('should notify right away and open the Store when the notification is clicked', async () => {
+            respond(catalog('6.4.87'));
+            const updateNotifier = new UpdateNotifier();
+
+            updateNotifier.checkForUpdates(false);
+            await flushPromises();
+            await flushPromises();
+
+            expect(ipcMain.emit).toHaveBeenCalledWith(UPDATE_AVAILABLE, null, '6.4.87');
+            expect(NotificationManager.displayRestartToUpgrade).toHaveBeenCalledWith('6.4.87', expect.any(Function));
+
+            const onClick = jest.mocked(NotificationManager.displayRestartToUpgrade).mock.calls[0][1];
+            onClick();
+            expect(shell.openExternal).toHaveBeenCalledWith('ms-windows-store://pdp/?productid=TEST');
+            expect(autoUpdater.quitAndInstall).not.toHaveBeenCalled();
+        });
+
+        it('should not notify about a version the user skipped', async () => {
+            (Config as {data?: unknown}).data = {skippedVersions: ['6.4.87']};
+            respond(catalog('6.4.87'));
+            const updateNotifier = new UpdateNotifier();
+
+            updateNotifier.checkForUpdates(false);
+            await flushPromises();
+            await flushPromises();
+
+            expect(ipcMain.emit).not.toHaveBeenCalledWith(UPDATE_AVAILABLE, null, '6.4.87');
+            expect(NotificationManager.displayRestartToUpgrade).not.toHaveBeenCalled();
         });
     });
 });
