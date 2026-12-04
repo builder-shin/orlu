@@ -8561,6 +8561,56 @@
     "description": "Admin API error (404) when trying to unmute a server health-check finding that no longer exists."
   },
   {
+    "id": "app.huddle.already_joined",
+    "translation": "You joined another huddle at the same time. Please try again.",
+    "description": "Error when a user joins two huddles at the same moment (e.g. from two devices)."
+  },
+  {
+    "id": "app.huddle.archived_channel",
+    "translation": "Huddles aren't available in archived channels.",
+    "description": "Error when a user tries to join a voice huddle in an archived channel."
+  },
+  {
+    "id": "app.huddle.disabled",
+    "translation": "Huddles are disabled on this server.",
+    "description": "Error when the voice huddle feature is turned off by the system admin."
+  },
+  {
+    "id": "app.huddle.ended",
+    "translation": "The huddle ended while you were joining. Please try again.",
+    "description": "Error when the voice huddle ended while the user was joining it."
+  },
+  {
+    "id": "app.huddle.full",
+    "translation": "This huddle is full.",
+    "description": "Error when a voice huddle already has the maximum number of participants."
+  },
+  {
+    "id": "app.huddle.no_permission",
+    "translation": "You don't have permission to join a huddle in this channel.",
+    "description": "Error when a user who is not a channel member tries to join the channel's voice huddle."
+  },
+  {
+    "id": "app.huddle.not_participant",
+    "translation": "You aren't in this huddle.",
+    "description": "Error when a heartbeat is sent for a voice huddle the user is not in."
+  },
+  {
+    "id": "app.huddle.post.started",
+    "translation": "started a huddle",
+    "description": "System message text shown after the user's name when they start a voice huddle in a channel."
+  },
+  {
+    "id": "app.huddle.sfu.app_error",
+    "translation": "Unable to reach the media server.",
+    "description": "Error when the server can't reach the Cloudflare media server for a voice huddle."
+  },
+  {
+    "id": "app.huddle.store.app_error",
+    "translation": "Unable to save huddle state.",
+    "description": "Internal error when voice huddle data can't be read or saved."
+  },
+  {
     "id": "app.import.attachment.bad_file.error",
     "translation": "Error reading the file at: \"{{.FilePath}}\"",
     "description": "Bulk import error when a file attachment referenced by the import cannot be read; {{.FilePath}} is the file's path."

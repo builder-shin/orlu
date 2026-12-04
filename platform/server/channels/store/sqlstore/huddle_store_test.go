@@ -97,6 +97,19 @@ func TestHuddleStore(t *testing.T) {
 		require.Empty(t, mine())
 	})
 
+	t.Run("CountDistinctParticipantsIncludesLeftAndRejoined", func(t *testing.T) {
+		h := start(model.NewId())
+		a, b := model.NewId(), model.NewId()
+		require.NoError(t, join(h, a, 1))
+		_, err := hs.Leave(r, h.Id, a, 9)
+		require.NoError(t, err)
+		require.NoError(t, hs.Join(r, &model.HuddleParticipant{HuddleId: h.Id, UserId: a, JoinAt: 10, LastSeenAt: 10}))
+		require.NoError(t, join(h, b, 1))
+		n, err := hs.CountDistinctParticipants(r, h.Id)
+		require.NoError(t, err)
+		require.EqualValues(t, 2, n)
+	})
+
 	t.Run("EndIsIdempotent", func(t *testing.T) {
 		h := start(model.NewId())
 		ok, err := hs.End(r, h.Id, 10)

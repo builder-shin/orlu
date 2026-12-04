@@ -15,6 +15,34 @@ type HuddleStore struct {
 	mock.Mock
 }
 
+// CountDistinctParticipants provides a mock function with given fields: rctx, huddleID
+func (_m *HuddleStore) CountDistinctParticipants(rctx request.CTX, huddleID string) (int64, error) {
+	ret := _m.Called(rctx, huddleID)
+
+	if len(ret) == 0 {
+		panic("no return value specified for CountDistinctParticipants")
+	}
+
+	var r0 int64
+	var r1 error
+	if rf, ok := ret.Get(0).(func(request.CTX, string) (int64, error)); ok {
+		return rf(rctx, huddleID)
+	}
+	if rf, ok := ret.Get(0).(func(request.CTX, string) int64); ok {
+		r0 = rf(rctx, huddleID)
+	} else {
+		r0 = ret.Get(0).(int64)
+	}
+
+	if rf, ok := ret.Get(1).(func(request.CTX, string) error); ok {
+		r1 = rf(rctx, huddleID)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
 // CountParticipants provides a mock function with given fields: rctx, huddleID
 func (_m *HuddleStore) CountParticipants(rctx request.CTX, huddleID string) (int64, error) {
 	ret := _m.Called(rctx, huddleID)

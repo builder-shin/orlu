@@ -161,6 +161,13 @@ func (s *SqlHuddleStore) CountParticipants(r request.CTX, huddleID string) (int6
 	return n, err
 }
 
+// CountDistinctParticipants counts every user who ever joined the huddle, including those who left.
+func (s *SqlHuddleStore) CountDistinctParticipants(r request.CTX, huddleID string) (int64, error) {
+	var n int64
+	err := s.GetMaster().DB().GetContext(r.Context(), &n, "SELECT count(DISTINCT userid) FROM huddleparticipants WHERE huddleid=$1", huddleID)
+	return n, err
+}
+
 func (s *SqlHuddleStore) UpdateParticipant(r request.CTX, p *model.HuddleParticipant) error {
 	if p.Tracks == nil {
 		p.Tracks = model.StringInterface{}

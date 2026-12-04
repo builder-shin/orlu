@@ -131,6 +131,7 @@ type HuddleStore interface {
 	GetActiveParticipantForUser(rctx request.CTX, userID string) (*model.HuddleParticipant, error)
 	GetParticipants(rctx request.CTX, huddleID string) ([]*model.HuddleParticipant, error)
 	CountParticipants(rctx request.CTX, huddleID string) (int64, error)
+	CountDistinctParticipants(rctx request.CTX, huddleID string) (int64, error)
 	UpdateParticipant(rctx request.CTX, p *model.HuddleParticipant) error
 	Touch(rctx request.CTX, huddleID, userID string, at int64) error
 	GetStaleParticipants(rctx request.CTX, before int64, limit int) ([]*model.HuddleParticipant, error)

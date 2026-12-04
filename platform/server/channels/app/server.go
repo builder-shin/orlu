@@ -648,6 +648,9 @@ func (s *Server) runJobs() {
 		runSafetyReportCleanup(s)
 	})
 	s.Go(func() {
+		runHuddleSweeper(s)
+	})
+	s.Go(func() {
 		runTokenCleanupJob(s)
 	})
 	s.Go(func() {

@@ -7201,6 +7201,22 @@ func (s *TimerLayerHealthFindingStore) Upsert(findings []*model.HealthFinding) e
 	return err
 }
 
+func (s *TimerLayerHuddleStore) CountDistinctParticipants(rctx request.CTX, huddleID string) (int64, error) {
+	start := time.Now()
+
+	result, err := s.HuddleStore.CountDistinctParticipants(rctx, huddleID)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("HuddleStore.CountDistinctParticipants", success, elapsed)
+	}
+	return result, err
+}
+
 func (s *TimerLayerHuddleStore) CountParticipants(rctx request.CTX, huddleID string) (int64, error) {
 	start := time.Now()
 
