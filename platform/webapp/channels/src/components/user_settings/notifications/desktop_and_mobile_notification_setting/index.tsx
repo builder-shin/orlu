@@ -13,7 +13,6 @@ import type {UserNotifyProps} from '@orlu/types/users';
 import SettingItemMax from 'components/setting_item_max';
 import SettingItemMin from 'components/setting_item_min';
 import type SettingItemMinComponent from 'components/setting_item_min';
-import NotificationPermissionSectionNotice from 'components/user_settings/notifications/desktop_and_mobile_notification_setting/notification_permission_section_notice';
 import NotificationPermissionTitleTag from 'components/user_settings/notifications/desktop_and_mobile_notification_setting/notification_permission_title_tag';
 import {getOptionLabel, type SelectOption} from 'components/widgets/modals/components/react_select_item';
 
@@ -321,7 +320,6 @@ function DesktopAndMobileNotificationSettings({
                 saving={saving}
                 serverError={error}
                 updateSection={handleChangeForMaxSection}
-                extraContentBeforeSettingList={<NotificationPermissionSectionNotice/>}
             />
         );
     }

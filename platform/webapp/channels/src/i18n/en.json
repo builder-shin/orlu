@@ -29087,6 +29087,10 @@
     "defaultMessage": "Not receiving notifications? Start by sending a test notification to all your devices to check if they’re working as expected.",
     "description": "Body text of the 'Troubleshooting notifications' section in notification settings, explaining the purpose of sending a test notification."
   },
+  "user_settings.notifications.test_notification.open_system_settings": {
+    "defaultMessage": "Open system notification settings",
+    "description": "Button in the troubleshooting notifications section of the desktop app; opens the operating system's notification settings so the user can allow orlu notifications."
+  },
   "user_settings.notifications.test_notification.send_button.error": {
     "defaultMessage": "Error sending test notification",
     "description": "Button state text in the troubleshooting notifications section when sending the test notification failed."

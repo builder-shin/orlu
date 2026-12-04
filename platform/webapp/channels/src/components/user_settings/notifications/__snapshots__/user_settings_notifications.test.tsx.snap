@@ -52,6 +52,7 @@ Object {
               Notifications
             </h3>
           </div>
+          <div />
           <div
             class="divider-dark first"
           />
@@ -369,6 +370,7 @@ Object {
             Notifications
           </h3>
         </div>
+        <div />
         <div
           class="divider-dark first"
         />
@@ -752,6 +754,7 @@ Object {
               Notifications
             </h3>
           </div>
+          <div />
           <div
             class="divider-dark first"
           />
@@ -1071,6 +1074,7 @@ Object {
             Notifications
           </h3>
         </div>
+        <div />
         <div
           class="divider-dark first"
         />
@@ -1456,6 +1460,7 @@ Object {
               Notifications
             </h3>
           </div>
+          <div />
           <div
             class="divider-dark first"
           />
@@ -1736,6 +1741,7 @@ Object {
             Notifications
           </h3>
         </div>
+        <div />
         <div
           class="divider-dark first"
         />
