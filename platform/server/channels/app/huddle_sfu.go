@@ -266,3 +266,10 @@ func hasPort53(u string) bool {
 	u = strings.SplitN(u, "?", 2)[0]
 	return strings.HasSuffix(u, ":53")
 }
+
+// SetCloudflareRealtimeBaseURLForTesting points the Cloudflare client at a fake server; call the returned func to restore.
+func SetCloudflareRealtimeBaseURLForTesting(u string) func() {
+	old := cloudflareRealtimeBaseURL
+	cloudflareRealtimeBaseURL = u
+	return func() { cloudflareRealtimeBaseURL = old }
+}

@@ -401,6 +401,7 @@ func Init(srv *app.Server) (*API, error) {
 	api.InitAccessControlPolicy()
 	api.InitContentFlagging()
 	api.InitSafetyReports()
+	api.InitHuddles()
 	api.InitDeliveryTracking()
 	api.InitHealthDashboard()
 	api.InitProperties()
