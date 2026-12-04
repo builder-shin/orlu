@@ -4,6 +4,8 @@
 import React from 'react';
 import {useIntl} from 'react-intl';
 
+import logoMark from 'images/logo_mark.png';
+
 export default function OrluLogo(props: React.HTMLAttributes<HTMLSpanElement>) {
     const {formatMessage} = useIntl();
     return (
@@ -17,17 +19,11 @@ export default function OrluLogo(props: React.HTMLAttributes<HTMLSpanElement>) {
                 role='img'
                 aria-label={formatMessage({id: 'generic_icons.orlu', defaultMessage: 'orlu Logo'})}
             >
-                <text
-                    x='250'
-                    y='250'
-                    textAnchor='middle'
-                    dominantBaseline='central'
-                    fontFamily='Metropolis, sans-serif'
-                    fontSize='190'
-                    fontWeight='700'
-                >
-                    {'오를루'}
-                </text>
+                <image
+                    href={logoMark}
+                    width='500'
+                    height='500'
+                />
             </svg>
         </span>
     );

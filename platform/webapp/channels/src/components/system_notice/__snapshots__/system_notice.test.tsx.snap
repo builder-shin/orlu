@@ -18,17 +18,11 @@ exports[`components/SystemNotice should match snapshot for admin, admin notice 1
           x="0px"
           y="0px"
         >
-          <text
-            dominant-baseline="central"
-            font-family="Metropolis, sans-serif"
-            font-size="190"
-            font-weight="700"
-            text-anchor="middle"
-            x="250"
-            y="250"
-          >
-            orlu
-          </text>
+          <image
+            height="500"
+            href="test-file-stub"
+            width="500"
+          />
         </svg>
       </span>
     </div>
@@ -89,17 +83,11 @@ exports[`components/SystemNotice should match snapshot for admin, regular notice
           x="0px"
           y="0px"
         >
-          <text
-            dominant-baseline="central"
-            font-family="Metropolis, sans-serif"
-            font-size="190"
-            font-weight="700"
-            text-anchor="middle"
-            x="250"
-            y="250"
-          >
-            orlu
-          </text>
+          <image
+            height="500"
+            href="test-file-stub"
+            width="500"
+          />
         </svg>
       </span>
     </div>
@@ -151,17 +139,11 @@ exports[`components/SystemNotice should match snapshot for regular user, admin a
           x="0px"
           y="0px"
         >
-          <text
-            dominant-baseline="central"
-            font-family="Metropolis, sans-serif"
-            font-size="190"
-            font-weight="700"
-            text-anchor="middle"
-            x="250"
-            y="250"
-          >
-            orlu
-          </text>
+          <image
+            height="500"
+            href="test-file-stub"
+            width="500"
+          />
         </svg>
       </span>
     </div>
@@ -221,17 +203,11 @@ exports[`components/SystemNotice should match snapshot for regular user, regular
           x="0px"
           y="0px"
         >
-          <text
-            dominant-baseline="central"
-            font-family="Metropolis, sans-serif"
-            font-size="190"
-            font-weight="700"
-            text-anchor="middle"
-            x="250"
-            y="250"
-          >
-            orlu
-          </text>
+          <image
+            height="500"
+            href="test-file-stub"
+            width="500"
+          />
         </svg>
       </span>
     </div>
@@ -285,17 +261,11 @@ exports[`components/SystemNotice should match snapshot for show function returni
           x="0px"
           y="0px"
         >
-          <text
-            dominant-baseline="central"
-            font-family="Metropolis, sans-serif"
-            font-size="190"
-            font-weight="700"
-            text-anchor="middle"
-            x="250"
-            y="250"
-          >
-            orlu
-          </text>
+          <image
+            height="500"
+            href="test-file-stub"
+            width="500"
+          />
         </svg>
       </span>
     </div>
@@ -347,17 +317,11 @@ exports[`components/SystemNotice should match snapshot for with allowForget equa
           x="0px"
           y="0px"
         >
-          <text
-            dominant-baseline="central"
-            font-family="Metropolis, sans-serif"
-            font-size="190"
-            font-weight="700"
-            text-anchor="middle"
-            x="250"
-            y="250"
-          >
-            orlu
-          </text>
+          <image
+            height="500"
+            href="test-file-stub"
+            width="500"
+          />
         </svg>
       </span>
     </div>
