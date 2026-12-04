@@ -8597,13 +8597,13 @@
   },
   {
     "id": "app.huddle.no_permission",
-    "translation": "You don't have permission to join a huddle in this channel.",
-    "description": "Error when a user who is not a channel member tries to join the channel's voice huddle."
+    "translation": "You don't have permission to use huddles in this channel.",
+    "description": "Error when a user who can't read the channel tries to join or use its voice huddle."
   },
   {
     "id": "app.huddle.not_participant",
     "translation": "You aren't in this huddle.",
-    "description": "Error when a heartbeat is sent for a voice huddle the user is not in."
+    "description": "Error when a voice huddle request comes from a user who isn't in the huddle, or after the huddle ended."
   },
   {
     "id": "app.huddle.post.started",

@@ -2231,7 +2231,7 @@
   },
   {
     "id": "app.huddle.no_permission",
-    "translation": "이 채널의 허들에 참여할 권한이 없습니다."
+    "translation": "이 채널에서 허들을 사용할 권한이 없습니다."
   },
   {
     "id": "app.huddle.not_participant",

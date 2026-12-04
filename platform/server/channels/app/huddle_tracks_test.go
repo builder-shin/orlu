@@ -50,14 +50,30 @@ func TestPublishHuddleTracksMarksTrack(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, true, got.Tracks["mic"])
 	assert.Equal(t, []string{p.SfuSessionId}, fake.Sessions)
+}
 
-	// Closing the mic marks it unpublished again.
-	closed, appErr := th.App.CloseHuddleTracks(th.Context, p.UserId, p.HuddleId, &model.HuddleCloseRequest{Mids: []string{"0"}})
+func TestCloseHuddleTracksKeepsPublishedState(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+	fake := setupHuddle(th)
+	th.AddUserToChannel(t, th.BasicUser2, th.BasicChannel)
+	a := joinTestHuddle(t, th, th.BasicUser.Id)
+	b := joinTestHuddle(t, th, th.BasicUser2.Id)
+	publishMic(t, th, a)
+	publishMic(t, th, b)
+	sub, appErr := th.App.SubscribeHuddleTracks(th.Context, a.UserId, a.HuddleId, &model.HuddleSubscribeRequest{
+		Tracks: []model.HuddleRemoteTrack{{UserId: b.UserId, TrackName: "mic"}},
+	})
+	require.Nil(t, appErr)
+
+	// Closing the subscribed remote track must not unpublish the caller's own mic.
+	closed, appErr := th.App.CloseHuddleTracks(th.Context, a.UserId, a.HuddleId, &model.HuddleCloseRequest{Mids: []string{sub.Tracks[0].Mid}})
 	require.Nil(t, appErr)
 	require.Len(t, closed.Tracks, 1)
-	got, err = th.App.Srv().Store().Huddle().GetParticipant(th.Context, p.HuddleId, p.UserId)
+	assert.Equal(t, a.SfuSessionId, fake.Sessions[len(fake.Sessions)-1])
+	got, err := th.App.Srv().Store().Huddle().GetParticipant(th.Context, a.HuddleId, a.UserId)
 	require.NoError(t, err)
-	assert.Equal(t, false, got.Tracks["mic"])
+	assert.Equal(t, true, got.Tracks["mic"])
 }
 
 func TestPublishRejectsUnknownTrackName(t *testing.T) {
@@ -197,7 +213,21 @@ func TestTouchHuddleRejectsEndedHuddle(t *testing.T) {
 
 	appErr := th.App.TouchHuddle(th.Context, p.UserId, p.HuddleId)
 	require.NotNil(t, appErr)
-	assert.Equal(t, http.StatusNotFound, appErr.StatusCode)
+	assert.Equal(t, http.StatusForbidden, appErr.StatusCode)
+}
+
+func TestTouchHuddleRequiresChannelMembership(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+	setupHuddle(th)
+	p := joinTestHuddle(t, th, th.BasicUser.Id)
+	require.Nil(t, th.App.TouchHuddle(th.Context, p.UserId, p.HuddleId))
+
+	require.Nil(t, th.App.RemoveUserFromChannel(th.Context, p.UserId, "", th.BasicChannel))
+
+	appErr := th.App.TouchHuddle(th.Context, p.UserId, p.HuddleId)
+	require.NotNil(t, appErr)
+	assert.Equal(t, http.StatusForbidden, appErr.StatusCode)
 }
 
 func TestPatchHuddleMeMuted(t *testing.T) {

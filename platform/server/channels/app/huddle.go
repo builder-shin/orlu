@@ -302,24 +302,11 @@ func (a *App) stampHuddlePost(rctx request.CTX, huddleID, postID string, endAt i
 }
 
 func (a *App) TouchHuddle(rctx request.CTX, userID, huddleID string) *model.AppError {
-	if appErr := a.huddlesEnabled("TouchHuddle"); appErr != nil {
+	// Same checks as track ops, so an ended huddle or a user removed from the channel can't be kept alive by heartbeats.
+	if _, _, appErr := a.huddleParticipant(rctx, "TouchHuddle", userID, huddleID); appErr != nil {
 		return appErr
 	}
-	hs := a.Srv().Store().Huddle()
-	notParticipant := model.NewAppError("TouchHuddle", "app.huddle.not_participant", nil, "", http.StatusNotFound)
-	if _, err := hs.GetParticipant(rctx, huddleID, userID); err != nil {
-		if isHuddleNotFound(err) {
-			return notParticipant
-		}
-		return huddleStoreError("TouchHuddle", err)
-	}
-	// An ended huddle must stop accepting heartbeats, or a client that missed huddle_ended never leaves.
-	if h, err := hs.Get(rctx, huddleID); err != nil {
-		return huddleStoreError("TouchHuddle", err)
-	} else if h.EndAt != 0 {
-		return notParticipant
-	}
-	if err := hs.Touch(rctx, huddleID, userID, model.GetMillis()); err != nil {
+	if err := a.Srv().Store().Huddle().Touch(rctx, huddleID, userID, model.GetMillis()); err != nil {
 		return huddleStoreError("TouchHuddle", err)
 	}
 	return nil
@@ -535,7 +522,7 @@ func (a *App) RenegotiateHuddle(rctx request.CTX, userID, huddleID string, answe
 func (a *App) CloseHuddleTracks(rctx request.CTX, userID, huddleID string, req *model.HuddleCloseRequest) (*model.HuddleSDPResponse, *model.AppError) {
 	const where = "CloseHuddleTracks"
 	defer a.lockHuddleUser(userID)()
-	h, p, appErr := a.huddleParticipant(rctx, where, userID, huddleID)
+	_, p, appErr := a.huddleParticipant(rctx, where, userID, huddleID)
 	if appErr != nil {
 		return nil, appErr
 	}
@@ -548,17 +535,9 @@ func (a *App) CloseHuddleTracks(rctx request.CTX, userID, huddleID string, req *
 	if err != nil {
 		return nil, huddleSFUError(where, err)
 	}
-	closed := false
+	// 1단계에서 close는 구독 트랙 정리용이라 공개 상태를 바꾸지 않는다
 	for i := range res.Tracks {
 		res.Tracks[i].UserId = userID
-		closed = closed || res.Tracks[i].Error == ""
-	}
-	// shortcut: 1단계는 mic 하나라 mid→이름 매핑을 저장하지 않음, 트랙이 늘면 저장
-	if closed && p.Tracks[huddleMicTrack] == true {
-		p.Tracks[huddleMicTrack] = false
-		if appErr := a.saveHuddleParticipant(rctx, where, h, p); appErr != nil {
-			return nil, appErr
-		}
 	}
 	return res, nil
 }
