@@ -45,6 +45,7 @@ import * as Validator from 'common/Validator';
 import ViewManager from 'common/views/viewManager';
 import {boundsInfoPath} from 'main/constants';
 import {registerMainWindowE2EReadiness} from 'main/e2e/appReady';
+import {appDisplayName} from 'main/i18nManager';
 import performanceMonitor from 'main/performanceMonitor';
 import ThemeManager from 'main/themeManager';
 import {isInsideRectangle, isKDE} from 'main/utils';
@@ -83,7 +84,7 @@ export class MainWindow extends EventEmitter {
         this.savedWindowState = this.getSavedWindowState();
 
         const windowOptions: BrowserWindowConstructorOptions = Object.assign({}, this.savedWindowState, {
-            title: app.name,
+            title: appDisplayName(),
             fullscreen: this.shouldStartFullScreen(),
         });
         log.debug('main window options', {windowOptions});

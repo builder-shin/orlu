@@ -73,7 +73,7 @@ export default function AboutBuildModalCloud(props: Props) {
                 >
                     <FormattedMessage
                         id='about.title'
-                        values={{appTitle: config.SiteName || 'orlu'}}
+                        values={{appTitle: config.SiteName || '오를루'}}
                         defaultMessage='About {appTitle}'
                     />
                 </Modal.Title>
@@ -85,7 +85,7 @@ export default function AboutBuildModalCloud(props: Props) {
                     </div>
                     <div>
                         <h3 className='about-modal__title'>
-                            <strong>{'orlu'} {title}</strong>
+                            <strong>{'오를루'} {title}</strong>
                         </h3>
                         <p className='subtitle'>{subTitle}</p>
                         <div className='description'>

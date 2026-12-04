@@ -51,6 +51,7 @@ jest.mock('common/constants', () => ({
 }));
 
 jest.mock('main/i18nManager', () => ({
+    appDisplayName: jest.fn(() => 'orlu'),
     localizeMessage: jest.fn((id, defaultMessage) => defaultMessage),
 }));
 

@@ -35,7 +35,7 @@ const PasswordResetForm = ({location, siteName, actions}: Props) => {
                 id: 'password_form.pageTitle',
                 defaultMessage: 'Password Reset | {siteName}',
             },
-            {siteName: siteName || 'orlu'},
+            {siteName: siteName || '오를루'},
         );
     }, [intl, siteName]);
 

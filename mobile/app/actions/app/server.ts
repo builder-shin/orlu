@@ -3,6 +3,7 @@
 
 import {doPing} from '@actions/remote/general';
 import {fetchConfigAndLicense, type ConfigAndLicenseRequest} from '@actions/remote/systems';
+import LocalConfig from '@assets/config.json';
 import DatabaseManager from '@database/manager';
 import {getPreauthSecret} from '@init/credentials';
 import SecurityManager from '@managers/security_manager';
@@ -12,7 +13,18 @@ import {logError} from '@utils/log';
 import {canReceiveNotifications} from '@utils/push_proxy';
 import {alertServerAlreadyConnected, alertServerError} from '@utils/server';
 
+import type ServersModel from '@typings/database/models/app/servers';
 import type {IntlShape} from 'react-intl';
+
+// 앱 이름을 오를루로 바꾸기 전의 기본 서버 이름
+const LEGACY_DEFAULT_SERVER_NAME = 'orlu';
+
+// 예전 기본 이름으로 저장된 서버를 새 기본 이름으로 바꿔 "orlu 정보" 같은 표시를 없앤다
+export async function renameLegacyDefaultServers(servers: ServersModel[]) {
+    await Promise.all(servers.
+        filter((server) => server.displayName === LEGACY_DEFAULT_SERVER_NAME).
+        map((server) => DatabaseManager.updateServerDisplayName(server.url, LocalConfig.DefaultServerName)));
+}
 
 export async function switchToServer(serverUrl: string, callback?: () => void) {
     const server = await getServer(serverUrl);

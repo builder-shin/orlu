@@ -16,7 +16,7 @@ import {Logger} from 'common/log';
 import {OrluServer} from 'common/servers/OrluServer';
 import ServerManager from 'common/servers/serverManager';
 import {isValidURI, parseURL} from 'common/utils/url';
-import {localizeMessage} from 'main/i18nManager';
+import {appDisplayName, localizeMessage} from 'main/i18nManager';
 import {ServerInfo} from 'main/server/serverInfo';
 
 import type {RemoteInfo} from 'types/server';
@@ -235,7 +235,7 @@ export async function clearAllData() {
     }
 
     const response = await MessageModal.showMessageModal({
-        title: app.name,
+        title: appDisplayName(),
         type: 'warning',
         buttons: [
             localizeMessage('main.app.utils.clearAllData.confirm', 'Clear All Data'),

@@ -1,0 +1,3 @@
+/* 한국어 macOS의 Finder·Dock·메뉴 막대에 보이는 앱 이름. 번들(orlu.app)과 데이터 경로는 그대로 둔다 */
+CFBundleDisplayName = "오를루";
+CFBundleName = "오를루";

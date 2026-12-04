@@ -27,6 +27,7 @@ jest.mock('electron', () => ({
 }));
 
 jest.mock('main/i18nManager', () => ({
+    appDisplayName: () => 'AppName',
     localizeMessage: jest.fn(),
 }));
 

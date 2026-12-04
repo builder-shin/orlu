@@ -39,6 +39,10 @@ jest.mock('main/app/utils', () => ({
 jest.mock('main/app/intercom', () => ({
     handleMainWindowIsShown: jest.fn(),
 }));
+jest.mock('main/i18nManager', () => ({
+    appDisplayName: jest.fn(() => 'orlu'),
+    localizeMessage: jest.fn((key, defaultMessage) => defaultMessage),
+}));
 jest.mock('main/AutoLauncher', () => ({
     enable: jest.fn(),
     disable: jest.fn(),

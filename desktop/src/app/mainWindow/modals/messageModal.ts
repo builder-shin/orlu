@@ -9,7 +9,7 @@ import ModalManager from 'app/mainWindow/modals/modalManager';
 import {MAIN_WINDOW_MINIMIZE_TO_TRAY, MAIN_WINDOW_CLOSE_CONFIRM} from 'common/communication';
 import Config from 'common/config';
 import {ModalConstants} from 'common/constants';
-import {localizeMessage} from 'main/i18nManager';
+import {appDisplayName, localizeMessage} from 'main/i18nManager';
 import {getLocalPreload} from 'main/utils';
 
 import type {MessageModalInfo, MessageModalOpts, MessageModalResult} from 'types/modals';
@@ -51,7 +51,7 @@ export class MessageModal {
     private handleMinimizeToTray = () => {
         this.showMessageModal({
             title: localizeMessage('main.windows.mainWindow.minimizeToTray.dialog.title', 'Minimize to Tray'),
-            message: localizeMessage('main.windows.mainWindow.minimizeToTray.dialog.message', '{appName} will continue to run in the system tray. This can be disabled in Settings.', {appName: app.name}),
+            message: localizeMessage('main.windows.mainWindow.minimizeToTray.dialog.message', '{appName} will continue to run in the system tray. This can be disabled in Settings.', {appName: appDisplayName()}),
             type: 'info',
             checkboxChecked: true,
             checkboxLabel: localizeMessage('main.windows.mainWindow.minimizeToTray.dialog.checkboxLabel', 'Don\'t show again'),
@@ -75,7 +75,7 @@ export class MessageModal {
         this.showMessageModal({
             title: localizeMessage('main.windows.mainWindow.closeApp.dialog.title', 'Close Application'),
             message: localizeMessage('main.windows.mainWindow.closeApp.dialog.message', 'Are you sure you want to quit?'),
-            detail: localizeMessage('main.windows.mainWindow.closeApp.dialog.detail', 'You will no longer receive notifications for messages. If you want to leave {appName} running in the system tray, you can enable this in Settings.', {appName: app.name}),
+            detail: localizeMessage('main.windows.mainWindow.closeApp.dialog.detail', 'You will no longer receive notifications for messages. If you want to leave {appName} running in the system tray, you can enable this in Settings.', {appName: appDisplayName()}),
             type: 'question',
             buttons: [
                 localizeMessage('label.yes', 'Yes'),

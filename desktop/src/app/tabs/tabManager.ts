@@ -1,7 +1,7 @@
 // Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {type IpcMainEvent, app, BrowserWindow, ipcMain} from 'electron';
+import {type IpcMainEvent, BrowserWindow, ipcMain} from 'electron';
 import EventEmitter from 'events';
 
 import MainWindow from 'app/mainWindow/mainWindow';
@@ -45,6 +45,7 @@ import ServerManager from 'common/servers/serverManager';
 import type {OrluView} from 'common/views/OrluView';
 import {ViewType} from 'common/views/OrluView';
 import ViewManager from 'common/views/viewManager';
+import {appDisplayName} from 'main/i18nManager';
 import {getAdjustedWindowBoundaries, getWindowBoundaries} from 'main/utils';
 
 import type {UniqueView} from 'types/config';
@@ -536,7 +537,7 @@ export class TabManager extends EventEmitter {
         if (!server) {
             return;
         }
-        const title = `${ViewManager.getViewTitle(currentActiveTab.id)}${server.isLoggedIn ? ` - ${server.name}` : ''} - ${app.name}`;
+        const title = `${ViewManager.getViewTitle(currentActiveTab.id)}${server.isLoggedIn ? ` - ${server.name}` : ''} - ${appDisplayName()}`;
         MainWindow.get()?.setTitle(title);
     };
 }

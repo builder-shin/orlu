@@ -2,7 +2,7 @@
     "AuthUrlScheme": "orluauth://",
     "AuthUrlSchemeDev": "orluauthbeta://",
     "DefaultServerUrl": "https://orlu.beginbuddy.com",
-    "DefaultServerName": "orlu",
+    "DefaultServerName": "오를루",
     "TestServerUrl": "http://localhost:8065",
     "AutoSelectServerUrl": true,
     "LockServerUrl": true,

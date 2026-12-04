@@ -10,7 +10,7 @@ import AppState from 'common/appState';
 import {UPDATE_APPSTATE_TOTALS} from 'common/communication';
 import Config from 'common/config';
 import {Logger} from 'common/log';
-import {localizeMessage} from 'main/i18nManager';
+import {appDisplayName, localizeMessage} from 'main/i18nManager';
 
 const assetsDir = path.resolve(app.getAppPath(), 'assets');
 const log = new Logger('Tray');
@@ -23,7 +23,7 @@ export class TrayIcon {
 
     constructor() {
         this.status = 'normal';
-        this.message = app.name;
+        this.message = appDisplayName();
         this.images = {};
 
         AppState.on(UPDATE_APPSTATE_TOTALS, this.onAppStateUpdate);
@@ -39,7 +39,7 @@ export class TrayIcon {
             });
         }
 
-        this.tray.setToolTip(app.name);
+        this.tray.setToolTip(appDisplayName());
         this.tray.on('click', this.onClick);
         this.tray.on('right-click', () => this.tray?.popUpContextMenu());
         this.tray.on('balloon-click', this.onClick);
@@ -162,7 +162,7 @@ export class TrayIcon {
         } else if (anyExpired) {
             this.update('mention', localizeMessage('main.tray.tray.expired', 'Session Expired: Please sign in to continue receiving notifications.'));
         } else {
-            this.update('normal', app.name);
+            this.update('normal', appDisplayName());
         }
     };
 }

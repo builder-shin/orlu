@@ -94,6 +94,7 @@ jest.mock('../../main/utils', () => ({
 }));
 
 jest.mock('../../main/i18nManager', () => ({
+    appDisplayName: () => 'Test App',
     localizeMessage: jest.fn(),
 }));
 

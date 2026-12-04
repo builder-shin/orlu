@@ -2,7 +2,7 @@
 // See LICENSE.txt for license information.
 
 import type {MenuItemConstructorOptions, BaseWindow, MenuItem} from 'electron';
-import {app, BrowserWindow} from 'electron';
+import {BrowserWindow} from 'electron';
 
 import MainWindow from 'app/mainWindow/mainWindow';
 import ServerHub from 'app/serverHub';
@@ -13,10 +13,10 @@ import ServerManager from 'common/servers/serverManager';
 import {ViewType} from 'common/views/OrluView';
 import ViewManager from 'common/views/viewManager';
 import {handleShowSettingsModal} from 'main/app/intercom';
-import {localizeMessage} from 'main/i18nManager';
+import {appDisplayName, localizeMessage} from 'main/i18nManager';
 
 export function createAppMenu(): MenuItemConstructorOptions {
-    const appName = app.name;
+    const appName = appDisplayName();
     return {
         id: 'app',
         label: '&' + appName,

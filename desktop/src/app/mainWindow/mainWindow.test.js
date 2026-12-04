@@ -66,6 +66,7 @@ jest.mock('main/utils', () => ({
 }));
 
 jest.mock('main/i18nManager', () => ({
+    appDisplayName: jest.fn(() => 'orlu'),
     localizeMessage: jest.fn(),
 }));
 jest.mock('main/performanceMonitor', () => ({

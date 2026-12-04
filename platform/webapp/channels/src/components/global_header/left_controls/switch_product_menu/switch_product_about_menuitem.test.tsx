@@ -14,9 +14,9 @@ describe('ProductSwitcherAboutMenuItem', () => {
         expect(screen.getByText('About Contoso Chat')).toBeInTheDocument();
     });
 
-    test('should fall back to orlu when no site name is configured', () => {
+    test('should fall back to 오를루 when no site name is configured', () => {
         renderWithContext(<ProductSwitcherAboutMenuItem/>);
 
-        expect(screen.getByText('About orlu')).toBeInTheDocument();
+        expect(screen.getByText('About 오를루')).toBeInTheDocument();
     });
 });

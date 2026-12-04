@@ -76,6 +76,7 @@ jest.mock('main/notifications', () => ({
 }));
 
 jest.mock('main/i18nManager', () => ({
+    appDisplayName: jest.fn(() => 'orlu'),
     localizeMessage: jest.fn((key: string, defaultValue: string) => defaultValue),
 }));
 

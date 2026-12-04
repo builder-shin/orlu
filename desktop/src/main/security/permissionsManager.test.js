@@ -60,6 +60,7 @@ jest.mock('common/config/migrationPreferences', () => ({
 }));
 
 jest.mock('main/i18nManager', () => ({
+    appDisplayName: () => 'Orlu',
     localizeMessage: jest.fn(),
 }));
 jest.mock('common/views/viewManager', () => ({

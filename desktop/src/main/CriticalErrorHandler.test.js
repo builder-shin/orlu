@@ -38,6 +38,7 @@ jest.mock('child_process', () => ({
 }));
 
 jest.mock('main/i18nManager', () => ({
+    appDisplayName: jest.fn(() => 'orlu'),
     localizeMessage: jest.fn(),
 }));
 

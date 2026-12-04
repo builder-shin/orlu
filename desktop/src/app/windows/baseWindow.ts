@@ -17,7 +17,7 @@ import {
 import Config from 'common/config';
 import {Logger} from 'common/log';
 import {DEFAULT_WINDOW_HEIGHT, DEFAULT_WINDOW_WIDTH, MINIMUM_WINDOW_HEIGHT, MINIMUM_WINDOW_WIDTH, SECOND, TAB_BAR_HEIGHT} from 'common/utils/constants';
-import {localizeMessage} from 'main/i18nManager';
+import {appDisplayName, localizeMessage} from 'main/i18nManager';
 
 import ContextMenu from '../../main/contextMenu';
 import {getLocalPreload} from '../../main/utils';
@@ -205,7 +205,7 @@ export default class BaseWindow {
         }
         dialog.showMessageBox(this.win, {
             type: 'warning',
-            title: app.name,
+            title: appDisplayName(),
             message: localizeMessage('main.CriticalErrorHandler.unresponsive.dialog.message', 'The window is no longer responsive.\nDo you wait until the window becomes responsive again?'),
             buttons: [
                 localizeMessage('label.no', 'No'),

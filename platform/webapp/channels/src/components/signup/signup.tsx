@@ -342,7 +342,7 @@ const Signup = ({onCustomizeHeader}: SignupProps) => {
                 id: 'signup.title',
                 defaultMessage: 'Create Account | {siteName}',
             },
-            {siteName: SiteName || 'orlu'},
+            {siteName: SiteName || '오를루'},
         );
     }, [formatMessage, SiteName]);
 

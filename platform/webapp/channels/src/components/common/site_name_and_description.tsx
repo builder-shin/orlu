@@ -8,7 +8,7 @@ type Props = {
     customDescriptionText?: string;
     siteName: string | undefined;
 };
-const SiteNameAndDescription = ({customDescriptionText, siteName = 'orlu'}: Props) => {
+const SiteNameAndDescription = ({customDescriptionText, siteName = '오를루'}: Props) => {
     const description = customDescriptionText || (
         <FormattedMessage
             id='web.root.signup_info'

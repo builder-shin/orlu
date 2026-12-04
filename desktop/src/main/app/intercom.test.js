@@ -33,6 +33,10 @@ jest.mock('app/serverHub', () => ({}));
 jest.mock('common/config', () => ({
     setServers: jest.fn(),
 }));
+jest.mock('main/i18nManager', () => ({
+    appDisplayName: jest.fn(() => 'orlu'),
+    localizeMessage: jest.fn((key, defaultMessage) => defaultMessage),
+}));
 jest.mock('main/notifications', () => ({}));
 jest.mock('common/servers/serverManager', () => ({
     setViewIsOpen: jest.fn(),

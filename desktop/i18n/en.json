@@ -34,6 +34,7 @@
   "main.app.app.handleAppCertificateError.certNotTrusted.dialog.message": "Certificate from \"{issuerName}\" is not trusted.",
   "main.app.app.handleAppCertificateError.certNotTrusted.dialog.title": "Certificate Not Trusted",
   "main.app.app.handleAppCertificateError.dialog.extraDetail": "Certificate is different from previous one.\n\n",
+  "main.app.displayName": "orlu",
   "main.app.initialize.downloadBox.allFiles": "All files",
   "main.app.utils.clearAllData.cancel": "Cancel",
   "main.app.utils.clearAllData.confirm": "Clear All Data",

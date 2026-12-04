@@ -1,7 +1,7 @@
 // Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {ipcMain} from 'electron';
+import {app, ipcMain} from 'electron';
 
 import {GET_AVAILABLE_LANGUAGES, GET_LANGUAGE_INFORMATION} from 'common/communication';
 import {Logger} from 'common/log';
@@ -15,6 +15,11 @@ export function localizeMessage(s: string, defaultString = '', values: any = {})
         str = str.replace(new RegExp(`{${key}}`, 'g'), values[key]);
     }
     return str;
+}
+
+// 화면에 보이는 앱 이름. app.name은 데이터 경로·자동 시작 항목 이름이라 바꾸지 않고, 보이는 이름만 번역한다
+export function appDisplayName() {
+    return localizeMessage('main.app.displayName', app.name);
 }
 
 const log = new Logger('i18nManager');
