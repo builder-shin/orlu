@@ -3,6 +3,8 @@
 
 import React from 'react';
 
+import logoMark from 'assets/logo_mark.png';
+
 /**
  * A function component for inlining SVG code for animation logo loader
  */
@@ -112,18 +114,14 @@ function LoadingAnimation() {
                     className='LoadingAnimation__compass-base-container'
                     mask='url(#LoadingAnimation__base-wipe-mask)'
                 >
-                    {/* orlu: 업스트림 나침반 로고 대신 orlu 워드마크를 보여 준다 */}
-                    <text
-                        x='52'
-                        y='52'
-                        textAnchor='middle'
-                        dominantBaseline='central'
-                        fontSize='34'
-                        fontWeight='700'
-                        fill='currentColor'
-                    >
-                        {'orlu'}
-                    </text>
+                    {/* 업스트림 나침반 로고 대신 오를루 로고를 보여 준다 */}
+                    <image
+                        href={logoMark}
+                        x='32'
+                        y='32'
+                        width='40'
+                        height='40'
+                    />
                 </g>
             </g>
         </svg>
