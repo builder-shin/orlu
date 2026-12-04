@@ -3,19 +3,24 @@
 
 import React from 'react';
 
-import CompassIcon from '@components/compass_icon';
+import ExpoImage from '@components/expo_image';
 import {View as ViewConstants} from '@constants';
 
-type Props = {
-    theme: Theme;
-}
+const logo = require('@assets/images/icon.png');
 
-const SystemAvatar = ({theme}: Props) => {
+const style = {
+    width: ViewConstants.PROFILE_PICTURE_SIZE,
+    height: ViewConstants.PROFILE_PICTURE_SIZE,
+    borderRadius: ViewConstants.PROFILE_PICTURE_SIZE / 2,
+};
+
+const SystemAvatar = () => {
     return (
-        <CompassIcon
-            name='mattermost'
-            color={theme.centerChannelColor}
-            size={ViewConstants.PROFILE_PICTURE_SIZE}
+        <ExpoImage
+            cachePolicy='memory'
+            source={logo}
+            style={style}
+            testID='system_avatar'
         />
     );
 };

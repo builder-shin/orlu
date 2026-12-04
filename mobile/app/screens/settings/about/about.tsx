@@ -10,7 +10,7 @@ import {Text, View} from 'react-native';
 import {getLicenseLoadMetric} from '@actions/remote/license';
 import Config from '@assets/config.json';
 import Button from '@components/button';
-import CompassIcon from '@components/compass_icon';
+import ExpoImage from '@components/expo_image';
 import FormattedText from '@components/formatted_text';
 import SettingContainer from '@components/settings/container';
 import {Screens} from '@constants';
@@ -35,11 +35,18 @@ const ORLU_BUNDLE_IDS = ['com.orlu.rnbeta'];
 
 const TABLET_EXTRA_PADDING = 20;
 
+const logo = require('@assets/images/logo.png');
+
 const getStyleSheet = makeStyleSheetFromTheme((theme) => {
     return {
         logoContainer: {
             alignItems: 'center',
             marginTop: 20,
+        },
+        logo: {
+            width: 80,
+            height: 80,
+            borderRadius: 18,
         },
 
         // Extra inset on tablet around all About content (with SettingContainer's 20 → 40 horizontal total)
@@ -203,10 +210,10 @@ const About = ({config, license}: AboutProps) => {
         <SettingContainer testID='about'>
             <View style={isTablet ? styles.tabletContentWrapper : undefined}>
                 <View style={styles.logoContainer}>
-                    <CompassIcon
-                        color={theme.centerChannelColor}
-                        name='mattermost'
-                        size={80}
+                    <ExpoImage
+                        cachePolicy='memory'
+                        source={logo}
+                        style={styles.logo}
                         testID='about.logo'
                     />
                     <Title
