@@ -345,9 +345,10 @@ func (a *App) sweepHuddles(rctx request.CTX, now int64) {
 	}
 }
 
+// runHuddleSweeper must run synchronously during startup; Shutdown cancels the stored task.
 func runHuddleSweeper(s *Server) {
 	a := New(ServerConnector(s.Channels()))
-	model.CreateRecurringTask("Huddle Sweeper", func() {
+	s.huddleSweeperTask = model.CreateRecurringTask("Huddle Sweeper", func() {
 		a.sweepHuddles(request.EmptyContext(s.Log()), model.GetMillis())
 	}, huddleSweepInterval)
 }
