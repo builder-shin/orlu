@@ -3,6 +3,8 @@
 
 import React from 'react';
 
+import logoMark from 'assets/logo_mark.png';
+
 type Props = {
     width?: number;
     height?: number;
@@ -19,17 +21,22 @@ export default ({
         fill='none'
         xmlns='http://www.w3.org/2000/svg'
         role='img'
-        aria-label='orlu'
+        aria-label='오를루'
     >
+        <image
+            href={logoMark}
+            width='28'
+            height='28'
+        />
         <text
-            x='0'
+            x='36'
             y='23'
             fill='var(--center-channel-color)'
             fontFamily='inherit'
             fontSize='28'
             fontWeight='700'
         >
-            {'orlu'}
+            {'오를루'}
         </text>
     </svg>
 );

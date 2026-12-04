@@ -4,6 +4,8 @@
 import React from 'react';
 import styled from 'styled-components';
 
+import logoMark from 'images/logo_mark.png';
+
 type Props = {
     width?: number;
     height?: number;
@@ -25,8 +27,13 @@ export default (props: Props) => (
         fill='none'
         xmlns='http://www.w3.org/2000/svg'
     >
+        <image
+            href={logoMark}
+            width='30'
+            height='30'
+        />
         <text
-            x='0'
+            x='38'
             y='24'
             fill='#1E325C'
             fontFamily='Metropolis, sans-serif'
