@@ -10,11 +10,25 @@ import {Logger} from 'common/log';
 
 const log = new Logger('AutoLauncher');
 
+type Launcher = Pick<AutoLaunch, 'isEnabled' | 'enable' | 'disable'>;
+
+// 맥에서 auto-launch는 AppleScript로 로그인 항목을 건드려 System Events 제어 권한을 묻는다. Electron API는 묻지 않는다
+const macLoginItem: Launcher = {
+    isEnabled: async () => {
+        const {openAtLogin, status} = app.getLoginItemSettings();
+
+        // requires-approval은 사용자가 시스템 설정에서 끈 상태다. 켜진 것으로 보고 다시 등록하지 않는다
+        return openAtLogin || status === 'requires-approval';
+    },
+    enable: async () => app.setLoginItemSettings({openAtLogin: true}),
+    disable: async () => app.setLoginItemSettings({openAtLogin: false}),
+};
+
 export class AutoLauncher {
-    appLauncher: AutoLaunch;
+    appLauncher: Launcher;
 
     constructor() {
-        this.appLauncher = new AutoLaunch({
+        this.appLauncher = process.platform === 'darwin' ? macLoginItem : new AutoLaunch({
             name: app.name,
             isHidden: true,
         });

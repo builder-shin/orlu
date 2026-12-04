@@ -81,7 +81,8 @@ export function handleConfigUpdate(newConfig: CombinedConfig) {
         }
     }
 
-    if (process.platform === 'win32' || process.platform === 'linux') {
+    // Store(MSIX) 앱의 Run 레지스트리 쓰기는 앱 전용 가상 레지스트리로 가서 효과가 없다. 매니페스트의 시작 작업이 대신한다
+    if (!process.windowsStore) {
         const autoStartTask = newConfig.autostart ? AutoLauncher.enable() : AutoLauncher.disable();
         autoStartTask.then(() => {
             log.info('config.autostart has been configured:', {autostart: newConfig.autostart});

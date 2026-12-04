@@ -242,6 +242,9 @@ const config = {
         backgroundColor: '#FFFFFF',
         languages: ['ko-KR', 'en-US'],
         artifactName: '${name}-${version}-store-${arch}.${ext}',
+
+        // MSIX 앱은 Run 레지스트리로 자동 시작할 수 없어 windows.startupTask로 등록한다. 켜고 끄기는 Windows 설정 > 앱 > 시작 프로그램에서 한다
+        addAutoLaunchExtension: true,
     },
     nsis: {
         oneClick: true,
