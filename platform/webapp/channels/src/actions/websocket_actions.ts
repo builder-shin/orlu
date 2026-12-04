@@ -148,6 +148,7 @@ import {
 } from 'actions/cloud';
 import {loadCustomEmojisIfNeeded} from 'actions/emoji_actions';
 import {redirectUserToDefaultTeam} from 'actions/global_actions';
+import {fetchMyHuddles, receivedHuddleStarted, receivedHuddleEnded, receivedHuddleParticipant, removedHuddleParticipant} from 'actions/huddles';
 import {sendDesktopNotification} from 'actions/notification_actions';
 import {handleNewPost} from 'actions/post_actions';
 import * as StatusActions from 'actions/status_actions';
@@ -159,6 +160,7 @@ import {openModal, closeModal} from 'actions/views/modals';
 import {closeRightHandSide} from 'actions/views/rhs';
 import {resetWsErrorCount} from 'actions/views/system';
 import {updateThreadLastOpened} from 'actions/views/threads';
+import {isHuddlesEnabled} from 'selectors/huddles';
 import {getCurrentLocale} from 'selectors/i18n';
 import {getSelectedChannelId} from 'selectors/rhs';
 import {isThreadOpen, isThreadManuallyUnread} from 'selectors/views/threads';
@@ -278,6 +280,9 @@ export function reconnect() {
 
     const state = getState();
     dispatch(refreshUserBlocks());
+    if (isHuddlesEnabled(state)) {
+        dispatch(fetchMyHuddles());
+    }
     const currentTeamId = getCurrentTeamId(state);
     if (currentTeamId) {
         const currentUserId = getCurrentUserId(state);
@@ -696,6 +701,19 @@ export function handleEvent(msg: WebSocketMessage) {
         break;
     case WebSocketEvents.DraftDeleted:
         dispatch(handleDeleteDraftEvent(msg));
+        break;
+    case WebSocketEvents.HuddleStarted:
+        dispatch(receivedHuddleStarted(JSON.parse(msg.data.huddle)));
+        break;
+    case WebSocketEvents.HuddleEnded:
+        dispatch(receivedHuddleEnded(msg.data.huddle_id, msg.data.channel_id));
+        break;
+    case WebSocketEvents.HuddleParticipantJoined:
+    case WebSocketEvents.HuddleParticipantUpdated:
+        dispatch(receivedHuddleParticipant(JSON.parse(msg.data.participant), msg.data.channel_id));
+        break;
+    case WebSocketEvents.HuddleParticipantLeft:
+        dispatch(removedHuddleParticipant(msg.data.huddle_id, msg.data.user_id));
         break;
     case WebSocketEvents.ScheduledPostCreated:
         dispatch(handleCreateScheduledPostEvent(msg));

@@ -11,6 +11,7 @@ import channelSelectorModal from './channel_selector_modal';
 import channelSidebar from './channel_sidebar';
 import drafts from './drafts';
 import emoji from './emoji';
+import huddles from './huddles';
 import i18n from './i18n';
 import lhs from './lhs';
 import modals from './modals';
@@ -35,6 +36,7 @@ export default combineReducers({
     posts,
     modals,
     emoji,
+    huddles,
     i18n,
     lhs,
     search,

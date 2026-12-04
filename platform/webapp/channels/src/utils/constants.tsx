@@ -191,6 +191,12 @@ export const TrialPeriodDays = {
 };
 
 export const ActionTypes = keyMirror({
+    HUDDLE_STARTED: null,
+    HUDDLE_ENDED: null,
+    HUDDLE_PARTICIPANT_RECEIVED: null,
+    HUDDLE_PARTICIPANT_REMOVED: null,
+    HUDDLES_FETCHED: null,
+    SET_MY_HUDDLE: null,
     RECEIVED_FOCUSED_POST: null,
     SELECT_POST: null,
     HIGHLIGHT_REPLY: null,

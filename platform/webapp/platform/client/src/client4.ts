@@ -88,6 +88,7 @@ import type {
     GroupMember,
 } from '@orlu/types/groups';
 import type {HealthFindingFilter, HealthFindingList} from '@orlu/types/health';
+import type {HuddleCloseRequest, HuddleJoinResponse, HuddlePublishRequest, HuddleSDPResponse, HuddleSubscribeRequest, HuddleWithParticipants, SessionDescription} from '@orlu/types/huddles';
 import type {PostActionResponse} from '@orlu/types/integration_actions';
 import type {
     Command,
@@ -2966,6 +2967,47 @@ export default class Client4 {
             {method: 'delete'},
         );
     };
+
+    // Huddle routes
+    joinHuddle = (channelId: string) => {
+        return this.doFetch<HuddleJoinResponse>(`${this.getChannelRoute(channelId)}/huddle/join`, {method: 'post'});
+    };
+
+    getMyHuddles = () => {
+        return this.doFetch<HuddleWithParticipants[]>(`${this.getUserRoute('me')}/huddles`, {method: 'get'});
+    };
+
+    publishHuddleTracks = (huddleId: string, body: HuddlePublishRequest) => {
+        return this.doFetch<HuddleSDPResponse>(`${this.huddleRoute(huddleId)}/publish`, {method: 'post', body: JSON.stringify(body)});
+    };
+
+    subscribeHuddleTracks = (huddleId: string, body: HuddleSubscribeRequest) => {
+        return this.doFetch<HuddleSDPResponse>(`${this.huddleRoute(huddleId)}/subscribe`, {method: 'post', body: JSON.stringify(body)});
+    };
+
+    renegotiateHuddle = (huddleId: string, sessionDescription: SessionDescription) => {
+        return this.doFetch<StatusOK>(`${this.huddleRoute(huddleId)}/renegotiate`, {method: 'put', body: JSON.stringify({session_description: sessionDescription})});
+    };
+
+    closeHuddleTracks = (huddleId: string, body: HuddleCloseRequest) => {
+        return this.doFetch<HuddleSDPResponse>(`${this.huddleRoute(huddleId)}/tracks/close`, {method: 'put', body: JSON.stringify(body)});
+    };
+
+    patchHuddleMe = (huddleId: string, patch: {muted: boolean}) => {
+        return this.doFetch<StatusOK>(`${this.huddleRoute(huddleId)}/me`, {method: 'put', body: JSON.stringify(patch)});
+    };
+
+    huddleHeartbeat = (huddleId: string) => {
+        return this.doFetch<StatusOK>(`${this.huddleRoute(huddleId)}/heartbeat`, {method: 'post'});
+    };
+
+    leaveHuddle = (huddleId: string) => {
+        return this.doFetch<StatusOK>(`${this.huddleRoute(huddleId)}/leave`, {method: 'post'});
+    };
+
+    private huddleRoute(huddleId: string) {
+        return `${this.getBaseRoute()}/huddles/${encodeURIComponent(huddleId)}`;
+    }
 
     // Basic safety routes
 
