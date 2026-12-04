@@ -21,6 +21,7 @@ import {
 } from 'common/communication';
 import Config from 'common/config';
 import buildConfig from 'common/config/buildConfig';
+import {ModalConstants} from 'common/constants';
 import {Logger} from 'common/log';
 import {clearUpdateQuarantine} from 'main/appTranslocation';
 import downloadsManager from 'main/downloadsManager';
@@ -32,6 +33,9 @@ const NEXT_NOTIFY = 86400000; // 24 hours
 const NEXT_CHECK = 21600000; // 6 hours
 
 const log = new Logger('UpdateNotifier');
+
+// 설정 창도 우선 모달이라, 결과 창도 우선으로 띄워야 설정 창 뒤에 숨지 않는다. 같은 결과는 여러 번 눌러도 한 번만 뜬다
+const checkResultModal = (result: string) => ({priority: true, key: `${ModalConstants.MESSAGE_MODAL}-updateCheck-${result}`});
 
 interface UpdateInfo {
     version: string;
@@ -132,7 +136,7 @@ export class UpdateNotifier {
             type: 'info',
             buttons: [localizeMessage('label.ok', 'OK')],
             detail: localizeMessage('main.autoUpdater.noUpdate.detail', 'You are using the latest version of the {appName} Desktop App (version {version}). You\'ll be notified when a new version is available to install.', {appName: appDisplayName(), version}),
-        });
+        }, checkResultModal('noUpdate'));
     };
 
     displayDownloading = (version: string): void => {
@@ -142,6 +146,25 @@ export class UpdateNotifier {
             type: 'info',
             buttons: [localizeMessage('label.ok', 'OK')],
             detail: localizeMessage('main.autoUpdater.downloading.detail', 'You\'ll be notified when it\'s ready to install.'),
+        }, checkResultModal('downloading'));
+    };
+
+    displayReadyToInstall = (): void => {
+        MessageModal.showMessageModal({
+            title: appDisplayName(),
+            message: localizeMessage('main.autoUpdater.update.dialog.message', 'A new version is ready to install'),
+            type: 'info',
+            buttons: [
+                localizeMessage('main.autoUpdater.update.dialog.button.restartAndUpdate', 'Restart and Update'),
+                localizeMessage('main.autoUpdater.update.dialog.button.remindMeLater', 'Remind Me Later'),
+            ],
+            defaultId: 0,
+            cancelId: 1,
+            detail: localizeMessage('main.autoUpdater.update.dialog.detail', 'Restart now to install the new version of the {appName} Desktop App.', {appName: appDisplayName()}),
+        }, checkResultModal('readyToInstall')).then(({response}) => {
+            if (response === 0) {
+                this.installUpdate();
+            }
         });
     };
 
@@ -152,7 +175,7 @@ export class UpdateNotifier {
             type: 'warning',
             buttons: [localizeMessage('label.ok', 'OK')],
             detail: localizeMessage('main.autoUpdater.checkFailed.detail', 'Check your network connection and try again.'),
-        });
+        }, checkResultModal('checkFailed'));
     };
 
     checkForUpdates = (manually: boolean): void => {
@@ -173,7 +196,9 @@ export class UpdateNotifier {
                 } else if (updateInfo) {
                     // 알림은 받기가 끝난 뒤 update-downloaded에서 띄운다
                     log.info('New version found, downloading', {version: updateInfo.version});
-                    if (manually && updateInfo.version !== this.downloadedVersion) {
+                    if (manually && updateInfo.version === this.downloadedVersion) {
+                        this.displayReadyToInstall();
+                    } else if (manually) {
                         this.displayDownloading(updateInfo.version);
                     }
                 } else {

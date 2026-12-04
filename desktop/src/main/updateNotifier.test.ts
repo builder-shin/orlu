@@ -324,7 +324,7 @@ describe('main/updateNotifier', () => {
             updateNotifier.checkForUpdates(true);
             await flushPromises();
 
-            expect(MessageModal.showMessageModal).toHaveBeenCalledWith(expect.objectContaining({message: 'Downloading version {version}'}));
+            expect(MessageModal.showMessageModal).toHaveBeenCalledWith(expect.objectContaining({message: 'Downloading version {version}'}), expect.objectContaining({priority: true}));
         });
 
         it('should not show the downloading dialog after an automatic check', async () => {
@@ -337,7 +337,21 @@ describe('main/updateNotifier', () => {
             expect(MessageModal.showMessageModal).not.toHaveBeenCalled();
         });
 
-        it('should not show the downloading dialog when that version is already downloaded', async () => {
+        it('should show the result of a manual check above the Settings window', async () => {
+            const updateNotifier = new UpdateNotifier();
+            jest.spyOn(updateNotifier, 'performUpdateCheck').mockResolvedValue(null);
+
+            updateNotifier.checkForUpdates(true);
+            await flushPromises();
+
+            expect(MessageModal.showMessageModal).toHaveBeenCalledWith(
+                expect.objectContaining({message: 'You\'re up to date'}),
+                expect.objectContaining({priority: true, key: expect.any(String)}),
+            );
+        });
+
+        it('should offer to restart when that version is already downloaded', async () => {
+            jest.mocked(MessageModal.showMessageModal).mockResolvedValue({response: 0, checkboxChecked: false});
             const updateNotifier = new UpdateNotifier();
             updaterHandler('update-downloaded')({version: '6.4.20'});
             jest.spyOn(updateNotifier, 'performUpdateCheck').mockResolvedValue({version: '6.4.20'});
@@ -345,7 +359,12 @@ describe('main/updateNotifier', () => {
             updateNotifier.checkForUpdates(true);
             await flushPromises();
 
-            expect(MessageModal.showMessageModal).not.toHaveBeenCalled();
+            expect(MessageModal.showMessageModal).toHaveBeenCalledTimes(1);
+            expect(MessageModal.showMessageModal).toHaveBeenCalledWith(
+                expect.objectContaining({message: 'A new version is ready to install'}),
+                expect.objectContaining({priority: true}),
+            );
+            expect(autoUpdater.quitAndInstall).toHaveBeenCalled();
         });
 
         it('should emit NO_UPDATE_AVAILABLE when no update is found', async () => {
@@ -368,7 +387,7 @@ describe('main/updateNotifier', () => {
             await flushPromises();
 
             expect(MessageModal.showMessageModal).toHaveBeenCalledTimes(1);
-            expect(MessageModal.showMessageModal).toHaveBeenCalledWith(expect.objectContaining({message: 'Couldn\'t check for updates'}));
+            expect(MessageModal.showMessageModal).toHaveBeenCalledWith(expect.objectContaining({message: 'Couldn\'t check for updates'}), expect.objectContaining({priority: true}));
             expect(ipcMain.emit).toHaveBeenCalledWith(NO_UPDATE_AVAILABLE);
         });
 
