@@ -1,5 +1,22 @@
 .UpdatesSetting__button {
     margin-top: 8px;
+
+    // 글자와 아이콘을 한 칸에 겹쳐 두어, 아이콘으로 바뀌어도 버튼 크기가 그대로다
+    display: inline-grid;
+    place-items: center;
+
+    > * {
+        grid-area: 1 / 1;
+    }
+
+    .LoadingSpinner .spinner {
+        margin-right: 0;
+    }
+}
+
+// 글자는 투명하게만 숨겨 화면 읽기 프로그램에는 버튼 이름이 남는다
+.UpdatesSetting__button--checking .UpdatesSetting__buttonText {
+    opacity: 0;
 }
 
 .UpdatesSetting__subLabel > span {
