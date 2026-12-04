@@ -51,6 +51,10 @@ const messages = defineMessages({
         defaultMessage: 'About {appTitle}',
         id: 'general_settings.about',
     },
+    app_update: {
+        defaultMessage: 'Check for updates',
+        id: 'general_settings.app_update',
+    },
     help: {
         defaultMessage: 'Help',
         id: 'general_settings.help',
@@ -112,6 +116,12 @@ export const SettingOptionConfig: Record<string, SettingConfigDetails> = {
         id: messages.about.id,
         icon: 'information-outline',
         testID: messages.about.id,
+    },
+    app_update: {
+        defaultMessage: messages.app_update.defaultMessage,
+        id: messages.app_update.id,
+        icon: 'update',
+        testID: messages.app_update.id,
     },
     help: {
         defaultMessage: messages.help.defaultMessage,

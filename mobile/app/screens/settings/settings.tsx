@@ -16,6 +16,7 @@ import {useUserBlocks} from '@hooks/user_blocks';
 import {usePreventDoubleTap} from '@hooks/utils';
 import {navigateBack, navigateToSettingsScreen} from '@screens/navigation';
 
+import AppUpdate from './app_update';
 import ReportProblem from './report_problem';
 
 type SettingsProps = {
@@ -107,7 +108,12 @@ const Settings = ({helpLink, showHelp, siteName}: SettingsProps) => {
                 optionName='about'
                 testID='settings.about.option'
             />
-            {Platform.OS === 'android' && <MenuDivider/>}
+            {Platform.OS === 'android' && (
+                <>
+                    <AppUpdate/>
+                    <MenuDivider/>
+                </>
+            )}
             {showHelp &&
                 <SettingItem
                     onPress={openHelp}
