@@ -25,7 +25,7 @@ Collects CPU and memory metrics across all processes and views, sending them to 
 
 ### Other singletons
 
-- **`AutoLauncher`** (`AutoLauncher.ts`): Auto-start on login via `auto-launch`.
+- **`AutoLauncher`** (`AutoLauncher.ts`): Auto-start on login via `auto-launch` (macOS: Electron login items; Microsoft Store builds: the `windows.startupTask` in the MSIX manifest instead).
 - **`ThemeManager`**: Syncs the Desktop App themes with the server and OS native theme.
 - **`I18nManager`**: Localization — loads language files from `i18n/`, provides `localizeMessage()`.
 - **`DeveloperMode`**: Enabled in dev mode, nightly builds, or via `ORLU_DESKTOP_DEVELOPER_MODE`. Changes core behaviour of the app for debugging purposes.

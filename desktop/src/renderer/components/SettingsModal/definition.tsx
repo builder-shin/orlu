@@ -49,7 +49,9 @@ const definition: (intl: IntlShape) => Promise<SettingsDefinition> = async (intl
                 {
                     id: 'autostart',
                     component: CheckSetting,
-                    condition: window.process.platform === 'win32' || window.process.platform === 'linux',
+
+                    // Store 앱의 자동 시작은 Windows 설정에서 켜고 끈다
+                    condition: !window.process.windowsStore,
                     props: {
                         label: (
                             <FormattedMessage

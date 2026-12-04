@@ -155,6 +155,19 @@ describe('main/app/config', () => {
             });
         });
 
+        it('should leave auto launch to the startup task in Microsoft Store builds', () => {
+            const originalPlatform = process.platform;
+            Object.defineProperty(process, 'platform', {value: 'win32'});
+            Object.defineProperty(process, 'windowsStore', {value: true, configurable: true});
+
+            handleConfigUpdate({autostart: true});
+            expect(AutoLauncher.enable).not.toHaveBeenCalled();
+            expect(AutoLauncher.disable).not.toHaveBeenCalled();
+
+            delete process.windowsStore;
+            Object.defineProperty(process, 'platform', {value: originalPlatform});
+        });
+
         it('should recheck servers after config update if registry data is pulled in', () => {
             const originalPlatform = process.platform;
             Object.defineProperty(process, 'platform', {
