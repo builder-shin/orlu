@@ -42,6 +42,7 @@ type RetryLayer struct {
 	FileInfoStore                   store.FileInfoStore
 	GroupStore                      store.GroupStore
 	HealthFindingStore              store.HealthFindingStore
+	HuddleStore                     store.HuddleStore
 	JobStore                        store.JobStore
 	LicenseStore                    store.LicenseStore
 	LinkMetadataStore               store.LinkMetadataStore
@@ -173,6 +174,10 @@ func (s *RetryLayer) Group() store.GroupStore {
 
 func (s *RetryLayer) HealthFinding() store.HealthFindingStore {
 	return s.HealthFindingStore
+}
+
+func (s *RetryLayer) Huddle() store.HuddleStore {
+	return s.HuddleStore
 }
 
 func (s *RetryLayer) Job() store.JobStore {
@@ -443,6 +448,11 @@ type RetryLayerGroupStore struct {
 
 type RetryLayerHealthFindingStore struct {
 	store.HealthFindingStore
+	Root *RetryLayer
+}
+
+type RetryLayerHuddleStore struct {
+	store.HuddleStore
 	Root *RetryLayer
 }
 
@@ -8877,6 +8887,321 @@ func (s *RetryLayerHealthFindingStore) Upsert(findings []*model.HealthFinding) e
 	tries := 0
 	for {
 		err := s.HealthFindingStore.Upsert(findings)
+		if err == nil {
+			return nil
+		}
+		if !isRepeatableError(err) {
+			return err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerHuddleStore) CountParticipants(rctx request.CTX, huddleID string) (int64, error) {
+
+	tries := 0
+	for {
+		result, err := s.HuddleStore.CountParticipants(rctx, huddleID)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerHuddleStore) End(rctx request.CTX, huddleID string, endAt int64) (bool, error) {
+
+	tries := 0
+	for {
+		result, err := s.HuddleStore.End(rctx, huddleID, endAt)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerHuddleStore) Get(rctx request.CTX, id string) (*model.Huddle, error) {
+
+	tries := 0
+	for {
+		result, err := s.HuddleStore.Get(rctx, id)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerHuddleStore) GetActiveForChannel(rctx request.CTX, channelID string) (*model.Huddle, error) {
+
+	tries := 0
+	for {
+		result, err := s.HuddleStore.GetActiveForChannel(rctx, channelID)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerHuddleStore) GetActiveForUserChannels(rctx request.CTX, userID string) ([]*model.HuddleWithParticipants, error) {
+
+	tries := 0
+	for {
+		result, err := s.HuddleStore.GetActiveForUserChannels(rctx, userID)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerHuddleStore) GetActiveParticipantForUser(rctx request.CTX, userID string) (*model.HuddleParticipant, error) {
+
+	tries := 0
+	for {
+		result, err := s.HuddleStore.GetActiveParticipantForUser(rctx, userID)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerHuddleStore) GetParticipant(rctx request.CTX, huddleID string, userID string) (*model.HuddleParticipant, error) {
+
+	tries := 0
+	for {
+		result, err := s.HuddleStore.GetParticipant(rctx, huddleID, userID)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerHuddleStore) GetParticipants(rctx request.CTX, huddleID string) ([]*model.HuddleParticipant, error) {
+
+	tries := 0
+	for {
+		result, err := s.HuddleStore.GetParticipants(rctx, huddleID)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerHuddleStore) GetStaleParticipants(rctx request.CTX, before int64, limit int) ([]*model.HuddleParticipant, error) {
+
+	tries := 0
+	for {
+		result, err := s.HuddleStore.GetStaleParticipants(rctx, before, limit)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerHuddleStore) Join(rctx request.CTX, p *model.HuddleParticipant) error {
+
+	tries := 0
+	for {
+		err := s.HuddleStore.Join(rctx, p)
+		if err == nil {
+			return nil
+		}
+		if !isRepeatableError(err) {
+			return err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerHuddleStore) Leave(rctx request.CTX, huddleID string, userID string, at int64) (bool, error) {
+
+	tries := 0
+	for {
+		result, err := s.HuddleStore.Leave(rctx, huddleID, userID, at)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerHuddleStore) SetPostId(rctx request.CTX, huddleID string, postID string) error {
+
+	tries := 0
+	for {
+		err := s.HuddleStore.SetPostId(rctx, huddleID, postID)
+		if err == nil {
+			return nil
+		}
+		if !isRepeatableError(err) {
+			return err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerHuddleStore) Start(rctx request.CTX, h *model.Huddle) (*model.Huddle, error) {
+
+	tries := 0
+	for {
+		result, err := s.HuddleStore.Start(rctx, h)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerHuddleStore) Touch(rctx request.CTX, huddleID string, userID string, at int64) error {
+
+	tries := 0
+	for {
+		err := s.HuddleStore.Touch(rctx, huddleID, userID, at)
+		if err == nil {
+			return nil
+		}
+		if !isRepeatableError(err) {
+			return err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerHuddleStore) UpdateParticipant(rctx request.CTX, p *model.HuddleParticipant) error {
+
+	tries := 0
+	for {
+		err := s.HuddleStore.UpdateParticipant(rctx, p)
 		if err == nil {
 			return nil
 		}
@@ -21526,6 +21851,7 @@ func New(childStore store.Store) *RetryLayer {
 	newStore.FileInfoStore = &RetryLayerFileInfoStore{FileInfoStore: childStore.FileInfo(), Root: &newStore}
 	newStore.GroupStore = &RetryLayerGroupStore{GroupStore: childStore.Group(), Root: &newStore}
 	newStore.HealthFindingStore = &RetryLayerHealthFindingStore{HealthFindingStore: childStore.HealthFinding(), Root: &newStore}
+	newStore.HuddleStore = &RetryLayerHuddleStore{HuddleStore: childStore.Huddle(), Root: &newStore}
 	newStore.JobStore = &RetryLayerJobStore{JobStore: childStore.Job(), Root: &newStore}
 	newStore.LicenseStore = &RetryLayerLicenseStore{LicenseStore: childStore.License(), Root: &newStore}
 	newStore.LinkMetadataStore = &RetryLayerLinkMetadataStore{LinkMetadataStore: childStore.LinkMetadata(), Root: &newStore}

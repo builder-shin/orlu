@@ -1,0 +1,2 @@
+DROP TABLE IF EXISTS HuddleParticipants;
+DROP TABLE IF EXISTS Huddles;

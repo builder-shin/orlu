@@ -724,6 +724,26 @@ func (_m *Store) HealthFinding() store.HealthFindingStore {
 	return r0
 }
 
+// Huddle provides a mock function with no fields
+func (_m *Store) Huddle() store.HuddleStore {
+	ret := _m.Called()
+
+	if len(ret) == 0 {
+		panic("no return value specified for Huddle")
+	}
+
+	var r0 store.HuddleStore
+	if rf, ok := ret.Get(0).(func() store.HuddleStore); ok {
+		r0 = rf()
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(store.HuddleStore)
+		}
+	}
+
+	return r0
+}
+
 // Job provides a mock function with no fields
 func (_m *Store) Job() store.JobStore {
 	ret := _m.Called()

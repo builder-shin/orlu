@@ -41,6 +41,7 @@ type TimerLayer struct {
 	FileInfoStore                   store.FileInfoStore
 	GroupStore                      store.GroupStore
 	HealthFindingStore              store.HealthFindingStore
+	HuddleStore                     store.HuddleStore
 	JobStore                        store.JobStore
 	LicenseStore                    store.LicenseStore
 	LinkMetadataStore               store.LinkMetadataStore
@@ -172,6 +173,10 @@ func (s *TimerLayer) Group() store.GroupStore {
 
 func (s *TimerLayer) HealthFinding() store.HealthFindingStore {
 	return s.HealthFindingStore
+}
+
+func (s *TimerLayer) Huddle() store.HuddleStore {
+	return s.HuddleStore
 }
 
 func (s *TimerLayer) Job() store.JobStore {
@@ -442,6 +447,11 @@ type TimerLayerGroupStore struct {
 
 type TimerLayerHealthFindingStore struct {
 	store.HealthFindingStore
+	Root *TimerLayer
+}
+
+type TimerLayerHuddleStore struct {
+	store.HuddleStore
 	Root *TimerLayer
 }
 
@@ -7187,6 +7197,246 @@ func (s *TimerLayerHealthFindingStore) Upsert(findings []*model.HealthFinding) e
 			success = "true"
 		}
 		s.Root.Metrics.ObserveStoreMethodDuration("HealthFindingStore.Upsert", success, elapsed)
+	}
+	return err
+}
+
+func (s *TimerLayerHuddleStore) CountParticipants(rctx request.CTX, huddleID string) (int64, error) {
+	start := time.Now()
+
+	result, err := s.HuddleStore.CountParticipants(rctx, huddleID)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("HuddleStore.CountParticipants", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerHuddleStore) End(rctx request.CTX, huddleID string, endAt int64) (bool, error) {
+	start := time.Now()
+
+	result, err := s.HuddleStore.End(rctx, huddleID, endAt)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("HuddleStore.End", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerHuddleStore) Get(rctx request.CTX, id string) (*model.Huddle, error) {
+	start := time.Now()
+
+	result, err := s.HuddleStore.Get(rctx, id)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("HuddleStore.Get", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerHuddleStore) GetActiveForChannel(rctx request.CTX, channelID string) (*model.Huddle, error) {
+	start := time.Now()
+
+	result, err := s.HuddleStore.GetActiveForChannel(rctx, channelID)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("HuddleStore.GetActiveForChannel", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerHuddleStore) GetActiveForUserChannels(rctx request.CTX, userID string) ([]*model.HuddleWithParticipants, error) {
+	start := time.Now()
+
+	result, err := s.HuddleStore.GetActiveForUserChannels(rctx, userID)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("HuddleStore.GetActiveForUserChannels", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerHuddleStore) GetActiveParticipantForUser(rctx request.CTX, userID string) (*model.HuddleParticipant, error) {
+	start := time.Now()
+
+	result, err := s.HuddleStore.GetActiveParticipantForUser(rctx, userID)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("HuddleStore.GetActiveParticipantForUser", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerHuddleStore) GetParticipant(rctx request.CTX, huddleID string, userID string) (*model.HuddleParticipant, error) {
+	start := time.Now()
+
+	result, err := s.HuddleStore.GetParticipant(rctx, huddleID, userID)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("HuddleStore.GetParticipant", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerHuddleStore) GetParticipants(rctx request.CTX, huddleID string) ([]*model.HuddleParticipant, error) {
+	start := time.Now()
+
+	result, err := s.HuddleStore.GetParticipants(rctx, huddleID)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("HuddleStore.GetParticipants", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerHuddleStore) GetStaleParticipants(rctx request.CTX, before int64, limit int) ([]*model.HuddleParticipant, error) {
+	start := time.Now()
+
+	result, err := s.HuddleStore.GetStaleParticipants(rctx, before, limit)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("HuddleStore.GetStaleParticipants", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerHuddleStore) Join(rctx request.CTX, p *model.HuddleParticipant) error {
+	start := time.Now()
+
+	err := s.HuddleStore.Join(rctx, p)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("HuddleStore.Join", success, elapsed)
+	}
+	return err
+}
+
+func (s *TimerLayerHuddleStore) Leave(rctx request.CTX, huddleID string, userID string, at int64) (bool, error) {
+	start := time.Now()
+
+	result, err := s.HuddleStore.Leave(rctx, huddleID, userID, at)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("HuddleStore.Leave", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerHuddleStore) SetPostId(rctx request.CTX, huddleID string, postID string) error {
+	start := time.Now()
+
+	err := s.HuddleStore.SetPostId(rctx, huddleID, postID)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("HuddleStore.SetPostId", success, elapsed)
+	}
+	return err
+}
+
+func (s *TimerLayerHuddleStore) Start(rctx request.CTX, h *model.Huddle) (*model.Huddle, error) {
+	start := time.Now()
+
+	result, err := s.HuddleStore.Start(rctx, h)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("HuddleStore.Start", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerHuddleStore) Touch(rctx request.CTX, huddleID string, userID string, at int64) error {
+	start := time.Now()
+
+	err := s.HuddleStore.Touch(rctx, huddleID, userID, at)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("HuddleStore.Touch", success, elapsed)
+	}
+	return err
+}
+
+func (s *TimerLayerHuddleStore) UpdateParticipant(rctx request.CTX, p *model.HuddleParticipant) error {
+	start := time.Now()
+
+	err := s.HuddleStore.UpdateParticipant(rctx, p)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("HuddleStore.UpdateParticipant", success, elapsed)
 	}
 	return err
 }
@@ -17046,6 +17296,7 @@ func New(childStore store.Store, metrics einterfaces.MetricsInterface) *TimerLay
 	newStore.FileInfoStore = &TimerLayerFileInfoStore{FileInfoStore: childStore.FileInfo(), Root: &newStore}
 	newStore.GroupStore = &TimerLayerGroupStore{GroupStore: childStore.Group(), Root: &newStore}
 	newStore.HealthFindingStore = &TimerLayerHealthFindingStore{HealthFindingStore: childStore.HealthFinding(), Root: &newStore}
+	newStore.HuddleStore = &TimerLayerHuddleStore{HuddleStore: childStore.Huddle(), Root: &newStore}
 	newStore.JobStore = &TimerLayerJobStore{JobStore: childStore.Job(), Root: &newStore}
 	newStore.LicenseStore = &TimerLayerLicenseStore{LicenseStore: childStore.License(), Root: &newStore}
 	newStore.LinkMetadataStore = &TimerLayerLinkMetadataStore{LinkMetadataStore: childStore.LinkMetadata(), Root: &newStore}

@@ -868,6 +868,7 @@ func (ss *SqlStore) Status() store.StatusStore {
 }
 
 func (ss *SqlStore) Safety() store.SafetyStore { return &SqlSafetyStore{SqlStore: ss} }
+func (ss *SqlStore) Huddle() store.HuddleStore { return &SqlHuddleStore{SqlStore: ss} }
 
 func (ss *SqlStore) AccountDeletion() store.AccountDeletionStore {
 	return &SqlAccountDeletionStore{SqlStore: ss}

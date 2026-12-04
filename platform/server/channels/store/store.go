@@ -46,6 +46,7 @@ type Store interface {
 	Emoji() EmojiStore
 	Status() StatusStore
 	Safety() SafetyStore
+	Huddle() HuddleStore
 	AccountDeletion() AccountDeletionStore
 	AccountFileWrite() AccountFileWriteStore
 	FileInfo() FileInfoStore
@@ -115,6 +116,24 @@ type ThreadMoveGuard interface {
 	Bind(rctx request.CTX) request.CTX
 	Check() error
 	Close()
+}
+
+type HuddleStore interface {
+	Start(rctx request.CTX, h *model.Huddle) (*model.Huddle, error)
+	Get(rctx request.CTX, id string) (*model.Huddle, error)
+	GetActiveForChannel(rctx request.CTX, channelID string) (*model.Huddle, error)
+	GetActiveForUserChannels(rctx request.CTX, userID string) ([]*model.HuddleWithParticipants, error)
+	SetPostId(rctx request.CTX, huddleID, postID string) error
+	End(rctx request.CTX, huddleID string, endAt int64) (bool, error)
+	Join(rctx request.CTX, p *model.HuddleParticipant) error
+	Leave(rctx request.CTX, huddleID, userID string, at int64) (bool, error)
+	GetParticipant(rctx request.CTX, huddleID, userID string) (*model.HuddleParticipant, error)
+	GetActiveParticipantForUser(rctx request.CTX, userID string) (*model.HuddleParticipant, error)
+	GetParticipants(rctx request.CTX, huddleID string) ([]*model.HuddleParticipant, error)
+	CountParticipants(rctx request.CTX, huddleID string) (int64, error)
+	UpdateParticipant(rctx request.CTX, p *model.HuddleParticipant) error
+	Touch(rctx request.CTX, huddleID, userID string, at int64) error
+	GetStaleParticipants(rctx request.CTX, before int64, limit int) ([]*model.HuddleParticipant, error)
 }
 
 type SafetyStore interface {
