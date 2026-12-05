@@ -7,6 +7,7 @@ import {FormattedMessage, useIntl} from 'react-intl';
 import {useDispatch, useSelector, useStore} from 'react-redux';
 
 import type {ServerError} from '@orlu/types/errors';
+import type {Post} from '@orlu/types/posts';
 import type {SchedulingInfo} from '@orlu/types/schedule_post';
 
 import {savePreferences} from '@orlu/redux/actions/preferences';
@@ -40,6 +41,7 @@ import {
     DropOverlayIdCreatePost,
     DropOverlayIdEditPost, FileUploadOverlay,
 } from 'components/file_upload_overlay/file_upload_overlay';
+import QuoteReply from 'components/quote_reply/quote_reply';
 import RhsSuggestionList from 'components/suggestion/rhs_suggestion_list';
 import SuggestionList from 'components/suggestion/suggestion_list';
 import Textbox from 'components/textbox';
@@ -61,6 +63,7 @@ import {canUploadFiles as canUploadFilesAccordingToConfig} from 'utils/file_util
 import type {MarkdownMode} from 'utils/markdown/apply_markdown';
 import {applyMarkdown as applyMarkdownUtil} from 'utils/markdown/apply_markdown';
 import {isErrorInvalidSlashCommand} from 'utils/post_utils';
+import {getQuoteReply, makeQuoteReply, QUOTE_REPLY_EVENT, QUOTE_REPLY_PROP} from 'utils/quote_reply';
 import {getDraftRepeatDisabledReason} from 'utils/scheduled_post_repeat';
 import {allAtMentions} from 'utils/text_formatting';
 import * as Utils from 'utils/utils';
@@ -687,6 +690,33 @@ const AdvancedTextEditor = ({
         draftRef.current = draft;
     }, [draft]);
 
+    // Only the channel's main editor takes quote replies; threads have their own panel.
+    const acceptsQuoteReply = !rootId && !isInEditMode && !storageKey;
+    useEffect(() => {
+        if (!acceptsQuoteReply) {
+            return undefined;
+        }
+        const onQuoteReply = (e: Event) => {
+            const post = (e as CustomEvent<Post>).detail;
+            if (post?.channel_id !== channelId) {
+                return;
+            }
+            const current = draftRef.current;
+            handleDraftChange({...current, props: {...current.props, [QUOTE_REPLY_PROP]: makeQuoteReply(post)}}, {instant: true});
+            focusTextbox(true);
+        };
+        document.addEventListener(QUOTE_REPLY_EVENT, onQuoteReply);
+        return () => document.removeEventListener(QUOTE_REPLY_EVENT, onQuoteReply);
+    }, [acceptsQuoteReply, channelId, handleDraftChange, focusTextbox]);
+
+    const quoteReply = acceptsQuoteReply ? getQuoteReply(draft.props) : null;
+    const cancelQuoteReply = useCallback(() => {
+        const props = {...draft.props};
+        Reflect.deleteProperty(props, QUOTE_REPLY_PROP);
+        handleDraftChange({...draft, props}, {instant: true});
+        focusTextbox(true);
+    }, [draft, handleDraftChange, focusTextbox]);
+
     const handleSubmitPostAndScheduledMessage = useCallback(async (schedulingInfo?: SchedulingInfo) => {
         const result = await handleSubmit(undefined, schedulingInfo);
         return result?.sent ? {} : {
@@ -880,6 +910,12 @@ const AdvancedTextEditor = ({
                         tabIndex={-1}
                         className='AdvancedTextEditor__cell a11y__region'
                     >
+                        {quoteReply && (
+                            <QuoteReply
+                                quote={quoteReply}
+                                onCancel={cancelQuoteReply}
+                            />
+                        )}
                         {!isInEditMode && (priorityLabels || burnOnReadLabels) && (
                             <div className='AdvancedTextEditor__labels'>
                                 <UnifiedLabelsWrapper

@@ -5,8 +5,10 @@ import type {PopoverPosition} from '@mui/material/Popover';
 import classnames from 'classnames';
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import type {JSX, ReactNode} from 'react';
-import {FormattedMessage} from 'react-intl';
+import {FormattedMessage, useIntl} from 'react-intl';
 
+import {ReplyOutlineIcon} from '@orlu/compass-icons/components';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
 import type {Emoji} from '@orlu/types/emojis';
 import type {Post} from '@orlu/types/posts';
 
@@ -21,6 +23,7 @@ import PostRecentReactions from 'components/post_view/post_recent_reactions';
 
 import {Locations, Constants} from 'utils/constants';
 import {isSystemMessage, fromAutoResponder} from 'utils/post_utils';
+import {canQuoteReply, requestQuoteReply} from 'utils/quote_reply';
 
 type Props = {
     post: Post;
@@ -59,6 +62,7 @@ type Props = {
 };
 
 const PostOptions = (props: Props): JSX.Element => {
+    const {formatMessage} = useIntl();
     const [showEmojiPicker, setShowEmojiPicker] = useState(false);
     const [showDotMenu, setShowDotMenu] = useState(false);
 
@@ -128,6 +132,31 @@ const PostOptions = (props: Props): JSX.Element => {
                     extraClass={commentIconExtraClass}
                     commentCount={props.collapsedThreadsEnabled ? 0 : props.replyCount}
                 />
+            </li>
+        );
+    }
+
+    let quoteReplyIcon: ReactNode = null;
+    if (props.location === Locations.CENTER && canQuoteReply(props)) {
+        const quoteReplyTitle = formatMessage({id: 'post_info.quote_reply', defaultMessage: 'Reply'});
+        quoteReplyIcon = (
+            <li>
+                <WithTooltip title={quoteReplyTitle}>
+                    <button
+                        id={`${props.location}_quoteReplyIcon_${post.id}`}
+                        aria-label={quoteReplyTitle}
+                        className='post-menu__item'
+                        onClick={(e) => {
+                            e.preventDefault();
+                            requestQuoteReply(post);
+                        }}
+                    >
+                        <ReplyOutlineIcon
+                            size={18}
+                            className='icon icon--small'
+                        />
+                    </button>
+                </WithTooltip>
             </li>
         );
     }
@@ -264,6 +293,7 @@ const PostOptions = (props: Props): JSX.Element => {
                 {!collapsedThreadsEnabled && !showRecentlyUsedReactions && dotMenu}
                 {showRecentReactions}
                 {postReaction}
+                {quoteReplyIcon}
                 {flagIcon}
                 {commentIcon}
                 {(collapsedThreadsEnabled || showRecentlyUsedReactions) && dotMenu}

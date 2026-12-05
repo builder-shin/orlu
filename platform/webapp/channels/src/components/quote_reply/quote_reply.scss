@@ -1,0 +1,53 @@
+.QuoteReply {
+    display: flex;
+    max-width: 480px;
+    align-items: flex-start;
+    padding: 4px 0 4px 10px;
+    border-left: 3px solid rgba(var(--center-channel-color-rgb), 0.24);
+    margin: 2px 0 6px;
+    gap: 8px;
+
+    &--editor {
+        max-width: none;
+        padding: 8px 12px;
+        border-bottom: 1px solid rgba(var(--center-channel-color-rgb), 0.08);
+        border-left: 3px solid var(--button-bg);
+        margin: 0;
+    }
+
+    &__body {
+        display: flex;
+        min-width: 0;
+        flex: 1;
+        flex-direction: column;
+        text-align: left;
+    }
+
+    &__title {
+        color: var(--link-color);
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 16px;
+    }
+
+    &__message {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        color: rgba(var(--center-channel-color-rgb), 0.64);
+        font-size: 13px;
+        -webkit-line-clamp: 2;
+        line-height: 18px;
+        white-space: pre-wrap;
+        word-break: break-word;
+    }
+
+    &__cancel {
+        display: flex;
+        color: rgba(var(--center-channel-color-rgb), 0.56);
+
+        &:hover {
+            color: var(--center-channel-color);
+        }
+    }
+}
