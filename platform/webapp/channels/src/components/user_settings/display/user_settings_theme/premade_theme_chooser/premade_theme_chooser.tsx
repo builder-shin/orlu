@@ -46,9 +46,9 @@ const renderThumbnail = (themeKey: ThemeKey, svgId: string = themeKey) => {
 
 // Left half light, right half dark.
 const systemThumbnail = (
-    <div style={{display: 'flex', width: 112, height: 86}}>
-        <div style={{width: 56, overflow: 'hidden'}}>{renderThumbnail('quartz', 'system-quartz')}</div>
-        <div style={{width: 56, overflow: 'hidden', display: 'flex', justifyContent: 'flex-end'}}>{renderThumbnail('onyx', 'system-onyx')}</div>
+    <div className='system-theme-thumbnail'>
+        <div>{renderThumbnail('quartz', 'system-quartz')}</div>
+        <div>{renderThumbnail('onyx', 'system-onyx')}</div>
     </div>
 );
 
