@@ -469,6 +469,12 @@ type ServiceSettings struct {
 	EnableAPITeamDeletion                             *bool
 	EnableAPITriggerAdminNotifications                *bool
 	EnableBasicSafety                                 *bool
+	EnableHuddles                                     *bool
+	HuddleCloudflareAppId                             *string // telemetry: none
+	HuddleCloudflareAppSecret                         *string // telemetry: none
+	HuddleCloudflareTurnKeyId                         *string // telemetry: none
+	HuddleCloudflareTurnKeyApiToken                   *string // telemetry: none
+	HuddleMaxParticipants                             *int
 	BasicSafetyBlockedPhrases                         []string `access:"write_restrictable"` // telemetry: none
 	BasicSafetyBlockedDomains                         []string `access:"write_restrictable"` // telemetry: none
 	EnableSelfServiceAccountDeletion                  *bool
@@ -920,6 +926,24 @@ func (s *ServiceSettings) SetDefaults(isUpdate bool) {
 	}
 	if s.EnableBasicSafety == nil {
 		s.EnableBasicSafety = new(false)
+	}
+	if s.EnableHuddles == nil {
+		s.EnableHuddles = new(false)
+	}
+	if s.HuddleCloudflareAppId == nil {
+		s.HuddleCloudflareAppId = new("")
+	}
+	if s.HuddleCloudflareAppSecret == nil {
+		s.HuddleCloudflareAppSecret = new("")
+	}
+	if s.HuddleCloudflareTurnKeyId == nil {
+		s.HuddleCloudflareTurnKeyId = new("")
+	}
+	if s.HuddleCloudflareTurnKeyApiToken == nil {
+		s.HuddleCloudflareTurnKeyApiToken = new("")
+	}
+	if s.HuddleMaxParticipants == nil {
+		s.HuddleMaxParticipants = new(50)
 	}
 	if s.EnableSelfServiceAccountDeletion == nil {
 		s.EnableSelfServiceAccountDeletion = new(false)
@@ -5017,6 +5041,10 @@ func (s *ServiceSettings) isValid() *AppError {
 		return NewAppError("Config.IsValid", "model.config.is_valid.max_payload_size.app_error", nil, "", http.StatusBadRequest)
 	}
 
+	if *s.HuddleMaxParticipants <= 0 {
+		return NewAppError("Config.IsValid", "model.config.is_valid.huddle_max_participants.app_error", nil, "", http.StatusBadRequest)
+	}
+
 	if *s.MaximumURLLength <= 0 {
 		return NewAppError("Config.IsValid", "model.config.is_valid.max_url_length.app_error", nil, "", http.StatusBadRequest)
 	}
@@ -5516,6 +5544,14 @@ func (o *Config) Sanitize(opts *SanitizeOptions) {
 
 	if o.FileSettings.PublicLinkSalt != nil {
 		*o.FileSettings.PublicLinkSalt = FakeSetting
+	}
+
+	if o.ServiceSettings.HuddleCloudflareAppSecret != nil && *o.ServiceSettings.HuddleCloudflareAppSecret != "" {
+		*o.ServiceSettings.HuddleCloudflareAppSecret = FakeSetting
+	}
+
+	if o.ServiceSettings.HuddleCloudflareTurnKeyApiToken != nil && *o.ServiceSettings.HuddleCloudflareTurnKeyApiToken != "" {
+		*o.ServiceSettings.HuddleCloudflareTurnKeyApiToken = FakeSetting
 	}
 
 	if o.FileSettings.AmazonS3SecretAccessKey != nil && *o.FileSettings.AmazonS3SecretAccessKey != "" {

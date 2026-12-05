@@ -7,6 +7,8 @@ import type {Team} from '@orlu/types/teams';
 import type {UserThread} from '@orlu/types/threads';
 import type {RelationOneToOne} from '@orlu/types/utilities';
 
+import type {HuddlesState} from 'reducers/views/huddles';
+
 import type {I18nState} from './i18n';
 import type {LhsViewState} from './lhs';
 import type {RhsViewState} from './rhs';
@@ -141,6 +143,8 @@ export type ViewsState = {
     i18n: I18nState;
 
     lhs: LhsViewState;
+
+    huddles: HuddlesState;
 
     readout: {
         message: string | null;

@@ -32,6 +32,13 @@ func Desanitize(actual, target *model.Config) {
 		*target.LdapSettings.BindPassword = *actual.LdapSettings.BindPassword
 	}
 
+	if target.ServiceSettings.HuddleCloudflareAppSecret != nil && *target.ServiceSettings.HuddleCloudflareAppSecret == model.FakeSetting && actual.ServiceSettings.HuddleCloudflareAppSecret != nil {
+		*target.ServiceSettings.HuddleCloudflareAppSecret = *actual.ServiceSettings.HuddleCloudflareAppSecret
+	}
+	if target.ServiceSettings.HuddleCloudflareTurnKeyApiToken != nil && *target.ServiceSettings.HuddleCloudflareTurnKeyApiToken == model.FakeSetting && actual.ServiceSettings.HuddleCloudflareTurnKeyApiToken != nil {
+		*target.ServiceSettings.HuddleCloudflareTurnKeyApiToken = *actual.ServiceSettings.HuddleCloudflareTurnKeyApiToken
+	}
+
 	if target.FileSettings.PublicLinkSalt != nil && *target.FileSettings.PublicLinkSalt == model.FakeSetting && actual.FileSettings.PublicLinkSalt != nil {
 		*target.FileSettings.PublicLinkSalt = *actual.FileSettings.PublicLinkSalt
 	}

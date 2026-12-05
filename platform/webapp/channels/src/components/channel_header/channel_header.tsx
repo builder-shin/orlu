@@ -13,6 +13,7 @@ import ChannelAttributeLabels from 'components/channel_attributes/channel_attrib
 import {ChannelLabelSurface} from 'components/common/hooks/useChannelLabels';
 import CustomStatusEmoji from 'components/custom_status/custom_status_emoji';
 import CustomStatusText from 'components/custom_status/custom_status_text';
+import HuddleHeaderButton from 'components/huddle/huddle_header_button';
 import PopoutButton from 'components/popout_button';
 import Timestamp from 'components/timestamp';
 import Tag from 'components/widgets/tag/tag';
@@ -404,6 +405,7 @@ class ChannelHeader extends React.PureComponent<Props> {
                                     {muteTrigger}
                                     {memberListButton}
                                     {pinnedButton}
+                                    <HuddleHeaderButton channelId={channel.id}/>
                                     {this.props.canSearchFiles &&
                                         <HeaderIconWrapper
                                             buttonClass={channelFilesIconClass}

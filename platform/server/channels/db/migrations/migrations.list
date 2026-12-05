@@ -489,3 +489,5 @@ channels/db/migrations/postgres/000252_restrict_handed_off_webhooks.down.sql
 channels/db/migrations/postgres/000252_restrict_handed_off_webhooks.up.sql
 channels/db/migrations/postgres/000253_create_safety_reports.down.sql
 channels/db/migrations/postgres/000253_create_safety_reports.up.sql
+channels/db/migrations/postgres/000254_create_huddles.down.sql
+channels/db/migrations/postgres/000254_create_huddles.up.sql

@@ -7,6 +7,7 @@ export type LockProfileFieldsSetting = 'none' | 'name_and_username' | 'all';
 
 export type ClientConfig = {
     EnableBasicSafety?: string;
+    EnableHuddles?: string;
     AboutLink: string;
     AllowBannerDismissal: string;
     AllowCustomThemes: string;

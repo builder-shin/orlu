@@ -43,6 +43,7 @@ type Params struct {
 	CommandId                          string
 	HookId                             string
 	ReportId                           string
+	HuddleId                           string
 	EmojiId                            string
 	AppId                              string
 	Email                              string
@@ -169,6 +170,7 @@ func ParamsFromRequest(r *http.Request) *Params {
 	params.CommandId = props["command_id"]
 	params.HookId = props["hook_id"]
 	params.ReportId = props["report_id"]
+	params.HuddleId = props["huddle_id"]
 	params.EmojiId = props["emoji_id"]
 	params.AppId = props["app_id"]
 	params.Email = props["email"]

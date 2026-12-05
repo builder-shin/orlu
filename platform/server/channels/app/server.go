@@ -88,6 +88,8 @@ type Server struct {
 	RootRouter          *mux.Router
 	deletionReceiptPath string
 
+	huddleSweeperTask *model.ScheduledTask
+
 	// LocalRouter is the starting point for all the local UNIX socket
 	// requests to the server
 	LocalRouter *mux.Router
@@ -647,6 +649,7 @@ func (s *Server) runJobs() {
 		runJobsCleanupJob(s)
 		runSafetyReportCleanup(s)
 	})
+	runHuddleSweeper(s)
 	s.Go(func() {
 		runTokenCleanupJob(s)
 	})
@@ -786,6 +789,10 @@ func (s *Server) Shutdown() {
 
 	s.RemoveLicenseListener(s.loggerLicenseListenerId)
 	s.RemoveClusterLeaderChangedListener(s.clusterLeaderListenerId)
+
+	if s.huddleSweeperTask != nil {
+		s.huddleSweeperTask.Cancel()
+	}
 
 	var err error
 	s.serviceMux.RLock()

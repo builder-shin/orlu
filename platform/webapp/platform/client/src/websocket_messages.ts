@@ -9,6 +9,7 @@ import type {ClientConfig, ClientLicense} from '@orlu/types/config';
 import type {Draft} from '@orlu/types/drafts';
 import type {CustomEmoji} from '@orlu/types/emojis';
 import type {Group, GroupMember as GroupMemberType} from '@orlu/types/groups';
+import type {Huddle, HuddleParticipant} from '@orlu/types/huddles';
 import type {OpenDialogRequest} from '@orlu/types/integrations';
 import type {Job} from '@orlu/types/jobs';
 import type {Post, PostAcknowledgement as PostAcknowledgementType} from '@orlu/types/posts';
@@ -290,6 +291,28 @@ export type ChannelJoinRequestCreated = BaseWebSocketMessage<WebSocketEvents.Cha
 
 export type ChannelJoinRequestUpdated = BaseWebSocketMessage<WebSocketEvents.ChannelJoinRequestUpdated, {
     request: JsonEncodedValue<ChannelJoinRequest>;
+    channel_id: string;
+}>;
+
+// Huddle messages
+
+export type HuddleStarted = BaseWebSocketMessage<WebSocketEvents.HuddleStarted, {
+    huddle: JsonEncodedValue<Huddle>;
+}>;
+
+export type HuddleEnded = BaseWebSocketMessage<WebSocketEvents.HuddleEnded, {
+    huddle_id: string;
+    channel_id: string;
+}>;
+
+export type HuddleParticipantChanged = BaseWebSocketMessage<WebSocketEvents.HuddleParticipantJoined | WebSocketEvents.HuddleParticipantUpdated, {
+    participant: JsonEncodedValue<HuddleParticipant>;
+    channel_id: string;
+}>;
+
+export type HuddleParticipantLeft = BaseWebSocketMessage<WebSocketEvents.HuddleParticipantLeft, {
+    huddle_id: string;
+    user_id: string;
     channel_id: string;
 }>;
 

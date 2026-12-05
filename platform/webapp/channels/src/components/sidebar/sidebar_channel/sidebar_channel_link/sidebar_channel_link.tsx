@@ -12,6 +12,7 @@ import type {Channel} from '@orlu/types/channels';
 import {mark} from 'actions/telemetry_actions';
 
 import CustomStatusEmoji from 'components/custom_status/custom_status_emoji';
+import SidebarHuddleIndicator from 'components/huddle/sidebar_huddle_indicator';
 import SharedChannelIndicator from 'components/shared_channel_indicator';
 import {ChannelsAndDirectMessagesTour} from 'components/tours/onboarding_tour';
 
@@ -263,6 +264,7 @@ export class SidebarChannelLink extends React.PureComponent<Props, State> {
                     {labelElement}
                     {customStatus}
                     {sharedChannelIcon}
+                    <SidebarHuddleIndicator channelId={channel.id}/>
                 </div>
                 <ChannelPencilIcon id={channel.id}/>
                 <ChannelMentionBadge

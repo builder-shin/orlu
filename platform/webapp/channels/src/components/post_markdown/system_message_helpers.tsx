@@ -14,6 +14,7 @@ import {General, Posts} from '@orlu/redux/constants';
 import {isUserActivityProp} from '@orlu/redux/utils/post_list';
 import {ensureNumber, ensureString, isPostEphemeral} from '@orlu/redux/utils/post_utils';
 
+import HuddlePost from 'components/huddle/huddle_post';
 import Markdown from 'components/markdown';
 import CombinedSystemMessage from 'components/post_view/combined_system_message';
 import GMConversionMessage from 'components/post_view/gm_conversion_message/gm_conversion_message';
@@ -488,6 +489,7 @@ const systemMessageRenderers = {
     [Posts.POST_TYPES.ME]: renderMeMessage,
     [Posts.POST_TYPES.AUTO_TRANSLATION_CHANGE]: renderAutoTranslationChangeMessage,
     [Posts.POST_TYPES.SHARED_CHANNEL_STATE]: renderSharedChannelStateMessage,
+    [Posts.POST_TYPES.HUDDLE]: (post: Post) => <HuddlePost post={post}/>,
 };
 
 export type AddMemberProps = {

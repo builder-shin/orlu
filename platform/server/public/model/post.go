@@ -605,6 +605,7 @@ func (o *Post) IsValid(maxPostSize int) *AppError {
 		PostTypeAutotranslationChange,
 		PostTypeBurnOnRead,
 		PostTypeCard,
+		PostTypeHuddle,
 		PostTypeSharedChannelState:
 	default:
 		if !strings.HasPrefix(o.Type, PostCustomTypePrefix) {

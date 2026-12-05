@@ -54,6 +54,11 @@ export type WebSocketMessage = (
     Messages.ChannelJoinRequestCreated |
     Messages.ChannelJoinRequestUpdated |
 
+    Messages.HuddleStarted |
+    Messages.HuddleEnded |
+    Messages.HuddleParticipantChanged |
+    Messages.HuddleParticipantLeft |
+
     Messages.Team |
     Messages.UpdateTeamScheme |
     Messages.UserAddedToTeam |

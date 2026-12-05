@@ -19,6 +19,7 @@ import GlobalClassificationBanner from 'components/global_classification_banner'
 import GlobalHeader from 'components/global_header';
 import {HFRoute} from 'components/header_footer_route/header_footer_route';
 import {HFTRoute, LoggedInHFTRoute} from 'components/header_footer_template_route';
+import {HuddleControllerProvider} from 'components/huddle/huddle_controller';
 import InitialLoadingScreen from 'components/initial_loading_screen';
 import LoggedInRoute from 'components/logged_in_route';
 import {LAUNCHING_WORKSPACE_FULLSCREEN_Z_INDEX} from 'components/preparing_workspace/launching_workspace';
@@ -404,14 +405,16 @@ export default class Root extends React.PureComponent<Props, State> {
                         <CloudEffects/>
                         <TeamSidebar/>
                         <div className='main-wrapper'>
-                            <Switch>
-                                <LoggedInRoute
-                                    path={`/:team(${TEAM_NAME_PATH_PATTERN})`}
-                                    component={TeamController}
-                                />
-                                <RootRedirect/>
-                            </Switch>
-                            <SidebarRight/>
+                            <HuddleControllerProvider>
+                                <Switch>
+                                    <LoggedInRoute
+                                        path={`/:team(${TEAM_NAME_PATH_PATTERN})`}
+                                        component={TeamController}
+                                    />
+                                    <RootRedirect/>
+                                </Switch>
+                                <SidebarRight/>
+                            </HuddleControllerProvider>
                         </div>
                         <GlobalClassificationBanner position='bottom'/>
                         <Readout/>

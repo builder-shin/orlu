@@ -1,0 +1,83 @@
+.HuddleBar {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 12px;
+    border-top: 1px solid rgba(var(--sidebar-text-rgb), 0.16);
+    color: var(--sidebar-text);
+    gap: 8px;
+
+    &__title {
+        display: flex;
+        align-items: center;
+        font-weight: 600;
+        gap: 4px;
+    }
+
+    &__channel {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &__actions {
+        display: flex;
+        gap: 4px;
+
+        .btn.btn-icon {
+            color: rgba(var(--sidebar-text-rgb), 0.72);
+        }
+    }
+
+    .btn.btn-icon.HuddleBar__leave {
+        color: var(--error-text);
+    }
+
+    .btn.btn-icon.HuddleBar__button--muted {
+        color: var(--error-text);
+    }
+
+    &__rejoin {
+        align-self: flex-start;
+    }
+}
+
+.HuddleBar__participants {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+}
+
+.HuddleBar__participant {
+    position: relative;
+    display: inline-flex;
+    border: 2px solid transparent;
+    border-radius: 50%;
+
+    &--speaking {
+        border-color: var(--online-indicator);
+    }
+}
+
+.HuddleBar__mutedIcon {
+    position: absolute;
+    right: -6px;
+    bottom: -6px;
+    border-radius: 50%;
+    background: var(--center-channel-bg);
+    color: var(--error-text);
+    font-size: 12px;
+}
+
+.HuddlePost {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.SidebarHuddleIndicator {
+    margin-left: 4px;
+    color: var(--online-indicator);
+    font-size: 14px;
+}

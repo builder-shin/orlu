@@ -21915,6 +21915,74 @@
     "defaultMessage": "Message Types",
     "description": "Section heading in the sending messages help page listing the kinds of messages (posts and replies)."
   },
+  "huddle.bar": {
+    "defaultMessage": "Huddle",
+    "description": ""
+  },
+  "huddle.in_huddle": {
+    "defaultMessage": "In huddle ({count})",
+    "description": ""
+  },
+  "huddle.in_progress": {
+    "defaultMessage": "Huddle in progress",
+    "description": ""
+  },
+  "huddle.join": {
+    "defaultMessage": "Join",
+    "description": ""
+  },
+  "huddle.join_count": {
+    "defaultMessage": "Join ({count})",
+    "description": ""
+  },
+  "huddle.join_failed": {
+    "defaultMessage": "Couldn't join the huddle. Try again.",
+    "description": ""
+  },
+  "huddle.join_here": {
+    "defaultMessage": "Join in this tab",
+    "description": ""
+  },
+  "huddle.leave": {
+    "defaultMessage": "Leave huddle",
+    "description": ""
+  },
+  "huddle.mic_denied": {
+    "defaultMessage": "Allow microphone access to join the huddle.",
+    "description": ""
+  },
+  "huddle.mute": {
+    "defaultMessage": "Mute",
+    "description": ""
+  },
+  "huddle.muted": {
+    "defaultMessage": "Muted",
+    "description": ""
+  },
+  "huddle.open_thread": {
+    "defaultMessage": "Open thread",
+    "description": ""
+  },
+  "huddle.post.ended": {
+    "defaultMessage": "Huddle ended · {count, plural, one {# person} other {# people}} · {minutes} min",
+    "description": ""
+  },
+  "huddle.post.started": {
+    "defaultMessage": "Huddle started",
+    "description": ""
+  },
+  "huddle.rejoin": {
+    "defaultMessage": "Disconnected. Rejoin",
+    "description": ""
+  },
+  "huddle.start": {
+    "defaultMessage": "Start huddle",
+    "description": ""
+  },
+  "huddle.unmute": {
+    "defaultMessage": "Unmute",
+    "description": ""
+  },
   "incoming_webhooks.header": {
     "defaultMessage": "Incoming Webhooks",
     "description": "Breadcrumb link/page header for the Incoming Webhooks section of the team Integrations backstage; links back to the webhook list."
