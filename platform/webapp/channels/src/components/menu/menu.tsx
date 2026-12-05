@@ -3,7 +3,7 @@
 
 import MuiMenuList from '@mui/material/MenuList';
 import MuiPopover from '@mui/material/Popover';
-import type {PopoverOrigin} from '@mui/material/Popover';
+import type {PopoverOrigin, PopoverPosition} from '@mui/material/Popover';
 import classNames from 'classnames';
 import React, {
     useState,
@@ -136,6 +136,9 @@ interface Props {
     // and transformOrigin values - https://mui.com/material-ui/react-popover/#anchor-playground
     anchorOrigin?: PopoverOrigin;
     transformOrigin?: PopoverOrigin;
+
+    // When set, the menu opens at this viewport point (e.g. the cursor on right-click) instead of under the button
+    anchorPosition?: PopoverPosition;
 }
 
 /**
@@ -377,6 +380,8 @@ export function Menu(props: Props) {
                         onKeyDown={handleMenuKeyDown}
                         className={classNames(A11yClassNames.POPUP, 'menu_menuStyled')}
                         marginThreshold={0}
+                        anchorReference={props.anchorPosition ? 'anchorPosition' : 'anchorEl'}
+                        anchorPosition={props.anchorPosition}
                         anchorOrigin={props.anchorOrigin || defaultAnchorOrigin}
                         transformOrigin={props.transformOrigin || defaultTransformOrigin}
                         hideBackdrop={props.menu.hideBackdrop}

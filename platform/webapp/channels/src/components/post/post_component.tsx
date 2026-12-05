@@ -1,6 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
+import type {PopoverPosition} from '@mui/material/Popover';
 import classNames from 'classnames';
 import React, {useCallback, useEffect, useRef, useState, useMemo} from 'react';
 import type {MouseEvent} from 'react';
@@ -170,6 +171,7 @@ function PostComponent(props: Props) {
     const teamId = props.team?.id ?? props.currentTeam?.id ?? '';
 
     const [hover, setHover] = useState(false);
+    const [contextMenuPosition, setContextMenuPosition] = useState<PopoverPosition>();
     const [a11yActive, setA11y] = useState(false);
     const [dropdownOpened, setDropdownOpened] = useState(false);
     const [fileDropdownOpened, setFileDropdownOpened] = useState(false);
@@ -358,6 +360,9 @@ function PostComponent(props: Props) {
             togglePostMenu(opened);
         }
         setDropdownOpened(opened);
+        if (!opened) {
+            setContextMenuPosition(undefined);
+        }
     }, [togglePostMenu]);
 
     const handleMouseOver = useCallback((e: MouseEvent<HTMLDivElement>) => {
@@ -420,7 +425,7 @@ function PostComponent(props: Props) {
         props.isPostBeingEdited,
     ]);
 
-    // Right-click opens the same menu as the "more" (dot menu) button. Links and selected text keep the native menu.
+    // Right-click opens the same menu as the "more" (dot menu) button, at the cursor. Links and selected text keep the native menu.
     const handleContextMenu = useCallback((e: MouseEvent<HTMLDivElement>) => {
         if ((e.target as HTMLElement).closest('a, img, video, input, textarea') || window.getSelection()?.toString()) {
             return;
@@ -430,6 +435,7 @@ function PostComponent(props: Props) {
             return;
         }
         e.preventDefault();
+        setContextMenuPosition({top: e.clientY, left: e.clientX});
         dotMenuButton.click();
     }, [post.id, props.location]);
 
@@ -877,6 +883,7 @@ function PostComponent(props: Props) {
                                 {...props}
                                 teamId={teamId}
                                 handleDropdownOpened={handleDropdownOpened}
+                                dotMenuAnchorPosition={contextMenuPosition}
                                 handleCommentClick={handleCommentClick}
                                 hover={hover || a11yActive}
                                 removePost={props.actions.removePost}

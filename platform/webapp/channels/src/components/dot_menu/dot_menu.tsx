@@ -1,6 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
+import type {PopoverPosition} from '@mui/material/Popover';
 import classNames from 'classnames';
 import React, {type JSX} from 'react';
 import {FormattedMessage, injectIntl} from 'react-intl';
@@ -91,6 +92,7 @@ type Props = {
     handleDropdownOpened: (open: boolean) => void;
     handleAddReactionClick?: (showEmojiPicker: boolean) => void;
     isMenuOpen?: boolean;
+    anchorPosition?: PopoverPosition;
     isReadOnly?: boolean;
     isLicensed?: boolean; // TechDebt: Made non-mandatory while converting to typescript
     postEditTimeLimit?: string; // TechDebt: Made non-mandatory while converting to typescript
@@ -632,6 +634,7 @@ export class DotMenuClass extends React.PureComponent<Props, State> {
 
         return (
             <Menu.Container
+                anchorPosition={this.props.anchorPosition}
                 menuButton={{
                     id: `${this.props.location}_button_${this.props.post.id}`,
                     dataTestId: `PostDotMenu-Button-${this.props.post.id}`,
