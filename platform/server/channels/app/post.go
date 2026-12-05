@@ -2391,11 +2391,22 @@ func (a *App) parseAndFetchChannelIdByNameFromInFilter(rctx request.CTX, channel
 		return channel, nil
 	}
 
+	// The search box shows a channel's display name (quoted when it has spaces), so accept it as well as the URL name.
+	cleanChannelName = strings.Trim(cleanChannelName, `"`)
 	channel, err := a.GetChannelByName(rctx, cleanChannelName, teamID, includeDeleted)
-	if err != nil {
+	if err == nil {
+		return channel, nil
+	}
+	channels, listErr := a.GetChannelsForUser(rctx, userID, includeDeleted, 0, -1, "")
+	if listErr != nil {
 		return nil, err
 	}
-	return channel, nil
+	for _, ch := range channels {
+		if (teamID == "" || ch.TeamId == teamID) && strings.EqualFold(ch.DisplayName, cleanChannelName) {
+			return ch, nil
+		}
+	}
+	return nil, err
 }
 
 func (a *App) searchPostsInTeam(teamID string, userID string, paramsList []*model.SearchParams, modifierFun func(*model.SearchParams)) (*model.PostList, *model.AppError) {

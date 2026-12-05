@@ -2903,6 +2903,23 @@ func TestSearchPostsForUser(t *testing.T) {
 		}
 	})
 
+	t.Run("should accept the channel display name, quoted when it has spaces", func(t *testing.T) {
+		mainHelper.Parallel(t)
+		th, _ := setup(t, false)
+
+		th.BasicChannel.DisplayName = "잡담 채널"
+		_, appErr := th.App.UpdateChannel(th.Context, th.BasicChannel)
+		require.Nil(t, appErr)
+
+		byName, _, appErr := th.App.SearchPostsForUser(th.Context, fmt.Sprintf("in:%s %s", th.BasicChannel.Name, searchTerm), th.BasicUser.Id, th.BasicTeam.Id, false, false, 0, 0, perPage)
+		require.Nil(t, appErr)
+		require.NotEmpty(t, byName.Posts)
+
+		byDisplayName, _, appErr := th.App.SearchPostsForUser(th.Context, fmt.Sprintf(`in:"잡담 채널" %s`, searchTerm), th.BasicUser.Id, th.BasicTeam.Id, false, false, 0, 0, perPage)
+		require.Nil(t, appErr)
+		assert.Equal(t, byName.Order, byDisplayName.Order)
+	})
+
 	t.Run("should find posts in a team DM after the other user left the team", func(t *testing.T) {
 		mainHelper.Parallel(t)
 		th, _ := setup(t, false)

@@ -4001,3 +4001,22 @@ describe('isChannelAutotranslated', () => {
         expect(Selectors.isMyChannelAutotranslated(state as GlobalState, channelId)).toBe(true);
     });
 });
+
+describe('Selectors.Channels.getChannelNameForSearchShortcut', () => {
+    const makeState = (channel: Channel) => ({
+        entities: {
+            channels: {channels: {[channel.id]: channel}},
+            users: {profiles: {}, currentUserId: ''},
+        },
+    }) as unknown as GlobalState;
+
+    test('uses the display name of a channel', () => {
+        const channel = {...TestHelper.fakeChannelWithId('team'), name: 'off-topic', display_name: '잡담', type: General.OPEN_CHANNEL};
+        expect(Selectors.getChannelNameForSearchShortcut(makeState(channel), channel.id)).toBe('잡담');
+    });
+
+    test('quotes a display name with spaces', () => {
+        const channel = {...TestHelper.fakeChannelWithId('team'), name: 'dev-team', display_name: '개발 팀', type: General.PRIVATE_CHANNEL};
+        expect(Selectors.getChannelNameForSearchShortcut(makeState(channel), channel.id)).toBe('"개발 팀"');
+    });
+});
