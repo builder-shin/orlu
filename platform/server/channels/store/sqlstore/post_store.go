@@ -2670,6 +2670,10 @@ func (s *SqlPostStore) search(logger mlog.LoggerIFace, teamId string, userId str
 		terms = neutralizeNonWordHyphens(terms)
 		excludedTerms = neutralizeNonWordHyphens(excludedTerms)
 
+		if !params.IsHashtag {
+			terms = prefixMatchTerms(terms)
+		}
+
 		// Parse text for wildcards
 		terms = wildCardRegex.ReplaceAllLiteralString(terms, ":* ")
 		excludedTerms = wildCardRegex.ReplaceAllLiteralString(excludedTerms, ":* ")
