@@ -13,7 +13,7 @@ import {getChannel} from '@orlu/redux/selectors/entities/channels';
 import {getUser} from '@orlu/redux/selectors/entities/users';
 
 import {selectPostById} from 'actions/views/rhs';
-import {getHuddleForChannel, getHuddleParticipants, getMyHuddle} from 'selectors/huddles';
+import {getHuddleForChannel, getHuddleParticipants, getMyHuddle, isHuddlesEnabled} from 'selectors/huddles';
 
 import Avatar from 'components/widgets/users/avatar';
 
@@ -60,8 +60,9 @@ export default function HuddleBar() {
     const channel = useSelector((state: GlobalState) => (mine ? getChannel(state, mine.channelId) : undefined));
     const huddle = useSelector((state: GlobalState) => (mine ? getHuddleForChannel(state, mine.channelId) : undefined));
     const participants = useSelector((state: GlobalState) => (mine ? getHuddleParticipants(state, mine.huddleId) : EMPTY));
+    const enabled = useSelector(isHuddlesEnabled);
 
-    if (!mine) {
+    if (!mine || !enabled) {
         return null;
     }
 

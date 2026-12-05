@@ -2,8 +2,14 @@
 // See LICENSE.txt for license information.
 
 import React from 'react';
+import {useDispatch, useSelector} from 'react-redux';
+
+import type {HuddleParticipant} from '@orlu/types/huddles';
 
 import {Client4} from '@orlu/redux/client';
+
+import {receivedHuddleParticipant} from 'actions/huddles';
+import {getMyHuddle} from 'selectors/huddles';
 
 import {act, renderWithContext} from 'tests/react_testing_utils';
 
@@ -18,15 +24,21 @@ const huddle = {id: 'h1', channel_id: 'c1', team_id: 't1', creator_id: 'me', pos
 describe('HuddleControllerProvider', () => {
     let track: {stop: jest.Mock; enabled: boolean};
     let ctl: HuddleController;
+    let dispatch: ReturnType<typeof useDispatch>;
+    let mine: ReturnType<typeof getMyHuddle>;
 
     const Probe = () => {
         ctl = useHuddleController();
+        dispatch = useDispatch();
+        mine = useSelector(getMyHuddle);
         return null;
     };
 
     beforeEach(() => {
         jest.mocked(HuddleMedia).mockClear();
         jest.mocked(HuddleMedia.prototype.publishMic).mockResolvedValue(undefined);
+        jest.mocked(HuddleMedia.prototype.subscribe).mockClear().mockResolvedValue(undefined);
+        jest.mocked(HuddleMedia.prototype.unsubscribe).mockClear().mockResolvedValue(undefined);
         track = {stop: jest.fn(), enabled: true};
         const stream = {getTracks: () => [track], getAudioTracks: () => [track]};
         Object.defineProperty(navigator, 'mediaDevices', {
@@ -98,5 +110,54 @@ describe('HuddleControllerProvider', () => {
         expect(second.setMuted).toHaveBeenLastCalledWith(true);
         expect(Client4.patchHuddleMe).toHaveBeenLastCalledWith('h1', {muted: true});
         expect(ctl.muted).toBe(true);
+    });
+
+    test('a heartbeat refused by the server tears the huddle down', async () => {
+        const setIntervalSpy = jest.spyOn(window, 'setInterval');
+        await act(() => ctl.join('c1'));
+        const beat = setIntervalSpy.mock.calls.find(([, ms]) => ms === 15000)![0] as () => void;
+        const clearSpy = jest.spyOn(window, 'clearInterval');
+        jest.mocked(Client4.huddleHeartbeat).mockRejectedValue({status_code: 403});
+
+        await act(async () => {
+            beat();
+        });
+
+        expect(mine).toBeNull();
+        expect(jest.mocked(HuddleMedia).mock.instances[0].close).toHaveBeenCalled();
+        expect(track.stop).toHaveBeenCalled();
+        expect(clearSpy).toHaveBeenCalled();
+    });
+
+    test('a participant who rejoined is subscribed again', async () => {
+        await act(() => ctl.join('c1'));
+        const media = jest.mocked(HuddleMedia).mock.instances[0];
+        const other = (joinAt: number) => ({huddle_id: 'h1', user_id: 'u2', join_at: joinAt, tracks: {mic: true}} as unknown as HuddleParticipant);
+
+        await act(async () => {
+            dispatch(receivedHuddleParticipant(other(1)));
+        });
+        expect(media.subscribe).toHaveBeenCalledTimes(1);
+
+        await act(async () => {
+            dispatch(receivedHuddleParticipant(other(2)));
+        });
+        expect(media.unsubscribe).toHaveBeenCalledWith('u2');
+        expect(media.subscribe).toHaveBeenCalledTimes(2);
+    });
+
+    test('a reconnect that worked allows another automatic rejoin', async () => {
+        await act(() => ctl.join('c1'));
+        for (const i of [0, 1]) {
+            const failed = jest.mocked(HuddleMedia.prototype.onConnectionFailed).mock.calls[i][0];
+            // eslint-disable-next-line no-await-in-loop
+            await act(async () => {
+                failed();
+            });
+            // eslint-disable-next-line no-await-in-loop
+            await act(async () => undefined);
+        }
+        expect(Client4.joinHuddle).toHaveBeenCalledTimes(3);
+        expect(ctl.failed).toBe(false);
     });
 });

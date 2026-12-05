@@ -16,14 +16,14 @@ function makeController(overrides: Partial<HuddleController> = {}): HuddleContro
     return {join: jest.fn(), leave: jest.fn().mockResolvedValue(undefined), toggleMute: jest.fn(), muted: false, speaking: {}, failed: false, detached: false, ...overrides};
 }
 
-function renderBar(controller: HuddleController, mine = true) {
+function renderBar(controller: HuddleController, mine = true, enabled = true) {
     return renderWithContext(
         <HuddleControllerContext.Provider value={controller}>
             <HuddleBar/>
         </HuddleControllerContext.Provider>,
         {
             entities: {
-                general: {config: {EnableHuddles: 'true'}},
+                general: {config: {EnableHuddles: String(enabled)}},
                 channels: {channels: {c1: {id: 'c1', display_name: 'Town Square', type: 'O', team_id: 't1'}}},
             },
             views: {
@@ -40,6 +40,11 @@ function renderBar(controller: HuddleController, mine = true) {
 describe('HuddleBar', () => {
     test('renders nothing when I am not in a huddle', () => {
         const {container} = renderBar(makeController(), false);
+        expect(container).toBeEmptyDOMElement();
+    });
+
+    test('renders nothing when huddles are disabled', () => {
+        const {container} = renderBar(makeController(), true, false);
         expect(container).toBeEmptyDOMElement();
     });
 

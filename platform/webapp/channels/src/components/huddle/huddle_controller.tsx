@@ -62,7 +62,9 @@ type Session = {
     heartbeat: ReturnType<typeof setInterval>;
     meters: Map<string, LevelMeter>;
     audios: Map<string, HTMLAudioElement>;
-    subscribed: Set<string>;
+
+    // user id -> join_at of the participation we pulled from; a new join_at is a new Cloudflare session.
+    subscribed: Map<string, number>;
     knownIds?: Set<string>;
 };
 
@@ -193,10 +195,16 @@ export function HuddleControllerProvider({children}: {children: React.ReactNode}
                 huddleId,
                 media,
                 stream,
-                heartbeat: setInterval(() => Client4.huddleHeartbeat(huddleId).catch(noop), HEARTBEAT_MS),
+                heartbeat: setInterval(() => Client4.huddleHeartbeat(huddleId).catch((err) => {
+                    // Removed from the channel or the huddle is gone; its channel events may no longer reach us.
+                    if ((err?.status_code === 403 || err?.status_code === 404) && sessionRef.current === s) {
+                        teardown();
+                        dispatch(setMyHuddle(null));
+                    }
+                }), HEARTBEAT_MS),
                 meters: new Map([[currentUserId, createLevelMeter(stream.getAudioTracks()[0])]]),
                 audios: new Map(),
-                subscribed: new Set(),
+                subscribed: new Map(),
             };
             sessionRef.current = s;
             media.setMuted(startMuted);
@@ -224,6 +232,7 @@ export function HuddleControllerProvider({children}: {children: React.ReactNode}
                 if (sessionRef.current === s) {
                     setSession(huddleId);
                     playHuddleSound('self');
+                    retried.current = false;
                 }
             } catch {
                 failedSession = s;
@@ -285,13 +294,19 @@ export function HuddleControllerProvider({children}: {children: React.ReactNode}
         }
         const present = participantMap || {};
         for (const p of Object.values(present)) {
-            if (p.user_id !== currentUserId && p.tracks?.mic && !s.subscribed.has(p.user_id)) {
-                const userId = p.user_id;
-                s.subscribed.add(userId);
+            const userId = p.user_id;
+            const joinAt = s.subscribed.get(userId);
+            if (joinAt !== undefined && joinAt !== p.join_at) {
+                // They rejoined: what we pulled belongs to their old session.
+                dropRemote(s, userId);
+                s.media.unsubscribe(userId).catch(noop);
+            }
+            if (userId !== currentUserId && p.tracks?.mic && !s.subscribed.has(userId)) {
+                s.subscribed.set(userId, p.join_at);
                 s.media.subscribe(userId).catch(() => s.subscribed.delete(userId));
             }
         }
-        for (const userId of [...s.subscribed]) {
+        for (const userId of [...s.subscribed.keys()]) {
             if (!present[userId]) {
                 dropRemote(s, userId);
                 s.media.unsubscribe(userId).catch(noop);

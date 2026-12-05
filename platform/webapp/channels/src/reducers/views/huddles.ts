@@ -25,7 +25,11 @@ export default function huddles(state: HuddlesState = initialState, action: MMAc
         return {...state, byChannel: {...state.byChannel, [action.data.channel_id]: action.data}};
     case ActionTypes.HUDDLE_ENDED: {
         const byChannel = {...state.byChannel};
-        delete byChannel[action.channelId];
+
+        // A newer huddle may already have started in the channel.
+        if (byChannel[action.channelId]?.id === action.huddleId) {
+            delete byChannel[action.channelId];
+        }
         const participants = {...state.participants};
         delete participants[action.huddleId];
         return {

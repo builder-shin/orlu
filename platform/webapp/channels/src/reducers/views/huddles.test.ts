@@ -32,6 +32,12 @@ describe('views/huddles reducer', () => {
         expect(s.mine).toEqual(mine);
     });
 
+    it('ended keeps a newer huddle of the same channel', () => {
+        const newer = {id: 'h2', channel_id: 'c1'} as Huddle;
+        const s = huddles({...empty, byChannel: {c1: newer}}, {type: ActionTypes.HUDDLE_ENDED, huddleId: 'h1', channelId: 'c1'});
+        expect(s.byChannel.c1).toEqual(newer);
+    });
+
     it('participant received twice keeps one with latest value', () => {
         let s = huddles(empty, {type: ActionTypes.HUDDLE_PARTICIPANT_RECEIVED, data: part('u1')});
         s = huddles(s, {type: ActionTypes.HUDDLE_PARTICIPANT_RECEIVED, data: part('u1', true)});

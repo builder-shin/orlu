@@ -10,7 +10,7 @@ import type {Post} from '@orlu/types/posts';
 
 import {ensureNumber, ensureString} from '@orlu/redux/utils/post_utils';
 
-import {getHuddleForChannel, getHuddleParticipants, getMyHuddle} from 'selectors/huddles';
+import {getHuddleForChannel, getHuddleParticipants, getMyHuddle, isHuddlesEnabled} from 'selectors/huddles';
 
 import type {GlobalState} from 'types/store';
 
@@ -28,6 +28,7 @@ export default function HuddlePost({post}: {post: Post}) {
     const live = useSelector((state: GlobalState) => !endAt && getHuddleForChannel(state, post.channel_id)?.id === huddleId);
     const participants = useSelector((state: GlobalState) => (live ? getHuddleParticipants(state, huddleId) : EMPTY));
     const inHuddle = useSelector((state: GlobalState) => getMyHuddle(state)?.huddleId === huddleId);
+    const enabled = useSelector(isHuddlesEnabled);
 
     if (endAt) {
         return (
@@ -63,7 +64,7 @@ export default function HuddlePost({post}: {post: Post}) {
                     />
                 ))}
             </span>
-            {!inHuddle && (
+            {enabled && live && !inHuddle && (
                 <button
                     className='btn btn-primary btn-xs'
                     onClick={() => join(post.channel_id)}
