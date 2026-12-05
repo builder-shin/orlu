@@ -313,6 +313,23 @@ func TestLeaveHuddleCloseFailureStillLeaves(t *testing.T) {
 	require.Error(t, err)
 }
 
+func TestLeaveHuddleMarksLeftBeforeClosingTracks(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+	fake := setupHuddle(th)
+	a := joinTestHuddle(t, th, th.BasicUser.Id)
+	publishMic(t, th, a)
+	stillIn := true
+	fake.OnClose = func() {
+		_, err := th.App.Srv().Store().Huddle().GetParticipant(th.Context, a.HuddleId, a.UserId)
+		stillIn = err == nil
+	}
+
+	require.Nil(t, th.App.LeaveHuddle(th.Context, a.UserId, a.HuddleId))
+	require.Len(t, fake.Closed, 1)
+	assert.False(t, stillIn, "participant must be marked left before the slow Cloudflare close")
+}
+
 func TestHuddleSweeperSkipsRejoinedUser(t *testing.T) {
 	mainHelper.Parallel(t)
 	th := Setup(t).InitBasic(t)

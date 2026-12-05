@@ -252,10 +252,14 @@ func (a *App) leaveHuddle(rctx request.CTX, userID, huddleID, rejoinChannelID st
 	}
 
 	// Close server-side: a user removed from the channel can't be trusted to stop receiving audio.
+	// Deferred so others see the leave first: Cloudflare answers a session the client already
+	// disconnected only after ~5s.
 	if len(p.SfuMids) > 0 {
-		if _, err := a.huddleSFU().CloseTracks(rctx.Context(), p.SfuSessionId, p.SfuMids, nil, true); err != nil {
-			rctx.Logger().Warn("Failed to close huddle tracks", mlog.String("huddle_id", huddleID), mlog.String("user_id", userID), mlog.Err(err))
-		}
+		defer func() {
+			if _, err := a.huddleSFU().CloseTracks(rctx.Context(), p.SfuSessionId, p.SfuMids, nil, true); err != nil {
+				rctx.Logger().Warn("Failed to close huddle tracks", mlog.String("huddle_id", huddleID), mlog.String("user_id", userID), mlog.Err(err))
+			}
+		}()
 	}
 
 	left, err := hs.Leave(rctx, huddleID, userID, model.GetMillis())

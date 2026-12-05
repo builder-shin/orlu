@@ -22,6 +22,8 @@ type fakeHuddleSFU struct {
 	Closed   []fakeClose
 	// CloseErrMids makes CloseTracks report a per-track error for these mids.
 	CloseErrMids map[string]bool
+	// OnClose runs at the start of CloseTracks.
+	OnClose func()
 }
 
 type fakeClose struct {
@@ -85,6 +87,9 @@ func (f *fakeHuddleSFU) Renegotiate(_ context.Context, sessionID string, _ model
 }
 
 func (f *fakeHuddleSFU) CloseTracks(_ context.Context, sessionID string, mids []string, _ *model.SessionDescription, force bool) (*model.HuddleSDPResponse, error) {
+	if f.OnClose != nil {
+		f.OnClose()
+	}
 	f.mu.Lock()
 	f.Closed = append(f.Closed, fakeClose{SessionID: sessionID, Mids: append([]string(nil), mids...), Force: force})
 	f.mu.Unlock()
