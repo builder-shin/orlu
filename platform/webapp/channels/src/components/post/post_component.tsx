@@ -420,6 +420,19 @@ function PostComponent(props: Props) {
         props.isPostBeingEdited,
     ]);
 
+    // Right-click opens the same menu as the "more" (dot menu) button. Links and selected text keep the native menu.
+    const handleContextMenu = useCallback((e: MouseEvent<HTMLDivElement>) => {
+        if ((e.target as HTMLElement).closest('a, img, video, input, textarea') || window.getSelection()?.toString()) {
+            return;
+        }
+        const dotMenuButton = postRef.current?.querySelector<HTMLElement>(`#${props.location}_button_${post.id}`);
+        if (!dotMenuButton) {
+            return;
+        }
+        e.preventDefault();
+        dotMenuButton.click();
+    }, [post.id, props.location]);
+
     const handleJumpClick = useCallback((e: React.MouseEvent) => {
         e.preventDefault();
         if (props.isMobileView) {
@@ -757,6 +770,7 @@ function PostComponent(props: Props) {
                 className={getClassName()}
                 style={props.preventClickInteraction ? preventInteractionStyle : undefined}
                 onClick={handlePostClick}
+                onContextMenu={handleContextMenu}
                 onMouseOver={handleMouseOver}
                 onMouseLeave={handleMouseLeave}
                 autotranslated={props.isChannelAutotranslated}

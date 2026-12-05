@@ -693,4 +693,18 @@ describe('PostComponent', () => {
             expect(document.querySelector('[data-is-default-archive]')).toBeInTheDocument();
         });
     });
+
+    describe('context menu', () => {
+        test('should open the dot menu on right-click', async () => {
+            const props = {...baseProps, post: TestHelper.getPostMock({channel_id: channel.id, type: ''})};
+            renderWithContext(<PostComponent {...props}/>);
+
+            const dotMenuButton = screen.getByTestId(`PostDotMenu-Button-${props.post.id}`);
+            expect(dotMenuButton).toHaveAttribute('aria-expanded', 'false');
+
+            await userEvent.pointer({keys: '[MouseRight]', target: screen.getByTestId('postView')});
+
+            expect(dotMenuButton).toHaveAttribute('aria-expanded', 'true');
+        });
+    });
 });
