@@ -24,6 +24,11 @@
         padding-left: 4px;
     }
 
+    // Keep the message in the auto column even without an icon; in the min-content column CJK text breaks per character.
+    > span {
+        grid-column: 2;
+    }
+
     > div {
         display: flex;
         align-items: center;
