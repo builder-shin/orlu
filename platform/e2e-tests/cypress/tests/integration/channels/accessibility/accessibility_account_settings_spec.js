@@ -48,7 +48,6 @@ describe('Verify Accessibility Support in different sections in Settings and Pro
             {key: 'timezone', label: 'Timezone', type: 'none'},
             {key: 'collapse', label: 'Default Appearance of Image Previews', type: 'radio'},
             {key: 'message_display', label: 'Message Display', type: 'radio'},
-            {key: 'click_to_reply', label: 'Click to open threads', type: 'radio'},
             {key: 'channel_display_mode', label: 'Channel Display', type: 'radio'},
             {key: 'one_click_reactions_enabled', label: 'Quick reactions on messages', type: 'radio'},
             {key: 'renderEmoticonsAsEmoji', label: 'Render emoticons as emojis', type: 'radio'},

@@ -51,7 +51,6 @@ import type {A11yFocusEventDetail} from 'utils/constants';
 import {isKeyPressed} from 'utils/keyboard';
 import {isChannelPopoutWindow, isPopoutWindow} from 'utils/popouts/popout_windows';
 import * as PostUtils from 'utils/post_utils';
-import {makeIsEligibleForClick} from 'utils/utils';
 
 import type {ModalData} from 'types/actions';
 
@@ -120,7 +119,6 @@ export type Props = {
     replyCount?: number;
     isFlaggedPosts?: boolean;
     isPinnedPosts?: boolean;
-    clickToReply?: boolean;
     isCommentMention?: boolean;
     parentPost?: Post;
     parentPostUser?: UserProfile | null;
@@ -385,44 +383,20 @@ function PostComponent(props: Props) {
         props.actions.selectPostCard(post);
     };
 
-    // When adding clickable targets within a root post to exclude from post's on click to open thread,
-    // please add to/maintain the selector below
-    const isEligibleForClick = useMemo(() => makeIsEligibleForClick('.post-image__column, .embed-responsive-item, .attachment, .hljs, code, .suggestion-list, .select-suggestion-container, .post-attachment-dropdown, .mm-blocks-select'), []);
-
     const handlePostClick = useCallback((e: MouseEvent<HTMLDivElement>) => {
         if (!post || props.channelIsArchived) {
             return;
         }
 
-        // Prevent BoR messages from opening reply
-        if (post.type === PostTypes.BURN_ON_READ) {
-            return;
-        }
-
-        if (
-            !e.altKey &&
-            props.clickToReply &&
-            (fromAutoResponder || !isSystemMessage) &&
-            isEligibleForClick(e) &&
-            props.location === Locations.CENTER &&
-            !props.isPostBeingEdited
-        ) {
-            props.actions.selectPost(post);
-        }
-
+        // Clicking a message no longer opens its thread; alt+click still marks it unread.
         if (e.altKey) {
             props.actions.markPostAsUnread(post, props.location);
         }
     }, [
         post,
-        fromAutoResponder,
-        isEligibleForClick,
-        isSystemMessage,
         props.channelIsArchived,
-        props.clickToReply,
         props.actions,
         props.location,
-        props.isPostBeingEdited,
     ]);
 
     // Right-click opens the same menu as the "more" (dot menu) button, at the cursor. Links and selected text keep the native menu.

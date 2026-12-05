@@ -77,10 +77,6 @@ test(
         await page.keyboard.press('Tab');
         await pw.toBeFocusedWithFocusVisible(displaySettings.messageDisplayEditButton);
 
-        // # Press Tab to move focus to Click to open threads button
-        await page.keyboard.press('Tab');
-        await pw.toBeFocusedWithFocusVisible(displaySettings.clickToReplyEditButton);
-
         // # Press Tab to move focus to Channel Display button
         await page.keyboard.press('Tab');
         await pw.toBeFocusedWithFocusVisible(displaySettings.channelDisplayModeEditButton);
@@ -161,9 +157,6 @@ test(
             - text: /.+/
             - heading "Message Display" [level=4]
             - button "Message Display Edit": Edit
-            - text: /.+/
-            - heading "Click to open threads" [level=4]
-            - button "Click to open threads Edit": Edit
             - text: /.+/
             - heading "Channel Display" [level=4]
             - button "Channel Display Edit": Edit
@@ -827,64 +820,6 @@ test(
           - heading "Default Appearance of Image Previews" [level=4]
           - group "Default Appearance of Image Previews":
             - text: Default Appearance of Image Previews
-            - radio /.+/ [checked]
-            - text: /.+/
-            - radio /.+/
-            - text: /.+/
-          - separator
-          - alert
-          - button "Save"
-          - button "Cancel"
-        `);
-
-        // # Analyze the expanded section for accessibility issues
-        const accessibilityScanResults = await axe.builder(page).include(displaySettings.expandedSectionId).analyze();
-
-        // * Should have no violation
-        expect(accessibilityScanResults.violations).toHaveLength(0);
-    },
-);
-
-/**
- * @objective Verify Click to open threads section passes accessibility scan and matches aria-snapshot
- */
-test(
-    'accessibility scan and aria-snapshot of Click to open threads section',
-    {tag: ['@accessibility', '@settings', '@display_settings', '@snapshots']},
-    async ({pw, axe}) => {
-        // # Create and sign in a new user
-        const {user} = await pw.initSetup();
-
-        // # Log in a user in new browser context
-        const {page, channelsPage} = await pw.testBrowser.login(user);
-        const globalHeader = channelsPage.globalHeader;
-        const settingsModal = channelsPage.settingsModal;
-
-        // # Visit a default channel page
-        await channelsPage.goto();
-        await channelsPage.toBeVisible();
-
-        // # Set focus to Settings button and press Enter
-        await globalHeader.settingsButton.focus();
-        await page.keyboard.press('Enter');
-
-        // * Settings modal should be visible
-        await expect(settingsModal.container).toBeVisible();
-
-        // # Open Display tab
-        await settingsModal.displayTab.click();
-
-        const displaySettings = settingsModal.displaySettings;
-
-        // # Click Edit on Click to open threads section
-        await displaySettings.clickToReplyEditButton.click();
-
-        // * Verify aria snapshot of Click to open threads section when expanded
-        await displaySettings.expandedSection.waitFor();
-        await expect(displaySettings.expandedSection).toMatchAriaSnapshot(`
-          - heading "Click to open threads" [level=4]
-          - group "Click to open threads":
-            - text: Click to open threads
             - radio /.+/ [checked]
             - text: /.+/
             - radio /.+/

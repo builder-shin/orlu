@@ -116,7 +116,6 @@ describe('components/user_settings/display/UserSettingsDisplay', () => {
         oneClickReactionsOnPosts: '',
         renderEmoticonsAsEmoji: '',
         emojiPickerEnabled: true,
-        clickToReply: '',
         lastActiveTimeEnabled: true,
     };
 
@@ -203,12 +202,6 @@ describe('components/user_settings/display/UserSettingsDisplay', () => {
             activeSection: 'theme',
             enableThemeSelection: true,
         };
-        const {container} = renderWithContext(<UserSettingsDisplay {...props}/>);
-        expect(container).toMatchSnapshot();
-    });
-
-    test('should match snapshot, clickToReply section', () => {
-        const props = {...requiredProps, activeSection: 'click_to_reply'};
         const {container} = renderWithContext(<UserSettingsDisplay {...props}/>);
         expect(container).toMatchSnapshot();
     });

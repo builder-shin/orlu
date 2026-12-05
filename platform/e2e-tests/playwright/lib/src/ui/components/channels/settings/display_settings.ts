@@ -14,7 +14,6 @@ export type DisplaySettingsSection =
     | 'showLinkPreviews'
     | 'collapseImagePreviews'
     | 'messageDisplay'
-    | 'clickToReply'
     | 'channelDisplayMode'
     | 'oneClickReactions'
     | 'emojiPicker'
@@ -30,7 +29,6 @@ const sectionTitles: Record<DisplaySettingsSection, string> = {
     showLinkPreviews: 'Website Link Previews',
     collapseImagePreviews: 'Default Appearance of Image Previews',
     messageDisplay: 'Message Display',
-    clickToReply: 'Click to open threads',
     channelDisplayMode: 'Channel Display',
     oneClickReactions: 'Quick reactions on messages',
     emojiPicker: 'Render emoticons as emojis',
@@ -54,7 +52,6 @@ export default class DisplaySettings {
     readonly showLinkPreviewsEditButton;
     readonly collapseImagePreviewsEditButton;
     readonly messageDisplayEditButton;
-    readonly clickToReplyEditButton;
     readonly channelDisplayModeEditButton;
     readonly oneClickReactionsEditButton;
     readonly emojiPickerEditButton;
@@ -76,7 +73,6 @@ export default class DisplaySettings {
         this.showLinkPreviewsEditButton = container.locator('#linkpreviewEdit');
         this.collapseImagePreviewsEditButton = container.locator('#collapseEdit');
         this.messageDisplayEditButton = container.locator('#message_displayEdit');
-        this.clickToReplyEditButton = container.locator('#click_to_replyEdit');
         this.channelDisplayModeEditButton = container.locator('#channel_display_modeEdit');
         this.oneClickReactionsEditButton = container.locator('#one_click_reactions_enabledEdit');
         this.emojiPickerEditButton = container.locator('#renderEmoticonsAsEmojiEdit');

@@ -74,41 +74,14 @@ describe('Collapsed Reply Threads', () => {
         });
     });
 
-    it('MM-T4379 Display: Click to open threads', () => {
+    it('MM-T4379 Clicking a message does not open its thread', () => {
         cy.uiWaitUntilMessagePostedIncludes(rootPost.data.message);
 
-        // # Get the root post
+        // # Click the root post
         cy.getLastPost().click();
 
-        // * Verify the post is opened in RHS
-        cy.get(`#rhsPost_${rootPost.id}`).should('be.visible');
-
-        // # Close RHS
-        cy.uiCloseRHS();
-
-        // # Open settings modal and disable opening the thread in RHS when being clicked
-        cy.uiOpenSettingsModal('Display');
-
-        // # Open section "click to open threads"
-        cy.get('#click_to_replyTitle').click();
-
-        // # Click radio button with option B ('off')
-        cy.get('#click_to_replyFormatB').check({force: true});
-
-        // # Save settings
-        cy.get('#saveSetting').click();
-
-        // # close settings modal
-        cy.uiClose();
-
-        // # (Re-) Visit the channel
-        cy.visit(`/${testTeam.name}/channels/${testChannel.name}`);
-
-        // # Get the root post
-        cy.getLastPost().click();
-
-        // * Verify the post is opened in RHS
-        cy.get(`rhsPost_${rootPost.id}`).should('not.exist');
+        // * Verify the post is not opened in RHS
+        cy.get(`#rhsPost_${rootPost.id}`).should('not.exist');
 
         // # Cleanup for next test
         cy.apiDeletePost(rootPost.id);
