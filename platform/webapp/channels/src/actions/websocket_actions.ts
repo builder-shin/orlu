@@ -383,6 +383,9 @@ function syncThreads(teamId: string, userId: string) {
 
 function handleFirstConnect() {
     dispatch(refreshUserBlocks());
+    if (isHuddlesEnabled(getState())) {
+        dispatch(fetchMyHuddles());
+    }
     dispatch(batchActions([
         {
             type: GeneralTypes.WEBSOCKET_SUCCESS,

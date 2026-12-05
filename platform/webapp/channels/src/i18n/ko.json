@@ -5490,6 +5490,7 @@
   "huddle.join": "참여",
   "huddle.join_count": "참여 ({count})",
   "huddle.join_failed": "허들에 참여하지 못했습니다. 다시 시도해 주세요.",
+  "huddle.join_here": "이 탭에서 참여",
   "huddle.leave": "허들 나가기",
   "huddle.mic_denied": "허들에 참여하려면 마이크 사용을 허용해 주세요.",
   "huddle.mute": "음소거",

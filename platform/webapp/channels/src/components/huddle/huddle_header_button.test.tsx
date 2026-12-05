@@ -13,7 +13,7 @@ const huddle = {id: 'h1', channel_id: 'c1', team_id: 't1', creator_id: 'u1', pos
 const participant = (userId: string, joinAt: number) => ({huddle_id: 'h1', user_id: userId, join_at: joinAt, leave_at: 0, last_seen_at: 0, muted: false, tracks: null});
 
 function makeController(): HuddleController {
-    return {join: jest.fn().mockResolvedValue(undefined), leave: jest.fn(), toggleMute: jest.fn(), muted: false, speaking: {}, failed: false};
+    return {join: jest.fn().mockResolvedValue(undefined), leave: jest.fn(), toggleMute: jest.fn(), muted: false, speaking: {}, failed: false, detached: false};
 }
 
 function renderButton(controller: HuddleController, {enabled = true, withHuddle = false} = {}) {

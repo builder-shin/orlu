@@ -21939,6 +21939,10 @@
     "defaultMessage": "Couldn't join the huddle. Try again.",
     "description": ""
   },
+  "huddle.join_here": {
+    "defaultMessage": "Join in this tab",
+    "description": ""
+  },
   "huddle.leave": {
     "defaultMessage": "Leave huddle",
     "description": ""

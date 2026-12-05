@@ -30,8 +30,10 @@ export type HuddleController = {
     muted: boolean;
     speaking: Record<string, boolean>;
 
-    // In a huddle on the server but without working media here (gave up reconnecting, or restored after a reload).
+    // In a huddle on the server but no media here: failed = gave up reconnecting; detached = never connected in
+    // this tab (another tab has it, or restored after a reload).
     failed: boolean;
+    detached: boolean;
 };
 
 const HEARTBEAT_MS = 15000;
@@ -48,6 +50,7 @@ export const HuddleControllerContext = createContext<HuddleController>({
     muted: false,
     speaking: {},
     failed: false,
+    detached: false,
 });
 
 export const useHuddleController = () => useContext(HuddleControllerContext);
@@ -88,9 +91,19 @@ export function HuddleControllerProvider({children}: {children: React.ReactNode}
 
     const sessionRef = useRef<Session | null>(null);
     const retried = useRef(false);
+    const joiningRef = useRef(false);
+    const mutedRef = useRef(false);
+
+    // Bumped by leave and unmount so an in-flight connect drops what it got instead of installing it.
+    const generation = useRef(0);
     const [session, setSession] = useState<string | null>(null);
     const [joining, setJoining] = useState(false);
-    const [muted, setMuted] = useState(false);
+    const [gaveUp, setGaveUp] = useState(false);
+    const [muted, setMutedState] = useState(false);
+    const setMuted = useCallback((m: boolean) => {
+        mutedRef.current = m;
+        setMutedState(m);
+    }, []);
     const [speaking, setSpeaking] = useState<Record<string, boolean>>({});
 
     const toast = useCallback((message: string) => {
@@ -113,92 +126,131 @@ export function HuddleControllerProvider({children}: {children: React.ReactNode}
         setSpeaking({});
     }, []);
 
-    const connect = useCallback(async (channelId: string): Promise<void> => {
-        let stream: MediaStream;
-        try {
-            stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true, autoGainControl: true}});
-        } catch {
-            toast(intl.formatMessage({id: 'huddle.mic_denied', defaultMessage: 'Allow microphone access to join the huddle.'}));
+    // retry: the automatic rejoin after a failure, which keeps the user's mute state.
+    const connect = useCallback(async (channelId: string, retry = false): Promise<void> => {
+        if (joiningRef.current) {
             return;
         }
-
-        // The server moves us out of any other huddle; drop that media first.
-        teardown();
+        joiningRef.current = true;
         setJoining(true);
+        setGaveUp(false);
+        const gen = generation.current;
+        const startMuted = retry && mutedRef.current;
+        let failedSession: Session | undefined;
 
         // Rejoin once on its own; after that the huddle bar offers a rejoin button.
-        const fail = (s?: Session) => {
-            if (s && sessionRef.current !== s) {
-                return;
-            }
-            teardown();
-            if (!retried.current) {
-                retried.current = true;
-                connect(channelId);
-            }
-        };
-
-        let res;
-        try {
-            res = await Client4.joinHuddle(channelId);
-        } catch {
-            stream.getTracks().forEach((t) => t.stop());
-            setJoining(false);
-            toast(intl.formatMessage({id: 'huddle.join_failed', defaultMessage: 'Couldn\'t join the huddle. Try again.'}));
-            return;
-        }
-
-        dispatch(receivedHuddleStarted(res.huddle));
-        res.participants.forEach((p) => dispatch(receivedHuddleParticipant(p)));
-        dispatch(setMyHuddle({huddleId: res.huddle.id, channelId}));
-
-        const huddleId = res.huddle.id;
-        const media = new HuddleMedia(Client4, huddleId, res.ice_servers as RTCIceServer[]);
-        const s: Session = {
-            huddleId,
-            media,
-            stream,
-            heartbeat: setInterval(() => Client4.huddleHeartbeat(huddleId).catch(noop), HEARTBEAT_MS),
-            meters: new Map([[currentUserId, createLevelMeter(stream.getAudioTracks()[0])]]),
-            audios: new Map(),
-            subscribed: new Set(),
-        };
-        sessionRef.current = s;
-        setMuted(false);
-
-        media.onRemoteTrack((userId, track) => {
+        const fail = (s: Session) => {
             if (sessionRef.current !== s) {
                 return;
             }
-            s.meters.get(userId)?.stop();
-            const audio = s.audios.get(userId) ?? new Audio();
-            audio.autoplay = true;
-            audio.srcObject = new MediaStream([track]);
-            audio.play().catch(noop);
-            s.audios.set(userId, audio);
-            s.meters.set(userId, createLevelMeter(track));
-        });
-        media.onConnectionFailed(() => fail(s));
+            teardown();
+            if (retried.current) {
+                setGaveUp(true);
+            } else {
+                retried.current = true;
+                connect(channelId, true);
+            }
+        };
 
         try {
-            await media.publishMic(stream);
-            if (sessionRef.current === s) {
-                setSession(huddleId);
-                playHuddleSound('self');
+            let stream: MediaStream;
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true, autoGainControl: true}});
+            } catch {
+                toast(intl.formatMessage({id: 'huddle.mic_denied', defaultMessage: 'Allow microphone access to join the huddle.'}));
+                return;
             }
-        } catch {
-            fail(s);
+            if (gen !== generation.current) {
+                stream.getTracks().forEach((t) => t.stop());
+                return;
+            }
+
+            // The server moves us out of any other huddle; drop that media first.
+            teardown();
+
+            let res;
+            try {
+                res = await Client4.joinHuddle(channelId);
+            } catch {
+                stream.getTracks().forEach((t) => t.stop());
+                toast(intl.formatMessage({id: 'huddle.join_failed', defaultMessage: 'Couldn\'t join the huddle. Try again.'}));
+                return;
+            }
+            const huddleId = res.huddle.id;
+            if (gen !== generation.current) {
+                // Left (or unmounted) while the join was on its way: undo it.
+                stream.getTracks().forEach((t) => t.stop());
+                Client4.leaveHuddle(huddleId).catch(noop);
+                return;
+            }
+
+            dispatch(receivedHuddleStarted(res.huddle));
+            res.participants.forEach((p) => dispatch(receivedHuddleParticipant(p)));
+            dispatch(setMyHuddle({huddleId, channelId}));
+
+            const media = new HuddleMedia(Client4, huddleId, res.ice_servers as RTCIceServer[]);
+            const s: Session = {
+                huddleId,
+                media,
+                stream,
+                heartbeat: setInterval(() => Client4.huddleHeartbeat(huddleId).catch(noop), HEARTBEAT_MS),
+                meters: new Map([[currentUserId, createLevelMeter(stream.getAudioTracks()[0])]]),
+                audios: new Map(),
+                subscribed: new Set(),
+            };
+            sessionRef.current = s;
+            media.setMuted(startMuted);
+            setMuted(startMuted);
+            if (startMuted) {
+                Client4.patchHuddleMe(huddleId, {muted: true}).catch(noop);
+            }
+
+            media.onRemoteTrack((userId, track) => {
+                if (sessionRef.current !== s) {
+                    return;
+                }
+                s.meters.get(userId)?.stop();
+                const audio = s.audios.get(userId) ?? new Audio();
+                audio.autoplay = true;
+                audio.srcObject = new MediaStream([track]);
+                audio.play().catch(noop);
+                s.audios.set(userId, audio);
+                s.meters.set(userId, createLevelMeter(track));
+            });
+            media.onConnectionFailed(() => fail(s));
+
+            try {
+                await media.publishMic(stream);
+                if (sessionRef.current === s) {
+                    setSession(huddleId);
+                    playHuddleSound('self');
+                }
+            } catch {
+                failedSession = s;
+            }
         } finally {
+            joiningRef.current = false;
             setJoining(false);
         }
-    }, [currentUserId, dispatch, intl, teardown, toast]);
+
+        // After the finally, so the retry isn't blocked by this attempt's in-flight flag.
+        if (failedSession) {
+            fail(failedSession);
+        } else if (retry && !sessionRef.current) {
+            setGaveUp(true);
+        }
+    }, [currentUserId, dispatch, intl, setMuted, teardown, toast]);
 
     const join = useCallback((channelId: string) => {
+        if (joiningRef.current) {
+            return Promise.resolve();
+        }
         retried.current = false;
         return connect(channelId);
     }, [connect]);
 
     const leave = useCallback(async () => {
+        generation.current++;
         if (!mine) {
             return;
         }
@@ -212,11 +264,11 @@ export function HuddleControllerProvider({children}: {children: React.ReactNode}
         if (!s) {
             return;
         }
-        const next = !muted;
+        const next = !mutedRef.current;
         s.media.setMuted(next);
         setMuted(next);
         Client4.patchHuddleMe(s.huddleId, {muted: next}).catch(noop);
-    }, [muted]);
+    }, [setMuted]);
 
     // My huddle ended or I was removed elsewhere: stop the local media.
     useEffect(() => {
@@ -280,6 +332,7 @@ export function HuddleControllerProvider({children}: {children: React.ReactNode}
     // sendBeacon can't send the X-Requested-With header the cookie session needs, so use a keepalive fetch.
     // If it doesn't make it, the server sweeper removes us after missed heartbeats.
     useEffect(() => {
+        const gen = generation;
         const onPageHide = () => {
             const s = sessionRef.current;
             if (!s) {
@@ -294,12 +347,15 @@ export function HuddleControllerProvider({children}: {children: React.ReactNode}
         window.addEventListener('pagehide', onPageHide);
         return () => {
             window.removeEventListener('pagehide', onPageHide);
+            gen.current++;
             teardown();
         };
     }, [teardown]);
 
-    const failed = Boolean(mine) && session !== mine?.huddleId && !joining;
-    const value = useMemo(() => ({join, leave, toggleMute, muted, speaking, failed}), [join, leave, toggleMute, muted, speaking, failed]);
+    const noMedia = Boolean(mine) && session !== mine?.huddleId && !joining;
+    const failed = noMedia && gaveUp;
+    const detached = noMedia && !gaveUp;
+    const value = useMemo(() => ({join, leave, toggleMute, muted, speaking, failed, detached}), [join, leave, toggleMute, muted, speaking, failed, detached]);
 
     return (
         <HuddleControllerContext.Provider value={value}>

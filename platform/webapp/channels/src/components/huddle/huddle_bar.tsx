@@ -55,7 +55,7 @@ export function HuddleParticipantAvatar({participant, speaking}: {participant: H
 export default function HuddleBar() {
     const {formatMessage} = useIntl();
     const dispatch = useDispatch();
-    const {join, leave, toggleMute, muted, speaking, failed} = useHuddleController();
+    const {join, leave, toggleMute, muted, speaking, failed, detached} = useHuddleController();
     const mine = useSelector(getMyHuddle);
     const channel = useSelector((state: GlobalState) => (mine ? getChannel(state, mine.channelId) : undefined));
     const huddle = useSelector((state: GlobalState) => (mine ? getHuddleForChannel(state, mine.channelId) : undefined));
@@ -91,15 +91,22 @@ export default function HuddleBar() {
                     />
                 ))}
             </div>
-            {failed && (
+            {(failed || detached) && (
                 <button
                     className='btn btn-xs btn-tertiary HuddleBar__rejoin'
                     onClick={() => join(mine.channelId)}
                 >
-                    <FormattedMessage
-                        id='huddle.rejoin'
-                        defaultMessage='Disconnected. Rejoin'
-                    />
+                    {failed ? (
+                        <FormattedMessage
+                            id='huddle.rejoin'
+                            defaultMessage='Disconnected. Rejoin'
+                        />
+                    ) : (
+                        <FormattedMessage
+                            id='huddle.join_here'
+                            defaultMessage='Join in this tab'
+                        />
+                    )}
                 </button>
             )}
             <div className='HuddleBar__actions'>
@@ -108,7 +115,7 @@ export default function HuddleBar() {
                         className={classNames('btn btn-icon btn-sm', {'HuddleBar__button--muted': muted})}
                         aria-label={muteLabel}
                         aria-pressed={muted}
-                        disabled={failed}
+                        disabled={failed || detached}
                         onClick={toggleMute}
                     >
                         <i className={muted ? 'icon icon-microphone-off' : 'icon icon-microphone'}/>
