@@ -29443,14 +29443,6 @@
     "defaultMessage": "Channel Display",
     "description": "Setting title in Settings > Display controlling the width of the center channel pane."
   },
-  "user.settings.display.clickToReply": {
-    "defaultMessage": "Click to open threads",
-    "description": "Setting title in Settings > Display; when on, clicking anywhere on a message opens its thread."
-  },
-  "user.settings.display.clickToReplyDescription": {
-    "defaultMessage": "When enabled, click anywhere on a message to open the reply thread.",
-    "description": "Help text in Settings > Display for the 'Click to open threads' setting, explaining what enabling it does."
-  },
   "user.settings.display.clockDisplay": {
     "defaultMessage": "Clock Display",
     "description": "Setting title in Settings > Display choosing between 12-hour and 24-hour time format."

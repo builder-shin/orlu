@@ -230,7 +230,6 @@ function makeMapStateToProps() {
             teamName,
             isFlaggedPosts: rhsState === RHSStates.FLAG,
             isPinnedPosts: rhsState === RHSStates.PIN,
-            clickToReply: get(state, Preferences.CATEGORY_DISPLAY_SETTINGS, Preferences.CLICK_TO_REPLY, Preferences.CLICK_TO_REPLY_DEFAULT) === 'true',
             isCommentMention: isPostCommentMention(state, post.id),
             parentPost,
             parentPostUser,

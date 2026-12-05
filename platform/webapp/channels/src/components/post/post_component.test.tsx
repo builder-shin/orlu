@@ -694,6 +694,15 @@ describe('PostComponent', () => {
         });
     });
 
+    test('should not open the thread when the message is clicked', async () => {
+        const props = {...baseProps, post: TestHelper.getPostMock({channel_id: channel.id, type: ''})};
+        renderWithContext(<PostComponent {...props}/>);
+
+        await userEvent.click(screen.getByTestId('postView'));
+
+        expect(props.actions.selectPost).not.toHaveBeenCalled();
+    });
+
     describe('context menu', () => {
         test('should open the dot menu on right-click', async () => {
             const props = {...baseProps, post: TestHelper.getPostMock({channel_id: channel.id, type: ''})};
