@@ -59,15 +59,11 @@ test('Theme settings should be keyboard accessible', async ({axe, pw}) => {
 
     // * Should be able to tab through the options
     await page.keyboard.press('Tab');
-    await expect(page.getByRole('button', {name: 'Denim'})).toBeFocused();
+    await expect(page.getByRole('button', {name: 'Light'})).toBeFocused();
     await page.keyboard.press('Tab');
-    await expect(page.getByRole('button', {name: 'Sapphire'})).toBeFocused();
+    await expect(page.getByRole('button', {name: 'Dark'})).toBeFocused();
     await page.keyboard.press('Tab');
-    await expect(page.getByRole('button', {name: 'Quartz'})).toBeFocused();
-    await page.keyboard.press('Tab');
-    await expect(page.getByRole('button', {name: 'Indigo'})).toBeFocused();
-    await page.keyboard.press('Tab');
-    await expect(page.getByRole('button', {name: 'Onyx'})).toBeFocused();
+    await expect(page.getByRole('button', {name: 'System'})).toBeFocused();
     await page.keyboard.press('Tab');
 
     // Note: There's no "Apply to all your teams" option because this user is only on one team

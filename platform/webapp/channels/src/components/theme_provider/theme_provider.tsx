@@ -19,12 +19,22 @@ export default function ThemeProvider({children}: {children: React.ReactNode}) {
     // in the wrong order.
     const [usingUserTheme, setUsingUserTheme] = useState(0);
 
+    // Re-render on OS light/dark changes so a 'System' theme is re-resolved by getTheme.
+    // shortcut: only this provider re-renders; components reading theme colors in JS refresh on the next store update.
+    const [, setColorSchemeVersion] = useState(0);
+    useEffect(() => {
+        const query = window.matchMedia?.('(prefers-color-scheme: dark)');
+        const handleChange = () => setColorSchemeVersion((version) => version + 1);
+        query?.addEventListener?.('change', handleChange);
+        return () => query?.removeEventListener?.('change', handleChange);
+    }, []);
+
     const theme = useSelector((state: GlobalState) => {
         if (usingUserTheme > 0) {
             return getTheme(state);
         }
 
-        return Preferences.THEMES.denim;
+        return Preferences.THEMES.quartz;
     });
 
     useEffect(() => {

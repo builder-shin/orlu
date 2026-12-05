@@ -121,26 +121,26 @@ type ThemeTypeMap = Record<ThemeType | LegacyThemeType, ThemeKey>;
 // object mapping theme types to their respective keys for retrieving the source themes directly
 // - supports mapping old themes to new themes
 const themeTypeMap: ThemeTypeMap = {
-    Orlu: 'denim',
-    Organization: 'sapphire',
-    'Orlu Dark': 'indigo',
+    Orlu: 'quartz',
+    Organization: 'quartz',
+    'Orlu Dark': 'onyx',
     'Windows Dark': 'onyx',
-    Denim: 'denim',
-    Sapphire: 'sapphire',
+    Denim: 'quartz',
+    Sapphire: 'quartz',
     Quartz: 'quartz',
-    Indigo: 'indigo',
+    Indigo: 'onyx',
     Onyx: 'onyx',
 };
 
 // setThemeDefaults will set defaults on the theme for any unset properties.
 export function setThemeDefaults(theme: Partial<Theme>): Theme {
-    const defaultTheme = Preferences.THEMES.denim;
+    const defaultTheme = Preferences.THEMES.quartz;
 
     const processedTheme = {...theme};
 
     // If this is a system theme, return the source theme object matching the theme preference type
     if (theme.type && theme.type !== 'custom' && Object.keys(themeTypeMap).includes(theme.type)) {
-        return Preferences.THEMES[themeTypeMap[theme.type]];
+        return Preferences.THEMES[themeTypeMap[theme.type as ThemeType]];
     }
 
     for (const key of Object.keys(defaultTheme)) {

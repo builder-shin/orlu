@@ -133,15 +133,18 @@ const getThemePreference = createSelector(
     },
 );
 
-export type ThemeKey = 'denim' | 'sapphire' | 'quartz' | 'indigo' | 'onyx';
+export type ThemeKey = 'quartz' | 'onyx';
 
-export type LegacyThemeType = 'Orlu' | 'Organization' | 'Orlu Dark' | 'Windows Dark';
+export type LegacyThemeType = 'Orlu' | 'Organization' | 'Orlu Dark' | 'Windows Dark' | 'Denim' | 'Sapphire' | 'Indigo';
 
-export type ThemeType = 'Denim' | 'Sapphire' | 'Quartz' | 'Indigo' | 'Onyx';
+export type ThemeType = 'Quartz' | 'Onyx';
+
+// 'System' follows the OS color scheme: Quartz when light, Onyx when dark.
+export const SYSTEM_THEME_TYPE = 'System';
 
 export type Theme = {
     [key: string]: string | undefined;
-    type?: ThemeType | 'custom';
+    type?: ThemeType | typeof SYSTEM_THEME_TYPE | 'custom';
     sidebarBg: string;
     sidebarText: string;
     sidebarUnreadText: string;
@@ -178,23 +181,40 @@ const getDefaultTheme = createSelector('getDefaultTheme', getConfig, (config): T
     }
 
     // If no config.DefaultTheme or value doesn't refer to a valid theme name...
-    return Preferences.THEMES.denim;
+    return Preferences.THEMES.quartz;
 });
 
-export const getTheme: (state: GlobalState) => Theme = createShallowSelector(
-    'getTheme',
+let darkSchemeQuery: MediaQueryList | undefined;
+export function prefersDarkColorScheme(): boolean {
+    if (typeof window === 'undefined' || !window.matchMedia) {
+        return false;
+    }
+    darkSchemeQuery ??= window.matchMedia('(prefers-color-scheme: dark)');
+    return darkSchemeQuery.matches;
+}
+
+const getThemeForColorScheme: (state: GlobalState, prefersDark: boolean) => Theme = createShallowSelector(
+    'getThemeForColorScheme',
     getThemePreference,
     getDefaultTheme,
-    (themePreference, defaultTheme): Theme => {
+    (state: GlobalState, prefersDark: boolean) => prefersDark,
+    (themePreference, defaultTheme, prefersDark): Theme => {
         const themeValue: Theme | string = themePreference?.value ?? defaultTheme;
 
         // A custom theme will be a JSON-serialized object stored in a preference
         // At this point, the theme should be a plain object
         const theme: Theme = typeof themeValue === 'string' ? JSON.parse(themeValue) : themeValue;
 
+        if (theme.type === SYSTEM_THEME_TYPE) {
+            return {...Preferences.THEMES[prefersDark ? 'onyx' : 'quartz'], type: SYSTEM_THEME_TYPE};
+        }
+
         return setThemeDefaults(theme);
     },
 );
+
+// The OS color scheme is passed as an argument so a scheme change busts the memoized result even when state is unchanged.
+export const getTheme = (state: GlobalState): Theme => getThemeForColorScheme(state, prefersDarkColorScheme());
 
 export function makeGetStyleFromTheme<Style>(): (state: GlobalState, getStyleFromTheme: (theme: Theme) => Style) => Style {
     return createSelector(

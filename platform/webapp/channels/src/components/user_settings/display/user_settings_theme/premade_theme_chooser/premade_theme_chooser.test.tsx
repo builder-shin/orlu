@@ -5,17 +5,15 @@ import React from 'react';
 
 import {Preferences} from '@orlu/redux/constants';
 
-import {renderWithContext, screen} from 'tests/react_testing_utils';
+import {renderWithContext, screen, userEvent} from 'tests/react_testing_utils';
 
 import PremadeThemeChooser from './index';
 
-const allThemeKeys = Object.keys(Preferences.THEMES);
-
-const renderChooser = (allowedThemes?: string) => {
+const renderChooser = (allowedThemes?: string, updateTheme = jest.fn()) => {
     return renderWithContext(
         <PremadeThemeChooser
-            theme={Preferences.THEMES.denim}
-            updateTheme={jest.fn()}
+            theme={Preferences.THEMES.quartz}
+            updateTheme={updateTheme}
         />,
         {
             entities: {
@@ -28,57 +26,43 @@ const renderChooser = (allowedThemes?: string) => {
 };
 
 describe('components/user_settings/display/premade_theme_chooser', () => {
-    test('renders every premade theme when ThemeSettings.AllowedThemes is unset', () => {
+    test('renders light, dark and system options when ThemeSettings.AllowedThemes is unset', () => {
         renderChooser();
 
-        expect(document.querySelectorAll('.premade-themes')).toHaveLength(allThemeKeys.length);
+        expect(document.querySelectorAll('.premade-themes')).toHaveLength(3);
+        expect(screen.getByText('Light')).toBeInTheDocument();
+        expect(screen.getByText('Dark')).toBeInTheDocument();
+        expect(screen.getByText('System')).toBeInTheDocument();
     });
 
-    test('renders every premade theme when ThemeSettings.AllowedThemes is empty', () => {
-        renderChooser('');
-
-        expect(document.querySelectorAll('.premade-themes')).toHaveLength(allThemeKeys.length);
-    });
-
-    test('renders only the themes listed in ThemeSettings.AllowedThemes', () => {
-        renderChooser('denim,onyx');
-
-        expect(document.querySelectorAll('.premade-themes')).toHaveLength(2);
-        expect(screen.getByText('Denim')).toBeInTheDocument();
-        expect(screen.getByText('Onyx')).toBeInTheDocument();
-        expect(screen.queryByText('Sapphire')).not.toBeInTheDocument();
-        expect(screen.queryByText('Quartz')).not.toBeInTheDocument();
-        expect(screen.queryByText('Indigo')).not.toBeInTheDocument();
-    });
-
-    test('enforces a single allowed theme', () => {
-        renderChooser('onyx');
-
-        expect(document.querySelectorAll('.premade-themes')).toHaveLength(1);
-        expect(screen.getByText('Onyx')).toBeInTheDocument();
-        expect(screen.queryByText('Denim')).not.toBeInTheDocument();
-    });
-
-    test('ignores the whitespace surrounding the themes listed in ThemeSettings.AllowedThemes', () => {
-        renderChooser(' denim , onyx ');
-
-        expect(document.querySelectorAll('.premade-themes')).toHaveLength(2);
-        expect(screen.getByText('Denim')).toBeInTheDocument();
-        expect(screen.getByText('Onyx')).toBeInTheDocument();
-        expect(screen.queryByText('Sapphire')).not.toBeInTheDocument();
-    });
-
-    test('ignores the empty entries in ThemeSettings.AllowedThemes', () => {
-        renderChooser('onyx,,');
-
-        expect(document.querySelectorAll('.premade-themes')).toHaveLength(1);
-        expect(screen.getByText('Onyx')).toBeInTheDocument();
-        expect(screen.queryByText('Denim')).not.toBeInTheDocument();
-    });
-
-    test('renders every premade theme when ThemeSettings.AllowedThemes is only whitespace', () => {
+    test('renders every option when ThemeSettings.AllowedThemes is empty or only whitespace', () => {
         renderChooser(' , ');
 
-        expect(document.querySelectorAll('.premade-themes')).toHaveLength(allThemeKeys.length);
+        expect(document.querySelectorAll('.premade-themes')).toHaveLength(3);
+    });
+
+    test('hides the system option when only one theme is allowed', () => {
+        renderChooser(' onyx ,,');
+
+        expect(document.querySelectorAll('.premade-themes')).toHaveLength(1);
+        expect(screen.getByText('Dark')).toBeInTheDocument();
+        expect(screen.queryByText('Light')).not.toBeInTheDocument();
+        expect(screen.queryByText('System')).not.toBeInTheDocument();
+    });
+
+    test('marks the current theme as active', () => {
+        renderChooser();
+
+        expect(document.getElementById('premadeThemeQuartz')).toHaveClass('active');
+        expect(document.getElementById('premadeThemeOnyx')).not.toHaveClass('active');
+    });
+
+    test('selecting system saves a System-typed theme', async () => {
+        const updateTheme = jest.fn();
+        renderChooser(undefined, updateTheme);
+
+        await userEvent.click(screen.getByText('System'));
+
+        expect(updateTheme).toHaveBeenCalledWith(expect.objectContaining({type: 'System'}));
     });
 });
