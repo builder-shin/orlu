@@ -24884,8 +24884,8 @@
     "description": "Tag displayed next to the sender's name on automatic out-of-office reply messages; rendered in a small badge, uppercase in English."
   },
   "post_info.comment_icon.tooltip.reply": {
-    "defaultMessage": "Reply",
-    "description": "Tooltip and accessible label of the reply (speech bubble) icon on a message; opens the thread. 'Reply' is a verb."
+    "defaultMessage": "Thread",
+    "description": "Tooltip and accessible label of the thread (speech bubble) icon on a message; opens the message's thread in the right sidebar. 'Thread' is a noun."
   },
   "post_info.copy": {
     "defaultMessage": "Copy Text",
@@ -24999,9 +24999,13 @@
     "defaultMessage": "Quarantine for Review",
     "description": "Menu item in the message actions menu (content moderation feature) that flags the message for review by moderators; 'Quarantine' is a verb."
   },
-  "post_info.reply": {
+  "post_info.quote_reply": {
     "defaultMessage": "Reply",
-    "description": "Menu item in the message actions menu that opens the thread to reply; 'Reply' is a verb."
+    "description": "Hover button and message actions menu item that starts a quote reply: the next message sent in the channel quotes this message. 'Reply' is a verb."
+  },
+  "post_info.reply": {
+    "defaultMessage": "Thread",
+    "description": "Menu item in the message actions menu that opens the message's thread in the right sidebar. 'Thread' is a noun."
   },
   "post_info.show_translation": {
     "defaultMessage": "Show translation",
@@ -25606,6 +25610,22 @@
   "quickSwitchModal.help_no_team": {
     "defaultMessage": "Type to find a channel. Use <b>UP/DOWN</b> to browse, <b>ENTER</b> to select, <b>ESC</b> to dismiss.",
     "description": "Help text under the search box in the channel switcher modal (Ctrl+K); <b> tags render the key names in bold; UP/DOWN, ENTER and ESC are keyboard keys."
+  },
+  "quote_reply.attachment": {
+    "defaultMessage": "Attachment",
+    "description": "Shown in a quote reply instead of the quoted text when the quoted message has only file attachments."
+  },
+  "quote_reply.cancel": {
+    "defaultMessage": "Cancel reply",
+    "description": "Accessible label of the close (X) button that removes the quoted message from the message being written."
+  },
+  "quote_reply.to": {
+    "defaultMessage": "Reply to {name}",
+    "description": "Title of a quote reply above the quoted text; {name} is the display name of the person who wrote the quoted message."
+  },
+  "quote_reply.to_me": {
+    "defaultMessage": "Reply to yourself",
+    "description": "Title of a quote reply above the quoted text when the quoted message was written by the current user."
   },
   "reaction_limit_reached_modal.body": {
     "defaultMessage": "Oops! It looks like we've hit a ceiling on emoji reactions for this message. Please contact your system administrator for any adjustments to this limit.",

@@ -20,6 +20,7 @@ import {
     MessageArrowRightOutlineIcon,
     MessageCheckOutlineIcon,
     MessageMinusOutlineIcon,
+    MessageTextOutlineIcon,
     PencilOutlineIcon,
     PinIcon,
     PinOutlineIcon,
@@ -50,6 +51,7 @@ import {Locations, ModalIdentifiers, Constants} from 'utils/constants';
 import DelayedAction from 'utils/delayed_action';
 import * as Keyboard from 'utils/keyboard';
 import * as PostUtils from 'utils/post_utils';
+import {canQuoteReply, requestQuoteReply} from 'utils/quote_reply';
 import * as Utils from 'utils/utils';
 
 import type {ModalData} from 'types/actions';
@@ -609,6 +611,12 @@ export class DotMenuClass extends React.PureComponent<Props, State> {
         );
 
         const showReply = !isSystemMessage && !isBurnOnReadPost && this.props.location === Locations.CENTER;
+        const showQuoteReply = this.props.location === Locations.CENTER && canQuoteReply({
+            post: this.props.post,
+            isReadOnly: this.props.isReadOnly,
+            channelIsArchived: this.props.channelIsArchived,
+            shouldDisplayBurnOnReadConcealed: this.props.isUnrevealedBurnOnReadPost,
+        });
         const showForward = this.props.canForward;
         const showReactions = Boolean(isMobile && !isSystemMessage && !this.props.isReadOnly && this.props.enableEmojiPicker);
         const showFollowPost = this.props.canFollowThread;
@@ -656,6 +664,20 @@ export class DotMenuClass extends React.PureComponent<Props, State> {
                     class: 'hidden-xs',
                 }}
             >
+                {showQuoteReply &&
+                    <Menu.Item
+                        id={`quote_reply_post_${this.props.post.id}`}
+                        data-testid={`quote_reply_post_${this.props.post.id}`}
+                        labels={
+                            <FormattedMessage
+                                id='post_info.quote_reply'
+                                defaultMessage='Reply'
+                            />
+                        }
+                        leadingElement={<ReplyOutlineIcon size={18}/>}
+                        onClick={() => requestQuoteReply(this.props.post)}
+                    />
+                }
                 {showReply &&
                     <Menu.Item
                         id={`reply_to_post_${this.props.post.id}`}
@@ -663,10 +685,10 @@ export class DotMenuClass extends React.PureComponent<Props, State> {
                         labels={
                             <FormattedMessage
                                 id='post_info.reply'
-                                defaultMessage='Reply'
+                                defaultMessage='Thread'
                             />
                         }
-                        leadingElement={<ReplyOutlineIcon size={18}/>}
+                        leadingElement={<MessageTextOutlineIcon size={18}/>}
                         trailingElements={<ShortcutKey shortcutKey='R'/>}
                         onClick={this.handleCommentClick}
                     />

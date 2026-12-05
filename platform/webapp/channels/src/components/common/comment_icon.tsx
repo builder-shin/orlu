@@ -4,9 +4,8 @@
 import React, {type JSX} from 'react';
 import {useIntl} from 'react-intl';
 
+import {MessageTextOutlineIcon} from '@orlu/compass-icons/components';
 import {WithTooltip} from '@orlu/shared/components/tooltip';
-
-import ReplyIcon from 'components/widgets/icons/reply_icon';
 
 import type {Locations} from 'utils/constants';
 
@@ -44,7 +43,7 @@ const CommentIcon = ({
 
     const replyTitle = intl.formatMessage({
         id: 'post_info.comment_icon.tooltip.reply',
-        defaultMessage: 'Reply',
+        defaultMessage: 'Thread',
     });
 
     return (
@@ -58,7 +57,10 @@ const CommentIcon = ({
                 onClick={handleCommentClick}
             >
                 <span className='d-flex align-items-center'>
-                    <ReplyIcon className='icon icon--small'/>
+                    <MessageTextOutlineIcon
+                        size={18}
+                        className='icon icon--small'
+                    />
                     {commentCountSpan}
                 </span>
             </button>

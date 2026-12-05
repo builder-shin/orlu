@@ -39,6 +39,7 @@ import PostPreHeader from 'components/post_view/post_pre_header';
 import PostTime from 'components/post_view/post_time';
 import ReactionList from 'components/post_view/reaction_list';
 import RedactedFilesPlaceholder from 'components/post_view/redacted_files_placeholder';
+import QuoteReply from 'components/quote_reply/quote_reply';
 import ThreadFooter from 'components/threading/channel_threads/thread_footer';
 import type {Props as TimestampProps} from 'components/timestamp/timestamp';
 import InfoSmallIcon from 'components/widgets/icons/info_small_icon';
@@ -51,6 +52,7 @@ import type {A11yFocusEventDetail} from 'utils/constants';
 import {isKeyPressed} from 'utils/keyboard';
 import {isChannelPopoutWindow, isPopoutWindow} from 'utils/popouts/popout_windows';
 import * as PostUtils from 'utils/post_utils';
+import {getQuoteReply} from 'utils/quote_reply';
 
 import type {ModalData} from 'types/actions';
 
@@ -535,6 +537,8 @@ function PostComponent(props: Props) {
         },
     );
 
+    const quoteReply = getQuoteReply(post.props);
+
     let comment;
     if (props.isFirstReply && post.type !== Constants.PostTypes.EPHEMERAL) {
         comment = (
@@ -873,6 +877,9 @@ function PostComponent(props: Props) {
                             data-testid='post-body'
                         >
                             {post.failed && <FailedPostOptions post={post}/>}
+                            {quoteReply && !protection.concealed && !props.isPostBeingEdited && post.state !== Posts.POST_DELETED && (
+                                <QuoteReply quote={quoteReply}/>
+                            )}
                             {protection.concealed ? protection.placeholder : (
                                 <AutoHeightSwitcher
                                     showSlot={slotBasedOnEditOrMessageView}
