@@ -227,12 +227,18 @@ export function HuddleControllerProvider({children}: {children: React.ReactNode}
             });
             media.onConnectionFailed(() => fail(s));
 
+            // Only a peer that actually connected earns another automatic rejoin; publish succeeds before ICE does.
+            media.onConnected(() => {
+                if (sessionRef.current === s) {
+                    retried.current = false;
+                }
+            });
+
             try {
                 await media.publishMic(stream);
                 if (sessionRef.current === s) {
                     setSession(huddleId);
                     playHuddleSound('self');
-                    retried.current = false;
                 }
             } catch {
                 failedSession = s;
@@ -302,8 +308,14 @@ export function HuddleControllerProvider({children}: {children: React.ReactNode}
                 s.media.unsubscribe(userId).catch(noop);
             }
             if (userId !== currentUserId && p.tracks?.mic && !s.subscribed.has(userId)) {
-                s.subscribed.set(userId, p.join_at);
-                s.media.subscribe(userId).catch(() => s.subscribed.delete(userId));
+                const joined = p.join_at;
+                s.subscribed.set(userId, joined);
+                s.media.subscribe(userId).catch(() => {
+                    // A newer subscribe for their next join may have replaced this one.
+                    if (s.subscribed.get(userId) === joined) {
+                        s.subscribed.delete(userId);
+                    }
+                });
             }
         }
         for (const userId of [...s.subscribed.keys()]) {

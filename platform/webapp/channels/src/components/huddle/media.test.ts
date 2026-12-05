@@ -245,6 +245,17 @@ describe('HuddleMedia', () => {
         expect(cb).toHaveBeenCalledTimes(1);
     });
 
+    test('reports connection established', () => {
+        const {peer, media} = setup();
+        const cb = jest.fn();
+        media.onConnected(cb);
+
+        peer.setConnectionState('connecting');
+        expect(cb).not.toHaveBeenCalled();
+        peer.setConnectionState('connected');
+        expect(cb).toHaveBeenCalledTimes(1);
+    });
+
     test('does not hang when ICE gathering never completes', async () => {
         jest.useFakeTimers();
         try {

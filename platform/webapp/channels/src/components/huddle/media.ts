@@ -19,6 +19,7 @@ export class HuddleMedia {
     private micTrack?: MediaStreamTrack;
     private remoteTrackCb?: (userId: string, track: MediaStreamTrack) => void;
     private failedCb?: () => void;
+    private connectedCb?: () => void;
 
     constructor(
         private readonly api: HuddleApi,
@@ -36,6 +37,8 @@ export class HuddleMedia {
         this.pc.addEventListener('connectionstatechange', () => {
             if (this.pc.connectionState === 'failed') {
                 this.failedCb?.();
+            } else if (this.pc.connectionState === 'connected') {
+                this.connectedCb?.();
             }
         });
     }
@@ -117,6 +120,10 @@ export class HuddleMedia {
 
     onConnectionFailed(cb: () => void) {
         this.failedCb = cb;
+    }
+
+    onConnected(cb: () => void) {
+        this.connectedCb = cb;
     }
 
     close() {

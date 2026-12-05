@@ -146,18 +146,29 @@ describe('HuddleControllerProvider', () => {
         expect(media.subscribe).toHaveBeenCalledTimes(2);
     });
 
+    const failConnection = async (i: number) => {
+        const failed = jest.mocked(HuddleMedia.prototype.onConnectionFailed).mock.calls[i][0];
+        await act(async () => {
+            failed();
+        });
+        await act(async () => undefined);
+    };
+
     test('a reconnect that worked allows another automatic rejoin', async () => {
         await act(() => ctl.join('c1'));
-        for (const i of [0, 1]) {
-            const failed = jest.mocked(HuddleMedia.prototype.onConnectionFailed).mock.calls[i][0];
-            // eslint-disable-next-line no-await-in-loop
-            await act(async () => {
-                failed();
-            });
-            // eslint-disable-next-line no-await-in-loop
-            await act(async () => undefined);
-        }
+        await failConnection(0);
+        const connected = jest.mocked(HuddleMedia.prototype.onConnected).mock.calls[1][0];
+        act(() => connected());
+        await failConnection(1);
         expect(Client4.joinHuddle).toHaveBeenCalledTimes(3);
         expect(ctl.failed).toBe(false);
+    });
+
+    test('a rejoin that never connects gives up instead of retrying again', async () => {
+        await act(() => ctl.join('c1'));
+        await failConnection(0);
+        await failConnection(1);
+        expect(Client4.joinHuddle).toHaveBeenCalledTimes(2);
+        expect(ctl.failed).toBe(true);
     });
 });
