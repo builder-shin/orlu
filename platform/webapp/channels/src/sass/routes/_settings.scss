@@ -405,8 +405,34 @@
                             border-radius: 4px;
                         }
 
-                        .active {
+                        // One bordered frame: light half on the left, dark half on the right.
+                        .system-theme-thumbnail {
+                            display: flex;
+                            overflow: hidden;
+                            border: solid 2px rgba(var(--center-channel-color-rgb), 0.16);
+                            border-radius: 4px;
+
+                            > div {
+                                display: flex;
+                                overflow: hidden;
+                                width: 50%;
+
+                                &:last-child {
+                                    justify-content: flex-end;
+                                }
+                            }
+
                             svg {
+                                width: 200%;
+                                flex-shrink: 0;
+                                border: none;
+                                border-radius: 0;
+                            }
+                        }
+
+                        .active {
+                            svg,
+                            .system-theme-thumbnail {
                                 border-color: var(--sidebar-text-active-border);
                             }
                         }
