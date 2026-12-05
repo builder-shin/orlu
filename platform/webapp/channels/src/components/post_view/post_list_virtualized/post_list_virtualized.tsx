@@ -91,6 +91,9 @@ type Props = {
      */
     focusedPostId?: string;
 
+    // Changes on every jump to a post, including a repeat jump to the focused one.
+    focusKey?: string;
+
     shouldStartFromBottomWhenUnread: boolean;
 
     isChannelAutotranslated: boolean;
@@ -236,13 +239,18 @@ export default class PostList extends React.PureComponent<Props, State> {
             if (index !== -1) {
                 const focusedPostChanged = this.props.focusedPostId !== prevProps.focusedPostId;
                 const postJustLoaded = (prevProps.postListIds || []).indexOf(this.props.focusedPostId) === -1;
+                const focusRepeated = this.props.focusKey !== prevProps.focusKey;
 
-                if (focusedPostChanged || postJustLoaded) {
+                if (focusedPostChanged || postJustLoaded || focusRepeated) {
                     // Scroll to the focused post if it has changed or just been loaded.
                     // This is necessary for inline permalink navigation where the channel remains the same
                     // but the focused post changes, as DynamicVirtualizedList doesn't automatically handle
                     // scrolling on prop updates after the initial mount.
                     this.listRef.current?.scrollToItem(index, 'center');
+                }
+                if (focusRepeated && !focusedPostChanged) {
+                    // Rows only re-render on list updates; force one so the focused row remounts and highlights again.
+                    this.listRef.current?.forceUpdate();
                 }
             }
         }
@@ -343,6 +351,7 @@ export default class PostList extends React.PureComponent<Props, State> {
         return (
             <div className={className}>
                 <PostListRow
+                    key={itemId === this.props.focusedPostId ? this.props.focusKey : undefined}
                     listId={itemId}
                     previousListId={getPreviousPostId(data, index)}
                     shouldHighlight={itemId === this.props.focusedPostId}

@@ -29,6 +29,9 @@ type State = {
     channelId: string;
     url: string;
     focusedPostId?: string;
+
+    // Changes on every jump, so a jump to the already focused post still scrolls to it.
+    focusKey?: string;
     deferredPostView: any;
     waitForLoader: boolean;
 };
@@ -63,6 +66,10 @@ export default class ChannelView extends React.PureComponent<Props, State> {
             updatedState = {...updatedState, focusedPostId};
         }
 
+        if (focusedPostId && props.location.key !== state.focusKey) {
+            updatedState = {...updatedState, focusKey: props.location.key};
+        }
+
         if (Object.keys(updatedState).length) {
             return updatedState;
         }
@@ -79,6 +86,7 @@ export default class ChannelView extends React.PureComponent<Props, State> {
             url: props.match.url,
             channelId: props.channelId,
             focusedPostId: props.match.params.postid,
+            focusKey: props.location.key,
             deferredPostView: ChannelView.createDeferredPostView(),
             waitForLoader: false,
         };
@@ -233,6 +241,7 @@ export default class ChannelView extends React.PureComponent<Props, State> {
                 <DeferredPostView
                     channelId={this.props.channelId}
                     focusedPostId={this.state.focusedPostId}
+                    focusKey={this.state.focusKey}
                 />
                 {createPost}
             </div>
