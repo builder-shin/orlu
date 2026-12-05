@@ -878,7 +878,10 @@ function PostComponent(props: Props) {
                         >
                             {post.failed && <FailedPostOptions post={post}/>}
                             {quoteReply && !protection.concealed && !props.isPostBeingEdited && post.state !== Posts.POST_DELETED && (
-                                <QuoteReply quote={quoteReply}/>
+                                <QuoteReply
+                                    quote={quoteReply}
+                                    channelId={post.channel_id}
+                                />
                             )}
                             {protection.concealed ? protection.placeholder : (
                                 <AutoHeightSwitcher

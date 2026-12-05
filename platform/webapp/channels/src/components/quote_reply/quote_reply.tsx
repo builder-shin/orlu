@@ -8,6 +8,7 @@ import {useSelector} from 'react-redux';
 
 import {CloseIcon} from '@orlu/compass-icons/components';
 
+import {getCurrentChannelId} from '@orlu/redux/selectors/entities/channels';
 import {getCurrentRelativeTeamUrl} from '@orlu/redux/selectors/entities/teams';
 import {getCurrentUserId, makeGetDisplayName} from '@orlu/redux/selectors/entities/users';
 
@@ -21,21 +22,33 @@ import './quote_reply.scss';
 type Props = {
     quote: QuoteReplyType;
 
+    // Channel of the message showing the quote; the editor leaves it out (always the current channel).
+    channelId?: string;
+
     // Shown in the editor: lets the user drop the reply target.
     onCancel?: () => void;
 };
 
-const QuoteReply = ({quote, onCancel}: Props) => {
+const QuoteReply = ({quote, channelId, onCancel}: Props) => {
     const {formatMessage} = useIntl();
     const getDisplayName = useMemo(() => makeGetDisplayName(), []);
     const isMe = useSelector((state: GlobalState) => getCurrentUserId(state) === quote.user_id);
     const name = useSelector((state: GlobalState) => getDisplayName(state, quote.user_id));
     const teamUrl = useSelector(getCurrentRelativeTeamUrl);
+    const inCurrentChannel = useSelector((state: GlobalState) => !channelId || channelId === getCurrentChannelId(state));
 
     const jumpToQuoted = useCallback((e: React.MouseEvent) => {
         e.preventDefault();
+
+        // The quoted message is always in the reply's channel. A /pl/ permalink swaps out the whole
+        // channel view, so stay on the channel route and only focus the post.
+        const channelPath = window.location.pathname.match(/^\/[^/]+\/(?:channels|messages)\/[^/]+/)?.[0];
+        if (inCurrentChannel && channelPath) {
+            getHistory().push(`${channelPath}/${quote.post_id}`);
+            return;
+        }
         getHistory().push(`${teamUrl}/pl/${quote.post_id}`);
-    }, [teamUrl, quote.post_id]);
+    }, [inCurrentChannel, teamUrl, quote.post_id]);
 
     const title = isMe ? (
         <FormattedMessage
