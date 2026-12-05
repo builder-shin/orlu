@@ -20,7 +20,7 @@ const currentUser = TestHelper.fakeUserModel({
 });
 
 const theme = {
-    ...Preferences.THEMES.denim,
+    ...Preferences.THEMES.quartz,
     buttonBg: '#000',
     centerChannelColor: '#fff',
 };

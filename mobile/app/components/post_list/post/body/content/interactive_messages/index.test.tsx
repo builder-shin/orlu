@@ -32,7 +32,7 @@ const ACTION_COOKIE = 'mm-blocks-cookie';
 const ATTACHMENT_COOKIE = 'attachment-cookie';
 
 describe('InteractiveMessages', () => {
-    const theme = Preferences.THEMES.denim;
+    const theme = Preferences.THEMES.quartz;
 
     function getBaseProps(): ComponentProps<typeof InteractiveMessages> {
         return {

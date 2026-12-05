@@ -181,7 +181,7 @@ describe('BaseChip', () => {
             />,
         );
 
-        expect(getByText('Test Label')).toHaveStyle({color: Preferences.THEMES.denim.centerChannelColor});
+        expect(getByText('Test Label')).toHaveStyle({color: Preferences.THEMES.quartz.centerChannelColor});
 
         rerender(
             <BaseChip
@@ -191,7 +191,7 @@ describe('BaseChip', () => {
             />,
         );
 
-        expect(getByText('Test Label')).toHaveStyle({color: Preferences.THEMES.denim.errorTextColor});
+        expect(getByText('Test Label')).toHaveStyle({color: Preferences.THEMES.quartz.errorTextColor});
 
         rerender(
             <BaseChip
@@ -201,6 +201,6 @@ describe('BaseChip', () => {
             />,
         );
 
-        expect(getByText('Test Label')).toHaveStyle({color: Preferences.THEMES.denim.linkColor});
+        expect(getByText('Test Label')).toHaveStyle({color: Preferences.THEMES.quartz.linkColor});
     });
 });

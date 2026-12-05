@@ -3,11 +3,12 @@
 
 type LegacyThemeKey = 'default' | 'organization' | 'orluDark' | 'windows10';
 
-type LegacyThemeType = 'Orlu' | 'Organization' | 'Orlu Dark' | 'Windows Dark';
+type LegacyThemeType = 'Orlu' | 'Organization' | 'Orlu Dark' | 'Windows Dark' | 'Denim' | 'Sapphire' | 'Indigo';
 
-type ThemeKey = 'denim' | 'sapphire' | 'quartz' | 'indigo' | 'onyx' | 'custom';
+type ThemeKey = 'quartz' | 'onyx' | 'custom';
 
-type ThemeType = 'Denim' | 'Sapphire' | 'Quartz' | 'Indigo' | 'Onyx' | 'custom';
+// 'System' follows the OS color scheme: Quartz when light, Onyx when dark.
+type ThemeType = 'Quartz' | 'Onyx' | 'System' | 'custom';
 
 type Theme = {
     type?: ThemeType | LegacyThemeType;
@@ -39,4 +40,4 @@ type Theme = {
 
 type ExtendedTheme = Theme & {[key: string]: string | undefined};
 
-type ThemeTypeMap = Record<ThemeType | LegacyThemeType, ThemeKey>;
+type ThemeTypeMap = Record<Exclude<ThemeType, 'System'> | LegacyThemeType, ThemeKey>;

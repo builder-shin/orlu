@@ -85,7 +85,7 @@ function buildLoadEvent(width: number, height: number): ImageLoadEventData {
 }
 
 describe('MmBlocksImage', () => {
-    const theme = Preferences.THEMES.denim;
+    const theme = Preferences.THEMES.quartz;
     let capturedExpoOnLoad: ComponentProps<typeof ExpoImage>['onLoad'];
     let capturedExpoOnError: ComponentProps<typeof ExpoImage>['onError'];
     let capturedSvgOnError: ComponentProps<typeof SvgUri>['onError'];

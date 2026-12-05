@@ -8,7 +8,7 @@ import {changeOpacity} from './theme';
 
 describe('get the style of a button', () => {
     const defaultStyle = buttonStyles.main;
-    const theme = Preferences.THEMES.denim;
+    const theme = Preferences.THEMES.quartz;
     const bgStyles = getBackgroundStyles(theme);
 
     test('button default values', () => {
@@ -65,7 +65,7 @@ describe('get the style of a button', () => {
 });
 
 describe('get the text style of a button', () => {
-    const theme = Preferences.THEMES.denim;
+    const theme = Preferences.THEMES.quartz;
 
     test('button text default values', () => {
         const tests = [{

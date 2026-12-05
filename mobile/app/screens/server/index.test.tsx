@@ -51,7 +51,7 @@ function renderServer(props: LaunchProps) {
     return renderWithIntl(
         <Server
             {...props}
-            theme={Preferences.THEMES.denim}
+            theme={Preferences.THEMES.quartz}
         />,
     );
 }

@@ -115,7 +115,7 @@ describe('MessageAttachment', () => {
         channelId: 'channel-id',
         postId: 'post-id',
         location: Screens.CHANNEL,
-        theme: Preferences.THEMES.denim,
+        theme: Preferences.THEMES.quartz,
         metadata: {
             images: {
                 'https://example.com/image.jpg': {

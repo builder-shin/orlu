@@ -42,7 +42,7 @@ describe('Utility functions', () => {
 
     describe('getMarkdownTextStyles', () => {
         it('should return correct text styles', () => {
-            const styles = getMarkdownTextStyles(Preferences.THEMES.denim);
+            const styles = getMarkdownTextStyles(Preferences.THEMES.quartz);
             expect(styles).toHaveProperty('emph');
             expect(styles).toHaveProperty('strong');
             expect(styles).toHaveProperty('del');
@@ -58,7 +58,7 @@ describe('Utility functions', () => {
 
     describe('getMarkdownBlockStyles', () => {
         it('should return correct block styles', () => {
-            const styles = getMarkdownBlockStyles(Preferences.THEMES.denim);
+            const styles = getMarkdownBlockStyles(Preferences.THEMES.quartz);
             expect(styles).toHaveProperty('adjacentParagraph');
             expect(styles).toHaveProperty('horizontalRule');
             expect(styles).toHaveProperty('quoteBlockIcon');

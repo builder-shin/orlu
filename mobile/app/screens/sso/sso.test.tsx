@@ -26,7 +26,7 @@ describe('SSO with redirect url', () => {
         loginUrl: '',
         serverUrl: 'https://orlu.example.com',
         setLoginError: jest.fn(),
-        theme: Preferences.THEMES.denim,
+        theme: Preferences.THEMES.quartz,
     };
 
     test('should show message when user navigates to the page', () => {

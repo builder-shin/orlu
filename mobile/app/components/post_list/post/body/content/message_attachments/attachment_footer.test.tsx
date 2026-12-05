@@ -12,7 +12,7 @@ describe('AttachmentFooter', () => {
     const baseProps = {
         text: 'This is the footer!',
         icon: 'https://images.com/image.png',
-        theme: Preferences.THEMES.denim,
+        theme: Preferences.THEMES.quartz,
     };
 
     test('it matches snapshot when footer text is provided', () => {

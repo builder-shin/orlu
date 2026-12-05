@@ -13,7 +13,7 @@ describe('AttachmentAuthor', () => {
         link: 'http://linktoatachment.com',
         name: 'jhondoe',
         icon: 'https://images.com/image.png',
-        theme: Preferences.THEMES.denim,
+        theme: Preferences.THEMES.quartz,
     };
 
     test('it matches snapshot when both name and icon are provided', () => {

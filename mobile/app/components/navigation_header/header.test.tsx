@@ -17,7 +17,7 @@ describe('Header', () => {
         hasSearch: false,
         isLargeTitle: false,
         heightOffset: 0,
-        theme: Preferences.THEMES.denim,
+        theme: Preferences.THEMES.quartz,
     });
 
     it('renders subtitleComponent when provided', () => {

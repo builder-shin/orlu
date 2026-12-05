@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
         marginTop: 12,
     },
     description: {
-        color: Preferences.THEMES.denim.centerChannelColor,
+        color: Preferences.THEMES.quartz.centerChannelColor,
         ...typography('Heading', 200),
         textAlign: 'center',
     },
@@ -42,7 +42,7 @@ const styles = StyleSheet.create({
         position: 'relative',
     },
     title: {
-        color: Preferences.THEMES.denim.centerChannelColor,
+        color: Preferences.THEMES.quartz.centerChannelColor,
         ...typography('Body', 200, 'SemiBold'),
     },
     image: {
@@ -67,7 +67,7 @@ const DraftScheduledPostTooltip = ({draftType, onClose}: Props) => {
                     testID='draft.tooltip.close.button'
                 >
                     <CompassIcon
-                        color={changeOpacity(Preferences.THEMES.denim.centerChannelColor, 0.56)}
+                        color={changeOpacity(Preferences.THEMES.quartz.centerChannelColor, 0.56)}
                         name='close'
                         size={18}
                     />

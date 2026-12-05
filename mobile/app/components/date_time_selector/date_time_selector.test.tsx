@@ -19,7 +19,7 @@ describe('DateTimeSelector', () => {
     const serverUrl = 'https://test.server.com';
     const mockHandleChange = jest.fn();
     const timezone = 'America/New_York';
-    const theme = Preferences.THEMES.denim;
+    const theme = Preferences.THEMES.quartz;
 
     const baseProps = {
         timezone,

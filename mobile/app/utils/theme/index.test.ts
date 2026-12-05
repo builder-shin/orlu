@@ -18,24 +18,9 @@ import {
 const themes = Preferences.THEMES;
 
 describe('getKeyboardAppearanceFromTheme', () => {
-    it('should return "light" keyboard appearance for denim theme', () => {
-        const keyboardAppearance = getKeyboardAppearanceFromTheme(themes.denim);
-        expect(keyboardAppearance).toBe('light');
-    });
-
-    it('should return "light" keyboard appearance for sapphire theme', () => {
-        const keyboardAppearance = getKeyboardAppearanceFromTheme(themes.sapphire);
-        expect(keyboardAppearance).toBe('light');
-    });
-
-    it('should return "dark" keyboard appearance for quartz theme', () => {
+    it('should return "light" keyboard appearance for quartz theme', () => {
         const keyboardAppearance = getKeyboardAppearanceFromTheme(themes.quartz);
         expect(keyboardAppearance).toBe('light');
-    });
-
-    it('should return "dark" keyboard appearance for indigo theme', () => {
-        const keyboardAppearance = getKeyboardAppearanceFromTheme(themes.indigo);
-        expect(keyboardAppearance).toBe('dark');
     });
 
     it('should return "dark" keyboard appearance for onyx theme', () => {
@@ -165,7 +150,7 @@ describe('setThemeDefaults', () => {
     it('should return the source theme object if it is a system theme', () => {
         const theme = {type: 'Denim'} as ExtendedTheme;
         const result = setThemeDefaults(theme);
-        expect(result).toBe(Preferences.THEMES.denim);
+        expect(result).toBe(Preferences.THEMES.quartz);
     });
 });
 

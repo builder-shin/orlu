@@ -14,7 +14,7 @@ import {usePreventDoubleTap} from '@hooks/utils';
 import {navigateBack} from '@screens/navigation';
 
 import CustomTheme from './custom_theme';
-import {ThemeTiles} from './theme_tiles';
+import {SYSTEM_THEME_KEY, ThemeTiles, getSystemThemeToSave} from './theme_tiles';
 
 type DisplayThemeProps = {
     allowedThemeKeys: string[];
@@ -28,7 +28,7 @@ const DisplayTheme = ({allowedThemeKeys, currentTeamId, currentUserId}: DisplayT
 
     const handleThemeChange = usePreventDoubleTap(useCallback(async (themeSelected: string) => {
         const allowedTheme = allowedThemeKeys.find((tk) => tk === themeSelected);
-        const themeJson = Preferences.THEMES[allowedTheme as ThemeKey] || customTheme;
+        const themeJson = themeSelected === SYSTEM_THEME_KEY ? getSystemThemeToSave() : Preferences.THEMES[allowedTheme as ThemeKey] || customTheme;
 
         const pref: PreferenceType = {
             category: Preferences.CATEGORIES.THEME,

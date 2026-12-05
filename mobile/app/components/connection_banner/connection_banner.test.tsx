@@ -22,7 +22,7 @@ jest.mock('@context/theme', () => ({
     getDefaultThemeByAppearance: jest.fn(),
 }));
 
-jest.mocked(getDefaultThemeByAppearance).mockReturnValue(Preferences.THEMES.denim);
+jest.mocked(getDefaultThemeByAppearance).mockReturnValue(Preferences.THEMES.quartz);
 
 jest.mock('@hooks/device', () => ({
     useAppState: () => 'active',

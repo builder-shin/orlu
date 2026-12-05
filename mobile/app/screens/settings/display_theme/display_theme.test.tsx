@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {fireEvent, render, screen, waitFor} from '@testing-library/react-native';
+import {fireEvent, screen, waitFor} from '@testing-library/react-native';
 import React from 'react';
 import {BackHandler} from 'react-native';
 
@@ -24,8 +24,8 @@ jest.mock('@context/theme', () => ({
 jest.mock('@actions/remote/preference');
 jest.mock('@store/navigation_store');
 
-jest.mocked(useTheme).mockReturnValue(Preferences.THEMES.denim);
-jest.mocked(getDefaultThemeByAppearance).mockReturnValue(Preferences.THEMES.denim);
+jest.mocked(useTheme).mockReturnValue(Preferences.THEMES.quartz);
+jest.mocked(getDefaultThemeByAppearance).mockReturnValue(Preferences.THEMES.quartz);
 
 const displayThemeOtherProps = {
     currentTeamId: '1',
@@ -37,48 +37,29 @@ describe('DisplayTheme', () => {
         jest.clearAllMocks();
     });
 
-    it('should render with a few themes, denim selected', () => {
-        render(
-            <DisplayTheme
-                allowedThemeKeys={['denim', 'sapphire']}
-                {...displayThemeOtherProps}
-            />);
-
-        expect(screen.getByTestId('theme_display_settings.denim.option')).toBeTruthy();
-        expect(screen.getByTestId('theme_display_settings.denim.option.selected')).toBeTruthy();
-
-        expect(screen.getByTestId('theme_display_settings.sapphire.option')).toBeTruthy();
-        expect(screen.queryByTestId('theme_display_settings.sapphire.option.selected')).toBeFalsy();
-    });
-
-    it('should render with custom theme, current theme is custom', () => {
-        jest.mocked(useTheme).mockImplementation(() => ({...Preferences.THEMES.denim, type: 'custom'}));
-
+    it('should render with a few themes, quartz selected', () => {
         renderWithIntl(
             <DisplayTheme
-                allowedThemeKeys={['denim', 'custom']}
+                allowedThemeKeys={['quartz', 'onyx']}
                 {...displayThemeOtherProps}
             />);
 
-        expect(screen.getByTestId('theme_display_settings.custom.option')).toBeTruthy();
-        expect(screen.getByTestId('theme_display_settings.custom.option.selected')).toBeTruthy();
+        expect(screen.getByTestId('theme_display_settings.quartz.option')).toBeTruthy();
+        expect(screen.getByTestId('theme_display_settings.quartz.option.selected')).toBeTruthy();
+
+        expect(screen.getByTestId('theme_display_settings.onyx.option')).toBeTruthy();
+        expect(screen.queryByTestId('theme_display_settings.onyx.option.selected')).toBeFalsy();
     });
 
-    it('should render with custom theme (default) and user change to denim (non-custom)', async () => {
-        jest.mocked(useTheme).mockImplementation(() => ({...Preferences.THEMES.denim, type: 'custom'}));
-
+    it('shows a system option when light and dark are both allowed and saves it as System', async () => {
         renderWithIntl(
             <DisplayTheme
-                allowedThemeKeys={['denim', 'custom']}
+                allowedThemeKeys={['quartz', 'onyx']}
                 {...displayThemeOtherProps}
-            />);
+            />,
+        );
 
-        expect(screen.getByTestId('theme_display_settings.custom.option')).toBeTruthy();
-        expect(screen.getByTestId('theme_display_settings.custom.option.selected')).toBeTruthy();
-
-        const denimTile = screen.getByTestId('theme_display_settings.denim.option');
-
-        fireEvent.press(denimTile);
+        fireEvent.press(screen.getByTestId('theme_display_settings.system.option'));
 
         await waitFor(() => {
             expect(savePreference).toHaveBeenCalledWith(
@@ -86,7 +67,60 @@ describe('DisplayTheme', () => {
                 expect.arrayContaining([
                     expect.objectContaining({
                         category: 'theme',
-                        value: expect.stringContaining('"type":"Denim"'),
+                        value: expect.stringContaining('"type":"System"'),
+                    }),
+                ]),
+            );
+        });
+    });
+
+    it('hides the system option when only one theme is allowed', () => {
+        renderWithIntl(
+            <DisplayTheme
+                allowedThemeKeys={['onyx']}
+                {...displayThemeOtherProps}
+            />,
+        );
+
+        expect(screen.queryByTestId('theme_display_settings.system.option')).toBeNull();
+    });
+
+    it('should render with custom theme, current theme is custom', () => {
+        jest.mocked(useTheme).mockImplementation(() => ({...Preferences.THEMES.quartz, type: 'custom'}));
+
+        renderWithIntl(
+            <DisplayTheme
+                allowedThemeKeys={['quartz', 'custom']}
+                {...displayThemeOtherProps}
+            />);
+
+        expect(screen.getByTestId('theme_display_settings.custom.option')).toBeTruthy();
+        expect(screen.getByTestId('theme_display_settings.custom.option.selected')).toBeTruthy();
+    });
+
+    it('should render with custom theme (default) and user change to quartz (non-custom)', async () => {
+        jest.mocked(useTheme).mockImplementation(() => ({...Preferences.THEMES.quartz, type: 'custom'}));
+
+        renderWithIntl(
+            <DisplayTheme
+                allowedThemeKeys={['quartz', 'custom']}
+                {...displayThemeOtherProps}
+            />);
+
+        expect(screen.getByTestId('theme_display_settings.custom.option')).toBeTruthy();
+        expect(screen.getByTestId('theme_display_settings.custom.option.selected')).toBeTruthy();
+
+        const quartzTile = screen.getByTestId('theme_display_settings.quartz.option');
+
+        fireEvent.press(quartzTile);
+
+        await waitFor(() => {
+            expect(savePreference).toHaveBeenCalledWith(
+                expect.any(String),
+                expect.arrayContaining([
+                    expect.objectContaining({
+                        category: 'theme',
+                        value: expect.stringContaining('"type":"Quartz"'),
                     }),
                 ]),
             );
@@ -95,25 +129,25 @@ describe('DisplayTheme', () => {
 
         // since we're mocking useTheme and savePreference, savePreference will post changes to the backend API, and upon success,
         // it will update the `theme` preference via useTheme hook.
-        jest.mocked(useTheme).mockImplementation(() => ({...Preferences.THEMES.denim, type: 'Denim'}));
+        jest.mocked(useTheme).mockImplementation(() => ({...Preferences.THEMES.quartz, type: 'Quartz'}));
 
         // clearing the savePreference mock to show that it will not be called again after re-rendering the component
         jest.mocked(savePreference).mockClear();
 
         screen.rerender(
             <DisplayTheme
-                allowedThemeKeys={['denim', 'custom']}
+                allowedThemeKeys={['quartz', 'custom']}
                 {...displayThemeOtherProps}
             />,
         );
 
         expect(savePreference).toHaveBeenCalledTimes(0);
 
-        expect(screen.getByTestId('theme_display_settings.denim.option.selected')).toBeTruthy();
+        expect(screen.getByTestId('theme_display_settings.quartz.option.selected')).toBeTruthy();
     });
 
     it('should render only with custom theme, it gets de-selected, and then user re-selects it', async () => {
-        jest.mocked(useTheme).mockImplementation(() => ({...Preferences.THEMES.denim, type: 'custom'}));
+        jest.mocked(useTheme).mockImplementation(() => ({...Preferences.THEMES.quartz, type: 'custom'}));
 
         renderWithIntl(
             <DisplayTheme
@@ -121,7 +155,7 @@ describe('DisplayTheme', () => {
                 {...displayThemeOtherProps}
             />);
 
-        jest.mocked(useTheme).mockImplementation(() => ({...Preferences.THEMES.denim, type: 'Denim'}));
+        jest.mocked(useTheme).mockImplementation(() => ({...Preferences.THEMES.quartz, type: 'Quartz'}));
 
         screen.rerender(
             <DisplayTheme
@@ -146,20 +180,20 @@ describe('DisplayTheme', () => {
         });
     });
 
-    it('should render denim, then a different client set the theme to custom, and this client should render custom and automatically switch to it', () => {
+    it('should render quartz, then a different client set the theme to custom, and this client should render custom and automatically switch to it', () => {
         renderWithIntl(
             <DisplayTheme
-                allowedThemeKeys={['denim']}
+                allowedThemeKeys={['quartz']}
                 {...displayThemeOtherProps}
             />);
 
         expect(screen.queryByTestId('theme_display_settings.custom.option.selected')).toBeFalsy();
 
-        jest.mocked(useTheme).mockImplementation(() => ({...Preferences.THEMES.denim, type: 'custom'}));
+        jest.mocked(useTheme).mockImplementation(() => ({...Preferences.THEMES.quartz, type: 'custom'}));
 
         screen.rerender(
             <DisplayTheme
-                allowedThemeKeys={['denim']}
+                allowedThemeKeys={['quartz']}
                 {...displayThemeOtherProps}
             />);
 
@@ -169,26 +203,26 @@ describe('DisplayTheme', () => {
     it('should not call popTopScreen (closes the screen) when changing theme', async () => {
         renderWithIntl(
             <DisplayTheme
-                allowedThemeKeys={['denim', 'sapphire']}
+                allowedThemeKeys={['quartz', 'onyx']}
                 {...displayThemeOtherProps}
             />,
         );
 
-        const sapphireTile = screen.getByTestId('theme_display_settings.sapphire.option');
+        const onyxTile = screen.getByTestId('theme_display_settings.onyx.option');
 
-        fireEvent.press(sapphireTile);
+        fireEvent.press(onyxTile);
 
-        jest.mocked(useTheme).mockImplementation(() => ({...Preferences.THEMES.sapphire, type: 'Sapphire'}));
+        jest.mocked(useTheme).mockImplementation(() => ({...Preferences.THEMES.quartz, type: 'Onyx'}));
 
         screen.rerender(
             <DisplayTheme
-                allowedThemeKeys={['denim', 'sapphire']}
+                allowedThemeKeys={['quartz', 'onyx']}
                 {...displayThemeOtherProps}
             />,
         );
 
         await waitFor(() => {
-            expect(screen.getByTestId('theme_display_settings.sapphire.option.selected')).toBeTruthy();
+            expect(screen.getByTestId('theme_display_settings.onyx.option.selected')).toBeTruthy();
         });
 
         expect(navigateBack).toHaveBeenCalledTimes(0);
@@ -200,7 +234,7 @@ describe('DisplayTheme', () => {
 
         renderWithIntl(
             <DisplayTheme
-                allowedThemeKeys={['denim', 'custom']}
+                allowedThemeKeys={['quartz', 'custom']}
                 {...displayThemeOtherProps}
             />,
         );
@@ -217,14 +251,14 @@ describe('DisplayTheme', () => {
         const numOfSavePreferenceCalls = 2;
         renderWithIntl(
             <DisplayTheme
-                allowedThemeKeys={['denim', 'sapphire']}
+                allowedThemeKeys={['quartz', 'onyx']}
                 {...displayThemeOtherProps}
             />,
         );
 
-        const sapphireTile = screen.getByTestId('theme_display_settings.sapphire.option');
+        const onyxTile = screen.getByTestId('theme_display_settings.onyx.option');
 
-        fireEvent.press(sapphireTile);
+        fireEvent.press(onyxTile);
 
         jest.advanceTimersByTime(750);
         jest.useRealTimers();
@@ -235,7 +269,7 @@ describe('DisplayTheme', () => {
                 expect.arrayContaining([
                     expect.objectContaining({
                         category: 'theme',
-                        value: expect.stringContaining('"type":"Sapphire"'),
+                        value: expect.stringContaining('"type":"Onyx"'),
                     }),
                 ]),
             );
@@ -245,11 +279,11 @@ describe('DisplayTheme', () => {
         jest.useFakeTimers();
         jest.advanceTimersByTime(750);
 
-        const denimTile = screen.getByTestId('theme_display_settings.denim.option');
+        const quartzTile = screen.getByTestId('theme_display_settings.quartz.option');
 
-        fireEvent.press(denimTile);
+        fireEvent.press(quartzTile);
 
-        // firing denimTile will not cause the savePreference to be called again since we have the prevent double tap
+        // firing quartzTile will not cause the savePreference to be called again since we have the prevent double tap
         expect(savePreference).toHaveBeenCalledTimes(numOfSavePreferenceCalls);
 
         jest.useRealTimers();
@@ -259,14 +293,14 @@ describe('DisplayTheme', () => {
         const numOfSavePreferenceCalls = 1;
         renderWithIntl(
             <DisplayTheme
-                allowedThemeKeys={['denim', 'sapphire']}
+                allowedThemeKeys={['quartz', 'onyx']}
                 {...displayThemeOtherProps}
             />,
         );
 
-        const sapphireTile = screen.getByTestId('theme_display_settings.sapphire.option');
+        const onyxTile = screen.getByTestId('theme_display_settings.onyx.option');
 
-        fireEvent.press(sapphireTile);
+        fireEvent.press(onyxTile);
 
         await waitFor(() => {
             expect(savePreference).toHaveBeenCalledWith(
@@ -274,18 +308,18 @@ describe('DisplayTheme', () => {
                 expect.arrayContaining([
                     expect.objectContaining({
                         category: 'theme',
-                        value: expect.stringContaining('"type":"Sapphire"'),
+                        value: expect.stringContaining('"type":"Onyx"'),
                     }),
                 ]),
             );
             expect(savePreference).toHaveBeenCalledTimes(numOfSavePreferenceCalls);
         });
 
-        const denimTile = screen.getByTestId('theme_display_settings.denim.option');
+        const quartzTile = screen.getByTestId('theme_display_settings.quartz.option');
 
-        fireEvent.press(denimTile);
+        fireEvent.press(quartzTile);
 
-        // firing denimTile will not cause the savePreference to be called again since we have the prevent double tap
+        // firing quartzTile will not cause the savePreference to be called again since we have the prevent double tap
         expect(savePreference).toHaveBeenCalledTimes(numOfSavePreferenceCalls);
     });
 });
