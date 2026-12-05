@@ -180,7 +180,7 @@ describe('Selectors.Preferences', () => {
                         },
                     },
                 },
-            } as unknown as GlobalState)).toEqual(Preferences.THEMES.denim);
+            } as unknown as GlobalState)).toEqual(Preferences.THEMES.quartz);
         });
 
         it('custom theme', () => {
@@ -430,13 +430,13 @@ describe('Selectors.Preferences', () => {
                         },
                     },
                 },
-            } as GlobalState).mentionHighlightLink).toEqual(Preferences.THEMES.denim.mentionHighlightLink);
+            } as GlobalState).mentionHighlightLink).toEqual(Preferences.THEMES.quartz.mentionHighlightLink);
         });
 
         it('system theme with missing colours', () => {
             const currentTeamId = '1234';
             const theme = {
-                type: Preferences.THEMES.indigo.type,
+                type: Preferences.THEMES.onyx.type,
                 sidebarBg: '#ff0000',
             };
 
@@ -458,7 +458,7 @@ describe('Selectors.Preferences', () => {
                         },
                     },
                 },
-            } as GlobalState).sidebarText).toEqual(Preferences.THEMES.indigo.sidebarText);
+            } as GlobalState).sidebarText).toEqual(Preferences.THEMES.onyx.sidebarText);
         });
 
         it('non-default system theme', () => {
@@ -493,25 +493,6 @@ describe('Selectors.Preferences', () => {
                 entities: {
                     general: {
                         config: {
-                            DefaultTheme: 'indigo',
-                        },
-                    },
-                    teams: {
-                        currentTeamId: null,
-                    },
-                    preferences: {
-                        myPreferences: {
-                            [getPreferenceKey(Preferences.CATEGORY_THEME, '')]: null,
-                        },
-                    },
-                },
-            } as unknown as GlobalState).codeTheme).toEqual(Preferences.THEMES.indigo.codeTheme);
-
-            // Opposite case
-            expect(Selectors.getTheme({
-                entities: {
-                    general: {
-                        config: {
                             DefaultTheme: 'onyx',
                         },
                     },
@@ -524,7 +505,26 @@ describe('Selectors.Preferences', () => {
                         },
                     },
                 },
-            } as unknown as GlobalState).codeTheme).not.toEqual(Preferences.THEMES.indigo.codeTheme);
+            } as unknown as GlobalState).codeTheme).toEqual(Preferences.THEMES.onyx.codeTheme);
+
+            // Opposite case
+            expect(Selectors.getTheme({
+                entities: {
+                    general: {
+                        config: {
+                            DefaultTheme: 'quartz',
+                        },
+                    },
+                    teams: {
+                        currentTeamId: null,
+                    },
+                    preferences: {
+                        myPreferences: {
+                            [getPreferenceKey(Preferences.CATEGORY_THEME, '')]: null,
+                        },
+                    },
+                },
+            } as unknown as GlobalState).codeTheme).not.toEqual(Preferences.THEMES.onyx.codeTheme);
         });
 
         it('returns the "default" theme if the server-configured value is not present', () => {
@@ -544,7 +544,44 @@ describe('Selectors.Preferences', () => {
                         },
                     },
                 },
-            } as unknown as GlobalState).codeTheme).toEqual(Preferences.THEMES.denim.codeTheme);
+            } as unknown as GlobalState).codeTheme).toEqual(Preferences.THEMES.quartz.codeTheme);
+        });
+    });
+
+    describe('system theme', () => {
+        let systemPrefersDark = false;
+        const originalMatchMedia = window.matchMedia;
+        beforeAll(() => {
+            window.matchMedia = jest.fn().mockReturnValue({get matches() {
+                return systemPrefersDark;
+            }});
+        });
+        afterAll(() => {
+            window.matchMedia = originalMatchMedia;
+        });
+
+        const state = {
+            entities: {
+                general: {config: {}},
+                teams: {currentTeamId: null},
+                preferences: {
+                    myPreferences: {
+                        [getPreferenceKey(Preferences.CATEGORY_THEME, '')]: {
+                            category: Preferences.CATEGORY_THEME,
+                            name: '',
+                            value: JSON.stringify({...Preferences.THEMES.quartz, type: 'System'}),
+                        },
+                    },
+                },
+            },
+        } as unknown as GlobalState;
+
+        it('follows the OS color scheme and re-resolves when it changes', () => {
+            systemPrefersDark = false;
+            expect(Selectors.getTheme(state)).toEqual({...Preferences.THEMES.quartz, type: 'System'});
+
+            systemPrefersDark = true;
+            expect(Selectors.getTheme(state)).toEqual({...Preferences.THEMES.onyx, type: 'System'});
         });
     });
 

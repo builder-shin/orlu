@@ -46,7 +46,7 @@ test(
         await channelsPage.goto(team.name, channel.name);
         const post = await channelsPage.getLastPost();
 
-        for (const theme of ['Indigo', 'Onyx', 'Denim'] as const) {
+        for (const theme of ['Dark', 'Light'] as const) {
             // # Select and save the premade theme
             const settingsModal = await channelsPage.openSettings();
             const displaySettings = await settingsModal.openDisplayTab();

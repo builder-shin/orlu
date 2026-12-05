@@ -59,7 +59,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
               id="sidebarBg-inputColorValue"
               maxlength="7"
               type="text"
-              value="#1e325c"
+              value="#f4f4f6"
             />
             <span
               class="input-group-addon color-pad"
@@ -70,7 +70,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
                 class="color-icon"
                 data-testid="color-icon"
                 id="sidebarBg-squareColorIconValue"
-                style="background-color: rgb(30, 50, 92);"
+                style="background-color: rgb(244, 244, 246);"
               />
             </span>
           </div>
@@ -93,7 +93,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
               id="sidebarText-inputColorValue"
               maxlength="7"
               type="text"
-              value="#ffffff"
+              value="#1f2228"
             />
             <span
               class="input-group-addon color-pad"
@@ -104,7 +104,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
                 class="color-icon"
                 data-testid="color-icon"
                 id="sidebarText-squareColorIconValue"
-                style="background-color: rgb(255, 255, 255);"
+                style="background-color: rgb(31, 34, 40);"
               />
             </span>
           </div>
@@ -127,7 +127,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
               id="sidebarHeaderBg-inputColorValue"
               maxlength="7"
               type="text"
-              value="#192a4d"
+              value="#ebecef"
             />
             <span
               class="input-group-addon color-pad"
@@ -138,7 +138,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
                 class="color-icon"
                 data-testid="color-icon"
                 id="sidebarHeaderBg-squareColorIconValue"
-                style="background-color: rgb(25, 42, 77);"
+                style="background-color: rgb(235, 236, 239);"
               />
             </span>
           </div>
@@ -161,7 +161,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
               id="sidebarTeamBarBg-inputColorValue"
               maxlength="7"
               type="text"
-              value="#162545"
+              value="#e5e7eb"
             />
             <span
               class="input-group-addon color-pad"
@@ -172,7 +172,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
                 class="color-icon"
                 data-testid="color-icon"
                 id="sidebarTeamBarBg-squareColorIconValue"
-                style="background-color: rgb(22, 37, 69);"
+                style="background-color: rgb(229, 231, 235);"
               />
             </span>
           </div>
@@ -195,7 +195,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
               id="sidebarHeaderTextColor-inputColorValue"
               maxlength="7"
               type="text"
-              value="#ffffff"
+              value="#1f2228"
             />
             <span
               class="input-group-addon color-pad"
@@ -206,7 +206,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
                 class="color-icon"
                 data-testid="color-icon"
                 id="sidebarHeaderTextColor-squareColorIconValue"
-                style="background-color: rgb(255, 255, 255);"
+                style="background-color: rgb(31, 34, 40);"
               />
             </span>
           </div>
@@ -229,7 +229,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
               id="sidebarUnreadText-inputColorValue"
               maxlength="7"
               type="text"
-              value="#ffffff"
+              value="#1f2228"
             />
             <span
               class="input-group-addon color-pad"
@@ -240,7 +240,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
                 class="color-icon"
                 data-testid="color-icon"
                 id="sidebarUnreadText-squareColorIconValue"
-                style="background-color: rgb(255, 255, 255);"
+                style="background-color: rgb(31, 34, 40);"
               />
             </span>
           </div>
@@ -263,7 +263,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
               id="sidebarTextHoverBg-inputColorValue"
               maxlength="7"
               type="text"
-              value="#28427b"
+              value="#e8eaed"
             />
             <span
               class="input-group-addon color-pad"
@@ -274,7 +274,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
                 class="color-icon"
                 data-testid="color-icon"
                 id="sidebarTextHoverBg-squareColorIconValue"
-                style="background-color: rgb(40, 66, 123);"
+                style="background-color: rgb(232, 234, 237);"
               />
             </span>
           </div>
@@ -297,7 +297,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
               id="sidebarTextActiveBorder-inputColorValue"
               maxlength="7"
               type="text"
-              value="#5d89ea"
+              value="#32a4ec"
             />
             <span
               class="input-group-addon color-pad"
@@ -308,7 +308,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
                 class="color-icon"
                 data-testid="color-icon"
                 id="sidebarTextActiveBorder-squareColorIconValue"
-                style="background-color: rgb(93, 137, 234);"
+                style="background-color: rgb(50, 164, 236);"
               />
             </span>
           </div>
@@ -331,7 +331,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
               id="sidebarTextActiveColor-inputColorValue"
               maxlength="7"
               type="text"
-              value="#ffffff"
+              value="#1f2228"
             />
             <span
               class="input-group-addon color-pad"
@@ -342,7 +342,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
                 class="color-icon"
                 data-testid="color-icon"
                 id="sidebarTextActiveColor-squareColorIconValue"
-                style="background-color: rgb(255, 255, 255);"
+                style="background-color: rgb(31, 34, 40);"
               />
             </span>
           </div>
@@ -399,7 +399,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
               id="awayIndicator-inputColorValue"
               maxlength="7"
               type="text"
-              value="#ffbc1f"
+              value="#f5ab07"
             />
             <span
               class="input-group-addon color-pad"
@@ -410,7 +410,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
                 class="color-icon"
                 data-testid="color-icon"
                 id="awayIndicator-squareColorIconValue"
-                style="background-color: rgb(255, 188, 31);"
+                style="background-color: rgb(245, 171, 7);"
               />
             </span>
           </div>
@@ -467,7 +467,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
               id="mentionBg-inputColorValue"
               maxlength="7"
               type="text"
-              value="#ffffff"
+              value="#1c58d9"
             />
             <span
               class="input-group-addon color-pad"
@@ -478,7 +478,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
                 class="color-icon"
                 data-testid="color-icon"
                 id="mentionBg-squareColorIconValue"
-                style="background-color: rgb(255, 255, 255);"
+                style="background-color: rgb(28, 88, 217);"
               />
             </span>
           </div>
@@ -501,7 +501,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
               id="mentionColor-inputColorValue"
               maxlength="7"
               type="text"
-              value="#1e325c"
+              value="#ffffff"
             />
             <span
               class="input-group-addon color-pad"
@@ -512,7 +512,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
                 class="color-icon"
                 data-testid="color-icon"
                 id="mentionColor-squareColorIconValue"
-                style="background-color: rgb(30, 50, 92);"
+                style="background-color: rgb(255, 255, 255);"
               />
             </span>
           </div>
@@ -639,7 +639,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
               id="newMessageSeparator-inputColorValue"
               maxlength="7"
               type="text"
-              value="#cc8f00"
+              value="#15b7b7"
             />
             <span
               class="input-group-addon color-pad"
@@ -650,7 +650,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
                 class="color-icon"
                 data-testid="color-icon"
                 id="newMessageSeparator-squareColorIconValue"
-                style="background-color: rgb(204, 143, 0);"
+                style="background-color: rgb(21, 183, 183);"
               />
             </span>
           </div>
@@ -707,7 +707,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
               id="mentionHighlightBg-inputColorValue"
               maxlength="7"
               type="text"
-              value="#ffd470"
+              value="#7ff0f0"
             />
             <span
               class="input-group-addon color-pad"
@@ -718,7 +718,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
                 class="color-icon"
                 data-testid="color-icon"
                 id="mentionHighlightBg-squareColorIconValue"
-                style="background-color: rgb(255, 212, 112);"
+                style="background-color: rgb(127, 240, 240);"
               />
             </span>
           </div>
@@ -741,7 +741,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
               id="mentionHighlightLink-inputColorValue"
               maxlength="7"
               type="text"
-              value="#1b1d22"
+              value="#0d6e6e"
             />
             <span
               class="input-group-addon color-pad"
@@ -752,7 +752,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
                 class="color-icon"
                 data-testid="color-icon"
                 id="mentionHighlightLink-squareColorIconValue"
-                style="background-color: rgb(27, 29, 34);"
+                style="background-color: rgb(13, 110, 110);"
               />
             </span>
           </div>
@@ -860,7 +860,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
               id="linkColor-inputColorValue"
               maxlength="7"
               type="text"
-              value="#386fe5"
+              value="#1c58d9"
             />
             <span
               class="input-group-addon color-pad"
@@ -871,7 +871,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
                 class="color-icon"
                 data-testid="color-icon"
                 id="linkColor-squareColorIconValue"
-                style="background-color: rgb(56, 111, 229);"
+                style="background-color: rgb(28, 88, 217);"
               />
             </span>
           </div>
@@ -962,7 +962,7 @@ exports[`components/user_settings/display/CustomThemeChooser should match, init 
           class="form-control"
           id="pasteBox"
         >
-          {"sidebarBg":"#1e325c","sidebarText":"#ffffff","sidebarUnreadText":"#ffffff","sidebarTextHoverBg":"#28427b","sidebarTextActiveBorder":"#5d89ea","sidebarTextActiveColor":"#ffffff","sidebarHeaderBg":"#192a4d","sidebarHeaderTextColor":"#ffffff","sidebarTeamBarBg":"#162545","onlineIndicator":"#3db887","awayIndicator":"#ffbc1f","dndIndicator":"#d24b4e","mentionBg":"#ffffff","mentionBj":"#ffffff","mentionColor":"#1e325c","centerChannelBg":"#ffffff","centerChannelColor":"#3f4350","newMessageSeparator":"#cc8f00","linkColor":"#386fe5","buttonBg":"#1c58d9","buttonColor":"#ffffff","errorTextColor":"#d24b4e","mentionHighlightBg":"#ffd470","mentionHighlightLink":"#1b1d22","codeTheme":"github"}
+          {"sidebarBg":"#f4f4f6","sidebarText":"#1f2228","sidebarUnreadText":"#1f2228","sidebarTextHoverBg":"#e8eaed","sidebarTextActiveBorder":"#32a4ec","sidebarTextActiveColor":"#1f2228","sidebarHeaderBg":"#ebecef","sidebarHeaderTextColor":"#1f2228","sidebarTeamBarBg":"#e5e7eb","onlineIndicator":"#3db887","awayIndicator":"#f5ab07","dndIndicator":"#d24b4e","mentionBg":"#1c58d9","mentionBj":"#1c58d9","mentionColor":"#ffffff","centerChannelBg":"#ffffff","centerChannelColor":"#3f4350","newMessageSeparator":"#15b7b7","linkColor":"#1c58d9","buttonBg":"#1c58d9","buttonColor":"#ffffff","errorTextColor":"#d24b4e","mentionHighlightBg":"#7ff0f0","mentionHighlightLink":"#0d6e6e","codeTheme":"github"}
         </textarea>
         <div
           class="mt-3"

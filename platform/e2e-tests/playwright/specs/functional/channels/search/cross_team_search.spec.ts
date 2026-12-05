@@ -26,7 +26,7 @@ test('MM-T5806 cross-team search works under the Onyx (dark) theme', {tag: '@sea
 
     const settingsModal = await channelsPage.openSettings();
     const displaySettings = await settingsModal.openDisplayTab();
-    await displaySettings.selectPremadeTheme('Onyx');
+    await displaySettings.selectPremadeTheme('Dark');
     await settingsModal.close();
 
     // # Search for the message across teams

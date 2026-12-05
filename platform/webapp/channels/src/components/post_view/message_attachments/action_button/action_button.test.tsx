@@ -15,7 +15,7 @@ describe('components/post_view/message_attachments/action_button.jsx', () => {
     const baseProps = {
         action: {id: 'action_id_1', name: 'action_name_1', cookie: 'cookie-contents'},
         handleAction: jest.fn(),
-        theme: Preferences.THEMES.denim as unknown as Theme,
+        theme: Preferences.THEMES.quartz as unknown as Theme,
     };
 
     test('should match default component state with given props', () => {
@@ -49,14 +49,14 @@ describe('components/post_view/message_attachments/action_button.jsx', () => {
 
         const button = screen.getByRole('button');
 
-        expect(button).toHaveStyle(`background-color: ${changeOpacity(Preferences.THEMES.denim.onlineIndicator, 0.08)}`);
-        expect(button).toHaveStyle(`color: ${Preferences.THEMES.denim.onlineIndicator}`);
+        expect(button).toHaveStyle(`background-color: ${changeOpacity(Preferences.THEMES.quartz.onlineIndicator, 0.08)}`);
+        expect(button).toHaveStyle(`color: ${Preferences.THEMES.quartz.onlineIndicator}`);
     });
 
     test('should have correct styles when provided color from not default theme', () => {
         const props = {
             ...baseProps,
-            theme: Preferences.THEMES.indigo as unknown as Theme,
+            theme: Preferences.THEMES.onyx as unknown as Theme,
             action: {...baseProps.action, style: 'danger'},
         };
 
@@ -64,8 +64,8 @@ describe('components/post_view/message_attachments/action_button.jsx', () => {
 
         const button = screen.getByRole('button');
 
-        expect(button).toHaveStyle(`background-color: ${changeOpacity(Preferences.THEMES.indigo.errorTextColor, 0.08)}`);
-        expect(button).toHaveStyle(`color: ${Preferences.THEMES.indigo.errorTextColor}`);
+        expect(button).toHaveStyle(`background-color: ${changeOpacity(Preferences.THEMES.onyx.errorTextColor, 0.08)}`);
+        expect(button).toHaveStyle(`color: ${Preferences.THEMES.onyx.errorTextColor}`);
     });
 
     test('should have correct styles when provided status color', () => {
