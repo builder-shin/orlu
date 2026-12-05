@@ -16,6 +16,10 @@ export function createLevelMeter(track: MediaStreamTrack): LevelMeter {
 
     return {
         level() {
+            // Chrome may create the context suspended until a user gesture; resume whenever we can.
+            if (ctx.state === 'suspended') {
+                ctx.resume().catch(() => undefined);
+            }
             analyser.getFloatTimeDomainData(buf);
             let sum = 0;
             for (const v of buf) {

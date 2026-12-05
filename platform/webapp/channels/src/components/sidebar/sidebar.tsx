@@ -6,6 +6,7 @@ import React, {lazy} from 'react';
 
 import {makeAsyncComponent} from 'components/async_load';
 import DataPrefetch from 'components/data_prefetch';
+import HuddleBar from 'components/huddle/huddle_bar';
 import ResizableLhs from 'components/resizable_sidebar/resizable_lhs';
 import SidebarHeader from 'components/sidebar/sidebar_header';
 
@@ -259,6 +260,7 @@ export default class Sidebar extends React.PureComponent<Props, State> {
                     onDragStart={this.onDragStart}
                     onDragEnd={this.onDragEnd}
                 />
+                <HuddleBar/>
                 <DataPrefetch/>
                 <SidebarJoinRequestCountsSync/>
                 {this.renderModals()}
