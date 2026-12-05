@@ -79,6 +79,7 @@ export interface Props {
      * To get posts for perma view
      */
     focusedPostId?: string;
+    focusKey?: string;
 
     /*
      * Used for determining if we are not at the recent most chunk in channel
@@ -381,6 +382,7 @@ export default class PostList extends React.PureComponent<Props, State> {
                             atOldestPost={this.props.atOldestPost}
                             atLatestPost={this.props.atLatestPost}
                             focusedPostId={this.props.focusedPostId}
+                            focusKey={this.props.focusKey}
                             channelId={this.props.channelId}
                             autoRetryEnable={this.state.autoRetryEnable}
                             shouldStartFromBottomWhenUnread={this.props.shouldStartFromBottomWhenUnread}

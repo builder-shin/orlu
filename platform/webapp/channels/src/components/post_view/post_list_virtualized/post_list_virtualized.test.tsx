@@ -177,6 +177,32 @@ describe('PostList', () => {
             });
             expect(row.props.children.props.shouldHighlight).toEqual(true);
         });
+
+        test('should scroll and highlight again on a repeat jump to the focused post', () => {
+            const props = {...baseProps, focusedPostId: 'post2', focusKey: 'k1'};
+            const ref = React.createRef<PostList>();
+            const {rerender} = renderWithContext(
+                <PostList
+                    ref={ref}
+                    {...props}
+                />,
+            );
+            const scrollToItem = jest.fn();
+            const forceUpdate = jest.fn();
+            ref.current!.listRef = {current: {scrollToItem, forceUpdate} as unknown as DynamicVirtualizedList};
+
+            rerender(
+                <PostList
+                    ref={ref}
+                    {...props}
+                    focusKey='k2'
+                />,
+            );
+
+            expect(scrollToItem).toHaveBeenCalledWith(ref.current!.state.postListIds.indexOf('post2'), 'center');
+            expect(forceUpdate).toHaveBeenCalled();
+            expect(ref.current!.renderRow({data: baseProps.postListIds!, itemId: 'post2'}).props.children.key).toEqual('k2');
+        });
     });
 
     describe('onScroll', () => {

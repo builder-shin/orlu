@@ -14,6 +14,7 @@ type Props = {
     channelLoading: boolean;
     channelId: string;
     focusedPostId?: string;
+    focusKey?: string;
     unreadScrollPosition: string;
 };
 
@@ -99,6 +100,7 @@ export default class PostView extends React.PureComponent<Props, State> {
                     shouldStartFromBottomWhenUnread={this.state.shouldStartFromBottomWhenUnread}
                     toggleShouldStartFromBottomWhenUnread={this.toggleShouldStartFromBottomWhenUnread}
                     focusedPostId={this.props.focusedPostId}
+                    focusKey={this.props.focusKey}
                 />
             </div>
         );
