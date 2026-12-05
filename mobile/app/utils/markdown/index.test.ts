@@ -166,16 +166,20 @@ describe('Utility functions', () => {
         });
 
         it('should capture plain text up to the next quote or search flag', () => {
-            expect(parseSearchTerms('plain text "quoted text"')).toEqual(['plain', 'text', 'quoted text']);
+            expect(parseSearchTerms('plain text "quoted text"')).toEqual(['plain*', 'text*', 'quoted text']);
         });
 
         it('should split plain text into words', () => {
-            expect(parseSearchTerms('this is a test')).toEqual(['this', 'is', 'a', 'test']);
+            expect(parseSearchTerms('this is a test')).toEqual(['this*', 'is*', 'a*', 'test*']);
+        });
+
+        it('should keep wildcards and hashtags, and drop trailing punctuation', () => {
+            expect(parseSearchTerms('sear* #tag -skip word.')).toEqual(['sear*', '#tag', 'skip', 'word*']);
         });
 
         it('should handle a mix of all cases', () => {
             const searchTerm = 'in:channel @username "quoted text" plain text';
-            const expected = ['username', 'quoted text', 'plain', 'text'];
+            const expected = ['username*', 'quoted text', 'plain*', 'text*'];
             expect(parseSearchTerms(searchTerm)).toEqual(expected);
         });
     });

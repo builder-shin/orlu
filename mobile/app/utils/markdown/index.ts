@@ -321,7 +321,11 @@ export function parseSearchTerms(searchTerm: string): string[] | undefined {
 
             // break the text up into words based on how the server splits them in SqlPostStore.SearchPosts and then discard empty terms
             terms.push(
-                ...captured[0].split(/[ <>+()~@]/).filter((term) => Boolean(term)),
+                ...captured[0].split(/[ <>+()~@]/).filter((term) => Boolean(term)).map((term) => {
+                    // the server matches plain words by prefix, so highlight them the same way (see prefixMatchTerms)
+                    const word = term.replace(puncEnd, '');
+                    return (/^[#@-]|\*$/).test(term) || !word ? term : word + '*';
+                }),
             );
             continue;
         }

@@ -477,7 +477,7 @@ describe('parseSearchTerms', () => {
         {
             description: 'simple word',
             input: 'someword',
-            expected: ['someword'],
+            expected: ['someword*'],
         },
         {
             description: 'simple phrase',
@@ -492,57 +492,62 @@ describe('parseSearchTerms', () => {
         {
             description: 'phrase before word',
             input: '"some phrase" someword',
-            expected: ['some phrase', 'someword'],
+            expected: ['some phrase', 'someword*'],
         },
         {
             description: 'word before phrase',
             input: 'someword "some phrase"',
-            expected: ['someword', 'some phrase'],
+            expected: ['someword*', 'some phrase'],
         },
         {
             description: 'words and phrases',
             input: 'someword "some phrase" otherword "other phrase"',
-            expected: ['someword', 'some phrase', 'otherword', 'other phrase'],
+            expected: ['someword*', 'some phrase', 'otherword*', 'other phrase'],
         },
         {
             description: 'with search flags after',
             input: 'someword "some phrase" from:someone in:somechannel',
-            expected: ['someword', 'some phrase'],
+            expected: ['someword*', 'some phrase'],
         },
         {
             description: 'with search flags before',
             input: 'from:someone in: channel someword "some phrase"',
-            expected: ['someword', 'some phrase'],
+            expected: ['someword*', 'some phrase'],
         },
         {
             description: 'with search flags before and after',
             input: 'from:someone someword "some phrase" in:somechannel',
-            expected: ['someword', 'some phrase'],
+            expected: ['someword*', 'some phrase'],
         },
         {
             description: 'with date search flags before and after',
             input: 'on:1970-01-01 someword "some phrase" after:1970-01-01 before: 1970-01-01',
-            expected: ['someword', 'some phrase'],
+            expected: ['someword*', 'some phrase'],
         },
         {
             description: 'with negative search flags after',
             input: 'someword "some phrase" -from:someone -in:somechannel',
-            expected: ['someword', 'some phrase'],
+            expected: ['someword*', 'some phrase'],
         },
         {
             description: 'with negative search flags before',
             input: '-from:someone -in: channel someword "some phrase"',
-            expected: ['someword', 'some phrase'],
+            expected: ['someword*', 'some phrase'],
         },
         {
             description: 'with negative search flags before and after',
             input: '-from:someone someword "some phrase" -in:somechannel',
-            expected: ['someword', 'some phrase'],
+            expected: ['someword*', 'some phrase'],
+        },
+        {
+            description: 'wildcard, hashtag and excluded words keep their form',
+            input: 'sear* #tag -skip',
+            expected: ['sear*', '#tag', '-skip'],
         },
         {
             description: 'with negative date search flags before and after',
             input: '-on:1970-01-01 someword "some phrase" -after:1970-01-01 -before: 1970-01-01',
-            expected: ['someword', 'some phrase'],
+            expected: ['someword*', 'some phrase'],
         },
     ];
 
@@ -616,5 +621,12 @@ describe('isChannelsNameMap', () => {
 
         delete (prop['some id'] as any).display_name;
         expect(isChannelNamesMap(prop)).toBe(false);
+    });
+});
+
+describe('search highlight for partial words', () => {
+    test('highlights a word that starts with the search term', () => {
+        const output = formatText('eng search test', {searchTerm: 'in:town-square sear'}, emptyEmojiMap);
+        expect(output).toContain('<span class="search-highlight" data-testid="search-highlight">sear</span>ch');
     });
 });
