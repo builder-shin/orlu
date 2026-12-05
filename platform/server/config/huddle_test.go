@@ -39,6 +39,8 @@ func TestHuddleConfigDefaultsAndSanitize(t *testing.T) {
 	Desanitize(cfg, sanitized)
 	require.Equal(t, "app-secret", *sanitized.ServiceSettings.HuddleCloudflareAppSecret)
 	require.Equal(t, "turn-token", *sanitized.ServiceSettings.HuddleCloudflareTurnKeyApiToken)
+	require.NotSame(t, cfg.ServiceSettings.HuddleCloudflareAppSecret, sanitized.ServiceSettings.HuddleCloudflareAppSecret, "values are copied, not shared")
+	require.NotSame(t, cfg.ServiceSettings.HuddleCloudflareTurnKeyApiToken, sanitized.ServiceSettings.HuddleCloudflareTurnKeyApiToken)
 
 	props := GenerateClientConfig(cfg, "", nil)
 	require.Equal(t, "true", props["EnableHuddles"])

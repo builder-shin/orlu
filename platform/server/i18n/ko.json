@@ -3466,6 +3466,10 @@
     "translation": "서비스 설정의 읽지 않은 채널 그룹화 값이 올바르지 않습니다. 'disabled', 'default_on', 'default_off' 중 하나여야 합니다."
   },
   {
+    "id": "model.config.is_valid.huddle_max_participants.app_error",
+    "translation": "서비스 설정의 허들 최대 참여자 수가 올바르지 않습니다. 0보다 큰 정수여야 합니다."
+  },
+  {
     "id": "model.config.is_valid.image_proxy_type.app_error",
     "translation": "이미지 프록시 유형이 올바르지 않습니다. 'local'이어야 합니다."
   },

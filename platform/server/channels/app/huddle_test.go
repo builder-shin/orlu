@@ -4,6 +4,7 @@
 package app
 
 import (
+	"errors"
 	"net/http"
 	"sync"
 	"testing"
@@ -185,4 +186,65 @@ func TestJoinHuddleDisabled(t *testing.T) {
 	require.NotNil(t, appErr)
 	assert.Equal(t, http.StatusNotImplemented, appErr.StatusCode)
 	assert.Equal(t, "app.huddle.disabled", appErr.Id)
+}
+
+func TestJoinHuddleSFUFailureLeavesNoHuddleOrPost(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+	fake := setupHuddle(th)
+	fake.Err = errors.New("cloudflare down")
+
+	for range 2 {
+		_, appErr := th.App.JoinHuddle(th.Context, th.BasicUser.Id, th.BasicChannel.Id)
+		require.NotNil(t, appErr)
+	}
+	_, err := th.App.Srv().Store().Huddle().GetActiveForChannel(th.Context, th.BasicChannel.Id)
+	require.Error(t, err)
+	assert.Empty(t, huddlePosts(t, th, th.BasicChannel.Id))
+}
+
+func TestRemoveUserFromChannelLeavesHuddle(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+	setupHuddle(th)
+	th.AddUserToChannel(t, th.BasicUser2, th.BasicChannel)
+
+	res, appErr := th.App.JoinHuddle(th.Context, th.BasicUser.Id, th.BasicChannel.Id)
+	require.Nil(t, appErr)
+	_, appErr = th.App.JoinHuddle(th.Context, th.BasicUser2.Id, th.BasicChannel.Id)
+	require.Nil(t, appErr)
+
+	require.Nil(t, th.App.RemoveUserFromChannel(th.Context, th.BasicUser2.Id, th.BasicUser.Id, th.BasicChannel))
+	_, err := th.App.Srv().Store().Huddle().GetParticipant(th.Context, res.Huddle.Id, th.BasicUser2.Id)
+	require.Error(t, err, "removed user is out of the huddle right away")
+
+	// Leaving the channel yourself goes through the same path and ends the now empty huddle.
+	require.Nil(t, th.App.LeaveChannel(th.Context, th.BasicChannel.Id, th.BasicUser.Id))
+	h, err := th.App.Srv().Store().Huddle().Get(th.Context, res.Huddle.Id)
+	require.NoError(t, err)
+	assert.Greater(t, h.EndAt, int64(0))
+}
+
+func TestHuddleSweeperEndsEmptyHuddle(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+	setupHuddle(th)
+	now := model.GetMillis()
+	hs := th.App.Srv().Store().Huddle()
+
+	// Crashed between Start and Join: an active huddle nobody is in.
+	old, err := hs.Start(th.Context, &model.Huddle{ChannelId: th.BasicChannel.Id, TeamId: th.BasicTeam.Id, CreatorId: th.BasicUser.Id, CreateAt: now - 60000})
+	require.NoError(t, err)
+	other := th.CreateChannel(t, th.BasicTeam)
+	fresh, err := hs.Start(th.Context, &model.Huddle{ChannelId: other.Id, TeamId: th.BasicTeam.Id, CreatorId: th.BasicUser.Id, CreateAt: now})
+	require.NoError(t, err)
+
+	th.App.sweepHuddles(th.Context, now)
+
+	h, err := hs.Get(th.Context, old.Id)
+	require.NoError(t, err)
+	assert.Greater(t, h.EndAt, int64(0))
+	h, err = hs.Get(th.Context, fresh.Id)
+	require.NoError(t, err)
+	assert.Zero(t, h.EndAt, "a huddle just started is left alone")
 }

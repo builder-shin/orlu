@@ -3265,6 +3265,7 @@ func (a *App) removeUserFromChannel(rctx request.CTX, userIDToRemove string, rem
 	a.invalidateCacheForChannelMembers(channel.Id)
 	a.Srv().Store().AutoTranslation().InvalidateUserAutoTranslation(userIDToRemove, channel.Id)
 	a.Srv().Store().AutoTranslation().InvalidateUserLocaleCache(userIDToRemove)
+	a.leaveHuddleOnChannelRemoval(rctx, userIDToRemove, channel.Id)
 
 	// Space backing channels are internal: skip the user_removed chat events.
 	if channel.IsSpace() {

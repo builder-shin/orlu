@@ -9050,6 +9050,27 @@ func (s *RetryLayerHuddleStore) GetActiveParticipantForUser(rctx request.CTX, us
 
 }
 
+func (s *RetryLayerHuddleStore) GetEmptyActive(rctx request.CTX, before int64, limit int) ([]*model.Huddle, error) {
+
+	tries := 0
+	for {
+		result, err := s.HuddleStore.GetEmptyActive(rctx, before, limit)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
 func (s *RetryLayerHuddleStore) GetParticipant(rctx request.CTX, huddleID string, userID string) (*model.HuddleParticipant, error) {
 
 	tries := 0

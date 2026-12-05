@@ -279,6 +279,36 @@ func (_m *HuddleStore) GetParticipants(rctx request.CTX, huddleID string) ([]*mo
 	return r0, r1
 }
 
+// GetEmptyActive provides a mock function with given fields: rctx, before, limit
+func (_m *HuddleStore) GetEmptyActive(rctx request.CTX, before int64, limit int) ([]*model.Huddle, error) {
+	ret := _m.Called(rctx, before, limit)
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetEmptyActive")
+	}
+
+	var r0 []*model.Huddle
+	var r1 error
+	if rf, ok := ret.Get(0).(func(request.CTX, int64, int) ([]*model.Huddle, error)); ok {
+		return rf(rctx, before, limit)
+	}
+	if rf, ok := ret.Get(0).(func(request.CTX, int64, int) []*model.Huddle); ok {
+		r0 = rf(rctx, before, limit)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]*model.Huddle)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(request.CTX, int64, int) error); ok {
+		r1 = rf(rctx, before, limit)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
 // GetStaleParticipants provides a mock function with given fields: rctx, before, limit
 func (_m *HuddleStore) GetStaleParticipants(rctx request.CTX, before int64, limit int) ([]*model.HuddleParticipant, error) {
 	ret := _m.Called(rctx, before, limit)

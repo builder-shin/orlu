@@ -15082,6 +15082,11 @@
     "description": "Config validation error shown to system admins configuring guest accounts; MFA enforcement conflicts with magic-link (emailed sign-in link) authentication for guests."
   },
   {
+    "id": "model.config.is_valid.huddle_max_participants.app_error",
+    "translation": "Invalid huddle max participants for service settings. Must be a whole number greater than zero.",
+    "description": "Config validation error shown to system admins for the huddle participant limit setting."
+  },
+  {
     "id": "model.config.is_valid.image_decoder_concurrency.app_error",
     "translation": "Invalid decoder concurrency {{.Value}}. Should be a positive number or -1.",
     "description": "Config validation error shown to system admins for the image decoder concurrency setting; {{.Value}} is the rejected value and -1 means automatic."

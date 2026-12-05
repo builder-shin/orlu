@@ -135,6 +135,7 @@ type HuddleStore interface {
 	UpdateParticipant(rctx request.CTX, p *model.HuddleParticipant) error
 	Touch(rctx request.CTX, huddleID, userID string, at int64) error
 	GetStaleParticipants(rctx request.CTX, before int64, limit int) ([]*model.HuddleParticipant, error)
+	GetEmptyActive(rctx request.CTX, before int64, limit int) ([]*model.Huddle, error)
 }
 
 type SafetyStore interface {

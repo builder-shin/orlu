@@ -9,6 +9,7 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -17,11 +18,8 @@ import (
 	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
-func TestHuddleAPI(t *testing.T) {
-	th := Setup(t).InitBasic(t)
-	ctx := t.Context()
-
-	// Fake Cloudflare Realtime/TURN: only session creation and ICE servers are needed for join.
+// fakeCloudflare serves only what join needs: session creation and ICE servers.
+func fakeCloudflare(t *testing.T) {
 	cf := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if strings.HasSuffix(r.URL.Path, "/sessions/new") {
 			_, _ = w.Write([]byte(`{"sessionId":"cf-session"}`))
@@ -29,8 +27,14 @@ func TestHuddleAPI(t *testing.T) {
 		}
 		_, _ = w.Write([]byte(`{"iceServers":{"urls":["stun:stun.example.com:3478"]}}`))
 	}))
-	defer cf.Close()
-	defer app.SetCloudflareRealtimeBaseURLForTesting(cf.URL)()
+	t.Cleanup(cf.Close)
+	t.Cleanup(app.SetCloudflareRealtimeBaseURLForTesting(cf.URL))
+}
+
+func TestHuddleAPI(t *testing.T) {
+	th := Setup(t).InitBasic(t)
+	ctx := t.Context()
+	fakeCloudflare(t)
 
 	joinURL := "/channels/" + th.BasicChannel.Id + "/huddle/join"
 
@@ -92,4 +96,34 @@ func TestHuddleAPI(t *testing.T) {
 	_, err = th.Client.DoAPIPost(ctx, base+"/leave", "")
 	require.NoError(t, err)
 	assert.Empty(t, mine())
+}
+
+// A user removed from the channel no longer gets its events, so they are told directly that they left.
+func TestHuddleAPIRemovedMemberIsTold(t *testing.T) {
+	th := Setup(t).InitBasic(t)
+	fakeCloudflare(t)
+	th.App.UpdateConfig(func(cfg *model.Config) { cfg.ServiceSettings.EnableHuddles = model.NewPointer(true) })
+
+	client2 := th.CreateClient()
+	th.LoginBasic2WithClient(t, client2)
+	ws := th.CreateConnectedWebSocketClientWithClient(t, client2)
+
+	res, appErr := th.App.JoinHuddle(th.Context, th.BasicUser2.Id, th.BasicChannel.Id)
+	require.Nil(t, appErr)
+	require.Nil(t, th.App.RemoveUserFromChannel(th.Context, th.BasicUser2.Id, th.BasicUser.Id, th.BasicChannel))
+
+	timeout := time.After(5 * time.Second)
+	for {
+		select {
+		case ev := <-ws.EventChannel:
+			if ev.EventType() != model.WebsocketEventHuddleParticipantLeft {
+				continue
+			}
+			assert.Equal(t, res.Huddle.Id, ev.GetData()["huddle_id"])
+			assert.Equal(t, th.BasicUser2.Id, ev.GetData()["user_id"])
+			return
+		case <-timeout:
+			require.FailNow(t, "removed user got no huddle_participant_left event")
+		}
+	}
 }

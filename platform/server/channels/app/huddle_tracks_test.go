@@ -354,3 +354,35 @@ func TestCloseHuddleTracksKeepsFailedMids(t *testing.T) {
 	require.Len(t, fake.Closed, 2)
 	assert.Equal(t, []string{"1"}, fake.Closed[1].Mids)
 }
+
+func TestHuddleTrackRequestBounds(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+	fake := setupHuddle(th)
+	th.App.UpdateConfig(func(cfg *model.Config) { cfg.ServiceSettings.HuddleMaxParticipants = model.NewPointer(2) })
+	th.AddUserToChannel(t, th.BasicUser2, th.BasicChannel)
+	a := joinTestHuddle(t, th, th.BasicUser.Id)
+	b := joinTestHuddle(t, th, th.BasicUser2.Id)
+	publishMic(t, th, b)
+
+	// The same user twice is pulled once.
+	res, appErr := th.App.SubscribeHuddleTracks(th.Context, a.UserId, a.HuddleId, &model.HuddleSubscribeRequest{
+		Tracks: []model.HuddleRemoteTrack{{UserId: b.UserId, TrackName: "mic"}, {UserId: b.UserId, TrackName: "mic"}},
+	})
+	require.Nil(t, appErr)
+	assert.Len(t, fake.Pulled, 1)
+	assert.Len(t, res.Tracks, 1)
+
+	// Only one mic can be published.
+	_, appErr = th.App.PublishHuddleTracks(th.Context, a.UserId, a.HuddleId, &model.HuddlePublishRequest{
+		SessionDescription: testOffer,
+		Tracks:             []model.HuddleLocalTrack{{Mid: "0", TrackName: "mic"}, {Mid: "1", TrackName: "mic"}},
+	})
+	require.NotNil(t, appErr)
+	assert.Equal(t, http.StatusBadRequest, appErr.StatusCode)
+
+	// Close is bounded by twice the participant limit.
+	_, appErr = th.App.CloseHuddleTracks(th.Context, a.UserId, a.HuddleId, &model.HuddleCloseRequest{Mids: []string{"1", "2", "3", "4", "5"}})
+	require.NotNil(t, appErr)
+	assert.Equal(t, http.StatusBadRequest, appErr.StatusCode)
+}

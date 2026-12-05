@@ -5041,6 +5041,10 @@ func (s *ServiceSettings) isValid() *AppError {
 		return NewAppError("Config.IsValid", "model.config.is_valid.max_payload_size.app_error", nil, "", http.StatusBadRequest)
 	}
 
+	if *s.HuddleMaxParticipants <= 0 {
+		return NewAppError("Config.IsValid", "model.config.is_valid.huddle_max_participants.app_error", nil, "", http.StatusBadRequest)
+	}
+
 	if *s.MaximumURLLength <= 0 {
 		return NewAppError("Config.IsValid", "model.config.is_valid.max_url_length.app_error", nil, "", http.StatusBadRequest)
 	}

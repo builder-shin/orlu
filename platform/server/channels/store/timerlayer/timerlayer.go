@@ -7313,6 +7313,22 @@ func (s *TimerLayerHuddleStore) GetActiveParticipantForUser(rctx request.CTX, us
 	return result, err
 }
 
+func (s *TimerLayerHuddleStore) GetEmptyActive(rctx request.CTX, before int64, limit int) ([]*model.Huddle, error) {
+	start := time.Now()
+
+	result, err := s.HuddleStore.GetEmptyActive(rctx, before, limit)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("HuddleStore.GetEmptyActive", success, elapsed)
+	}
+	return result, err
+}
+
 func (s *TimerLayerHuddleStore) GetParticipant(rctx request.CTX, huddleID string, userID string) (*model.HuddleParticipant, error) {
 	start := time.Now()
 

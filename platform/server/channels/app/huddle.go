@@ -72,6 +72,17 @@ func (a *App) JoinHuddle(rctx request.CTX, userID, channelID string) (*model.Hud
 		return nil, model.NewAppError("JoinHuddle", "app.huddle.archived_channel", nil, "", http.StatusBadRequest)
 	}
 
+	// Before the huddle and its post exist, so a Cloudflare outage or bad config doesn't post on every attempt.
+	sfu := a.huddleSFU()
+	sessionID, err := sfu.NewSession(rctx.Context())
+	if err != nil {
+		return nil, huddleSFUError("JoinHuddle", err)
+	}
+	ice, err := sfu.ICEServers(rctx.Context())
+	if err != nil {
+		return nil, huddleSFUError("JoinHuddle", err)
+	}
+
 	defer a.lockHuddleUser(userID)()
 	p, err := a.Srv().Store().Huddle().GetActiveParticipantForUser(rctx, userID)
 	if err == nil {
@@ -82,10 +93,10 @@ func (a *App) JoinHuddle(rctx request.CTX, userID, channelID string) (*model.Hud
 		return nil, huddleStoreError("JoinHuddle", err)
 	}
 
-	res, ended, appErr := a.joinHuddleOnce(rctx, userID, channel)
+	res, ended, appErr := a.joinHuddleOnce(rctx, userID, channel, sessionID, ice)
 	if ended {
 		// The huddle ended between our Join and the re-check; the retry starts a new one.
-		res, ended, appErr = a.joinHuddleOnce(rctx, userID, channel)
+		res, ended, appErr = a.joinHuddleOnce(rctx, userID, channel, sessionID, ice)
 		if ended {
 			return nil, model.NewAppError("JoinHuddle", "app.huddle.ended", nil, "", http.StatusConflict)
 		}
@@ -93,7 +104,7 @@ func (a *App) JoinHuddle(rctx request.CTX, userID, channelID string) (*model.Hud
 	return res, appErr
 }
 
-func (a *App) joinHuddleOnce(rctx request.CTX, userID string, channel *model.Channel) (res *model.HuddleJoinResponse, ended bool, appErr *model.AppError) {
+func (a *App) joinHuddleOnce(rctx request.CTX, userID string, channel *model.Channel, sessionID string, ice []model.HuddleICEServer) (res *model.HuddleJoinResponse, ended bool, appErr *model.AppError) {
 	h, appErr := a.getOrStartHuddle(rctx, userID, channel)
 	if appErr != nil {
 		return nil, false, appErr
@@ -113,16 +124,6 @@ func (a *App) joinHuddleOnce(rctx request.CTX, userID string, channel *model.Cha
 	// shortcut: count-then-join can overshoot the limit under concurrent joins; add a locked check if it matters.
 	if n >= int64(*a.Config().ServiceSettings.HuddleMaxParticipants) {
 		return nil, false, model.NewAppError("JoinHuddle", "app.huddle.full", nil, "", http.StatusForbidden)
-	}
-
-	sfu := a.huddleSFU()
-	sessionID, err := sfu.NewSession(rctx.Context())
-	if err != nil {
-		return nil, false, model.NewAppError("JoinHuddle", "app.huddle.sfu.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
-	}
-	ice, err := sfu.ICEServers(rctx.Context())
-	if err != nil {
-		return nil, false, model.NewAppError("JoinHuddle", "app.huddle.sfu.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
 	}
 
 	now := model.GetMillis()
@@ -197,6 +198,40 @@ func (a *App) getOrStartHuddle(rctx request.CTX, userID string, channel *model.C
 
 	a.publishHuddleEvent(model.WebsocketEventHuddleStarted, channel.Id, map[string]any{"huddle": h})
 	return h, nil
+}
+
+// leaveHuddleOnChannelRemoval takes a user removed from a channel out of its huddle. They no longer get the
+// channel's events, so they are told directly. Errors are only logged: the removal itself must not fail.
+func (a *App) leaveHuddleOnChannelRemoval(rctx request.CTX, userID, channelID string) {
+	if !*a.Config().ServiceSettings.EnableHuddles {
+		return
+	}
+	logErr := func(msg string, err error) {
+		rctx.Logger().Warn(msg, mlog.String("channel_id", channelID), mlog.String("user_id", userID), mlog.Err(err))
+	}
+	hs := a.Srv().Store().Huddle()
+	h, err := hs.GetActiveForChannel(rctx, channelID)
+	if err != nil {
+		if !isHuddleNotFound(err) {
+			logErr("Failed to load huddle for removed channel member", err)
+		}
+		return
+	}
+	if _, err = hs.GetParticipant(rctx, h.Id, userID); err != nil {
+		if !isHuddleNotFound(err) {
+			logErr("Failed to load huddle participant for removed channel member", err)
+		}
+		return
+	}
+	if appErr := a.LeaveHuddle(rctx, userID, h.Id); appErr != nil {
+		logErr("Failed to remove channel member from huddle", appErr)
+		return
+	}
+	message := model.NewWebSocketEvent(model.WebsocketEventHuddleParticipantLeft, "", "", userID, nil, "")
+	message.Add("huddle_id", h.Id)
+	message.Add("user_id", userID)
+	message.Add("channel_id", channelID)
+	a.Publish(message)
 }
 
 func (a *App) LeaveHuddle(rctx request.CTX, userID, huddleID string) *model.AppError {
@@ -346,6 +381,16 @@ func (a *App) sweepHuddles(rctx request.CTX, now int64) {
 	for _, p := range stale {
 		a.sweepHuddleParticipant(rctx, p, cutoff)
 	}
+
+	// A crash between Start and Join leaves a huddle nobody is in; a running join re-checks EndAt and retries.
+	empty, err := a.Srv().Store().Huddle().GetEmptyActive(rctx, cutoff, huddleSweepLimit)
+	if err != nil {
+		rctx.Logger().Warn("Failed to load empty huddles", mlog.Err(err))
+		return
+	}
+	for _, h := range empty {
+		a.endHuddleIfEmpty(rctx, h)
+	}
 }
 
 // sweepHuddleParticipant removes p only if it is still the same stale row: the user may have rejoined
@@ -373,7 +418,12 @@ func (a *App) sweepHuddleParticipant(rctx request.CTX, p *model.HuddleParticipan
 // runHuddleSweeper must run synchronously during startup; Shutdown cancels the stored task.
 func runHuddleSweeper(s *Server) {
 	a := New(ServerConnector(s.Channels()))
+	started := time.Now()
 	s.huddleSweeperTask = model.CreateRecurringTask("Huddle Sweeper", func() {
+		// After a restart heartbeats look stale for the downtime; give clients one stale window to catch up.
+		if time.Since(started) < huddleStaleAfter {
+			return
+		}
 		a.sweepHuddles(request.EmptyContext(s.Log()), model.GetMillis())
 	}, huddleSweepInterval)
 }
@@ -461,7 +511,8 @@ func (a *App) PublishHuddleTracks(rctx request.CTX, userID, huddleID string, req
 	if appErr != nil {
 		return nil, appErr
 	}
-	if len(req.Tracks) == 0 {
+	// Phase 1 publishes exactly one mic.
+	if len(req.Tracks) != 1 {
 		return nil, huddleBadTracks(where, "app.huddle.invalid_tracks")
 	}
 	for _, t := range req.Tracks {
@@ -521,6 +572,13 @@ func (a *App) SubscribeHuddleTracks(rctx request.CTX, userID, huddleID string, r
 			return nil, huddleBadTracks(where, "app.huddle.invalid_track_name")
 		}
 	}
+	// Each user has one mic, so a repeated user would only pull the same track twice.
+	seen := make(map[string]bool, len(req.Tracks))
+	req.Tracks = slices.DeleteFunc(req.Tracks, func(t model.HuddleRemoteTrack) bool {
+		dup := seen[t.UserId]
+		seen[t.UserId] = true
+		return dup
+	})
 
 	hs := a.Srv().Store().Huddle()
 	results := make([]model.HuddleTrackResult, len(req.Tracks))
@@ -590,7 +648,8 @@ func (a *App) CloseHuddleTracks(rctx request.CTX, userID, huddleID string, req *
 	if appErr != nil {
 		return nil, appErr
 	}
-	if len(req.Mids) == 0 {
+	// A session holds at most one mic plus one pulled track per other participant.
+	if limit := 2 * *a.Config().ServiceSettings.HuddleMaxParticipants; len(req.Mids) == 0 || len(req.Mids) > limit {
 		return nil, huddleBadTracks(where, "app.huddle.invalid_tracks")
 	}
 

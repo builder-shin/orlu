@@ -200,3 +200,11 @@ func (s *SqlHuddleStore) GetStaleParticipants(r request.CTX, before int64, limit
 	err := s.GetMaster().DB().SelectContext(r.Context(), &ps, "SELECT "+participantField+" FROM huddleparticipants WHERE leaveat=0 AND lastseenat<$1 ORDER BY lastseenat LIMIT $2", before, limit)
 	return ps, err
 }
+
+// GetEmptyActive returns running huddles created before the cutoff that nobody is in.
+func (s *SqlHuddleStore) GetEmptyActive(r request.CTX, before int64, limit int) ([]*model.Huddle, error) {
+	hs := []*model.Huddle{}
+	err := s.GetMaster().DB().SelectContext(r.Context(), &hs,
+		"SELECT "+huddleFields+" FROM huddles h WHERE endat=0 AND createat<$1 AND NOT EXISTS (SELECT 1 FROM huddleparticipants p WHERE p.huddleid=h.id AND p.leaveat=0) ORDER BY createat LIMIT $2", before, limit)
+	return hs, err
+}

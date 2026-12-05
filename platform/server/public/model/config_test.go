@@ -3721,6 +3721,17 @@ func TestConfigExportSettingsIsValid(t *testing.T) {
 }
 
 func TestConfigServiceSettingsIsValid(t *testing.T) {
+	t.Run("huddle participant limit must be positive", func(t *testing.T) {
+		cfg := Config{}
+		cfg.SetDefaults()
+		for _, n := range []int{0, -1} {
+			*cfg.ServiceSettings.HuddleMaxParticipants = n
+			appErr := cfg.ServiceSettings.isValid()
+			require.NotNil(t, appErr)
+			require.Equal(t, "model.config.is_valid.huddle_max_participants.app_error", appErr.Id)
+		}
+	})
+
 	t.Run("local socket file should exist if local mode enabled", func(t *testing.T) {
 		cfg := Config{}
 		cfg.SetDefaults()
