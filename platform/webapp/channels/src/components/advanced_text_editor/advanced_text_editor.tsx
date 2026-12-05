@@ -2,7 +2,7 @@
 // See LICENSE.txt for license information.
 
 import classNames from 'classnames';
-import React, {lazy, useCallback, useEffect, useMemo, useRef, useState} from 'react';
+import React, {lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 import {useDispatch, useSelector, useStore} from 'react-redux';
 
@@ -118,6 +118,15 @@ export type Props = {
 
     afterSubmit?: (response: SubmitPostReturnType) => void;
 };
+
+function getPostListScroller() {
+    return document.querySelector<HTMLElement>('#post-list .post-list__dynamic');
+}
+
+function getPostListBottomGap() {
+    const list = getPostListScroller();
+    return list ? list.scrollHeight - list.scrollTop - list.clientHeight : null;
+}
 
 const AdvancedTextEditor = ({
     location,
@@ -692,6 +701,7 @@ const AdvancedTextEditor = ({
 
     // Only the channel's main editor takes quote replies; threads have their own panel.
     const acceptsQuoteReply = !rootId && !isInEditMode && !storageKey;
+    const postListBottomGap = useRef<number | null>(null);
     useEffect(() => {
         if (!acceptsQuoteReply) {
             return undefined;
@@ -702,6 +712,7 @@ const AdvancedTextEditor = ({
                 return;
             }
             const current = draftRef.current;
+            postListBottomGap.current = getPostListBottomGap();
             handleDraftChange({...current, props: {...current.props, [QUOTE_REPLY_PROP]: makeQuoteReply(post)}}, {instant: true});
             focusTextbox(true);
         };
@@ -710,6 +721,18 @@ const AdvancedTextEditor = ({
     }, [acceptsQuoteReply, channelId, handleDraftChange, focusTextbox]);
 
     const quoteReply = acceptsQuoteReply ? getQuoteReply(draft.props) : null;
+
+    // The banner shrinks the post list at once, but the virtualized list only
+    // re-anchors a frame later, so the messages jump. Keep the gap to the bottom before paint.
+    const quotedPostId = quoteReply?.post_id;
+    useLayoutEffect(() => {
+        const gap = postListBottomGap.current;
+        postListBottomGap.current = null;
+        const list = getPostListScroller();
+        if (gap !== null && list && quotedPostId) {
+            list.scrollTop = list.scrollHeight - list.clientHeight - gap;
+        }
+    }, [quotedPostId]);
     const cancelQuoteReply = useCallback(() => {
         const props = {...draft.props};
         Reflect.deleteProperty(props, QUOTE_REPLY_PROP);
