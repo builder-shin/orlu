@@ -248,6 +248,22 @@ func expandNumericTerms(terms string) string {
 	return strings.Join(fields, " ")
 }
 
+// prefixMatchTerms turns each unquoted term into a prefix search ("sear" -> "sear*")
+// so a partially typed word still matches. Quoted phrases stay exact.
+func prefixMatchTerms(terms string) string {
+	fields := strings.Fields(terms)
+	inQuote := false
+	for i, f := range fields {
+		if !inQuote && !strings.Contains(f, `"`) && !strings.HasSuffix(f, "*") {
+			fields[i] = f + "*"
+		}
+		if strings.Count(f, `"`)%2 == 1 {
+			inQuote = !inQuote
+		}
+	}
+	return strings.Join(fields, " ")
+}
+
 // scanRowsIntoMap scans SQL rows into a map, using a provided scanner function to extract key-value pairs
 func scanRowsIntoMap[K comparable, V any](rows rowScanner, scanner func(rows rowScanner) (K, V, error), defaults map[K]V) (map[K]V, error) {
 	results := make(map[K]V, len(defaults))

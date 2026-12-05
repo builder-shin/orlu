@@ -63,6 +63,27 @@ func TestExpandNumericTerms(t *testing.T) {
 	}
 }
 
+func TestPrefixMatchTerms(t *testing.T) {
+	testCases := []struct {
+		name     string
+		input    string
+		expected string
+	}{
+		{"partial word", "sear", "sear*"},
+		{"several terms", "eng sear", "eng* sear*"},
+		{"already wildcard", "sear*", "sear*"},
+		{"quoted phrase stays exact", `"search test" eng`, `"search test" eng*`},
+		{"single quoted word", `"search"`, `"search"`},
+		{"empty string", "", ""},
+	}
+
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			require.Equal(t, tc.expected, prefixMatchTerms(tc.input))
+		})
+	}
+}
+
 func TestChunkSlice(t *testing.T) {
 	if enableFullyParallelTests {
 		t.Parallel()

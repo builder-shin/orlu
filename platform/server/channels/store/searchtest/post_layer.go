@@ -2075,12 +2075,21 @@ func testSearchNumberInHyphenatedTerm(t *testing.T, th *SearchTestHelper) {
 		th.checkPostInSearchResults(t, p1.Id, results.Posts)
 	})
 
-	t.Run("Search for a number the hyphenated term only contains part of", func(t *testing.T) {
+	t.Run("Search for a number prefix matches the hyphenated term", func(t *testing.T) {
 		params := &model.SearchParams{Terms: "1234"}
 		results, err := th.Store.Post().SearchPostsForUser(th.Context, []*model.SearchParams{params}, th.User.Id, th.Team.Id, 0, 20)
 		require.NoError(t, err)
 
-		require.Len(t, results.Posts, 0)
+		require.Len(t, results.Posts, 1)
+		th.checkPostInSearchResults(t, p1.Id, results.Posts)
+	})
+
+	t.Run("Search for a partial word", func(t *testing.T) {
+		params := &model.SearchParams{Terms: "fli"}
+		results, err := th.Store.Post().SearchPostsForUser(th.Context, []*model.SearchParams{params}, th.User.Id, th.Team.Id, 0, 20)
+		require.NoError(t, err)
+
+		th.checkPostInSearchResults(t, p1.Id, results.Posts)
 	})
 
 	t.Run("Search for a number preceded by a symbol", func(t *testing.T) {
