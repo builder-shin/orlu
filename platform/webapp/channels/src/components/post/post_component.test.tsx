@@ -702,9 +702,14 @@ describe('PostComponent', () => {
             const dotMenuButton = screen.getByTestId(`PostDotMenu-Button-${props.post.id}`);
             expect(dotMenuButton).toHaveAttribute('aria-expanded', 'false');
 
-            await userEvent.pointer({keys: '[MouseRight]', target: screen.getByTestId('postView')});
+            await userEvent.pointer({keys: '[MouseRight]', target: screen.getByTestId('postView'), coords: {clientX: 300, clientY: 200}});
 
             expect(dotMenuButton).toHaveAttribute('aria-expanded', 'true');
+
+            // The menu opens where the user right-clicked, not under the dot menu button
+            const menuPaper = screen.getByRole('menu').closest('.MuiPopover-paper') as HTMLElement;
+            expect(menuPaper.style.top).toBe('200px');
+            expect(menuPaper.style.left).toBe('300px');
         });
     });
 });

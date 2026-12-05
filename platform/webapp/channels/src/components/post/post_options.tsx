@@ -1,6 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
+import type {PopoverPosition} from '@mui/material/Popover';
 import classnames from 'classnames';
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import type {JSX, ReactNode} from 'react';
@@ -32,6 +33,7 @@ type Props = {
     handleCommentClick?: (e: React.MouseEvent) => void;
     handleJumpClick?: (e: React.MouseEvent) => void;
     handleDropdownOpened?: (e: boolean) => void;
+    dotMenuAnchorPosition?: PopoverPosition;
     collapsedThreadsEnabled?: boolean;
     oneClickReactionsEnabled?: boolean;
     recentEmojis: Emoji[];
@@ -195,6 +197,7 @@ const PostOptions = (props: Props): JSX.Element => {
                 handleAddReactionClick={toggleEmojiPicker}
                 isReadOnly={isReadOnly || channelIsArchived}
                 isMenuOpen={showDotMenu}
+                anchorPosition={props.dotMenuAnchorPosition}
                 enableEmojiPicker={props.enableEmojiPicker}
                 isChannelAutotranslated={props.isChannelAutotranslated}
             />
