@@ -289,7 +289,12 @@ const getChannelNameForSearch = (channel: Channel | undefined, users: UsersState
         return `@${gmChannelWithInfo.display_name.replace(/\s/g, '')}`;
     }
 
-    return channel.name;
+    // Show the display name people know; the server resolves it. Quotes keep a name with spaces as one term.
+    const displayName = channel.display_name?.trim();
+    if (!displayName || displayName.includes('"')) {
+        return channel.name;
+    }
+    return (/\s/).test(displayName) ? `"${displayName}"` : displayName;
 };
 
 export const getCurrentChannelNameForSearchShortcut: (state: GlobalState) => string | undefined = createSelector(
