@@ -10,7 +10,7 @@ import {render} from '@test/intl-test-helper';
 describe('components/custom_status/custom_status_text', () => {
     const baseProps = {
         text: 'In a meeting',
-        theme: Preferences.THEMES.denim,
+        theme: Preferences.THEMES.quartz,
     };
 
     it('should match snapshot', () => {

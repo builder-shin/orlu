@@ -9,7 +9,7 @@ import {renderWithIntlAndTheme} from '@test/intl-test-helper';
 import ButtonMarkdownText from './button_markdown_text';
 
 describe('ButtonMarkdownText', () => {
-    const theme = Preferences.THEMES.denim;
+    const theme = Preferences.THEMES.quartz;
     const baseStyle = {color: theme.centerChannelColor, fontSize: 15};
 
     it('should render plain text', () => {

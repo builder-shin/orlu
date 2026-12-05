@@ -15,7 +15,7 @@ import type Database from '@nozbe/watermelondb/Database';
 
 describe('ButtonElement', () => {
     const serverUrl = 'https://server.com';
-    const theme = Preferences.THEMES.denim;
+    const theme = Preferences.THEMES.quartz;
     const onAction = jest.fn();
     let database: Database;
 

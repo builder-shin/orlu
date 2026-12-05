@@ -13,7 +13,7 @@ jest.mock('@context/theme', () => {
         useTheme: () => ({
             centerChannelColor: '#000',
         }),
-        getDefaultThemeByAppearance: () => Preferences.THEMES.denim,
+        getDefaultThemeByAppearance: () => Preferences.THEMES.quartz,
     };
 });
 jest.mock('@components/emoji', () => 'Emoji');

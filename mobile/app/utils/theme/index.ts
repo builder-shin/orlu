@@ -157,14 +157,14 @@ export function blendColors(background: string, foreground: string, opacity: num
 }
 
 const themeTypeMap: ThemeTypeMap = {
-    Orlu: 'denim',
-    Organization: 'sapphire',
-    'Orlu Dark': 'indigo',
+    Orlu: 'quartz',
+    Organization: 'quartz',
+    'Orlu Dark': 'onyx',
     'Windows Dark': 'onyx',
-    Denim: 'denim',
-    Sapphire: 'sapphire',
+    Denim: 'quartz',
+    Sapphire: 'quartz',
     Quartz: 'quartz',
-    Indigo: 'indigo',
+    Indigo: 'onyx',
     Onyx: 'onyx',
     custom: 'custom',
 };
@@ -172,13 +172,13 @@ const themeTypeMap: ThemeTypeMap = {
 // setThemeDefaults will set defaults on the theme for any unset properties.
 export function setThemeDefaults(theme: ExtendedTheme): Theme {
     const themes = Preferences.THEMES as Record<ThemeKey, ExtendedTheme>;
-    const defaultTheme = themes.denim;
+    const defaultTheme = themes.quartz;
 
     const processedTheme = {...theme};
 
     // If this is a system theme, return the source theme object matching the theme preference type
     if (theme.type && theme.type !== 'custom' && Object.keys(themeTypeMap).includes(theme.type)) {
-        return Preferences.THEMES[themeTypeMap[theme.type]];
+        return Preferences.THEMES[themeTypeMap[theme.type as keyof ThemeTypeMap]];
     }
 
     for (const key of Object.keys(defaultTheme)) {

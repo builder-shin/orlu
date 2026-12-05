@@ -17,7 +17,7 @@ jest.mock('./mm_blocks_image', () => ({
 }));
 
 describe('ImageBlock', () => {
-    const theme = Preferences.THEMES.denim;
+    const theme = Preferences.THEMES.quartz;
 
     beforeEach(() => {
         jest.clearAllMocks();

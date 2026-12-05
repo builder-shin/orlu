@@ -64,7 +64,7 @@ describe('components/post_list/post/body/content/Content - hasInteractivePostCon
         layoutWidth: 350,
         location: 'Channel' as AvailableScreens,
         mmBlocksEnabled: true,
-        theme: Preferences.THEMES.denim,
+        theme: Preferences.THEMES.quartz,
         showPermalinkPreviews: true,
     };
 
@@ -283,7 +283,7 @@ describe('components/post_list/post/body/content/Content - PermalinkPreview', ()
         layoutWidth: 350,
         location: 'Channel' as AvailableScreens,
         mmBlocksEnabled: false,
-        theme: Preferences.THEMES.denim,
+        theme: Preferences.THEMES.quartz,
         showPermalinkPreviews: true,
     };
 

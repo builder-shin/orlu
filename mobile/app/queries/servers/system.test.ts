@@ -742,9 +742,9 @@ describe('system observe functions', () => {
     });
 
     it('observeAllowedThemesKeys filters when AllowedThemes is set', async () => {
-        await operator.handleConfigs({configs: [{id: 'AllowedThemes', value: 'denim'}], configsToDelete: [], prepareRecordsOnly: false});
+        await operator.handleConfigs({configs: [{id: 'AllowedThemes', value: 'quartz'}], configsToDelete: [], prepareRecordsOnly: false});
         const keys = await firstValueFrom(observeAllowedThemesKeys(database));
-        expect(keys).toEqual(['denim']);
+        expect(keys).toEqual(['quartz']);
     });
 
     it('observeOnlyUnreads emits false when not set', async () => {

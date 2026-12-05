@@ -20,7 +20,7 @@ jest.mock('./mm_blocks_context_provider', () => ({
 }));
 
 describe('BlockRenderer', () => {
-    const theme = Preferences.THEMES.denim;
+    const theme = Preferences.THEMES.quartz;
     const onAction = jest.fn();
 
     beforeEach(() => {

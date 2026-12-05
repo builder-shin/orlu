@@ -44,7 +44,7 @@ describe('components/integration_selector/custom_list', () => {
                 data={[channel]}
                 key='custom_list'
                 loading={false}
-                theme={Preferences.THEMES.denim}
+                theme={Preferences.THEMES.quartz}
                 testID='ChannelListRow'
                 noResults={() => {
                     return <Text>{'No Results'}</Text>;

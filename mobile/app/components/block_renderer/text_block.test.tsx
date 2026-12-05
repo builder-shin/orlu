@@ -16,7 +16,7 @@ jest.mock('@components/markdown', () => ({
 }));
 
 describe('TextBlock', () => {
-    const theme = Preferences.THEMES.denim;
+    const theme = Preferences.THEMES.quartz;
 
     beforeEach(() => {
         jest.clearAllMocks();

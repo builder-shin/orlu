@@ -85,7 +85,7 @@ describe('OptionItem', () => {
         let description = getByText('Test description');
         expect(description).toBeTruthy();
         expect(description.props.numberOfLines).toBeUndefined();
-        expect(description).not.toHaveStyle({color: Preferences.THEMES.denim.dndIndicator});
+        expect(description).not.toHaveStyle({color: Preferences.THEMES.quartz.dndIndicator});
 
         props.descriptionNumberOfLines = 2;
         props.destructive = true;
@@ -94,7 +94,7 @@ describe('OptionItem', () => {
         description = getByText('Test description');
         expect(description).toBeTruthy();
         expect(description.props.numberOfLines).toBe(2);
-        expect(description).toHaveStyle({color: Preferences.THEMES.denim.dndIndicator});
+        expect(description).toHaveStyle({color: Preferences.THEMES.quartz.dndIndicator});
     });
 
     it('renders with icon when provided', () => {
@@ -123,13 +123,13 @@ describe('OptionItem', () => {
         const {getByText, rerender} = renderWithIntlAndTheme(<OptionItem {...props}/>);
 
         let label = getByText('Test Option');
-        expect(label).toHaveStyle({color: Preferences.THEMES.denim.dndIndicator});
+        expect(label).toHaveStyle({color: Preferences.THEMES.quartz.dndIndicator});
 
         props.destructive = false;
         rerender(<OptionItem {...props}/>);
 
         label = getByText('Test Option');
-        expect(label).not.toHaveStyle({color: Preferences.THEMES.denim.dndIndicator});
+        expect(label).not.toHaveStyle({color: Preferences.THEMES.quartz.dndIndicator});
     });
 
     it('renders with inline layout when inline is true and description exists', () => {
@@ -145,7 +145,7 @@ describe('OptionItem', () => {
         rerender(<OptionItem {...props}/>);
 
         expect(getByText('Test Option')).toHaveStyle({fontWeight: '600'});
-        expect(getByText('Test description')).toHaveStyle({color: Preferences.THEMES.denim.centerChannelColor});
+        expect(getByText('Test description')).toHaveStyle({color: Preferences.THEMES.quartz.centerChannelColor});
     });
 
     it('renders description as destructive only if nonDestructiveDescription is false', () => {
@@ -158,16 +158,16 @@ describe('OptionItem', () => {
 
         let label = getByText('Test Option');
         let description = getByText('Test description');
-        expect(label).toHaveStyle({color: Preferences.THEMES.denim.dndIndicator});
-        expect(description).toHaveStyle({color: Preferences.THEMES.denim.dndIndicator});
+        expect(label).toHaveStyle({color: Preferences.THEMES.quartz.dndIndicator});
+        expect(description).toHaveStyle({color: Preferences.THEMES.quartz.dndIndicator});
 
         props.nonDestructiveDescription = true;
         rerender(<OptionItem {...props}/>);
 
         label = getByText('Test Option');
         description = getByText('Test description');
-        expect(label).toHaveStyle({color: Preferences.THEMES.denim.dndIndicator});
-        expect(description).not.toHaveStyle({color: Preferences.THEMES.denim.dndIndicator});
+        expect(label).toHaveStyle({color: Preferences.THEMES.quartz.dndIndicator});
+        expect(description).not.toHaveStyle({color: Preferences.THEMES.quartz.dndIndicator});
     });
 
     it('renders with info text when provided', () => {
@@ -188,13 +188,13 @@ describe('OptionItem', () => {
         const {getByText, rerender} = renderWithIntlAndTheme(<OptionItem {...props}/>);
 
         let info = getByText('Destructive info');
-        expect(info).toHaveStyle({color: Preferences.THEMES.denim.dndIndicator});
+        expect(info).toHaveStyle({color: Preferences.THEMES.quartz.dndIndicator});
 
         props.destructive = false;
         rerender(<OptionItem {...props}/>);
 
         info = getByText('Destructive info');
-        expect(info).not.toHaveStyle({color: Preferences.THEMES.denim.dndIndicator});
+        expect(info).not.toHaveStyle({color: Preferences.THEMES.quartz.dndIndicator});
     });
 
     it('renders with user chip when info is UserChipData', () => {
@@ -223,7 +223,7 @@ describe('OptionItem', () => {
 
         const link = getByText('Test Link');
         expect(link).toBeTruthy();
-        expect(link).toHaveStyle({color: Preferences.THEMES.denim.linkColor});
+        expect(link).toHaveStyle({color: Preferences.THEMES.quartz.linkColor});
     });
 
     it('shows select type correctly', () => {
@@ -396,6 +396,6 @@ describe('OptionItem', () => {
         const {getByText} = renderWithIntlAndTheme(<OptionItem {...props}/>);
 
         const info = getByText('Test info');
-        expect(info).toHaveStyle({color: Preferences.THEMES.denim.dndIndicator});
+        expect(info).toHaveStyle({color: Preferences.THEMES.quartz.dndIndicator});
     });
 });

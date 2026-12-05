@@ -46,7 +46,7 @@ const IMAGE_URL_2 = 'https://example.com/quotes/image/AAPL_week.png';
 const IMAGE_METADATA = {width: 700, height: 300, format: 'png', frame_count: 0} as PostImage;
 
 describe('AttachmentImage', () => {
-    const theme = Preferences.THEMES.denim;
+    const theme = Preferences.THEMES.quartz;
 
     beforeEach(() => {
         jest.clearAllMocks();

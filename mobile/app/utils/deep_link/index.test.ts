@@ -120,7 +120,7 @@ describe('parseAndHandleDeepLink', () => {
         jest.mocked(getActiveServerUrl).mockResolvedValueOnce('https://currentserver.com');
         jest.mocked(DatabaseManager.searchUrl).mockReturnValueOnce('');
         const result = await parseAndHandleDeepLink('https://newserver.com/team/channels/town-square');
-        expect(addNewServer).toHaveBeenCalledWith(Preferences.THEMES.denim, 'newserver.com', undefined, {type: DeepLink.Channel,
+        expect(addNewServer).toHaveBeenCalledWith(Preferences.THEMES.quartz, 'newserver.com', undefined, {type: DeepLink.Channel,
             data: {
                 serverUrl: 'newserver.com',
                 channelName: 'town-square',

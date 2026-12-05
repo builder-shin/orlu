@@ -28,7 +28,7 @@ describe('components/integration_selector/option_list_row', () => {
                 enabled={true}
                 selectable={false}
                 selected={false}
-                theme={Preferences.THEMES.denim}
+                theme={Preferences.THEMES.quartz}
                 item={myItem}
                 id='1'
                 onPress={() => {

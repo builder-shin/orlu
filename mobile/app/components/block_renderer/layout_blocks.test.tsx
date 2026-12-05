@@ -54,7 +54,7 @@ jest.mock('./static_select_element', () => ({
 }));
 
 describe('layout_blocks', () => {
-    const theme = Preferences.THEMES.denim;
+    const theme = Preferences.THEMES.quartz;
     const containerStyles = getStyleSheet(theme);
     const onAction = jest.fn();
 

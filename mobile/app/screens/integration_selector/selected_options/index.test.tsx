@@ -48,7 +48,7 @@ describe('components/integration_selector/selected_options', () => {
         };
         const wrapper = renderWithEverything(
             <SelectedOptions
-                theme={Preferences.THEMES.denim}
+                theme={Preferences.THEMES.quartz}
                 selectedOptions={[userProfile]}
                 dataSource={ViewConstants.DATA_SOURCE_USERS}
                 onRemove={() => {
@@ -84,7 +84,7 @@ describe('components/integration_selector/selected_options', () => {
 
         const wrapper = renderWithEverything(
             <SelectedOptions
-                theme={Preferences.THEMES.denim}
+                theme={Preferences.THEMES.quartz}
                 selectedOptions={[channel]}
                 dataSource={ViewConstants.DATA_SOURCE_CHANNELS}
                 onRemove={() => {
@@ -105,7 +105,7 @@ describe('components/integration_selector/selected_options', () => {
 
         const wrapper = renderWithEverything(
             <SelectedOptions
-                theme={Preferences.THEMES.denim}
+                theme={Preferences.THEMES.quartz}
                 selectedOptions={[myItem]}
                 dataSource={ViewConstants.DATA_SOURCE_DYNAMIC}
                 onRemove={() => {

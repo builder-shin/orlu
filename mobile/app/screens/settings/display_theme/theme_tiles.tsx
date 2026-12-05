@@ -2,11 +2,12 @@
 // See LICENSE.txt for license information.
 
 import React, {useCallback, useMemo} from 'react';
+import {defineMessages, useIntl} from 'react-intl';
 import {Text, TouchableOpacity, useWindowDimensions, View} from 'react-native';
 
 import CompassIcon from '@components/compass_icon';
 import {Preferences} from '@constants';
-import {useTheme} from '@context/theme';
+import {getDefaultThemeByAppearance, useTheme} from '@context/theme';
 import {useIsTablet} from '@hooks/device';
 import {changeOpacity, makeStyleSheetFromTheme} from '@utils/theme';
 import {typography} from '@utils/typography';
@@ -14,6 +15,15 @@ import {typography} from '@utils/typography';
 import ThemeThumbnail from './theme_thumbnail';
 
 const TILE_PADDING = 16;
+
+export const SYSTEM_THEME_KEY = 'system';
+
+// Labels for the theme types a user can pick, also shown as the current value in Display settings.
+export const THEME_LABELS = defineMessages({
+    Quartz: {id: 'settings_display.theme.light', defaultMessage: 'Light'},
+    Onyx: {id: 'settings_display.theme.dark', defaultMessage: 'Dark'},
+    System: {id: 'settings_display.theme.system', defaultMessage: 'System'},
+});
 
 const getStyleSheet = makeStyleSheetFromTheme((theme) => {
     return {
@@ -27,6 +37,12 @@ const getStyleSheet = makeStyleSheetFromTheme((theme) => {
         },
         thumbnail: {
             resizeMode: 'stretch',
+        },
+        splitThumbnail: {
+            flexDirection: 'row',
+        },
+        thumbnailHalf: {
+            overflow: 'hidden',
         },
         check: {
             position: 'absolute',
@@ -57,6 +73,9 @@ type ThemeTileProps = {
     selected: boolean;
     testID?: string;
     theme: Theme;
+
+    // Drawn on the right half, next to the left half of theme.
+    secondTheme?: Theme;
 };
 export const ThemeTile = ({
     action,
@@ -66,6 +85,7 @@ export const ThemeTile = ({
     selected,
     testID,
     theme,
+    secondTheme,
 }: ThemeTileProps) => {
     const isTablet = useIsTablet();
     const styles = getStyleSheet(activeTheme);
@@ -96,12 +116,32 @@ export const ThemeTile = ({
             testID={testID}
         >
             <View style={[styles.imageWrapper, layoutStyle.thumbnail]}>
-                <ThemeThumbnail
-                    borderColorBase={selected ? activeTheme.buttonBg : activeTheme.centerChannelBg}
-                    borderColorMix={selected ? activeTheme.buttonBg : changeOpacity(activeTheme.centerChannelColor, 0.16)}
-                    theme={theme}
-                    width={layoutStyle.thumbnail.width}
-                />
+                {secondTheme ? (
+                    <View style={styles.splitThumbnail}>
+                        {[theme, secondTheme].map((halfTheme, index) => (
+                            <View
+                                key={halfTheme.type}
+                                style={[styles.thumbnailHalf, {width: layoutStyle.thumbnail.width / 2}]}
+                            >
+                                <View style={{marginLeft: index ? -layoutStyle.thumbnail.width / 2 : 0}}>
+                                    <ThemeThumbnail
+                                        borderColorBase={selected ? activeTheme.buttonBg : activeTheme.centerChannelBg}
+                                        borderColorMix={selected ? activeTheme.buttonBg : changeOpacity(activeTheme.centerChannelColor, 0.16)}
+                                        theme={halfTheme}
+                                        width={layoutStyle.thumbnail.width}
+                                    />
+                                </View>
+                            </View>
+                        ))}
+                    </View>
+                ) : (
+                    <ThemeThumbnail
+                        borderColorBase={selected ? activeTheme.buttonBg : activeTheme.centerChannelBg}
+                        borderColorMix={selected ? activeTheme.buttonBg : changeOpacity(activeTheme.centerChannelColor, 0.16)}
+                        theme={theme}
+                        width={layoutStyle.thumbnail.width}
+                    />
+                )}
                 {selected && (
                     <CompassIcon
                         name='check-circle'
@@ -123,34 +163,41 @@ type ThemeTilesProps = {
 }
 export const ThemeTiles = ({allowedThemeKeys, onThemeChange, selectedTheme}: ThemeTilesProps) => {
     const theme = useTheme();
+    const intl = useIntl();
 
     const styles = getStyleSheet(theme);
+    if (!selectedTheme) {
+        return null;
+    }
+
+    const themeKeys = allowedThemeKeys.filter((key) => Preferences.THEMES[key as ThemeKey]) as Array<'quartz' | 'onyx'>;
+    const showSystem = themeKeys.includes('quartz') && themeKeys.includes('onyx');
+
+    const renderTile = (key: string, label: keyof typeof THEME_LABELS, tileTheme: Theme, secondTheme?: Theme) => (
+        <ThemeTile
+            key={key}
+            label={(
+                <Text style={styles.label}>
+                    {intl.formatMessage(THEME_LABELS[label])}
+                </Text>
+            )}
+            action={onThemeChange}
+            actionValue={key}
+            selected={selectedTheme.toLowerCase() === key}
+            testID={`theme_display_settings.${key}.option`}
+            theme={tileTheme}
+            secondTheme={secondTheme}
+            activeTheme={theme}
+        />
+    );
+
     return (
         <View style={styles.tilesContainer}>
-            {
-                allowedThemeKeys.map((themeKey: ThemeKey) => {
-                    if (!Preferences.THEMES[themeKey] || !selectedTheme) {
-                        return null;
-                    }
-
-                    return (
-                        <ThemeTile
-                            key={themeKey}
-                            label={(
-                                <Text style={styles.label}>
-                                    {themeKey}
-                                </Text>
-                            )}
-                            action={onThemeChange}
-                            actionValue={themeKey}
-                            selected={selectedTheme?.toLowerCase() === themeKey.toLowerCase()}
-                            testID={`theme_display_settings.${themeKey}.option`}
-                            theme={Preferences.THEMES[themeKey]}
-                            activeTheme={theme}
-                        />
-                    );
-                })
-            }
+            {themeKeys.map((key) => renderTile(key, Preferences.THEMES[key].type as keyof typeof THEME_LABELS, Preferences.THEMES[key]))}
+            {showSystem && renderTile(SYSTEM_THEME_KEY, 'System', Preferences.THEMES.quartz, Preferences.THEMES.onyx)}
         </View>
     );
 };
+
+// Theme saved when the user picks System: today's OS colors, so clients that don't know System still show them.
+export const getSystemThemeToSave = (): Theme => ({...getDefaultThemeByAppearance(), type: 'System'});

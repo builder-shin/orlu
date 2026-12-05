@@ -40,7 +40,7 @@ describe('Markdown', () => {
         enableLatex: true,
         location: Screens.CHANNEL,
         maxNodes: 2000,
-        theme: Preferences.THEMES.denim,
+        theme: Preferences.THEMES.quartz,
     };
 
     describe('error handling', () => {

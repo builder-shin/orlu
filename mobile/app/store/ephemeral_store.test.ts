@@ -19,7 +19,7 @@ describe('EphemeralStore', () => {
         expect(initialTheme).toBeDefined();
 
         // Set theme
-        const theme = Preferences.THEMES.denim;
+        const theme = Preferences.THEMES.quartz;
         EphemeralStore.setTheme(theme);
         expect(EphemeralStore.getTheme()).toBe(theme);
 
@@ -31,7 +31,7 @@ describe('EphemeralStore', () => {
         expect(mockCallback).toHaveBeenCalledWith(theme);
 
         // Should get new values when theme changes
-        const newTheme = Preferences.THEMES.sapphire;
+        const newTheme = Preferences.THEMES.quartz;
         EphemeralStore.setTheme(newTheme);
         expect(mockCallback).toHaveBeenCalledWith(newTheme);
         expect(mockCallback).toHaveBeenCalledTimes(2);

@@ -10,7 +10,7 @@ import {renderWithIntlAndTheme} from '@test/intl-test-helper';
 import {DividerBlock} from './divider_block';
 
 describe('DividerBlock', () => {
-    const theme = Preferences.THEMES.denim;
+    const theme = Preferences.THEMES.quartz;
 
     it('should render horizontal divider in column layout', () => {
         const {UNSAFE_getByType: getByType} = renderWithIntlAndTheme(

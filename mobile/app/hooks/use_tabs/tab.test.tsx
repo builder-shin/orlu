@@ -44,7 +44,7 @@ describe('Tab', () => {
         );
 
         const text = getByText('Test Tab');
-        expect(text).toHaveStyle({color: Preferences.THEMES.denim.buttonBg});
+        expect(text).toHaveStyle({color: Preferences.THEMES.quartz.buttonBg});
     });
 
     it('shows dot indicator when hasDot is true', () => {

@@ -13,8 +13,8 @@ import RemoveMarkdown from '.';
 jest.mock('@context/theme', () => {
     const {Preferences: Prefs} = require('@constants');
     return {
-        useTheme: () => Prefs.THEMES.denim,
-        getDefaultThemeByAppearance: () => Prefs.THEMES.denim,
+        useTheme: () => Prefs.THEMES.quartz,
+        getDefaultThemeByAppearance: () => Prefs.THEMES.quartz,
     };
 });
 
@@ -64,7 +64,7 @@ jest.mock('@components/emoji', () => {
     return MockEmoji;
 });
 
-const theme = Preferences.THEMES.denim;
+const theme = Preferences.THEMES.quartz;
 const headingTextStyles = getMarkdownTextStyles(theme);
 
 function getFlatStyle(element: ReturnType<typeof screen.getByTestId>): TextStyle {

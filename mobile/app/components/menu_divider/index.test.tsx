@@ -9,7 +9,7 @@ import {Preferences} from '@constants';
 import MenuDivider from './index';
 
 describe('components/menu_divider', () => {
-    const theme = Preferences.THEMES.denim;
+    const theme = Preferences.THEMES.quartz;
 
     it('should render divider with default margins', () => {
         const {root} = render(<MenuDivider/>);

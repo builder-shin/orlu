@@ -71,7 +71,7 @@ describe('components/channel_list/categories/body/channel_item', () => {
 
     it('should use the urgent badge colors for urgent mentions', () => {
         const theme = {
-            ...Preferences.THEMES.denim,
+            ...Preferences.THEMES.quartz,
             buttonColor: '#abcdef',
             dndIndicator: '#fedcba',
         };

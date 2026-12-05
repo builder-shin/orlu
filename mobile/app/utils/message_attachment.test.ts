@@ -12,7 +12,7 @@ import {
 const {isMessageAttachment, isMessageAttachmentField, isPostAction, isPostActionOption} = testExports;
 
 describe('getStatusColors', () => {
-    const mockTheme = Preferences.THEMES.denim;
+    const mockTheme = Preferences.THEMES.quartz;
 
     test('returns correct status colors based on theme', () => {
         const expectedColors: Dictionary<string> = {

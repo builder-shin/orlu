@@ -38,7 +38,7 @@ jest.mocked(UnverifiedFilesPlaceholder).mockImplementation(() =>
 );
 
 describe('Body attachment render state', () => {
-    const theme = Preferences.THEMES.denim;
+    const theme = Preferences.THEMES.quartz;
 
     type Options = {
         filesInfo?: FileInfo[];

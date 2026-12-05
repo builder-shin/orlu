@@ -11,7 +11,7 @@ import EditedIndicator from './index';
 describe('components/EditedIndicator', () => {
     const baseProps = {
         baseTextStyle: {fontSize: 16, color: '#000'},
-        theme: Preferences.THEMES.denim,
+        theme: Preferences.THEMES.quartz,
         context: ['paragraph'],
         testID: 'edited-indicator-test',
     };

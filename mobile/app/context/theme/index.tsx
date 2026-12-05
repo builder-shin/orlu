@@ -28,7 +28,7 @@ export function getDefaultThemeByAppearance(): Theme {
     if (Appearance.getColorScheme() === 'dark') {
         return Preferences.THEMES.onyx;
     }
-    return Preferences.THEMES.denim;
+    return Preferences.THEMES.quartz;
 }
 
 export const ThemeContext = createContext(getDefaultThemeByAppearance());
@@ -51,8 +51,10 @@ const clearThemeCache = () => {
 };
 
 const getTheme = (teamId: string | undefined, themes: PreferenceModel[]): Theme => {
-    if (teamId && themeCache.has(teamId)) {
-        return themeCache.get(teamId)!;
+    // The color scheme is part of the key so an OS light/dark change re-resolves System and default themes.
+    const cacheKey = `${teamId || 'default'}:${Appearance.getColorScheme()}`;
+    if (teamId && themeCache.has(cacheKey)) {
+        return themeCache.get(cacheKey)!;
     }
 
     const newTheme = (() => {
@@ -60,7 +62,11 @@ const getTheme = (teamId: string | undefined, themes: PreferenceModel[]): Theme 
             const teamTheme = themes.find((t) => t.name === teamId) || themes[0];
             if (teamTheme?.value) {
                 try {
-                    return setThemeDefaults(JSON.parse(teamTheme.value));
+                    const savedTheme = JSON.parse(teamTheme.value);
+                    if (savedTheme.type === 'System') {
+                        return {...getDefaultThemeByAppearance(), type: 'System' as const};
+                    }
+                    return setThemeDefaults(savedTheme);
                 } catch {
                     // no theme change
                 }
@@ -69,7 +75,7 @@ const getTheme = (teamId: string | undefined, themes: PreferenceModel[]): Theme 
         return getDefaultThemeByAppearance();
     })();
 
-    themeCache.set(teamId || 'default', newTheme);
+    themeCache.set(cacheKey, newTheme);
     return newTheme;
 };
 

@@ -18,8 +18,8 @@ exports[`SendTestNotificationNotice should match snapshot 1`] = `
           "borderWidth": 1,
         },
         {
-          "backgroundColor": "rgba(93,137,234,0.08)",
-          "borderColor": "rgba(93,137,234,0.16)",
+          "backgroundColor": "rgba(50,164,236,0.08)",
+          "borderColor": "rgba(50,164,236,0.16)",
         },
         {
           "borderRadius": 4,
@@ -48,7 +48,7 @@ exports[`SendTestNotificationNotice should match snapshot 1`] = `
               "fontSize": 20,
             },
             {
-              "color": "#5d89ea",
+              "color": "#32a4ec",
             },
             {
               "fontFamily": "compass-icons",

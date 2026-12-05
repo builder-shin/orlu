@@ -41,7 +41,7 @@ describe('components/integration_selector/channel_list_row', () => {
         const wrapper = renderWithEverything(
             <ChannelListRow
                 id='1234'
-                theme={Preferences.THEMES.denim}
+                theme={Preferences.THEMES.quartz}
                 channel={channel}
                 selected={false}
                 selectable={false}
@@ -65,7 +65,7 @@ describe('components/integration_selector/channel_list_row', () => {
         const wrapper = renderWithEverything(
             <ChannelListRow
                 id='1234'
-                theme={Preferences.THEMES.denim}
+                theme={Preferences.THEMES.quartz}
                 channel={channel}
                 selected={false}
                 selectable={false}
@@ -90,7 +90,7 @@ describe('components/integration_selector/channel_list_row', () => {
         const wrapper = renderWithEverything(
             <ChannelListRow
                 id='1234'
-                theme={Preferences.THEMES.denim}
+                theme={Preferences.THEMES.quartz}
                 channel={channel}
                 testID='ChannelListRow'
                 enabled={true}
@@ -115,7 +115,7 @@ describe('components/integration_selector/channel_list_row', () => {
         const wrapper = renderWithEverything(
             <ChannelListRow
                 id='1234'
-                theme={Preferences.THEMES.denim}
+                theme={Preferences.THEMES.quartz}
                 channel={channel}
                 testID='ChannelListRow'
                 enabled={true}
@@ -139,7 +139,7 @@ describe('components/integration_selector/channel_list_row', () => {
         const wrapper = renderWithEverything(
             <ChannelListRow
                 id='1234'
-                theme={Preferences.THEMES.denim}
+                theme={Preferences.THEMES.quartz}
                 channel={channel}
                 testID='ChannelListRow'
                 enabled={true}

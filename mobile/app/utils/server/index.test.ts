@@ -91,7 +91,7 @@ describe('Server Utils', () => {
 
     describe('addNewServer', () => {
         it('should call dismissBottomSheet and showModal', async () => {
-            const theme = Preferences.THEMES.denim;
+            const theme = Preferences.THEMES.quartz;
             const serverUrl = 'https://server.com';
             const displayName = 'Server';
             const deepLinkProps = {type: 'channel', url: 'https://example.com'} as DeepLinkWithData;
@@ -184,7 +184,7 @@ describe('Server Utils', () => {
     });
 
     describe('loginToServer', () => {
-        const theme = Preferences.THEMES.denim;
+        const theme = Preferences.THEMES.quartz;
         const serverUrl = 'https://server.com';
         const displayName = 'Server';
         const config = {
@@ -233,7 +233,7 @@ describe('Server Utils', () => {
     });
 
     describe('editServer', () => {
-        const theme = Preferences.THEMES.denim;
+        const theme = Preferences.THEMES.quartz;
         const server = {url: 'https://server.com', displayName: 'Server'} as ServersModel;
 
         it('should call showModal with EDIT_SERVER screen', async () => {

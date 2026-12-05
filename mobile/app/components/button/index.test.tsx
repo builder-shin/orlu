@@ -34,7 +34,7 @@ describe('components/button', () => {
     const getBaseProps = (): ComponentProps<typeof Button> => ({
         onPress: jest.fn(),
         text: 'Test Button',
-        theme: Preferences.THEMES.denim,
+        theme: Preferences.THEMES.quartz,
         testID: 'test-button',
     });
 
